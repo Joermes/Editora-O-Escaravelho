@@ -37,39 +37,105 @@
         }
       ],
       "selo": "Nova tradução direta do russo",
-      "narracao": {
-        "voz": "ku6toofAOpUp6YSah7WM",
-        "falas": [
-          {
-            "cena": "gancho",
-            "texto": "Se você amou Noites Brancas…"
-          },
-          {
-            "cena": "tempo",
-            "texto": "…saiba que O Duplo saiu dois anos antes."
-          },
-          {
-            "cena": "ligacao0",
-            "texto": "É o mesmo Dostoiévski, aos vinte e quatro anos, três anos antes de ser preso."
-          },
-          {
-            "cena": "ligacao1",
-            "texto": "As duas histórias se passam em Petersburgo."
-          },
-          {
-            "cena": "ligacao2",
-            "texto": "Lá, um sonhador sozinho nas noites claras. Aqui, um funcionário substituído por si mesmo."
-          },
-          {
-            "cena": "revela",
-            "texto": "Leia O Duplo, em nova tradução direta do russo."
-          },
-          {
-            "cena": "chamada",
-            "texto": "Número zero um, no link da bio."
-          }
-        ]
-      }
+      "voz": {
+        "id": "vjVNnbXz7eaZxrKoH3V8",
+        "nome": "Vitoria (provisória, até o Mestre escolher)",
+        "modelo": "eleven_v3"
+      },
+      "roteiro": [
+        {
+          "id": "gancho",
+          "tipo": "gancho",
+          "fala": "Se você amou Noites Brancas,"
+        },
+        {
+          "id": "outro",
+          "tipo": "outro",
+          "fala": "precisa conhecer o outro Dostoiévski.",
+          "titulo": "o outro",
+          "nome": "Dostoiévski"
+        },
+        {
+          "id": "anos",
+          "tipo": "anos",
+          "fala": "Dois anos antes do sonhador, ele escreveu um pesadelo.",
+          "de": 1848,
+          "para": 1846,
+          "rotulo_de": "Noites Brancas",
+          "rotulo_para": "O Duplo",
+          "fonte": "fontes.md › primeiras publicações"
+        },
+        {
+          "id": "lugar",
+          "tipo": "lugar",
+          "fala": "Petersburgo, 1846.",
+          "linha1": "Petersburgo",
+          "linha2": "1846"
+        },
+        {
+          "id": "ficha",
+          "tipo": "ficha",
+          "fala": "O funcionário Golyádkin chega à repartição… e encontra um colega novo.",
+          "cargo": "Conselheiro titular",
+          "nome": "Iákov Petróvitch Golyádkin",
+          "fonte": "sinopse do nº 01"
+        },
+        {
+          "id": "identico",
+          "tipo": "identico",
+          "fala": "Idêntico a ele. Até no nome.",
+          "carimbo": "Idêntico"
+        },
+        {
+          "id": "ninguem",
+          "tipo": "linha",
+          "fala": "E ninguém acha isso estranho.",
+          "texto": "E ninguém acha isso *estranho.*"
+        },
+        {
+          "id": "autor",
+          "tipo": "autor",
+          "fala": "Dostoiévski tinha vinte e quatro anos.",
+          "numero": "24",
+          "unidade": "anos",
+          "legenda": "Dostoiévski em 1847, desenho de K. Trutóvski",
+          "fonte": "fontes.md › Dostoiévski › nascimento"
+        },
+        {
+          "id": "preso",
+          "tipo": "preso",
+          "fala": "Três anos depois, estaria preso.",
+          "ano": "1849",
+          "texto": "preso",
+          "fonte": "fontes.md › Dostoiévski › prisão"
+        },
+        {
+          "id": "cidade",
+          "tipo": "cidade",
+          "fala": "A mesma cidade de Noites Brancas. A mesma solidão.",
+          "linhas": [
+            "A mesma cidade.",
+            "A mesma solidão."
+          ],
+          "fonte": "fontes.md › passa-se em São Petersburgo"
+        },
+        {
+          "id": "rosto",
+          "tipo": "rosto",
+          "fala": "Só que aqui, ela tem o rosto dele.",
+          "texto": "Só que aqui, ela tem *o rosto dele.*"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "fala": "O Duplo. Nova tradução, direto do russo."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Leia a amostra grátis: número zero um, no link da bio."
+        }
+      ]
     }
   ]
 }

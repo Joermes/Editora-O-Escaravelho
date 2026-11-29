@@ -51,5 +51,6 @@ export const SFX = {
   soproLongo: "audio/sfx/sopro/whoosh-08.wav",
   livro: "audio/sfx/papel/bookPlace1.ogg",
   pagina: "audio/sfx/papel/bookFlip2.ogg",
+  trinco: "audio/sfx/madeira/metalLatch.ogg",
   sino: "audio/sfx/sino/impactBell_heavy_000.ogg",
 } as const;

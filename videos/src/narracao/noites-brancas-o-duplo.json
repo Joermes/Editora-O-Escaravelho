@@ -1,44 +1,574 @@
 {
-  "gancho": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/gancho.mp3",
-    "duracao": 1.567,
-    "texto": "Se você amou Noites Brancas…",
-    "marca": "100fadc7a7cc"
+ "arquivo": "audio/voz/noites-brancas-o-duplo.mp3",
+ "duracao": 38.008,
+ "voz": "vjVNnbXz7eaZxrKoH3V8",
+ "modelo": "eleven_v3",
+ "marca": "343fc037f026",
+ "batidas": [
+  {
+   "id": "gancho",
+   "inicio": 0.0,
+   "fim": 1.965,
+   "palavras": [
+    0,
+    5
+   ]
   },
-  "tempo": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/tempo.mp3",
-    "duracao": 2.873,
-    "texto": "…saiba que O Duplo saiu dois anos antes.",
-    "marca": "08b8764fe834"
+  {
+   "id": "outro",
+   "inicio": 2.018,
+   "fim": 4.702,
+   "palavras": [
+    5,
+    10
+   ]
   },
-  "ligacao0": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/ligacao0.mp3",
-    "duracao": 4.362,
-    "texto": "É o mesmo Dostoiévski, aos vinte e quatro anos, três anos antes de ser preso.",
-    "marca": "f8ad710a1c25"
+  {
+   "id": "anos",
+   "inicio": 4.748,
+   "fim": 8.702,
+   "palavras": [
+    10,
+    19
+   ]
   },
-  "ligacao1": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/ligacao1.mp3",
-    "duracao": 2.638,
-    "texto": "As duas histórias se passam em Petersburgo.",
-    "marca": "302333c93d8b"
+  {
+   "id": "lugar",
+   "inicio": 8.772,
+   "fim": 11.579,
+   "palavras": [
+    19,
+    21
+   ]
   },
-  "ligacao2": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/ligacao2.mp3",
-    "duracao": 6.531,
-    "texto": "Lá, um sonhador sozinho nas noites claras. Aqui, um funcionário substituído por si mesmo.",
-    "marca": "b763e646da2a"
+  {
+   "id": "ficha",
+   "inicio": 11.719,
+   "fim": 16.07,
+   "palavras": [
+    21,
+    32
+   ]
   },
-  "revela": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/revela.mp3",
-    "duracao": 3.344,
-    "texto": "Leia O Duplo, em nova tradução direta do russo.",
-    "marca": "4e85f1b570ce"
+  {
+   "id": "identico",
+   "inicio": 16.234,
+   "fim": 18.596,
+   "palavras": [
+    32,
+    38
+   ]
   },
-  "chamada": {
-    "arquivo": "audio/voz/noites-brancas-o-duplo/chamada.mp3",
-    "duracao": 2.168,
-    "texto": "Número zero um, no link da bio.",
-    "marca": "d550118f4b0d"
+  {
+   "id": "ninguem",
+   "inicio": 18.737,
+   "fim": 20.211,
+   "palavras": [
+    38,
+    43
+   ]
+  },
+  {
+   "id": "autor",
+   "inicio": 20.337,
+   "fim": 23.018,
+   "palavras": [
+    43,
+    49
+   ]
+  },
+  {
+   "id": "preso",
+   "inicio": 23.111,
+   "fim": 25.333,
+   "palavras": [
+    49,
+    54
+   ]
+  },
+  {
+   "id": "cidade",
+   "inicio": 25.544,
+   "fim": 29.123,
+   "palavras": [
+    54,
+    63
+   ]
+  },
+  {
+   "id": "rosto",
+   "inicio": 29.263,
+   "fim": 31.509,
+   "palavras": [
+    63,
+    71
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 31.684,
+   "fim": 34.737,
+   "palavras": [
+    71,
+    78
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 34.849,
+   "fim": 37.965,
+   "palavras": [
+    78,
+    89
+   ]
   }
+ ],
+ "palavras": [
+  {
+   "t": "Se",
+   "inicio": 0.0,
+   "fim": 0.14
+  },
+  {
+   "t": "você",
+   "inicio": 0.211,
+   "fim": 0.491
+  },
+  {
+   "t": "amou",
+   "inicio": 0.585,
+   "fim": 0.912
+  },
+  {
+   "t": "Noites",
+   "inicio": 0.982,
+   "fim": 1.333
+  },
+  {
+   "t": "Brancas,",
+   "inicio": 1.404,
+   "fim": 1.965
+  },
+  {
+   "t": "precisa",
+   "inicio": 2.018,
+   "fim": 2.386
+  },
+  {
+   "t": "conhecer",
+   "inicio": 2.445,
+   "fim": 2.947
+  },
+  {
+   "t": "o",
+   "inicio": 3.018,
+   "fim": 3.088
+  },
+  {
+   "t": "outro",
+   "inicio": 3.146,
+   "fim": 3.439
+  },
+  {
+   "t": "Dostoiévski.",
+   "inicio": 3.509,
+   "fim": 4.702
+  },
+  {
+   "t": "Dois",
+   "inicio": 4.748,
+   "fim": 4.982
+  },
+  {
+   "t": "anos",
+   "inicio": 5.067,
+   "fim": 5.404
+  },
+  {
+   "t": "antes",
+   "inicio": 5.462,
+   "fim": 5.754
+  },
+  {
+   "t": "do",
+   "inicio": 5.801,
+   "fim": 5.895
+  },
+  {
+   "t": "sonhador,",
+   "inicio": 5.947,
+   "fim": 6.596
+  },
+  {
+   "t": "ele",
+   "inicio": 6.649,
+   "fim": 6.807
+  },
+  {
+   "t": "escreveu",
+   "inicio": 6.842,
+   "fim": 7.298
+  },
+  {
+   "t": "um",
+   "inicio": 7.368,
+   "fim": 7.509
+  },
+  {
+   "t": "pesadelo.",
+   "inicio": 7.596,
+   "fim": 8.702
+  },
+  {
+   "t": "Petersburgo,",
+   "inicio": 8.772,
+   "fim": 9.684
+  },
+  {
+   "t": "1846.",
+   "inicio": 10.456,
+   "fim": 11.579
+  },
+  {
+   "t": "O",
+   "inicio": 11.719,
+   "fim": 11.86
+  },
+  {
+   "t": "funcionário",
+   "inicio": 11.912,
+   "fim": 12.491
+  },
+  {
+   "t": "Golyádkin",
+   "inicio": 12.561,
+   "fim": 13.193
+  },
+  {
+   "t": "chega",
+   "inicio": 13.246,
+   "fim": 13.474
+  },
+  {
+   "t": "à",
+   "inicio": 13.509,
+   "fim": 13.544
+  },
+  {
+   "t": "repartição…",
+   "inicio": 13.596,
+   "fim": 14.526
+  },
+  {
+   "t": "e",
+   "inicio": 14.561,
+   "fim": 14.596
+  },
+  {
+   "t": "encontra",
+   "inicio": 14.667,
+   "fim": 15.088
+  },
+  {
+   "t": "um",
+   "inicio": 15.111,
+   "fim": 15.158
+  },
+  {
+   "t": "colega",
+   "inicio": 15.217,
+   "fim": 15.579
+  },
+  {
+   "t": "novo.",
+   "inicio": 15.663,
+   "fim": 16.07
+  },
+  {
+   "t": "Idêntico",
+   "inicio": 16.234,
+   "fim": 16.982
+  },
+  {
+   "t": "a",
+   "inicio": 17.018,
+   "fim": 17.053
+  },
+  {
+   "t": "ele.",
+   "inicio": 17.123,
+   "fim": 17.404
+  },
+  {
+   "t": "Até",
+   "inicio": 17.59,
+   "fim": 18.035
+  },
+  {
+   "t": "no",
+   "inicio": 18.082,
+   "fim": 18.175
+  },
+  {
+   "t": "nome.",
+   "inicio": 18.246,
+   "fim": 18.596
+  },
+  {
+   "t": "E",
+   "inicio": 18.737,
+   "fim": 18.877
+  },
+  {
+   "t": "ninguém",
+   "inicio": 18.912,
+   "fim": 19.228
+  },
+  {
+   "t": "acha",
+   "inicio": 19.298,
+   "fim": 19.509
+  },
+  {
+   "t": "isso",
+   "inicio": 19.551,
+   "fim": 19.719
+  },
+  {
+   "t": "estranho.",
+   "inicio": 19.761,
+   "fim": 20.211
+  },
+  {
+   "t": "Dostoiévski",
+   "inicio": 20.337,
+   "fim": 21.404
+  },
+  {
+   "t": "tinha",
+   "inicio": 21.45,
+   "fim": 21.684
+  },
+  {
+   "t": "vinte",
+   "inicio": 21.719,
+   "fim": 21.965
+  },
+  {
+   "t": "e",
+   "inicio": 22.0,
+   "fim": 22.035
+  },
+  {
+   "t": "quatro",
+   "inicio": 22.082,
+   "fim": 22.386
+  },
+  {
+   "t": "anos.",
+   "inicio": 22.484,
+   "fim": 23.018
+  },
+  {
+   "t": "Três",
+   "inicio": 23.111,
+   "fim": 23.439
+  },
+  {
+   "t": "anos",
+   "inicio": 23.495,
+   "fim": 23.719
+  },
+  {
+   "t": "depois,",
+   "inicio": 23.799,
+   "fim": 24.421
+  },
+  {
+   "t": "estaria",
+   "inicio": 24.456,
+   "fim": 24.842
+  },
+  {
+   "t": "preso.",
+   "inicio": 24.912,
+   "fim": 25.333
+  },
+  {
+   "t": "A",
+   "inicio": 25.544,
+   "fim": 25.754
+  },
+  {
+   "t": "mesma",
+   "inicio": 25.825,
+   "fim": 26.175
+  },
+  {
+   "t": "cidade",
+   "inicio": 26.246,
+   "fim": 26.667
+  },
+  {
+   "t": "de",
+   "inicio": 26.713,
+   "fim": 26.807
+  },
+  {
+   "t": "Noites",
+   "inicio": 26.854,
+   "fim": 27.228
+  },
+  {
+   "t": "Brancas.",
+   "inicio": 27.275,
+   "fim": 27.895
+  },
+  {
+   "t": "A",
+   "inicio": 27.947,
+   "fim": 28.0
+  },
+  {
+   "t": "mesma",
+   "inicio": 28.082,
+   "fim": 28.491
+  },
+  {
+   "t": "solidão.",
+   "inicio": 28.55,
+   "fim": 29.123
+  },
+  {
+   "t": "Só",
+   "inicio": 29.263,
+   "fim": 29.474
+  },
+  {
+   "t": "que",
+   "inicio": 29.491,
+   "fim": 29.544
+  },
+  {
+   "t": "aqui,",
+   "inicio": 29.614,
+   "fim": 29.965
+  },
+  {
+   "t": "ela",
+   "inicio": 30.053,
+   "fim": 30.316
+  },
+  {
+   "t": "tem",
+   "inicio": 30.368,
+   "fim": 30.526
+  },
+  {
+   "t": "o",
+   "inicio": 30.561,
+   "fim": 30.596
+  },
+  {
+   "t": "rosto",
+   "inicio": 30.667,
+   "fim": 31.018
+  },
+  {
+   "t": "dele.",
+   "inicio": 31.088,
+   "fim": 31.509
+  },
+  {
+   "t": "O",
+   "inicio": 31.684,
+   "fim": 31.86
+  },
+  {
+   "t": "Duplo.",
+   "inicio": 31.947,
+   "fim": 32.421
+  },
+  {
+   "t": "Nova",
+   "inicio": 32.547,
+   "fim": 33.053
+  },
+  {
+   "t": "tradução,",
+   "inicio": 33.109,
+   "fim": 33.754
+  },
+  {
+   "t": "direto",
+   "inicio": 33.811,
+   "fim": 34.175
+  },
+  {
+   "t": "do",
+   "inicio": 34.199,
+   "fim": 34.246
+  },
+  {
+   "t": "russo.",
+   "inicio": 34.316,
+   "fim": 34.737
+  },
+  {
+   "t": "Leia",
+   "inicio": 34.849,
+   "fim": 35.298
+  },
+  {
+   "t": "a",
+   "inicio": 35.351,
+   "fim": 35.404
+  },
+  {
+   "t": "amostra",
+   "inicio": 35.43,
+   "fim": 35.719
+  },
+  {
+   "t": "grátis:",
+   "inicio": 35.78,
+   "fim": 36.211
+  },
+  {
+   "t": "número",
+   "inicio": 36.24,
+   "fim": 36.421
+  },
+  {
+   "t": "zero",
+   "inicio": 36.477,
+   "fim": 36.702
+  },
+  {
+   "t": "um,",
+   "inicio": 36.772,
+   "fim": 37.053
+  },
+  {
+   "t": "no",
+   "inicio": 37.076,
+   "fim": 37.123
+  },
+  {
+   "t": "link",
+   "inicio": 37.179,
+   "fim": 37.404
+  },
+  {
+   "t": "da",
+   "inicio": 37.474,
+   "fim": 37.614
+  },
+  {
+   "t": "bio.",
+   "inicio": 37.667,
+   "fim": 37.965
+  }
+ ],
+ "ritmo": 1.14
 }
