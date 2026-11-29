@@ -22,6 +22,8 @@ Selo editorial que publica traduções novas, direto da língua de origem, de cl
 - Fontes e capas ficam locais em `videos/public/` (capas copiadas de `capas/` por `scripts/sincronizar_capas.py`), para o render não precisar de internet. Retratos: só os que o Mestre puser em `videos/public/autores/`.
 - Renderizar: em ambientes sem internet para o Chrome do Remotion, passar `--browser-executable` com um Chromium local.
 - Plano de conteúdo, formatos e regras dos posts: `docs/PLANO_INSTAGRAM.md`. Ler antes de criar vídeos.
+- Skill do selo: `videos/.claude/skills/documentario-literario` (identidade, câmera, som, régua de ritmo, checklist), adaptada do repositório Joermes/V-deos. Revisão: `scripts/medir_ritmo.py` e `scripts/folha_de_quadros.py`.
+- Áudio só com licença clara, anotada em `videos/public/audio/LICENCAS.md`. O que ainda falta (músicas, efeitos, texturas, prompts de ilustração): `docs/ASSETS.md`.
 - Cores da marca: verde `#08271D`, dourado `#D7A55B`. Fontes do site: Cormorant Garamond (títulos) e EB Garamond (texto).
 
 ## Regras do KDP para os livros do selo
