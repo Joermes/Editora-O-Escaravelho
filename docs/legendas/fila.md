@@ -21,6 +21,12 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 13 | `13-selo-tradutores` | imagem | 1 imagem |  |
 | 14 | `14-reels-bergkristall-natal` | reels | MP4, 30 s |  |
 | 15 | `15-granit-caminhada` | imagem | 1 imagem |  |
+| 16 | `16-dezembro-1849` | imagem | 1 imagem |  |
+| 17 | `17-leia-este-se-voce` | carrossel | 8 imagemns |  |
+| 18 | `18-reels-dostoievski-24` | reels | MP4, 25 s |  |
+| 19 | `19-seis-pedras` | imagem | 1 imagem |  |
+| 20 | `20-turmalin-dossie` | imagem | 1 imagem |  |
+| 21 | `21-peregrino-retrato-falado` | imagem | 1 imagem |  |
 
 ## Legendas
 
@@ -126,4 +132,45 @@ Uma caminhada. Uma história de peste. O avô leva o neto para caminhar e conta 
 Granit, O Granito, de Adalbert Stifter. 52 páginas, tradução direta do alemão.
 Comente GRANITO e eu te mando o link no direct. Ou nº 03 no link da bio.
 #stifter #literaturaalemã #livroscurtos #clássicos #contos
+
+### 16 · dezembro-1849
+
+22 de dezembro de 1849, Praça Semiónovski, Petersburgo: Dostoiévski e os outros condenados do círculo de Petrachévski ouvem a leitura da sentença de morte.
+Em 1846, aos 24 anos, ele tinha publicado O Duplo.
+Comente DUPLO e eu te mando o link no direct. Ou nº 01 no link da bio, com amostra grátis.
+#dostoiévski #história #literaturarussa #vocêsabia #clássicos
+
+### 17 · leia-este-se-voce
+
+Leia este se você… gosta de suspense psicológico, quer uma aventura de uma vida inteira, tem só uma tarde livre, acredita que a bondade é discreta, gosta de histórias sombrias ou quer um conto de Natal. Seis perfis de leitor, seis clássicos.
+Qual é o seu? Comente o número e eu te mando o link da amostra grátis. Mande para quem precisa de um livro novo.
+#dicadelivro #clássicos #literatura #livros #leitura
+
+### 18 · reels-dostoievski-24
+
+Fevereiro de 1846: Fiódor Dostoiévski, aos 24 anos, publica O Duplo. Um funcionário chega à repartição e encontra outro igual a ele, até no nome. E ninguém acha isso estranho. Três anos depois, Dostoiévski seria preso.
+O Duplo, em nova tradução direta do russo.
+Comente DUPLO e eu te mando o link no direct. Ou nº 01 no link da bio.
+#dostoiévski #literaturarussa #oduplo #booktokbrasil #clássicos
+
+### 19 · seis-pedras
+
+Seis contos, seis pedras: Granit, Kalkstein, Turmalin, Bergkristall, Katzensilber e Bergmilch. Bunte Steine, de Adalbert Stifter, 1853.
+Quatro já em português, direto do alemão. As duas últimas chegam em breve.
+Comente o nome da pedra e eu te mando o link. Ou nº 03 a 06 no link da bio.
+#stifter #buntesteine #literaturaalemã #livroscurtos #clássicos
+
+### 20 · turmalin-dossie
+
+Objeto: o "Senhor Rentista". Toca piano, pinta a óleo e vive num quarto coberto de retratos de homens célebres, em Viena. Até que um ator famoso começa a frequentar a casa.
+Turmalin, de Adalbert Stifter. A primeira linha avisa: o que se conta aqui é muito escuro.
+Comente TURMALINA e eu te mando o link no direct. Ou nº 05 no link da bio.
+#stifter #literaturaalemã #mistério #livroscurtos #clássicos
+
+### 21 · peregrino-retrato-falado
+
+Hábito de monge + bigode de hussardo = Iván Severiánitch, o gigante que entra na conversa dos passageiros num barco no lago Ládoga. Nasceu servo, matou um monge sem querer aos onze anos e diz que a vida dele daria uma história. Daria mesmo.
+O Peregrino Encantado, de Nikolai Leskov, em tradução direta do russo.
+Comente PEREGRINO e eu te mando o link no direct. Ou nº 02 no link da bio.
+#leskov #literaturarussa #clássicos #livros #aventura
 
