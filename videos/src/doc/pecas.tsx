@@ -12,7 +12,7 @@ import {
 } from "remotion";
 import { VinhetaAnimada } from "../VinhetaAnimada";
 import { Feixes, Poeira } from "./efeitos";
-import { COR, TEXTO, TITULO, clamp, slugAutor } from "./tema";
+import { COR, TEXTO, clamp, slugAutor } from "./tema";
 import { Rotulo, TituloFenda } from "./tipografia";
 
 // Peças reaproveitadas pelos formatos: vinheta curta de fecho, retrato do

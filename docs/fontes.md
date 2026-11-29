@@ -39,7 +39,9 @@ Verificado em 29/11/2026 (salvo indicação).
 | --- | --- |
 | Noites Brancas, Dostoiévski, 1848 | Noites Brancas › primeira publicação |
 | O Duplo, 1846 · dois anos antes | O Duplo › primeira publicação |
-| Mesmo autor, aos 24 anos | Dostoiévski › nascimento |
+| O mesmo Dostoiévski, aos 24 anos | Dostoiévski › nascimento (nov. 1821) × O Duplo (fev. 1846) |
+| três anos antes de ser preso | O Duplo (fev. 1846) × Dostoiévski › prisão (abr. 1849) |
 | As duas em Petersburgo | ambos › "passa-se em São Petersburgo" |
 | "Das memórias de um sonhador" | Noites Brancas › subtítulo |
-| "Poema petersburguense" | O Duplo › revisão de 1866 |
+| um funcionário substituído por si mesmo | sinopse do nº 01 (livros.json), descrição do enredo |
+| Nova tradução direta do russo | regra do selo (CLAUDE.md); não usar "primeira" (ver Editora 34) |

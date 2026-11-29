@@ -1,0 +1,41 @@
+{
+  "_leia": "Pontes do formato 'Se você gostou de X, leia Y'. 'de' é um livro de fora do catálogo; 'para' é o número do nosso livro. Todo dado precisa de fonte em docs/fontes.md (campo 'fonte' aponta a seção).",
+  "pontes": [
+    {
+      "id": "noites-brancas-o-duplo",
+      "gancho": "Se você amou",
+      "de": {
+        "titulo": "Noites Brancas",
+        "autor": "Fiódor Dostoiévski",
+        "ano": "1848",
+        "subtitulo": "Das memórias de um sonhador",
+        "fonte": "fontes.md › Noites Brancas › primeira publicação; subtítulo"
+      },
+      "para": "01",
+      "linha_do_tempo": {
+        "texto": "O Duplo saiu *dois anos antes.*",
+        "fonte": "fontes.md › O Duplo › primeira publicação (1º/02/1846)"
+      },
+      "ligacoes": [
+        {
+          "rotulo": "Mesmo autor",
+          "texto": "O mesmo Dostoiévski, *aos 24 anos,* três anos antes de ser preso.",
+          "retrato": true,
+          "fonte": "fontes.md › Dostoiévski › nascimento; prisão"
+        },
+        {
+          "rotulo": "Mesma cidade",
+          "texto": "As duas histórias se passam em *Petersburgo.*",
+          "fonte": "fontes.md › ambos › passa-se em São Petersburgo"
+        },
+        {
+          "rotulo": "Outra solidão",
+          "texto": "Lá, um sonhador sozinho nas noites claras. Aqui, um funcionário *substituído por si mesmo.*",
+          "duplo": true,
+          "fonte": "subtítulo de Noites Brancas + sinopse do nº 01 em livros.json"
+        }
+      ],
+      "selo": "Nova tradução direta do russo"
+    }
+  ]
+}
