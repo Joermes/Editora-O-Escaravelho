@@ -1,4 +1,5 @@
 import type React from "react";
+import { BLOCO1 } from "./Bloco1";
 import { CRISTAL_NATAL } from "./CristalNatal";
 import { DIARIO_DE_BORDO } from "./DiarioDeBordo";
 import { DOIS_DOSTOIEVSKIS } from "./DoisDostoievskis";
@@ -10,4 +11,4 @@ import { QUAL_PEDRA } from "./QualPedra";
 // Composição "Post-<id>", painel de slides × 1080 por 1350; fatiar com
 // python3 scripts/fatiar_carrossel.py --post <id>
 export type Post = { id: string; slides: number; componente: React.FC; largura: number; altura: number };
-export const POSTS: Post[] = [OUTRO_VOCE, DOIS_DOSTOIEVSKIS, CRISTAL_NATAL, DIARIO_DE_BORDO, QUAL_PEDRA, LEI_SUAVE];
+export const POSTS: Post[] = [OUTRO_VOCE, DOIS_DOSTOIEVSKIS, CRISTAL_NATAL, DIARIO_DE_BORDO, QUAL_PEDRA, LEI_SUAVE, ...BLOCO1];
