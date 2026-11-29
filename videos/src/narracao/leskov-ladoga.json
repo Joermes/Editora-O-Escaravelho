@@ -1,0 +1,450 @@
+{
+ "arquivo": "audio/voz/leskov-ladoga.mp3",
+ "duracao": 29.074,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "014a0bec4397",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "abre",
+   "inicio": 0.0,
+   "fim": 5.4,
+   "palavras": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "mapa",
+   "inicio": 5.6,
+   "fim": 8.84,
+   "palavras": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "ano",
+   "inicio": 9.04,
+   "fim": 13.08,
+   "palavras": [
+    20,
+    32
+   ]
+  },
+  {
+   "id": "gigante",
+   "inicio": 13.28,
+   "fim": 18.24,
+   "palavras": [
+    32,
+    47
+   ]
+  },
+  {
+   "id": "profecia",
+   "inicio": 18.787,
+   "fim": 22.96,
+   "palavras": [
+    47,
+    60
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 23.587,
+   "fim": 26.56,
+   "palavras": [
+    60,
+    67
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 26.8,
+   "fim": 29.12,
+   "palavras": [
+    67,
+    75
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Em",
+   "inicio": 0.0,
+   "fim": 0.16
+  },
+  {
+   "t": "1872,",
+   "inicio": 0.24,
+   "fim": 1.88
+  },
+  {
+   "t": "Nikolai",
+   "inicio": 2.08,
+   "fim": 2.4
+  },
+  {
+   "t": "Leskov",
+   "inicio": 2.52,
+   "fim": 2.96
+  },
+  {
+   "t": "embarcou",
+   "inicio": 3.04,
+   "fim": 3.36
+  },
+  {
+   "t": "numa",
+   "inicio": 3.44,
+   "fim": 3.6
+  },
+  {
+   "t": "viagem",
+   "inicio": 3.68,
+   "fim": 4.08
+  },
+  {
+   "t": "pelo",
+   "inicio": 4.12,
+   "fim": 4.32
+  },
+  {
+   "t": "lago",
+   "inicio": 4.36,
+   "fim": 4.64
+  },
+  {
+   "t": "Ládoga.",
+   "inicio": 4.72,
+   "fim": 5.4
+  },
+  {
+   "t": "De",
+   "inicio": 5.6,
+   "fim": 5.68
+  },
+  {
+   "t": "barco,",
+   "inicio": 5.76,
+   "fim": 6.24
+  },
+  {
+   "t": "até",
+   "inicio": 6.32,
+   "fim": 6.48
+  },
+  {
+   "t": "a",
+   "inicio": 6.52,
+   "fim": 6.56
+  },
+  {
+   "t": "ilha",
+   "inicio": 6.68,
+   "fim": 6.8
+  },
+  {
+   "t": "de",
+   "inicio": 6.84,
+   "fim": 6.88
+  },
+  {
+   "t": "Valaam,",
+   "inicio": 6.96,
+   "fim": 7.6
+  },
+  {
+   "t": "passando",
+   "inicio": 7.72,
+   "fim": 8.0
+  },
+  {
+   "t": "por",
+   "inicio": 8.08,
+   "fim": 8.16
+  },
+  {
+   "t": "Korela.",
+   "inicio": 8.24,
+   "fim": 8.84
+  },
+  {
+   "t": "No",
+   "inicio": 9.04,
+   "fim": 9.12
+  },
+  {
+   "t": "ano",
+   "inicio": 9.2,
+   "fim": 9.28
+  },
+  {
+   "t": "seguinte,",
+   "inicio": 9.36,
+   "fim": 9.92
+  },
+  {
+   "t": "publicou",
+   "inicio": 10.08,
+   "fim": 10.28
+  },
+  {
+   "t": "uma",
+   "inicio": 10.32,
+   "fim": 10.4
+  },
+  {
+   "t": "história",
+   "inicio": 10.48,
+   "fim": 10.8
+  },
+  {
+   "t": "contada",
+   "inicio": 10.88,
+   "fim": 11.28
+  },
+  {
+   "t": "a",
+   "inicio": 11.32,
+   "fim": 11.36
+  },
+  {
+   "t": "bordo,",
+   "inicio": 11.44,
+   "fim": 11.92
+  },
+  {
+   "t": "nesse",
+   "inicio": 12.0,
+   "fim": 12.24
+  },
+  {
+   "t": "mesmo",
+   "inicio": 12.32,
+   "fim": 12.56
+  },
+  {
+   "t": "lago.",
+   "inicio": 12.6,
+   "fim": 13.08
+  },
+  {
+   "t": "Um",
+   "inicio": 13.28,
+   "fim": 13.36
+  },
+  {
+   "t": "homem",
+   "inicio": 13.44,
+   "fim": 13.68
+  },
+  {
+   "t": "enorme,",
+   "inicio": 13.8,
+   "fim": 14.48
+  },
+  {
+   "t": "de",
+   "inicio": 14.56,
+   "fim": 14.64
+  },
+  {
+   "t": "hábito",
+   "inicio": 14.68,
+   "fim": 14.96
+  },
+  {
+   "t": "de",
+   "inicio": 15.0,
+   "fim": 15.04
+  },
+  {
+   "t": "monge",
+   "inicio": 15.12,
+   "fim": 15.52
+  },
+  {
+   "t": "e",
+   "inicio": 15.6,
+   "fim": 15.68
+  },
+  {
+   "t": "bigode",
+   "inicio": 15.8,
+   "fim": 16.16
+  },
+  {
+   "t": "de",
+   "inicio": 16.2,
+   "fim": 16.24
+  },
+  {
+   "t": "hussardo,",
+   "inicio": 16.32,
+   "fim": 16.96
+  },
+  {
+   "t": "conta",
+   "inicio": 17.04,
+   "fim": 17.333
+  },
+  {
+   "t": "a",
+   "inicio": 17.387,
+   "fim": 17.44
+  },
+  {
+   "t": "própria",
+   "inicio": 17.52,
+   "fim": 17.84
+  },
+  {
+   "t": "vida.",
+   "inicio": 17.92,
+   "fim": 18.24
+  },
+  {
+   "t": "Uma",
+   "inicio": 18.787,
+   "fim": 18.88
+  },
+  {
+   "t": "vida",
+   "inicio": 19.04,
+   "fim": 19.28
+  },
+  {
+   "t": "em",
+   "inicio": 19.32,
+   "fim": 19.36
+  },
+  {
+   "t": "que",
+   "inicio": 19.44,
+   "fim": 19.493
+  },
+  {
+   "t": "ele",
+   "inicio": 19.547,
+   "fim": 19.6
+  },
+  {
+   "t": "vai",
+   "inicio": 19.653,
+   "fim": 19.76
+  },
+  {
+   "t": "perecer",
+   "inicio": 19.8,
+   "fim": 20.24
+  },
+  {
+   "t": "muitas",
+   "inicio": 20.32,
+   "fim": 20.72
+  },
+  {
+   "t": "vezes…",
+   "inicio": 20.8,
+   "fim": 21.68
+  },
+  {
+   "t": "e",
+   "inicio": 21.72,
+   "fim": 21.76
+  },
+  {
+   "t": "nunca",
+   "inicio": 21.92,
+   "fim": 22.16
+  },
+  {
+   "t": "vai",
+   "inicio": 22.24,
+   "fim": 22.4
+  },
+  {
+   "t": "perecer.",
+   "inicio": 22.453,
+   "fim": 22.96
+  },
+  {
+   "t": "O",
+   "inicio": 23.587,
+   "fim": 23.6
+  },
+  {
+   "t": "Peregrino",
+   "inicio": 23.68,
+   "fim": 24.24
+  },
+  {
+   "t": "Encantado.",
+   "inicio": 24.32,
+   "fim": 25.08
+  },
+  {
+   "t": "Tradução",
+   "inicio": 25.2,
+   "fim": 25.6
+  },
+  {
+   "t": "direta",
+   "inicio": 25.68,
+   "fim": 26.0
+  },
+  {
+   "t": "do",
+   "inicio": 26.08,
+   "fim": 26.16
+  },
+  {
+   "t": "russo.",
+   "inicio": 26.28,
+   "fim": 26.56
+  },
+  {
+   "t": "Comente",
+   "inicio": 26.8,
+   "fim": 27.12
+  },
+  {
+   "t": "peregrino,",
+   "inicio": 27.28,
+   "fim": 28.0
+  },
+  {
+   "t": "e",
+   "inicio": 28.04,
+   "fim": 28.08
+  },
+  {
+   "t": "eu",
+   "inicio": 28.12,
+   "fim": 28.16
+  },
+  {
+   "t": "te",
+   "inicio": 28.2,
+   "fim": 28.24
+  },
+  {
+   "t": "mando",
+   "inicio": 28.32,
+   "fim": 28.48
+  },
+  {
+   "t": "o",
+   "inicio": 28.52,
+   "fim": 28.56
+  },
+  {
+   "t": "link.",
+   "inicio": 28.68,
+   "fim": 29.12
+  }
+ ]
+}

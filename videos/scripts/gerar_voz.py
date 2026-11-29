@@ -20,7 +20,9 @@ import sys
 raiz = pathlib.Path(__file__).resolve().parent.parent
 args = sys.argv[1:]
 ident = args[0]
-ponte = next(p for p in json.loads((raiz / "src" / "pontes.json").read_text())["pontes"] if p["id"] == ident)
+# procura o roteiro nas pontes (SeGostouLeia) e nos Reels curtos (src/reels.json)
+candidatos = json.loads((raiz / "src" / "pontes.json").read_text())["pontes"] + json.loads((raiz / "src" / "reels.json").read_text())["reels"]
+ponte = next(p for p in candidatos if p["id"] == ident)
 voz = args[args.index("--voz") + 1] if "--voz" in args else ponte["voz"]["id"]
 modelo = ponte["voz"].get("modelo", "eleven_v3")
 roteiro = ponte["roteiro"]

@@ -82,9 +82,13 @@ export const Grao: React.FC<{ forca?: number }> = ({ forca = 0.13 }) => (
 
 /** Gravura do miolo como máscara (o traço ganha a cor pedida). */
 export const Gravura: React.FC<{ nome: string; cor?: string; estilo?: React.CSSProperties }> = ({ nome, cor = COR.dourado, estilo }) => {
-  const url = `url(${staticFile(`ilustracoes/mascaras/${nome}.webp`)})`;
+  const src = staticFile(`ilustracoes/mascaras/${nome}.webp`);
+  const url = `url(${src})`;
   return (
-    <div
+    <>
+      {/* a máscara CSS não segura o render; a <Img> invisível segura até a imagem carregar */}
+      <Img src={src} style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
+      <div
       style={{
         background: cor,
         WebkitMaskImage: url,
@@ -98,6 +102,7 @@ export const Gravura: React.FC<{ nome: string; cor?: string; estilo?: React.CSSP
         ...estilo,
       }}
     />
+    </>
   );
 };
 
