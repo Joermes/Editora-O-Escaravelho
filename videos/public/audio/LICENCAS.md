@@ -1,0 +1,22 @@
+# Licenças do áudio
+
+Todos os arquivos desta pasta são **CC0 1.0** (domínio público, uso comercial livre, sem crédito obrigatório):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Vieram do acervo do repositório **Joermes/V-deos** (`assets/`), em 29/11/2026, onde a licença e a origem
+de cada arquivo estão documentadas (`assets/audio/2026-11-12/catalogo.csv`, `assets/musica/CREDITOS.txt`
+e os `License.txt` dos pacotes Kenney). Só entrou aqui o que tem licença clara **e** combina com o tom do selo.
+Ficaram de fora: as trilhas chiptune e cyberpunk (não combinam) e o `whip.wav` (CC BY 4.0, pede crédito).
+
+| Pasta / arquivo | Origem | Autor | Licença | Uso sugerido |
+| --- | --- | --- | --- | --- |
+| `sfx/papel/book*.ogg`, `cloth*.ogg` | Kenney, pacote **RPG Audio** (www.kenney.nl) — `sfx/KENNEY_RPG_LICENSE.txt` | Kenney | CC0 | livro abrindo e fechando, página virando, livro pousando, tecido |
+| `sfx/madeira/creak*.ogg`, `door*.ogg`, `metalLatch.ogg` | Kenney, **RPG Audio** | Kenney | CC0 | rangido de assoalho e de porta, trinco (interiores de época) |
+| `sfx/passos/footstep_{wood,snow,concrete}_*.ogg` | Kenney, **Impact Sounds** — `sfx/KENNEY_IMPACT_LICENSE.txt` | Kenney | CC0 | passos no assoalho, na neve (Bergkristall), na pedra (Petersburgo) |
+| `sfx/sino/impactBell_heavy_*.ogg` | Kenney, **Impact Sounds** | Kenney | CC0 | badalada grave para revelação ou fecho (usar baixo) |
+| `sfx/sopro/whoosh-01/03/05/08.wav` | cortes de "Wierd Whooshes" — https://opengameart.org/content/wierd-whooshes | bosslevelaudio | CC0 | sopro discreto nas transições com máscara |
+| `sfx/sopro/whoosh2.wav` | "Air Whoosh" — https://opengameart.org/content/air-whoosh | pyranostudios | CC0 | sopro de ar longo (5 s), para a fenda de luz |
+| `musica/exploration-theme.ogg` | "Exploration Theme" — https://opengameart.org/content/exploration-theme | megaconde | CC0 | trilha ambiente de 2:14. **A avaliar pelo Mestre**: ainda não foi ouvida aqui; usar só se o clima servir |
+
+Ao adicionar áudio novo: só com licença clara (CC0 de preferência; CC BY só anotando o crédito exigido),
+uma linha nesta tabela com origem, autor e licença, e o arquivo de licença do pacote junto quando houver.

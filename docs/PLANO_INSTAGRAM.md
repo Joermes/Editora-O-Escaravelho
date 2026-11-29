@@ -21,6 +21,8 @@ Postar todo dia vídeos curtos (Reels 9:16, 20 a 45 s) que levem leitores ao sit
 - Retratos dos autores: o Mestre baixa manualmente retratos em domínio público (Wikimedia Commons) e coloca em `videos/public/autores/<autor>.jpg`, com a fonte anotada em `videos/public/autores/FONTES.md`. Os templates usam o que estiver lá, com motion (Ken Burns, recorte, duotom verde/dourado, grão). Não baixar fotos automaticamente.
 
 ## Regras de conteúdo
+- Texto na tela sempre em português: não mostrar o original em russo/alemão para leitura (o público compra a tradução). [Mestre, 29/11]
+- Livro aparece como objeto 3D (capa, lombada, páginas), nunca a capa chapada. [Mestre, 29/11]
 - Nunca dizer "inédito"/"primeira tradução" sem checar. O Duplo tem tradução de Paulo Bezerra (Editora 34); o nosso diferencial é "nova tradução direta do russo, ilustrada".
 - Os livros não estão no Kindle Unlimited (domínio público não é elegível). Chamada certa: "leia a amostra grátis" ou "primeiro capítulo no site".
 - Legenda: primeira linha com gancho + palavras-chave (Dostoiévski, literatura russa, clássicos, livro curto...), CTA para o número no link, 3 a 5 hashtags no máximo.
