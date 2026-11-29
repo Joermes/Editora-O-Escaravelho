@@ -110,7 +110,8 @@
       "tradutor": "Teodoro Schmidt",
       "idioma_original": "alemão",
       "serie": "Bunte Steine, livro 5",
-      "status": "em_breve"
+      "status": "em_breve",
+      "capa_local": "capas/originais_kdp/07-katzensilber.jpg"
     },
     {
       "numero": "08",
@@ -120,7 +121,8 @@
       "tradutor": "Teodoro Schmidt",
       "idioma_original": "alemão",
       "serie": "Bunte Steine, livro 6",
-      "status": "em_breve"
+      "status": "em_breve",
+      "capa_local": "capas/originais_kdp/08-bergmilch.jpg"
     },
     {
       "numero": "09",
@@ -130,6 +132,18 @@
       "tradutor": "Teodoro Schmidt",
       "idioma_original": "alemão",
       "serie": "coletânea completa",
+      "status": "em_breve",
+      "capa_local": "capas/originais_kdp/09-bunte-steine-coletanea.jpg"
+    },
+    {
+      "numero": "10",
+      "titulo": "Krakatit",
+      "subtitulo": "Romance",
+      "autor": "Karel Čapek",
+      "tradutor": "Tomás Novák",
+      "idioma_original": "tcheco",
+      "ano_original": "1924",
+      "serie": "tradução direta do tcheco",
       "status": "em_breve"
     }
   ]

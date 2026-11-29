@@ -184,7 +184,7 @@ page = f"""<!DOCTYPE html>
 <section class="breve">
   <div class="wrap obs">
     <h2 class="rev">Em breve</h2>
-    <p class="intro rev" style="--i:1">As próximas pedras de <i>Bunte Steine</i>, de Adalbert Stifter, e a coletânea completa.</p>
+    <p class="intro rev" style="--i:1">Os próximos títulos do selo.</p>
     <div class="estante">{''.join(breve(b) for b in embreve)}</div>
   </div>
 </section>
