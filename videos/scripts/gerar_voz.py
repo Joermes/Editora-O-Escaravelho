@@ -7,7 +7,7 @@ Grava public/audio/voz/<id>.mp3 e src/narracao/<id>.json com:
   palavras: cada palavra com início/fim (legenda sincronizada)
 A voz e o modelo vêm de pontes.json › voz (ou --voz). A chave vem de ELEVENLABS_API_KEY; em sessões na nuvem
 o proxy injeta a chave e qualquer valor serve. Nunca escrever a chave em arquivo.
-Só gera de novo se o texto ou a voz mudou (ou com --refazer). Volume nivelado em −16 LUFS.
+Só gera de novo se o texto ou a voz mudou (ou com --refazer). O MP3 fica como o ElevenLabs entregou.
 """
 import base64
 import hashlib
@@ -24,7 +24,8 @@ ponte = next(p for p in json.loads((raiz / "src" / "pontes.json").read_text())["
 voz = args[args.index("--voz") + 1] if "--voz" in args else ponte["voz"]["id"]
 modelo = ponte["voz"].get("modelo", "eleven_v3")
 roteiro = ponte["roteiro"]
-texto = " ".join(b["fala"] for b in roteiro)
+# tags de entrega do eleven_v4/v3 (pontes.json › roteiro › tag): valem até a próxima, então só onde a entrega muda
+texto = " ".join((f"[{b['tag']}] " if b.get("tag") else "") + b["fala"] for b in roteiro)
 marca = hashlib.sha1((voz + modelo + texto).encode()).hexdigest()[:12]
 mp3 = raiz / "public" / "audio" / "voz" / f"{ident}.mp3"
 indice = raiz / "src" / "narracao" / f"{ident}.json"
@@ -34,20 +35,17 @@ if indice.exists() and mp3.exists() and "--refazer" not in args and json.loads(i
     print("narração já está em dia")
     sys.exit(0)
 
-corpo = {"text": texto, "model_id": modelo, "language_code": "pt", "voice_settings": {"stability": 0.5}}
+corpo = {"text": texto, "model_id": modelo, "language_code": "pt"}
 r = subprocess.run(
     ["curl", "-sf", "-X", "POST", f"https://api.elevenlabs.io/v1/text-to-speech/{voz}/with-timestamps?output_format=mp3_44100_128",
      "-H", f"xi-api-key: {os.environ.get('ELEVENLABS_API_KEY', 'proxy')}", "-H", "Content-Type: application/json", "-d", json.dumps(corpo)],
     capture_output=True, check=True,
 )
 resp = json.loads(r.stdout)
-bruto = mp3.with_suffix(".bruto.mp3")
-bruto.write_bytes(base64.b64decode(resp["audio_base64"]))
-# loudnorm não muda a duração: os tempos continuam valendo
-# ritmo: acelera a fala sem mudar o tom (pontes.json › voz › ritmo; 1.14 = 14% mais rápida)
-RITMO = float(ponte["voz"].get("ritmo", 1.14))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(bruto), "-af", f"atempo={RITMO},loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-b:a", "160k", str(mp3)], check=True)
-bruto.unlink()
+# o áudio fica exatamente como o ElevenLabs entregou: sem acelerar, sem nivelar, sem recomprimir
+# (acelerar por software e recomprimir deixavam resíduo metálico; o ritmo vem da pontuação do roteiro)
+mp3.write_bytes(base64.b64decode(resp["audio_base64"]))
+RITMO = 1.0
 
 al = resp.get("normalized_alignment") or resp["alignment"]
 chars = al["characters"]
@@ -68,6 +66,8 @@ for c, a, b in zip(chars, ini, fim):
         tf = b
 if atual:
     palavras.append({"t": atual, "inicio": round(t0, 3), "fim": round(tf, 3)})
+# as tags [..] não são faladas: saem da lista de palavras
+palavras = [w for w in palavras if not (w["t"].startswith("[") or w["t"].endswith("]"))]
 # batidas: conta as palavras de cada fala (o texto falado pode vir normalizado, mas a contagem de palavras se mantém)
 batidas, k = [], 0
 for b in roteiro:

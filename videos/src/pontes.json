@@ -38,9 +38,9 @@
       ],
       "selo": "Nova tradução direta do russo",
       "voz": {
-        "id": "vjVNnbXz7eaZxrKoH3V8",
-        "nome": "Vitoria (provisória, até o Mestre escolher)",
-        "modelo": "eleven_v3"
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "nome": "Jacob L. (biblioteca ElevenLabs), escolhida pelo Mestre em 29/11",
+        "modelo": "eleven_v4"
       },
       "roteiro": [
         {
@@ -58,7 +58,7 @@
         {
           "id": "anos",
           "tipo": "anos",
-          "fala": "Dois anos antes do sonhador, ele escreveu um pesadelo.",
+          "fala": "Dois anos antes do sonhador, ele escreveu… um pesadelo.",
           "de": 1848,
           "para": 1846,
           "rotulo_de": "Noites Brancas",
@@ -90,21 +90,23 @@
           "id": "ninguem",
           "tipo": "linha",
           "fala": "E ninguém acha isso estranho.",
-          "texto": "E ninguém acha isso *estranho.*"
+          "texto": "E ninguém acha isso *estranho.*",
+          "tag": "whispers"
         },
         {
           "id": "autor",
           "tipo": "autor",
-          "fala": "Dostoiévski tinha vinte e quatro anos.",
+          "fala": "Dostoiévski tinha 24 anos.",
           "numero": "24",
           "unidade": "anos",
           "legenda": "Dostoiévski em 1847, desenho de K. Trutóvski",
-          "fonte": "fontes.md › Dostoiévski › nascimento"
+          "fonte": "fontes.md › Dostoiévski › nascimento",
+          "tag": "serious"
         },
         {
           "id": "preso",
           "tipo": "preso",
-          "fala": "Três anos depois, estaria preso.",
+          "fala": "Três anos depois… estaria preso.",
           "ano": "1849",
           "texto": "preso",
           "fonte": "fontes.md › Dostoiévski › prisão"
@@ -123,12 +125,14 @@
           "id": "rosto",
           "tipo": "rosto",
           "fala": "Só que aqui, ela tem o rosto dele.",
-          "texto": "Só que aqui, ela tem *o rosto dele.*"
+          "texto": "Só que aqui, ela tem *o rosto dele.*",
+          "tag": "softly"
         },
         {
           "id": "livro",
           "tipo": "livro",
-          "fala": "O Duplo. Nova tradução, direto do russo."
+          "fala": "O Duplo. Nova tradução, direto do russo.",
+          "tag": "warmly"
         },
         {
           "id": "chamada",

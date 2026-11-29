@@ -659,7 +659,7 @@ export const SeGostouLeia: React.FC<SeGostouLeiaProps> = ({ ponte, chamada = "Le
       <Legenda narracao={nar} ate={fimDaVoz} />
       <Pelicula grao={0.1} vinheta={0.5} />
       {/* som */}
-      <Trilha arquivo={trilha} falas={[{ inicio: 0, fim: Math.round(nar.duracao * FPS) }]} volume={0.6} sobVoz={0.42} />
+      <Trilha arquivo={trilha} falas={[{ inicio: 0, fim: Math.round(nar.duracao * FPS) }]} volume={0.55} sobVoz={0.3} />
       <Som arquivo={nar.arquivo} em={0} />
       {["outro", "lugar", "autor", "livro"].map((id) => (
         <Som key={id} arquivo={SFX.sopro} em={em(id) - 3} volume={0.2} />
