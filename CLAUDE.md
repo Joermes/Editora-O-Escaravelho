@@ -1,6 +1,6 @@
 # O Escaravelho — site e vídeos do selo
 
-Selo editorial que publica traduções novas, direto da língua de origem, de clássicos em domínio público (prioridade para obras sem tradução em português ou só com traduções antigas/indiretas; nem todas são inéditas: O Duplo tem tradução de Paulo Bezerra pela Editora 34, então nunca escrever "inédita" sem checar). Tradutores (pseudônimos): Otávio Serra (russo), Teodoro Schmidt (alemão).
+Selo editorial que publica traduções novas, direto da língua de origem, de clássicos em domínio público (prioridade para obras sem tradução em português ou só com traduções antigas/indiretas; nem todas são inéditas: O Duplo tem tradução de Paulo Bezerra pela Editora 34, então nunca escrever "inédita" sem checar; a Editora 34 a anuncia como "primeira tradução direta do russo", então a nossa é "nova tradução direta do russo", nunca "primeira"). Tradutores (pseudônimos): Otávio Serra (russo), Teodoro Schmidt (alemão).
 
 ## Estrutura
 
@@ -16,6 +16,9 @@ Selo editorial que publica traduções novas, direto da língua de origem, de cl
 - `videos/src/livros.json` é cópia do catálogo da raiz: recopiar quando a raiz mudar.
 - `videos/src/marca/camadas.ts` tem os paths do logo (viewBox 0 0 1254 1254).
 - Composições: `VinhetaAnimada` / `VinhetaAnimadaFeed` (vinheta oficial: besouro articulado, rig em `src/marca/rig.ts`, gerado por `scripts/build_rig.py`) e `Vinheta` / `VinhetaFeed` (versão antiga, só referência).
+- Templates dos formatos do plano (estilo documentário): `ComecoDoLivro` (lê `abertura` e `abertura_original` de `livros.json`) e `SeGostouLeia` (lê `src/pontes.json`). Peças comuns em `src/doc/` (película, cenário de Petersburgo, tipografia cinética, transições, vinheta curta, retrato, capa).
+- Fatos históricos nos vídeos: só com fonte anotada em `docs/fontes.md`.
+- Fontes e capas ficam locais em `videos/public/` (`scripts/baixar_capas.py`), para o render não precisar de internet. Retratos: só os que o Mestre puser em `videos/public/autores/`.
 - Renderizar: em ambientes sem internet para o Chrome do Remotion, passar `--browser-executable` com um Chromium local.
 - Plano de conteúdo, formatos e regras dos posts: `docs/PLANO_INSTAGRAM.md`. Ler antes de criar vídeos.
 - Cores da marca: verde `#08271D`, dourado `#D7A55B`. Fontes do site: Cormorant Garamond (títulos) e EB Garamond (texto).
