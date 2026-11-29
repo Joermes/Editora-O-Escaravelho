@@ -77,9 +77,9 @@ const CenaAbre: React.FC<P> = ({ b, livro }) => {
         </AbsoluteFill>
       ) : null}
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,21,15,0.2) 20%, ${COR.verdeFundo} 75%)` }} />
-      <Agua y={1380} />
+      {b.semRetrato ? <Poeira n={120} semente="neve-abre" cor="#F4F7F8" /> : <Agua y={1380} />}
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 820 }}>
-        <TituloFenda texto={s(b.titulo)} inicio={4} tamanho={300} cor={COR.dourado} passo={3} />
+        <TituloFenda texto={s(b.titulo)} inicio={4} tamanho={s(b.titulo).length > 6 ? 150 : 300} cor={COR.dourado} passo={s(b.titulo).length > 6 ? 1.6 : 3} />
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 54, color: COR.papel, opacity: interpolate(f, [20, 34], [0, 1], clamp), marginTop: 10, textAlign: "center", padding: "0 80px" }}>{s(b.sub)}</div>
       </AbsoluteFill>
     </AbsoluteFill>

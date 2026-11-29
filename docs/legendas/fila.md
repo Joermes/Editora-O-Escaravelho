@@ -16,6 +16,11 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 08 | `08-citacao-peregrino` | imagem | 1 imagem |  |
 | 09 | `09-reels-leskov-ladoga` | reels | MP4, 32 s |  |
 | 10 | `10-kalkstein-diptico` | imagem | 1 imagem |  |
+| 11 | `11-sabia-bergkristall-outro-nome` | imagem | 1 imagem |  |
+| 12 | `12-antes-de-virar-pedra` | carrossel | 8 imagemns |  |
+| 13 | `13-selo-tradutores` | imagem | 1 imagem |  |
+| 14 | `14-reels-bergkristall-natal` | reels | MP4, 30 s |  |
+| 15 | `15-granit-caminhada` | imagem | 1 imagem |  |
 
 ## Legendas
 
@@ -85,5 +90,40 @@ Comente PEREGRINO e eu te mando o link no direct. Ou nº 02 no link da bio.
 Batina remendada. Linho fino. O pároco é o homem mais pobre que o agrimensor já viu, mas guarda uma roupa branca de linho fino. E, nos dias de chuva forte, espera as crianças na beira do riacho.
 Kalkstein, A Pedra Calcária, de Adalbert Stifter, em tradução direta do alemão.
 Comente CALCÁRIA e eu te mando o link no direct. Ou nº 04 no link da bio.
+#stifter #literaturaalemã #livroscurtos #clássicos #contos
+
+### 11 · sabia-bergkristall-outro-nome
+
+Você sabia? Bergkristall nasceu com outro nome. Em 1845, Adalbert Stifter publicou o conto como "Der heilige Abend" (A Véspera de Natal). Em 1853, reescrito, ele ganhou nome de pedra em Bunte Steine.
+Na nossa tradução: O Cristal de Rocha, um conto de Natal para ler de uma vez.
+Comente CRISTAL e eu te mando o link no direct. Ou nº 06 no link da bio.
+#stifter #contodenatal #vocêsabia #literaturaalemã #clássicos
+
+### 12 · antes-de-virar-pedra
+
+Antes de virarem pedras, os contos de Bunte Steine tinham outros nomes: "A véspera de Natal", "O benfeitor pobre", "Os queimadores de piche", "O porteiro da casa senhorial"… Stifter reescreveu cada um antes de reuni-los em 1853. Só Katzensilber já nasceu pedra.
+(Traduções dos títulos antigos: nossas.)
+Comente o nome da pedra e eu te mando o link da amostra grátis. Ou nº 03 a 06 no link da bio.
+#stifter #buntesteine #literaturaalemã #curiosidades #clássicos
+
+### 13 · selo-tradutores
+
+No Escaravelho, cada língua tem o seu tradutor: Otávio Serra traduz do russo (O Duplo, O Peregrino Encantado), Teodoro Schmidt do alemão (as Pedras Coloridas de Stifter) e, em breve, Tomás Novák do tcheco (Krakatit).
+Direto da língua em que o livro foi escrito, e com nota do tradutor em todas as edições.
+Comente o número do livro que te interessa e eu te mando o link. Ou procure no link da bio.
+#tradução #literaturaclassica #literaturarussa #literaturaalemã #livros
+
+### 14 · reels-bergkristall-natal
+
+Véspera de Natal, nos Alpes. Duas crianças saem para atravessar a montanha e voltar da casa dos avós. Mas a noite, a neve e o gelo mudam o caminho.
+Bergkristall, O Cristal de Rocha, de Adalbert Stifter: um conto de Natal clássico, em tradução direta do alemão.
+Comente CRISTAL e eu te mando o link no direct. Ou nº 06 no link da bio.
+#contodenatal #natal #stifter #literaturaalemã #livroscurtos
+
+### 15 · granit-caminhada
+
+Uma caminhada. Uma história de peste. O avô leva o neto para caminhar e conta como foi a peste naquela região, e o que aconteceu com uma família de queimadores de piche que fugiu para o mato.
+Granit, O Granito, de Adalbert Stifter. 52 páginas, tradução direta do alemão.
+Comente GRANITO e eu te mando o link no direct. Ou nº 03 no link da bio.
 #stifter #literaturaalemã #livroscurtos #clássicos #contos
 
