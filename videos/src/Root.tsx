@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Vinheta } from "./Vinheta";
+import { VINHETA_ANIMADA_DURACAO_S, VinhetaAnimada } from "./VinhetaAnimada";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +20,24 @@ export const RemotionRoot: React.FC = () => {
         id="VinhetaFeed"
         component={Vinheta}
         durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
+      {/* Vinheta animada (besouro articulado) — Reels / Stories (9:16) */}
+      <Composition
+        id="VinhetaAnimada"
+        component={VinhetaAnimada}
+        durationInFrames={VINHETA_ANIMADA_DURACAO_S * 30}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {/* Vinheta animada — Feed (4:5) */}
+      <Composition
+        id="VinhetaAnimadaFeed"
+        component={VinhetaAnimada}
+        durationInFrames={VINHETA_ANIMADA_DURACAO_S * 30}
         fps={30}
         width={1080}
         height={1350}
