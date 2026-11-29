@@ -44,7 +44,7 @@ page = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O Escaravelho · clássicos traduzidos direto do original</title>
-<meta name="description" content="O Escaravelho publica clássicos em domínio público que ainda não tinham tradução em português, traduzidos direto do idioma original.">
+<meta name="description" content="O Escaravelho publica clássicos em domínio público em novas traduções, feitas direto do idioma original.">
 <link rel="icon" href="marca/escaravelho_icone_avatar_fechado.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@ footer{{margin-top:64px;padding:30px 0 48px;border-top:1px solid var(--line);tex
 <body>
 <header class="wrap">
   <h1><img class="logo" src="marca/escaravelho_logo_dourado_transparente.svg" alt="O Escaravelho"></h1>
-  <p class="lema">Clássicos que ainda não tinham chegado ao português, traduzidos direto do original.</p>
+  <p class="lema">Clássicos traduzidos direto da língua em que foram escritos.</p>
   <nav><a href="#catalogo">Catálogo</a><a href="#selo">O selo</a></nav>
 </header>
 <main class="wrap">
@@ -100,7 +100,7 @@ footer{{margin-top:64px;padding:30px 0 48px;border-top:1px solid var(--line);tex
   </section>
   <section class="sobre" id="selo">
     <h2>O selo</h2>
-    <p>O Escaravelho escolhe obras em domínio público que nunca foram traduzidas para o português, ou que só existem em traduções antigas ou indiretas, e traduz cada uma direto da língua em que foi escrita.</p>
+    <p>O Escaravelho traduz clássicos em domínio público direto da língua em que foram escritos. A prioridade são obras que ainda não chegaram ao português ou que só circulam em traduções antigas ou indiretas.</p>
     <p>Cada língua tem o seu tradutor: Otávio Serra no russo, Teodoro Schmidt no alemão. Todas as edições trazem nota do tradutor.</p>
   </section>
 </main>

@@ -1,6 +1,6 @@
 # O Escaravelho — site e vídeos do selo
 
-Selo editorial que publica traduções originais, direto da língua de origem, de clássicos em domínio público ainda sem tradução em português. Tradutores (pseudônimos): Otávio Serra (russo), Teodoro Schmidt (alemão).
+Selo editorial que publica traduções novas, direto da língua de origem, de clássicos em domínio público (prioridade para obras sem tradução em português ou só com traduções antigas/indiretas; nem todas são inéditas: O Duplo tem tradução de Paulo Bezerra pela Editora 34, então nunca escrever "inédita" sem checar). Tradutores (pseudônimos): Otávio Serra (russo), Teodoro Schmidt (alemão).
 
 ## Estrutura
 
