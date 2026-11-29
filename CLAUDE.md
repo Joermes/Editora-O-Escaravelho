@@ -19,7 +19,7 @@ Selo editorial que publica traduções novas, direto da língua de origem, de cl
 - Composições: `VinhetaAnimada` / `VinhetaAnimadaFeed` (vinheta oficial: besouro articulado, rig em `src/marca/rig.ts`, gerado por `scripts/build_rig.py`) e `Vinheta` / `VinhetaFeed` (versão antiga, só referência).
 - Templates dos formatos do plano (estilo documentário): `ComecoDoLivro` (lê `abertura` de `livros.json`; texto sempre em português) e `SeGostouLeia` (lê `src/pontes.json`). Peças comuns em `src/doc/` (película, cenário de Petersburgo, tipografia cinética, transições, vinheta curta, retrato, livro 3D, som).
 - Fatos históricos nos vídeos: só com fonte anotada em `docs/fontes.md`.
-- Fontes e capas ficam locais em `videos/public/` (capas copiadas de `capas/` por `scripts/sincronizar_capas.py`), para o render não precisar de internet. Retratos: só os que o Mestre puser em `videos/public/autores/`.
+- Fontes e capas ficam locais em `videos/public/` (capas copiadas de `capas/` por `scripts/sincronizar_capas.py`), para o render não precisar de internet. Retratos em `videos/public/autores/` (domínio público, fonte em `FONTES.md` da pasta; o Mestre autorizou baixar do Wikimedia Commons).
 - Renderizar: em ambientes sem internet para o Chrome do Remotion, passar `--browser-executable` com um Chromium local.
 - Plano de conteúdo, formatos e regras dos posts: `docs/PLANO_INSTAGRAM.md`. Ler antes de criar vídeos.
 - Skill do selo: `videos/.claude/skills/documentario-literario` (identidade, câmera, som, régua de ritmo, checklist), adaptada do repositório Joermes/V-deos. Revisão: `scripts/medir_ritmo.py` e `scripts/folha_de_quadros.py`.

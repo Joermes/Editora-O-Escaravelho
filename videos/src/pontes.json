@@ -21,7 +21,8 @@
           "rotulo": "Mesmo autor",
           "texto": "O mesmo Dostoiévski, *aos 24 anos,* três anos antes de ser preso.",
           "retrato": true,
-          "fonte": "fontes.md › Dostoiévski › nascimento; prisão"
+          "fonte": "fontes.md › Dostoiévski › nascimento; prisão",
+          "retrato_legenda": "Dostoiévski em 1847, desenho de K. Trutóvski"
         },
         {
           "rotulo": "Mesma cidade",

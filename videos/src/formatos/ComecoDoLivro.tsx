@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, CalculateMetadataFunction, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { TransitionSeries, linearTiming, type TransitionPresentation } from "@remotion/transitions";
 import { Pelicula, Poeira, VazamentoDeLuz } from "../doc/efeitos";
-import { Chamada, VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
+import { Chamada, Retrato, VINHETA_CURTA_S, VinhetaCurta, temRetrato } from "../doc/pecas";
 import { Petersburgo, type Paleta } from "../doc/Petersburgo";
 import { COR, FPS, TEXTO, capaLocal, clamp, livroPorNumero, sobrenome, type Livro } from "../doc/tema";
 import { Palavras, Rotulo, TituloFenda, contarPalavras } from "../doc/tipografia";
@@ -88,7 +88,12 @@ const Abertura: React.FC<{ livro: Livro; paleta: Paleta }> = ({ livro, paleta })
     <Petersburgo paleta={paleta} zoom={[1.18, 1.05]} pan={[60, -40]} tilt={[-60, 0]} acesas={0.25} lampiaoPerto={false} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,21,15,0.85), rgba(4,21,15,0.25) 45%, rgba(4,21,15,0.75))" }} />
     <Poeira n={45} semente="abre" />
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 520 }}>
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: temRetrato(livro.autor) ? 250 : 520 }}>
+      {temRetrato(livro.autor) ? (
+        <div style={{ marginBottom: 60 }}>
+          <Retrato autor={livro.autor} largura={330} />
+        </div>
+      ) : null}
       <Rotulo texto={`Começo do livro · nº ${livro.numero}`} inicio={4} saida={T.abertura - 18} />
       <div style={{ height: 70 }} />
       <TituloFenda texto={livro.titulo} inicio={16} saida={T.abertura - 16} tamanho={livro.titulo.length > 12 ? 130 : 170} />

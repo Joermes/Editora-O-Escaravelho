@@ -19,7 +19,7 @@ import { SFX, Som, Trilha } from "../doc/som";
 // os dois mundos → ligações (autor/retrato, cidade, tema com efeito de duplo)
 // → revelação do nosso livro → chamada com o número → vinheta curta.
 
-type Ligacao = { rotulo: string; texto: string; retrato?: boolean; duplo?: boolean; fonte: string };
+type Ligacao = { rotulo: string; texto: string; retrato?: boolean; retrato_legenda?: string; duplo?: boolean; fonte: string };
 type Ponte = {
   id: string;
   gancho: string;
@@ -218,7 +218,7 @@ const CenaLigacao: React.FC<{ l: Ligacao; i: number; livro: Livro }> = ({ l, i, 
       <Poeira n={55} semente={`lig${i}`} />
       {l.retrato ? (
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
-          <Retrato autor={livro.autor} largura={470} />
+          <Retrato autor={livro.autor} largura={470} legenda={l.retrato_legenda} />
         </AbsoluteFill>
       ) : null}
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", padding: "0 80px", paddingTop: l.retrato ? 1130 : 1060 }}>
