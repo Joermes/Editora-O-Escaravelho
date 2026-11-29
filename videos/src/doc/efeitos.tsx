@@ -7,7 +7,7 @@ import { COR, clamp } from "./tema";
 // Tudo determinístico (random com semente) para renders repetíveis.
 
 /** Grão de filme que muda a cada quadro. */
-export const Grao: React.FC<{ intensidade?: number }> = ({ intensidade = 0.16 }) => {
+export const Grao: React.FC<{ intensidade?: number }> = ({ intensidade = 0.12 }) => {
   const frame = useCurrentFrame();
   const semente = frame % 24;
   return (
@@ -23,36 +23,23 @@ export const Grao: React.FC<{ intensidade?: number }> = ({ intensidade = 0.16 })
   );
 };
 
-/** Cintilação sutil de projetor + linhas de arranhão ocasionais. */
+/**
+ * Respiração lenta de luz de projetor (±1,5%, ciclo de ~3 s). Sem sorteio por quadro:
+ * variação aleatória quadro a quadro aparece como flicker no celular.
+ */
 export const Projetor: React.FC<{ forca?: number }> = ({ forca = 1 }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
-  const brilho = (random(`flick${frame}`) - 0.5) * 0.06 * forca;
-  const temRisco = random(`risco${Math.floor(frame / 3)}`) > 0.82;
-  const xRisco = random(`xrisco${Math.floor(frame / 3)}`) * width;
+  const t = frame / 30;
+  const brilho = (Math.sin(t * 2.1) * 0.6 + Math.sin(t * 0.9 + 1.3) * 0.4) * 0.015 * forca;
   return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <AbsoluteFill
-        style={{
-          backgroundColor: brilho > 0 ? "#fff" : "#000",
-          opacity: Math.abs(brilho),
-          mixBlendMode: brilho > 0 ? "soft-light" : "multiply",
-        }}
-      />
-      {temRisco ? (
-        <div
-          style={{
-            position: "absolute",
-            left: xRisco,
-            top: 0,
-            width: 1.5,
-            height,
-            background: "linear-gradient(transparent, rgba(241,215,166,0.35) 30%, rgba(241,215,166,0.15) 70%, transparent)",
-            opacity: 0.5 * forca,
-          }}
-        />
-      ) : null}
-    </AbsoluteFill>
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        backgroundColor: brilho > 0 ? "#fff" : "#000",
+        opacity: Math.abs(brilho),
+        mixBlendMode: brilho > 0 ? "soft-light" : "multiply",
+      }}
+    />
   );
 };
 
@@ -194,7 +181,7 @@ export const Poeira: React.FC<{ n?: number; cor?: string; semente?: string; deri
 };
 
 /** Pacote padrão de acabamento, por cima de tudo. */
-export const Pelicula: React.FC<{ grao?: number; vinheta?: number }> = ({ grao = 0.16, vinheta = 0.65 }) => (
+export const Pelicula: React.FC<{ grao?: number; vinheta?: number }> = ({ grao = 0.12, vinheta = 0.65 }) => (
   <>
     <Vinheta forca={vinheta} />
     <Projetor />

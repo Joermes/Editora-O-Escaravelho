@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, CalculateMetadataFunction, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { TransitionSeries, linearTiming, type TransitionPresentation } from "@remotion/transitions";
-import { Feixes, Pelicula, Poeira, VazamentoDeLuz } from "../doc/efeitos";
+import { Pelicula, Poeira, VazamentoDeLuz } from "../doc/efeitos";
 import { Chamada, VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
 import { Petersburgo, type Paleta } from "../doc/Petersburgo";
 import { COR, FPS, TEXTO, capaLocal, clamp, livroPorNumero, sobrenome, type Livro } from "../doc/tema";
@@ -10,8 +10,8 @@ import { clarao, fenda, tinta } from "../doc/transicoes";
 
 // Formato 1 — Começo do livro.
 // O primeiro parágrafo da nossa tradução (livros.json › abertura) em tipografia
-// cinética sobre cenário de época; se houver `abertura_original`, a mesma
-// abertura aparece antes na língua de origem. Fecha com a chamada do número
+// cinética sobre cenário de época, sempre em português (quem vê o vídeo
+// compra a tradução; o original não entra). Fecha com a chamada do número
 // e a vinheta curta. Duração calculada pelo tamanho do texto (20–45 s).
 
 export type ComecoDoLivroProps = {
@@ -69,13 +69,10 @@ export const planoComeco = (livro: Livro) => {
   const texto = livro.abertura ?? AMOSTRA;
   const lista = trechos(texto);
   const duracoes = lista.map(duracaoTrecho);
-  const original = livro.abertura_original
-    ? Math.round(20 + contarPalavras(livro.abertura_original) * (2.5 + 6) + 30)
-    : 0;
   const texto_total = duracoes.reduce((a, b) => a + b, 0);
-  const transicoes = (original ? 4 : 3) * T.transicao;
-  const total = T.abertura + original + texto_total + T.chamada + Math.round(VINHETA_CURTA_S * FPS) - transicoes;
-  return { amostra: !livro.abertura, lista, duracoes, original, texto_total, total };
+  const transicoes = 3 * T.transicao;
+  const total = T.abertura + texto_total + T.chamada + Math.round(VINHETA_CURTA_S * FPS) - transicoes;
+  return { amostra: !livro.abertura, lista, duracoes, texto_total, total };
 };
 
 export const metadataComeco: CalculateMetadataFunction<ComecoDoLivroProps> = ({ props }) => {
@@ -122,19 +119,6 @@ const Sub: React.FC<{ inicio: number; saida: number; children: React.ReactNode }
     </div>
   );
 };
-
-const Original: React.FC<{ livro: Livro; duracao: number; paleta: Paleta }> = ({ livro, duracao, paleta }) => (
-  <AbsoluteFill>
-    <Petersburgo paleta={paleta} zoom={[1.0, 1.1]} pan={[-40, -140]} acesas={0.3} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,21,15,0.2), rgba(4,21,15,0.88) 60%)" }} />
-    <Feixes forca={0.18} />
-    <AbsoluteFill style={{ padding: "0 90px", justifyContent: "flex-end", paddingBottom: 420 }}>
-      <Rotulo texto={`No original, em ${livro.idioma_original}`} alinhamento="left" tamanho={26} inicio={0} saida={duracao - 20} />
-      <div style={{ height: 40 }} />
-      <Palavras texto={livro.abertura_original ?? ""} inicio={14} passo={2.5} saida={duracao - 30} tamanho={56} italico cor={COR.douradoClaro} />
-    </AbsoluteFill>
-  </AbsoluteFill>
-);
 
 const Leitura: React.FC<{ livro: Livro; lista: string[]; duracoes: number[]; total: number; amostra: boolean; paleta: Paleta }> = ({
   livro,
@@ -206,19 +190,13 @@ export const ComecoDoLivro: React.FC<ComecoDoLivroProps> = ({
         <TransitionSeries.Sequence durationInFrames={T.abertura}>
           <Abertura livro={livro} paleta={paleta} />
         </TransitionSeries.Sequence>
-        {plano.original ? tr(fenda()) : null}
-        {plano.original ? (
-          <TransitionSeries.Sequence durationInFrames={plano.original}>
-            <Original livro={livro} duracao={plano.original} paleta={paleta} />
-          </TransitionSeries.Sequence>
-        ) : null}
-        {tr(tinta({ cx: 300, cy: 1300 }))}
+        {tr(fenda())}
         <TransitionSeries.Sequence durationInFrames={plano.texto_total}>
           <Leitura livro={livro} lista={plano.lista} duracoes={plano.duracoes} total={plano.texto_total} amostra={plano.amostra} paleta={paleta} />
         </TransitionSeries.Sequence>
         {tr(clarao())}
         <TransitionSeries.Sequence durationInFrames={T.chamada}>
-          <Chamada numero={livro.numero} linha1={chamada} linha2={rodape} capa={capaLocal(livro)} />
+          <Chamada numero={livro.numero} linha1={chamada} linha2={rodape} livro={livro} capa={capaLocal(livro)} />
         </TransitionSeries.Sequence>
         {tr(tinta({ cx: 540, cy: 900, semente: 9 }))}
         <TransitionSeries.Sequence durationInFrames={Math.round(VINHETA_CURTA_S * FPS)}>

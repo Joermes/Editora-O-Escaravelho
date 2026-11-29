@@ -5,7 +5,7 @@ Verificado em 29/11/2026 (salvo indicação).
 
 ## O Duplo (Двойник)
 
-- **Primeira frase em russo** (usada em `livros.json › abertura_original` do nº 01):
+- **Primeira frase em russo** (registro; o original não entra nos vídeos, por decisão do Mestre em 29/11):
   «Было без малого восемь часов утра, когда титулярный советник Яков Петрович Голядкин очнулся после долгого сна, зевнул, потянулся и открыл наконец совершенно глаза свои.»
   - Redação de 1866: https://ilibrary.ru/text/18/p.1/index.html e edição acadêmica (Собр. соч. в 15 тт., Наука) https://rvb.ru/dostoevski/01text/vol1/02-01.htm
   - Idêntica na redação de 1846: https://ru.wikisource.org/wiki/Двойник_(Достоевский)/Версия_3 (texto da ПСС em 30 tomos, t. I, 1972). A diferença começa na 2ª frase.

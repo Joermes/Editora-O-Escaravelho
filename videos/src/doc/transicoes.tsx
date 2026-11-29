@@ -34,6 +34,10 @@ const mancha = (cx: number, cy: number, r: number, semente: number) => {
 const mascaraTinta = (u: number, cx: number, cy: number, semente: number) => {
   const e = u * u * (3 - 2 * u);
   const r = e * 1900;
+  if (r < 1) {
+    // path vazio é ignorado pelo navegador e mostraria a cena inteira: recorta tudo
+    return "inset(50% 50% 50% 50%)";
+  }
   return `path('${mancha(cx, cy, r, semente)} ${mancha(cx + 260, cy - 420, r * 0.6 - 80, semente + 3)} ${mancha(cx - 280, cy + 460, r * 0.55 - 110, semente + 7)}')`;
 };
 
@@ -104,25 +108,21 @@ const Clarao: React.FC<TransitionPresentationComponentProps<Vazio>> = ({
   presentationProgress,
 }) => {
   const u = presentationProgress;
+  // curva de luz única para as duas cenas: sobe até o meio e desce, sem degrau
+  const luz = Math.sin(Math.PI * u);
   if (presentationDirection === "exiting") {
-    const q = interpolate(u, [0, 0.55], [0, 1], clamp);
     return (
-      <AbsoluteFill style={{ filter: `brightness(${1 + q * 2.2}) sepia(${q * 0.6}) blur(${q * 10}px)`, opacity: interpolate(u, [0.45, 0.6], [1, 0], clamp) }}>
-        {children}
-      </AbsoluteFill>
+      <AbsoluteFill style={{ filter: `brightness(${1 + luz * 1.4}) sepia(${luz * 0.5}) blur(${luz * 8}px)` }}>{children}</AbsoluteFill>
     );
   }
-  const q = interpolate(u, [0.45, 1], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{ opacity: interpolate(u, [0.4, 0.6], [0, 1], clamp) }}>
-      <AbsoluteFill style={{ filter: `brightness(${1 + q * 2}) blur(${q * 14}px)`, transform: `scale(${1 + q * 0.05})` }}>
-        {children}
-      </AbsoluteFill>
+    <AbsoluteFill style={{ opacity: interpolate(u, [0.25, 0.75], [0, 1], clamp) }}>
+      <AbsoluteFill style={{ filter: `brightness(${1 + luz * 1.4}) blur(${luz * 8}px)` }}>{children}</AbsoluteFill>
       <AbsoluteFill
         style={{
           background: "radial-gradient(ellipse at 50% 45%, rgba(255,238,205,1), rgba(233,164,65,0.6) 45%, rgba(0,0,0,0) 80%)",
           mixBlendMode: "screen",
-          opacity: q,
+          opacity: luz * 0.8,
         }}
       />
     </AbsoluteFill>

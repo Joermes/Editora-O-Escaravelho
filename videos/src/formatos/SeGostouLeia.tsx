@@ -3,7 +3,8 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } fr
 import { TransitionSeries, linearTiming, type TransitionPresentation } from "@remotion/transitions";
 import dados from "../pontes.json";
 import { Feixes, Pelicula, Poeira, VazamentoDeLuz } from "../doc/efeitos";
-import { Capa, Chamada, Retrato, VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
+import { Chamada, Retrato, VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
+import { Livro3D } from "../doc/Livro3D";
 import { Petersburgo } from "../doc/Petersburgo";
 import { COR, FPS, TEXTO, TITULO, capaLocal, clamp, livroPorNumero, sobrenome, type Livro } from "../doc/tema";
 import { Palavras, Rotulo, TituloFenda } from "../doc/tipografia";
@@ -210,8 +211,8 @@ const Revelacao: React.FC<{ p: Ponte; livro: Livro }> = ({ p, livro }) => {
         <Palavras texto="leia" inicio={4} passo={4} tamanho={60} italico cor={COR.douradoClaro} alinhamento="center" />
         <TituloFenda texto={livro.titulo} inicio={14} tamanho={180} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 640 }}>
-        <Capa src={capaLocal(livro)} largura={500} inicio={30} />
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 620 }}>
+        <Livro3D livro={livro} src={capaLocal(livro)} largura={470} inicio={30} />
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 230 }}>
         <div

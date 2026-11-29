@@ -12,7 +12,8 @@ import {
 } from "remotion";
 import { VinhetaAnimada } from "../VinhetaAnimada";
 import { Feixes, Poeira } from "./efeitos";
-import { COR, TEXTO, clamp, slugAutor } from "./tema";
+import { Livro3D } from "./Livro3D";
+import { COR, TEXTO, clamp, slugAutor, type Livro } from "./tema";
 import { Rotulo, TituloFenda } from "./tipografia";
 
 // Peças reaproveitadas pelos formatos: vinheta curta de fecho, retrato do
@@ -113,52 +114,15 @@ export const Retrato: React.FC<{ autor: string; legenda?: string; largura?: numb
   );
 };
 
-// ---------------------------------------------------------------- capa
-/** Capa do livro com inclinação 3D, sombra e brilho de luz varrendo. */
-export const Capa: React.FC<{ src?: string; largura?: number; inicio?: number }> = ({ src, largura = 520, inicio = 0 }) => {
-  const frame = useCurrentFrame() - inicio;
-  const entra = interpolate(frame, [0, 34], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
-  const gira = interpolate(frame, [0, 34, 200], [-38, -14, -6], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const varre = interpolate(frame, [26, 70], [-30, 130], clamp);
-  const altura = largura * 1.5;
-  return (
-    <div style={{ perspective: 1800, opacity: entra }}>
-      <div
-        style={{
-          width: largura,
-          height: altura,
-          position: "relative",
-          transform: `translateY(${(1 - entra) * 160}px) rotateY(${gira}deg) rotateX(${4 * (1 - entra)}deg)`,
-          transformStyle: "preserve-3d",
-          boxShadow: "30px 50px 90px rgba(0,0,0,0.7), 4px 0 0 #0b1f17",
-        }}
-      >
-        {src ? (
-          <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-        ) : (
-          <AbsoluteFill style={{ background: COR.verdeMedio }} />
-        )}
-        {/* lombada: escurece a borda esquerda */}
-        <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0) 7%, rgba(255,255,255,0.08) 8%, rgba(0,0,0,0) 11%)" }} />
-        <AbsoluteFill
-          style={{
-            background: `linear-gradient(115deg, rgba(255,255,255,0) ${varre - 14}%, rgba(255,245,225,0.55) ${varre}%, rgba(255,255,255,0) ${varre + 14}%)`,
-            mixBlendMode: "screen",
-          }}
-        />
-      </div>
-    </div>
-  );
-};
-
 // ---------------------------------------------------------------- chamada final
 /** Fundo verde profundo com luz, poeira e o número do livro grande. */
 export const Chamada: React.FC<{
   numero: string;
   linha1: string;
   linha2?: string;
+  livro?: Livro;
   capa?: string;
-}> = ({ numero, linha1, linha2, capa }) => {
+}> = ({ numero, linha1, linha2, livro, capa }) => {
   const frame = useCurrentFrame();
   const n = interpolate(frame, [18, 60], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
   return (
@@ -166,7 +130,7 @@ export const Chamada: React.FC<{
       <Feixes forca={0.22} angulo={14} x={60} />
       <Poeira n={50} semente="chamada" />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
-        {capa ? <Capa src={capa} largura={430} /> : null}
+        {livro ? <Livro3D livro={livro} src={capa} largura={400} /> : null}
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 250 }}>
         <Rotulo texto={linha1} inicio={10} tamanho={34} />

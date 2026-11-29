@@ -59,6 +59,9 @@ Os dois primeiros templates (29/11) mediram 2–4 quebras/min e 42–57% parado:
 - Sons disponíveis e licenças: `public/audio/LICENCAS.md`. O que falta: `docs/ASSETS.md`.
 
 ## 6. Fatos e imagens
+- **Livro sempre como objeto 3D** (`src/doc/Livro3D.tsx`: capa, lombada com título, páginas, sombra), nunca a capa chapada. [Mestre, 29/11]
+- **Texto sempre em português.** Nada de mostrar o original em russo/alemão como texto de leitura: quem vê o vídeo compra a tradução e não lê a língua de origem. [Mestre, 29/11]
+- **Sem flicker:** nada sorteado por quadro que mude o brilho da tela inteira (cintilação, riscos); máscara nunca vazia no 1º quadro da transição; luz das transições em curva contínua. Conferir com o teste de picos da seção 7. [29/11]
 - Todo dado histórico na tela tem fonte em `docs/fontes.md` (URL + trecho). Na dúvida, a frase mais cautelosa.
 - Citação do livro só da **nossa tradução** (`livros.json › abertura`) ou do original em domínio público com fonte.
 - Retratos só os que o Mestre puser em `public/autores/`. Imagens geradas: nunca pessoas reais (prompts em `docs/ASSETS.md`).
@@ -68,7 +71,7 @@ Os dois primeiros templates (29/11) mediram 2–4 quebras/min e 42–57% parado:
 2. Dados no JSON (`livros.json`, `pontes.json`…), nunca texto solto no componente.
 3. Quadros soltos com `npx remotion still … --scale=0.5` e olhar antes do render inteiro.
 4. Render: `npx remotion render src/index.ts <Composição> out/<nome>.mp4 --browser-executable <chromium local>`.
-5. `python3 scripts/folha_de_quadros.py out/<nome>.mp4` e `python3 scripts/medir_ritmo.py out/<nome>.mp4`.
+5. `python3 scripts/folha_de_quadros.py out/<nome>.mp4`, `python3 scripts/medir_ritmo.py out/<nome>.mp4` e `python3 scripts/detectar_flicker.py out/<nome>.mp4`.
 6. Mandar os MP4 e a folha no chat; commit pequeno.
 
 ## 8. Checklist antes de entregar

@@ -35,8 +35,7 @@ export type Livro = {
   status: string;
   /** Primeiro parágrafo da nossa tradução (formato "Começo do livro"). */
   abertura?: string;
-  /** A mesma abertura na língua original (domínio público), com fonte em docs/fontes.md. */
-  abertura_original?: string;
+  paginas?: number;
 };
 
 export const LIVROS = catalogo.livros as Livro[];
