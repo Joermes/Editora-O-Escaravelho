@@ -15,7 +15,9 @@ Selo editorial que publica traduções novas, direto da língua de origem, de cl
 - Rodar o Claude Code de dentro de `videos/` para carregar as skills do Remotion.
 - `videos/src/livros.json` é cópia do catálogo da raiz: recopiar quando a raiz mudar.
 - `videos/src/marca/camadas.ts` tem os paths do logo (viewBox 0 0 1254 1254).
-- Composições: `Vinheta` (1080x1920, Reels/Stories) e `VinhetaFeed` (1080x1350).
+- Composições: `VinhetaAnimada` / `VinhetaAnimadaFeed` (vinheta oficial: besouro articulado, rig em `src/marca/rig.ts`, gerado por `scripts/build_rig.py`) e `Vinheta` / `VinhetaFeed` (versão antiga, só referência).
+- Renderizar: em ambientes sem internet para o Chrome do Remotion, passar `--browser-executable` com um Chromium local.
+- Plano de conteúdo, formatos e regras dos posts: `docs/PLANO_INSTAGRAM.md`. Ler antes de criar vídeos.
 - Cores da marca: verde `#08271D`, dourado `#D7A55B`. Fontes do site: Cormorant Garamond (títulos) e EB Garamond (texto).
 
 ## Regras do KDP para os livros do selo
