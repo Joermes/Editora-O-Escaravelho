@@ -1,6 +1,15 @@
 # Licenças do áudio
 
-Todos os arquivos desta pasta são **CC0 1.0** (domínio público, uso comercial livre, sem crédito obrigatório):
+## Gerado no ElevenLabs (conta do selo)
+
+| Arquivo | Origem | Licença | Uso |
+| --- | --- | --- | --- |
+| `musica/noturno.mp3` | ElevenLabs Music (modelo `eleven_music_v2_5`), gerada em 29/11/2026 pelo conector da conta do selo. Prompt: piano solo com cordas graves, noturno lento em tom menor, ~66 bpm, instrumental. Volume nivelado em −18 LUFS. | Termos do ElevenLabs para o plano da conta (Starter em 29/11/2026). **Conferir nos termos do plano se o uso comercial em redes sociais está coberto** antes de impulsionar/anunciar. | trilha dos Reels (Petersburgo, Dostoiévski) |
+| `voz/<ponte>/*.mp3` | ElevenLabs TTS (`eleven_multilingual_v2`), voz "Caio - Deep & Direct Narrator" (`ku6toofAOpUp6YSah7WM`), geradas por `scripts/gerar_voz.py`. Volume nivelado em −16 LUFS. | Idem (termos do plano). | narração |
+
+## CC0 (acervo do V-deos)
+
+Os arquivos abaixo são **CC0 1.0** (domínio público, uso comercial livre, sem crédito obrigatório):
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Vieram do acervo do repositório **Joermes/V-deos** (`assets/`), em 29/11/2026, onde a licença e a origem

@@ -7,6 +7,7 @@ import { Petersburgo, type Paleta } from "../doc/Petersburgo";
 import { COR, FPS, TEXTO, capaLocal, clamp, livroPorNumero, sobrenome, type Livro } from "../doc/tema";
 import { Palavras, Rotulo, TituloFenda, contarPalavras } from "../doc/tipografia";
 import { clarao, fenda, tinta } from "../doc/transicoes";
+import { SFX, Som, Trilha } from "../doc/som";
 
 // Formato 1 — Começo do livro.
 // O primeiro parágrafo da nossa tradução (livros.json › abertura) em tipografia
@@ -21,6 +22,7 @@ export type ComecoDoLivroProps = {
   /** Linha de baixo da chamada. */
   rodape?: string;
   paleta?: Paleta;
+  trilha?: string;
 };
 
 const AMOSTRA =
@@ -178,6 +180,7 @@ export const ComecoDoLivro: React.FC<ComecoDoLivroProps> = ({
   chamada = "Leia a amostra grátis",
   rodape = "no link da bio",
   paleta = "noite",
+  trilha = "audio/musica/noturno.mp3",
 }) => {
   const livro = livroPorNumero(numero);
   const plano = planoComeco(livro);
@@ -204,6 +207,13 @@ export const ComecoDoLivro: React.FC<ComecoDoLivroProps> = ({
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Pelicula />
+      <Trilha arquivo={trilha} />
+      <Som arquivo={SFX.sopro} em={T.abertura - T.transicao} volume={0.22} />
+      {plano.duracoes.slice(1).map((_, i) => (
+        <Som key={i} arquivo={SFX.pagina} em={T.abertura - T.transicao + plano.duracoes.slice(0, i + 1).reduce((a, b) => a + b, 0)} volume={0.35} />
+      ))}
+      <Som arquivo={SFX.livro} em={T.abertura + plano.texto_total - 2 * T.transicao + 20} volume={0.5} />
+      <Som arquivo={SFX.sino} em={T.abertura + plano.texto_total - 2 * T.transicao + 30} volume={0.16} />
     </AbsoluteFill>
   );
 };

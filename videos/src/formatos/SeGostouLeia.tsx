@@ -9,6 +9,8 @@ import { Petersburgo } from "../doc/Petersburgo";
 import { COR, FPS, TEXTO, TITULO, capaLocal, clamp, livroPorNumero, sobrenome, type Livro } from "../doc/tema";
 import { Palavras, Rotulo, TituloFenda } from "../doc/tipografia";
 import { clarao, fenda, tinta } from "../doc/transicoes";
+import { NARRACOES } from "../narracao";
+import { SFX, Som, Trilha } from "../doc/som";
 
 // Formato 5 — Se você gostou de X, leia Y.
 // Ponte entre um livro em alta (fora do catálogo) e um livro nosso.
@@ -37,27 +39,53 @@ export const pontePorId = (id: string): Ponte => {
   return p;
 };
 
-export type SeGostouLeiaProps = { ponte: string; chamada?: string; rodape?: string };
+export type SeGostouLeiaProps = { ponte: string; chamada?: string; rodape?: string; trilha?: string };
 
 const D = { gancho: 150, tempo: 180, ligacao: 135, revela: 150, chamada: 138, transicao: 22 };
 
+/** Quadro, dentro da cena, em que a fala começa (depois que a transição assenta). */
+const VOZ_EM = 24;
+
+/**
+ * Linha do tempo: cada cena dura o mínimo do formato ou o tempo da fala, o que for maior.
+ * Devolve o início absoluto de cada cena (já descontadas as transições) e os trechos de voz.
+ */
 export const planoSeGostou = (p: Ponte) => {
-  const cenas = [D.gancho, p.linha_do_tempo ? D.tempo : 0, ...p.ligacoes.map(() => D.ligacao), D.revela, D.chamada, Math.round(VINHETA_CURTA_S * FPS)].filter(Boolean);
-  return cenas.reduce((a, b) => a + b, 0) - (cenas.length - 1) * D.transicao;
+  const nar = NARRACOES[p.id] ?? {};
+  const base: [string, number][] = [
+    ["gancho", D.gancho],
+    ...(p.linha_do_tempo ? ([["tempo", D.tempo]] as [string, number][]) : []),
+    ...p.ligacoes.map((_, i) => [`ligacao${i}`, D.ligacao] as [string, number]),
+    ["revela", D.revela],
+    ["chamada", D.chamada],
+    ["vinheta", Math.round(VINHETA_CURTA_S * FPS)],
+  ];
+  let inicio = 0;
+  const cenas = base.map(([chave, minimo], i) => {
+    const fala = nar[chave];
+    const dur = fala ? Math.max(minimo, VOZ_EM + Math.ceil(fala.duracao * FPS) + 26) : minimo;
+    const c = { chave, dur, inicio, fala };
+    inicio += dur - (i < base.length - 1 ? D.transicao : 0);
+    return c;
+  });
+  const falas = cenas.filter((c) => c.fala).map((c) => ({ arquivo: c.fala!.arquivo, inicio: c.inicio + VOZ_EM, fim: c.inicio + VOZ_EM + Math.ceil(c.fala!.duracao * FPS) }));
+  const dur = Object.fromEntries(cenas.map((c) => [c.chave, c.dur]));
+  return { cenas, dur, falas, total: inicio };
 };
 
 // ---------------------------------------------------------------- cenas
 const Gancho: React.FC<{ p: Ponte }> = ({ p }) => {
   const frame = useCurrentFrame();
+  const { durationInFrames: dur } = useVideoConfig();
   return (
     <AbsoluteFill>
       <Petersburgo paleta="noiteBranca" zoom={[1.2, 1.04]} pan={[-80, 60]} tilt={[40, -20]} acesas={0.08} lampiaoPerto={false} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(240,230,210,0.0) 30%, rgba(30,43,40,0.55) 100%)" }} />
       <Poeira n={40} semente="branca" cor="#FFFFFF" forca={0.7} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 470 }}>
-        <Palavras texto={p.gancho} inicio={6} passo={5} saida={D.gancho - 20} tamanho={64} italico cor={COR.verde} sombra={false} alinhamento="center" />
+        <Palavras texto={p.gancho} inicio={6} passo={5} saida={dur - 20} tamanho={64} italico cor={COR.verde} sombra={false} alinhamento="center" />
         <div style={{ height: 30 }} />
-        <TituloFenda texto={p.de.titulo} inicio={22} saida={D.gancho - 18} tamanho={p.de.titulo.length > 12 ? 140 : 170} cor={COR.verde} />
+        <TituloFenda texto={p.de.titulo} inicio={22} saida={dur - 18} tamanho={p.de.titulo.length > 12 ? 140 : 170} cor={COR.verde} />
         <div
           style={{
             marginTop: 20,
@@ -65,7 +93,7 @@ const Gancho: React.FC<{ p: Ponte }> = ({ p }) => {
             fontStyle: "italic",
             fontSize: 38,
             color: "#24352F",
-            opacity: interpolate(frame, [56, 76], [0, 1], clamp) * interpolate(frame, [D.gancho - 20, D.gancho - 8], [1, 0], clamp),
+            opacity: interpolate(frame, [56, 76], [0, 1], clamp) * interpolate(frame, [dur - 20, dur - 8], [1, 0], clamp),
             textAlign: "center",
             lineHeight: 1.4,
           }}
@@ -87,6 +115,7 @@ const Gancho: React.FC<{ p: Ponte }> = ({ p }) => {
 /** Dois mundos empilhados: a noite branca de X em cima, a noite de Y embaixo, e a linha do tempo no meio. */
 const LinhaDoTempo: React.FC<{ p: Ponte; livro: Livro }> = ({ p, livro }) => {
   const frame = useCurrentFrame();
+  const { durationInFrames: dur } = useVideoConfig();
   const anoDe = Number(p.de.ano);
   const anoPara = Number(livro.ano_original);
   const mola = Easing.bezier(0.16, 1, 0.3, 1);
@@ -146,7 +175,7 @@ const LinhaDoTempo: React.FC<{ p: Ponte; livro: Livro }> = ({ p, livro }) => {
       </div>
       {p.linha_do_tempo ? (
         <AbsoluteFill style={{ padding: "0 90px", paddingTop: 1320 }}>
-          <Palavras texto={p.linha_do_tempo.texto} inicio={96} passo={4} saida={D.tempo - 22} tamanho={72} alinhamento="center" fonte="titulo" />
+          <Palavras texto={p.linha_do_tempo.texto} inicio={96} passo={4} saida={dur - 22} tamanho={72} alinhamento="center" fonte="titulo" />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>
@@ -238,36 +267,37 @@ const Revelacao: React.FC<{ p: Ponte; livro: Livro }> = ({ p, livro }) => {
 };
 
 // ---------------------------------------------------------------- composição
-export const SeGostouLeia: React.FC<SeGostouLeiaProps> = ({ ponte, chamada = "Leia a amostra grátis", rodape = "no link da bio" }) => {
+export const SeGostouLeia: React.FC<SeGostouLeiaProps> = ({ ponte, chamada = "Leia a amostra grátis", rodape = "no link da bio", trilha = "audio/musica/noturno.mp3" }) => {
   const p = pontePorId(ponte);
   const livro = livroPorNumero(p.para);
+  const plano = planoSeGostou(p);
   const tr = <P extends Record<string, unknown>>(pr: TransitionPresentation<P>, key?: string) => (
     <TransitionSeries.Transition key={key} presentation={pr} timing={linearTiming({ durationInFrames: D.transicao, easing: Easing.inOut(Easing.cubic) })} />
   );
   return (
     <AbsoluteFill style={{ backgroundColor: COR.verdeFundo, fontVariantNumeric: "lining-nums" }}>
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={D.gancho}>
+        <TransitionSeries.Sequence durationInFrames={plano.dur.gancho}>
           <Gancho p={p} />
         </TransitionSeries.Sequence>
         {p.linha_do_tempo ? tr(fenda()) : null}
         {p.linha_do_tempo ? (
-          <TransitionSeries.Sequence durationInFrames={D.tempo}>
+          <TransitionSeries.Sequence durationInFrames={plano.dur.tempo}>
             <LinhaDoTempo p={p} livro={livro} />
           </TransitionSeries.Sequence>
         ) : null}
         {p.ligacoes.flatMap((l, i) => [
           i % 2 ? tr(fenda(), `t${i}`) : tr(tinta({ cx: 540, cy: 600 + i * 300, semente: i + 2 }), `t${i}`),
-          <TransitionSeries.Sequence key={`l${i}`} durationInFrames={D.ligacao}>
+          <TransitionSeries.Sequence key={`l${i}`} durationInFrames={plano.dur[`ligacao${i}`]}>
             <CenaLigacao l={l} i={i} livro={livro} />
           </TransitionSeries.Sequence>,
         ])}
         {tr(clarao())}
-        <TransitionSeries.Sequence durationInFrames={D.revela}>
+        <TransitionSeries.Sequence durationInFrames={plano.dur.revela}>
           <Revelacao p={p} livro={livro} />
         </TransitionSeries.Sequence>
         {tr(fenda())}
-        <TransitionSeries.Sequence durationInFrames={D.chamada}>
+        <TransitionSeries.Sequence durationInFrames={plano.dur.chamada}>
           <Chamada numero={livro.numero} linha1={chamada} linha2={rodape} />
         </TransitionSeries.Sequence>
         {tr(tinta({ cx: 540, cy: 900, semente: 9 }))}
@@ -276,6 +306,16 @@ export const SeGostouLeia: React.FC<SeGostouLeiaProps> = ({ ponte, chamada = "Le
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Pelicula />
+      {/* som: trilha que abaixa sob a voz, falas e efeitos nas trocas de cena */}
+      <Trilha arquivo={trilha} falas={plano.falas} />
+      {plano.falas.map((f) => (
+        <Som key={f.arquivo} arquivo={f.arquivo} em={f.inicio} />
+      ))}
+      {plano.cenas.slice(1, -1).map((c) => (
+        <Som key={c.chave} arquivo={c.chave === "revela" ? SFX.soproLongo : SFX.sopro} em={c.inicio} volume={0.22} />
+      ))}
+      <Som arquivo={SFX.livro} em={plano.cenas.find((c) => c.chave === "revela")!.inicio + 46} volume={0.5} />
+      <Som arquivo={SFX.sino} em={plano.cenas.find((c) => c.chave === "chamada")!.inicio + 18} volume={0.16} />
     </AbsoluteFill>
   );
 };

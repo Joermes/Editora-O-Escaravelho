@@ -35,7 +35,40 @@
           "fonte": "subtítulo de Noites Brancas + sinopse do nº 01 em livros.json"
         }
       ],
-      "selo": "Nova tradução direta do russo"
+      "selo": "Nova tradução direta do russo",
+      "narracao": {
+        "voz": "ku6toofAOpUp6YSah7WM",
+        "falas": [
+          {
+            "cena": "gancho",
+            "texto": "Se você amou Noites Brancas…"
+          },
+          {
+            "cena": "tempo",
+            "texto": "…saiba que O Duplo saiu dois anos antes."
+          },
+          {
+            "cena": "ligacao0",
+            "texto": "É o mesmo Dostoiévski, aos vinte e quatro anos, três anos antes de ser preso."
+          },
+          {
+            "cena": "ligacao1",
+            "texto": "As duas histórias se passam em Petersburgo."
+          },
+          {
+            "cena": "ligacao2",
+            "texto": "Lá, um sonhador sozinho nas noites claras. Aqui, um funcionário substituído por si mesmo."
+          },
+          {
+            "cena": "revela",
+            "texto": "Leia O Duplo, em nova tradução direta do russo."
+          },
+          {
+            "cena": "chamada",
+            "texto": "Número zero um, no link da bio."
+          }
+        ]
+      }
     }
   ]
 }

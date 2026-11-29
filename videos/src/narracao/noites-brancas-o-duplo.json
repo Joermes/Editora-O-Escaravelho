@@ -1,0 +1,44 @@
+{
+  "gancho": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/gancho.mp3",
+    "duracao": 1.567,
+    "texto": "Se você amou Noites Brancas…",
+    "marca": "100fadc7a7cc"
+  },
+  "tempo": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/tempo.mp3",
+    "duracao": 2.873,
+    "texto": "…saiba que O Duplo saiu dois anos antes.",
+    "marca": "08b8764fe834"
+  },
+  "ligacao0": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/ligacao0.mp3",
+    "duracao": 4.362,
+    "texto": "É o mesmo Dostoiévski, aos vinte e quatro anos, três anos antes de ser preso.",
+    "marca": "f8ad710a1c25"
+  },
+  "ligacao1": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/ligacao1.mp3",
+    "duracao": 2.638,
+    "texto": "As duas histórias se passam em Petersburgo.",
+    "marca": "302333c93d8b"
+  },
+  "ligacao2": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/ligacao2.mp3",
+    "duracao": 6.531,
+    "texto": "Lá, um sonhador sozinho nas noites claras. Aqui, um funcionário substituído por si mesmo.",
+    "marca": "b763e646da2a"
+  },
+  "revela": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/revela.mp3",
+    "duracao": 3.344,
+    "texto": "Leia O Duplo, em nova tradução direta do russo.",
+    "marca": "4e85f1b570ce"
+  },
+  "chamada": {
+    "arquivo": "audio/voz/noites-brancas-o-duplo/chamada.mp3",
+    "duracao": 2.168,
+    "texto": "Número zero um, no link da bio.",
+    "marca": "d550118f4b0d"
+  }
+}

@@ -2,8 +2,7 @@
 
 Situação em 29/11/2026. O que já existe: cenário de Petersburgo desenhado em código (`videos/src/doc/Petersburgo.tsx`),
 capas em alta (`capas/`), fontes locais, efeitos sonoros CC0 de papel, madeira, passos, sopros e sino
-(`videos/public/audio/`, licenças em `LICENCAS.md`). **Os vídeos ainda saem sem som**: a mixagem entra quando
-houver trilha.
+(`videos/public/audio/`, licenças em `LICENCAS.md`). Os vídeos já têm trilha (`musica/noturno.mp3`), narração (ElevenLabs) e efeitos. Faltam as trilhas dos outros climas abaixo.
 
 Regras para tudo que entrar:
 - **Áudio:** só com licença clara (CC0 de preferência; CC BY só com o crédito anotado), registrado em
