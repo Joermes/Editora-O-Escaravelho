@@ -36,6 +36,7 @@ export type Livro = {
   /** Primeiro parágrafo da nossa tradução (formato "Começo do livro"). */
   abertura?: string;
   paginas?: number;
+  chamada?: string;
 };
 
 export const LIVROS = catalogo.livros as Livro[];

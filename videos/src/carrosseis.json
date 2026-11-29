@@ -1,0 +1,563 @@
+{
+  "_leia": "Carrosséis do Instagram (4:5). categoria: livro | autor | dentro | selo. Cada slide tem um tipo (capa, texto, numero, retrato, pintura, ficha, cta); 'largura: 2' faz o slide ocupar dois quadros (pintura panorâmica). Fatos: só com fonte em docs/fontes.md. Imagens de terceiros: só domínio público, com crédito em public/pinturas/FONTES.md.",
+  "carrosseis": [
+    {
+      "id": "selo-manifesto",
+      "categoria": "selo",
+      "palavra": "NÚMERO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "sobre": "O Escaravelho",
+          "titulo": "Clássicos traduzidos *direto* da língua em que foram escritos.",
+          "tamanho": 100
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "A escolha",
+          "titulo": "Obras que ainda não chegaram ao português.",
+          "texto": "Ou que só circulam em traduções *antigas* ou *indiretas*, feitas a partir de outra língua."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Os tradutores",
+          "titulo": "Cada língua tem o seu tradutor.",
+          "texto": "*Otávio Serra* traduz do russo.\nTeodoro Schmidt, do alemão.",
+          "gravura": "Kalkstein_K02_instrumento_medicao"
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Em cada edição",
+          "titulo": "Nota do tradutor em todos os livros.",
+          "texto": "E, nos livros de Stifter, gravuras feitas para a edição.",
+          "gravura": "Bergkristall_B01_montanha"
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "O catálogo",
+          "titulo": "Viu nos vídeos? Procure pelo *número.*",
+          "texto": "01 · O Duplo\n02 · O Peregrino Encantado\n03 · Granit\n04 · Kalkstein\n05 · Turmalin\n06 · Bergkristall",
+          "tamanhoTexto": 38
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Algum te chamou?"
+        }
+      ]
+    },
+    {
+      "id": "livro-01-o-duplo",
+      "categoria": "livro",
+      "livro": "01",
+      "palavra": "DUPLO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "livro",
+          "sobre": "Dostoiévski, 1846",
+          "titulo": "Um dia ele chega à repartição e encontra *outro igual a ele.* Até no nome."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Petersburgo, 1846",
+          "titulo": "Iákov Petróvitch Golyádkin é conselheiro titular.",
+          "texto": "Acorda, vai para a repartição e encontra um funcionário novo, idêntico a ele em tudo. *E ninguém mais acha isso estranho.*",
+          "visual": "ficha"
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Não é um conto de terror",
+          "titulo": "O pesadelo aqui é de *escritório.*",
+          "texto": "Requerimentos, cartas protocolares, humilhação diante dos colegas. A experiência de ser *substituído por si mesmo.*",
+          "visual": "fichas"
+        },
+        {
+          "tipo": "numero",
+          "numero": "24",
+          "unidade": "anos",
+          "texto": "Era a idade de Dostoiévski quando *O Duplo* saiu, em fevereiro de 1846.",
+          "fundoRetrato": true
+        },
+        {
+          "tipo": "retrato",
+          "titulo": "Dois anos depois, ele escreveria *Noites Brancas.*",
+          "legenda": "Dostoiévski em 1847, desenho de K. Trutóvski"
+        },
+        {
+          "tipo": "ficha",
+          "itens": [
+            "Nova tradução, direto do russo",
+            "Tradução de Otávio Serra",
+            "Com nota do tradutor",
+            "256 páginas",
+            "E-book na Amazon, com amostra grátis"
+          ]
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
+    },
+    {
+      "id": "livro-02-o-peregrino-encantado",
+      "categoria": "livro",
+      "livro": "02",
+      "palavra": "PEREGRINO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "livro",
+          "sobre": "Nikolai Leskov, 1873",
+          "titulo": "Aos onze anos, ele matou um monge sem querer. O morto voltou em sonho com um *aviso.*"
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Lago Ládoga",
+          "titulo": "Num barco, um homem enorme entra na conversa dos passageiros.",
+          "texto": "Hábito de monge, bigode de hussardo. Diz que a vida dele *daria uma história.*",
+          "topo": 300
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Daria mesmo",
+          "titulo": "Iván Severiánitch nasceu servo.",
+          "texto": "Aos onze anos, matou um monge sem querer. E o morto voltou em sonho para avisar.",
+          "topo": 300
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "O aviso",
+          "titulo": "“Você vai perecer muitas vezes e *nunca vai perecer.*”",
+          "texto": "O aviso se cumpre à risca.",
+          "tamanho": 80,
+          "topo": 330
+        },
+        {
+          "tipo": "retrato",
+          "titulo": "Nikolai *Leskov*",
+          "legenda": "Leskov em 1875, fotografia de François de Mezer"
+        },
+        {
+          "tipo": "ficha",
+          "itens": [
+            "Tradução direta do russo",
+            "Tradução de Otávio Serra",
+            "Com nota do tradutor",
+            "205 páginas",
+            "E-book na Amazon, com amostra grátis"
+          ]
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
+    },
+    {
+      "id": "livro-03-granit",
+      "categoria": "livro",
+      "livro": "03",
+      "palavra": "GRANITO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "livro",
+          "sobre": "Adalbert Stifter, 1853",
+          "titulo": "Pés sujos de graxa, um chão recém-lavado. E a história da *peste* que o avô resolve contar."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G02_carrinho",
+          "rotulo": "O começo",
+          "titulo": "Um vendedor de graxa de carroça passa pela casa.",
+          "texto": "O menino deixa que ele passe graxa nos seus pés, entra e suja o chão que a mãe tinha *acabado de lavar.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G04_avo_menino",
+          "rotulo": "No dia seguinte",
+          "titulo": "O avô leva o neto para caminhar.",
+          "texto": "E conta como foi a *peste* naquela região."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G07_fumaca",
+          "rotulo": "Uma história dentro da outra",
+          "titulo": "Uma família de queimadores de piche fugiu para o mato.",
+          "texto": "O que aconteceu com ela é o que o avô vai contar."
+        },
+        {
+          "tipo": "ficha",
+          "itens": [
+            "Tradução direta do alemão",
+            "Tradução de Teodoro Schmidt",
+            "Com nota do tradutor",
+            "Bunte Steine, livro 1",
+            "52 páginas",
+            "E-book na Amazon, com amostra grátis"
+          ]
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
+    },
+    {
+      "id": "livro-04-kalkstein",
+      "categoria": "livro",
+      "livro": "04",
+      "palavra": "CALCÁRIA",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "livro",
+          "sobre": "Adalbert Stifter, 1853",
+          "titulo": "O homem mais pobre que ele já viu guarda uma roupa de *linho fino.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Kalkstein_K01_calcario",
+          "rotulo": "A terra de pedra",
+          "titulo": "Um agrimensor vai medir terras numa região de pedra calcária.",
+          "texto": "E se hospeda com o pároco do lugar."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Kalkstein_K03_paroco",
+          "rotulo": "O pároco",
+          "titulo": "Anda de batina remendada.",
+          "texto": "Mas guarda uma roupa branca de *linho fino.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Kalkstein_K07_passarela",
+          "rotulo": "Nos dias de chuva forte",
+          "titulo": "Ele fica na beira do riacho.",
+          "texto": "Esperando as crianças que *voltam da escola.*"
+        },
+        {
+          "tipo": "ficha",
+          "itens": [
+            "Tradução direta do alemão",
+            "Tradução de Teodoro Schmidt",
+            "Com nota do tradutor",
+            "Bunte Steine, livro 2",
+            "78 páginas",
+            "E-book na Amazon, com amostra grátis"
+          ]
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
+    },
+    {
+      "id": "livro-05-turmalin",
+      "categoria": "livro",
+      "livro": "05",
+      "palavra": "TURMALINA",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "livro",
+          "sobre": "Adalbert Stifter, 1853",
+          "titulo": "“A turmalina é escura, e o que aqui se conta é *muito escuro.*”",
+          "tamanho": 72
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Turmalin_T02_retratos_escada",
+          "rotulo": "Viena",
+          "titulo": "Um homem que o prédio chama de *Senhor Rentista.*",
+          "texto": "Passa os dias num quarto coberto de retratos de homens célebres."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Turmalin_T04_cavalete_pintura",
+          "rotulo": "Os dias dele",
+          "titulo": "Toca piano. Pinta a óleo.",
+          "texto": "Uma vida quieta, num apartamento de Viena."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Turmalin_T01_portao",
+          "rotulo": "Até que",
+          "titulo": "Um ator famoso começa a frequentar a casa.",
+          "texto": ""
+        },
+        {
+          "tipo": "ficha",
+          "itens": [
+            "Tradução direta do alemão",
+            "Tradução de Teodoro Schmidt",
+            "Com nota do tradutor",
+            "Bunte Steine, livro 3",
+            "60 páginas",
+            "E-book na Amazon, com amostra grátis"
+          ]
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
+    },
+    {
+      "id": "livro-06-bergkristall",
+      "categoria": "livro",
+      "livro": "06",
+      "palavra": "CRISTAL",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "livro",
+          "sobre": "Adalbert Stifter, 1853",
+          "titulo": "Véspera de Natal. Duas crianças saem para *atravessar a montanha.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Bergkristall_B01_montanha",
+          "rotulo": "Gschaid",
+          "titulo": "Na aldeia alpina, tudo permanece como sempre foi.",
+          "texto": ""
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Bergkristall_B03_irmaos_caminho",
+          "rotulo": "A volta",
+          "titulo": "As duas crianças voltam da casa dos avós pelo colo entre as montanhas.",
+          "texto": ""
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Bergkristall_B05_marco_neve",
+          "rotulo": "A noite",
+          "titulo": "A neve e o gelo *mudam o caminho.*",
+          "texto": "E o que acontece com elas entra para a história do lugar."
+        },
+        {
+          "tipo": "ficha",
+          "itens": [
+            "Tradução direta do alemão",
+            "Tradução de Teodoro Schmidt",
+            "Com nota do tradutor",
+            "Bunte Steine, livro 4",
+            "73 páginas",
+            "E-book na Amazon, com amostra grátis"
+          ]
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
+    },
+    {
+      "id": "autor-dostoievski",
+      "categoria": "autor",
+      "livro": "01",
+      "palavra": "DUPLO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "retrato",
+          "sobre": "Moscou, 1821",
+          "titulo": "Antes de *Crime e Castigo*, havia um Dostoiévski de 24 anos.",
+          "tamanho": 70
+        },
+        {
+          "tipo": "numero",
+          "numero": "1821",
+          "unidade": "",
+          "texto": "Nasce em Moscou."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1846",
+          "unidade": "",
+          "texto": "Publica *O Duplo*, aos 24 anos, na revista *Otechestvennye Zapiski.*"
+        },
+        {
+          "tipo": "numero",
+          "numero": "1848",
+          "unidade": "",
+          "texto": "Na mesma revista, publica *Noites Brancas.*"
+        },
+        {
+          "tipo": "numero",
+          "numero": "1849",
+          "unidade": "",
+          "texto": "É preso com o círculo de Petrachévski. Passa oito meses na Fortaleza de Pedro e Paulo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "22 de dezembro de 1849",
+          "titulo": "Praça Semiónovski, Petersburgo.",
+          "texto": "Dostoiévski e os outros condenados ouvem a leitura da *sentença de morte.*",
+          "topo": 380
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Comece pelo jovem Dostoiévski"
+        }
+      ]
+    },
+    {
+      "id": "autor-leskov",
+      "categoria": "autor",
+      "livro": "02",
+      "palavra": "PEREGRINO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "retrato",
+          "sobre": "1831 – 1895",
+          "titulo": "Nikolai *Leskov*, o contador de histórias da Rússia profunda.",
+          "tamanho": 70
+        },
+        {
+          "tipo": "numero",
+          "numero": "1831",
+          "unidade": "",
+          "texto": "Nasce em Gorokhovo, na província de Oriol."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1872",
+          "unidade": "",
+          "texto": "Viaja pelo lago Ládoga até a ilha de Valaam."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1873",
+          "unidade": "",
+          "texto": "Publica *O Peregrino Encantado* no jornal *Russkii Mir*, de Petersburgo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "O cenário",
+          "titulo": "A história é contada a bordo, numa travessia do Ládoga.",
+          "texto": "De Konevets a Valaam, com uma parada em Korela.",
+          "topo": 380
+        },
+        {
+          "tipo": "numero",
+          "numero": "1895",
+          "unidade": "",
+          "texto": "Morre em São Petersburgo."
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Embarque com ele"
+        }
+      ]
+    },
+    {
+      "id": "autor-stifter",
+      "categoria": "autor",
+      "palavra": "STIFTER",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "gravura:Bergkristall_B01_montanha",
+          "sobre": "1805 – 1868",
+          "titulo": "Adalbert Stifter, o escritor que *também pintava.*",
+          "tamanho": 80
+        },
+        {
+          "tipo": "numero",
+          "numero": "1805",
+          "unidade": "",
+          "texto": "Nasce em Oberplan, na Boêmia. Hoje, Horní Planá, na Tchéquia."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G06_pinheiro_triplo",
+          "rotulo": "O pintor",
+          "titulo": "Além de escritor, foi pintor de paisagens.",
+          "texto": "As primeiras pinturas importantes são de 1839."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1853",
+          "unidade": "",
+          "texto": "Publica *Bunte Steine* (Pedras Coloridas): seis narrativas, cada uma com o nome de uma pedra."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "O prefácio",
+          "titulo": "A *lei suave.*",
+          "texto": "“O sopro do ar, o correr da água, o crescer do trigo… isso eu considero grande.”\nStifter quer enxergar a lei suave que guia a humanidade.",
+          "topo": 330,
+          "tamanho": 96
+        },
+        {
+          "tipo": "numero",
+          "numero": "1868",
+          "unidade": "",
+          "texto": "Morre em Linz."
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Quatro pedras já saíram",
+          "gravura": "Kalkstein_K01_calcario",
+          "linha": "e eu te mando os links no direct",
+          "rodape": "ou nº 03 a 06 no link da bio"
+        }
+      ]
+    },
+    {
+      "id": "dentro-bunte-steine",
+      "categoria": "dentro",
+      "palavra": "PEDRA",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "gravura:Bergkristall_B07_gelo",
+          "sobre": "Adalbert Stifter, 1853",
+          "titulo": "Seis narrativas. Seis *pedras.*",
+          "tamanho": 110
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G01_pedra",
+          "rotulo": "nº 03 · Granit",
+          "titulo": "O Granito",
+          "texto": "O avô leva o neto para caminhar e conta como foi a *peste* naquela região."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Kalkstein_K03_paroco",
+          "rotulo": "nº 04 · Kalkstein",
+          "titulo": "A Pedra Calcária",
+          "texto": "O pároco mais pobre do lugar guarda uma roupa de *linho fino.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Turmalin_T03_piano_partitura",
+          "rotulo": "nº 05 · Turmalin",
+          "titulo": "A Turmalina",
+          "texto": "A turmalina é escura, e o que aqui se conta é *muito escuro.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Bergkristall_B06_irmaos_neve",
+          "rotulo": "nº 06 · Bergkristall",
+          "titulo": "O Cristal de Rocha",
+          "texto": "Véspera de Natal. Duas crianças saem para *atravessar a montanha.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Katzensilber_S02_aveleira",
+          "rotulo": "Em breve · nº 07 e 08",
+          "titulo": "A Mica Prateada e O Leite de Montanha",
+          "texto": "As duas últimas pedras, e depois a coletânea completa."
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Qual pedra é a sua?",
+          "linha": "com o nome da pedra, e eu te mando o link",
+          "rodape": "ou nº 03 a 06 no link da bio",
+          "gravura": "Bergkristall_B10_arvore_natal"
+        }
+      ]
+    }
+  ]
+}

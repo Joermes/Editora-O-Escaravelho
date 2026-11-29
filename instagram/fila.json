@@ -1,0 +1,36 @@
+{
+  "_leia": "Fila de posts do Instagram. Cada item vira instagram/fila/<NN>-<slug>/ com os arquivos (JPEG 1080x1350 ou MP4 1080x1920) e legenda.txt. Gerar: cd videos && python3 scripts/publicar_fila.py (renderiza o que faltar com CHROMIUM=<chromium>). 'post' = id de src/carrossel/posts; 'video' = caminho de um MP4 em videos/out.",
+  "fila": [
+    {
+      "slug": "catalogo-pelo-numero",
+      "tipo": "imagem",
+      "post": "catalogo-pelo-numero",
+      "nota": "Bom para fixar no topo do perfil.",
+      "legenda": "Viu um livro nos nossos vídeos ou carrosséis? Procure pelo número: 01 O Duplo · 02 O Peregrino Encantado · 03 Granit · 04 Kalkstein · 05 Turmalin · 06 Bergkristall.\nClássicos em novas traduções, direto do russo e do alemão. Todos com amostra grátis.\nComente o número e eu te mando o link no direct. Ou procure pelo número no link da bio.\n#literaturaclassica #clássicos #dostoiévski #stifter #livros"
+    },
+    {
+      "slug": "sabia-dostoievski-24",
+      "tipo": "imagem",
+      "post": "sabia-dostoievski-24",
+      "legenda": "Você sabia? Dostoiévski tinha 24 anos quando O Duplo foi publicado, em 1º de fevereiro de 1846, na revista Otechestvennye Zapiski.\nAntes de Noites Brancas, antes da prisão, antes de Crime e Castigo: um funcionário que encontra outro igual a ele, até no nome.\nComente DUPLO e eu te mando o link no direct. Ou nº 01 no link da bio, com amostra grátis.\n#dostoiévski #literaturarussa #vocêsabia #clássicos #oduplo"
+    },
+    {
+      "slug": "livros-do-curto-ao-longo",
+      "tipo": "carrossel",
+      "post": "livros-do-curto-ao-longo",
+      "legenda": "Clássicos curtos para ler em uma tarde: Granit tem 52 páginas, Turmalin 60, Bergkristall 73, Kalkstein 78. E, para mais fôlego, O Peregrino Encantado (205) e O Duplo (256).\nSalve a lista e comece pelo que couber no seu dia.\nComente o número do livro e eu te mando o link da amostra grátis. Ou procure pelo número no link da bio.\n#livroscurtos #clássicos #literaturaalemã #literaturarussa #dicadelivro"
+    },
+    {
+      "slug": "citacao-turmalin",
+      "tipo": "imagem",
+      "post": "citacao-turmalin",
+      "legenda": "\"A turmalina é escura, e o que aqui se conta é muito escuro.\" É assim que começa Turmalin, de Adalbert Stifter, na tradução de Teodoro Schmidt.\nViena, um homem que o prédio chama de Senhor Rentista, um quarto coberto de retratos. Até que um ator famoso começa a frequentar a casa.\nComente TURMALINA e eu te mando o link no direct. Ou nº 05 no link da bio.\n#stifter #literaturaalemã #citação #livroscurtos #clássicos"
+    },
+    {
+      "slug": "reels-se-gostou-noites-brancas",
+      "tipo": "reels",
+      "video": "out/se-gostou_noites-brancas_o-duplo.mp4",
+      "legenda": "Se você amou Noites Brancas, precisa conhecer o outro Dostoiévski: dois anos antes do sonhador, ele escreveu um pesadelo.\nO Duplo (1846): um funcionário encontra na repartição outro homem igual a ele, até no nome. Nova tradução direta do russo.\nComente DUPLO e eu te mando o link no direct. Ou nº 01 no link da bio, com amostra grátis.\n#dostoiévski #noitesbrancas #literaturarussa #booktokbrasil #clássicos"
+    }
+  ]
+}

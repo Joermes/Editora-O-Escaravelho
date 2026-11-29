@@ -2,11 +2,12 @@ import React from "react";
 import { AbsoluteFill, CalculateMetadataFunction, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { TransitionSeries, linearTiming, type TransitionPresentation } from "@remotion/transitions";
 import { Pelicula, Poeira, VazamentoDeLuz } from "../doc/efeitos";
-import { Chamada, VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
+import { Chamada, Retrato, VINHETA_CURTA_S, VinhetaCurta, temRetrato } from "../doc/pecas";
 import { Petersburgo, type Paleta } from "../doc/Petersburgo";
 import { COR, FPS, TEXTO, capaLocal, clamp, livroPorNumero, sobrenome, type Livro } from "../doc/tema";
 import { Palavras, Rotulo, TituloFenda, contarPalavras } from "../doc/tipografia";
 import { clarao, fenda, tinta } from "../doc/transicoes";
+import { SFX, Som, Trilha } from "../doc/som";
 
 // Formato 1 — Começo do livro.
 // O primeiro parágrafo da nossa tradução (livros.json › abertura) em tipografia
@@ -21,6 +22,7 @@ export type ComecoDoLivroProps = {
   /** Linha de baixo da chamada. */
   rodape?: string;
   paleta?: Paleta;
+  trilha?: string;
 };
 
 const AMOSTRA =
@@ -86,7 +88,12 @@ const Abertura: React.FC<{ livro: Livro; paleta: Paleta }> = ({ livro, paleta })
     <Petersburgo paleta={paleta} zoom={[1.18, 1.05]} pan={[60, -40]} tilt={[-60, 0]} acesas={0.25} lampiaoPerto={false} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,21,15,0.85), rgba(4,21,15,0.25) 45%, rgba(4,21,15,0.75))" }} />
     <Poeira n={45} semente="abre" />
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 520 }}>
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: temRetrato(livro.autor) ? 250 : 520 }}>
+      {temRetrato(livro.autor) ? (
+        <div style={{ marginBottom: 60 }}>
+          <Retrato autor={livro.autor} largura={330} />
+        </div>
+      ) : null}
       <Rotulo texto={`Começo do livro · nº ${livro.numero}`} inicio={4} saida={T.abertura - 18} />
       <div style={{ height: 70 }} />
       <TituloFenda texto={livro.titulo} inicio={16} saida={T.abertura - 16} tamanho={livro.titulo.length > 12 ? 130 : 170} />
@@ -178,6 +185,7 @@ export const ComecoDoLivro: React.FC<ComecoDoLivroProps> = ({
   chamada = "Leia a amostra grátis",
   rodape = "no link da bio",
   paleta = "noite",
+  trilha = "audio/musica/noturno.mp3",
 }) => {
   const livro = livroPorNumero(numero);
   const plano = planoComeco(livro);
@@ -204,6 +212,13 @@ export const ComecoDoLivro: React.FC<ComecoDoLivroProps> = ({
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Pelicula />
+      <Trilha arquivo={trilha} />
+      <Som arquivo={SFX.sopro} em={T.abertura - T.transicao} volume={0.22} />
+      {plano.duracoes.slice(1).map((_, i) => (
+        <Som key={i} arquivo={SFX.pagina} em={T.abertura - T.transicao + plano.duracoes.slice(0, i + 1).reduce((a, b) => a + b, 0)} volume={0.35} />
+      ))}
+      <Som arquivo={SFX.livro} em={T.abertura + plano.texto_total - 2 * T.transicao + 20} volume={0.5} />
+      <Som arquivo={SFX.sino} em={T.abertura + plano.texto_total - 2 * T.transicao + 30} volume={0.16} />
     </AbsoluteFill>
   );
 };

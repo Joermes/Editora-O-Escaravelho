@@ -45,3 +45,26 @@ Verificado em 29/11/2026 (salvo indicação).
 | "Das memórias de um sonhador" | Noites Brancas › subtítulo |
 | um funcionário substituído por si mesmo | sinopse do nº 01 (livros.json), descrição do enredo |
 | Nova tradução direta do russo | regra do selo (CLAUDE.md); não usar "primeira" (ver Editora 34) |
+
+## Nikolai Leskov e O Peregrino Encantado (verificado em 29/11/2026)
+
+- **Nascimento e morte**: 16 fev. 1831 (4 fev., calendário juliano), Gorokhovo, província de Oriol; 5 mar. 1895, São Petersburgo. https://en.wikipedia.org/wiki/Nikolai_Leskov — "16 February [O.S. 4 February] 1831 – 5 March [O.S. 21 February] 1895".
+- **Primeira publicação de O Peregrino Encantado**: 1873, jornal Russkii Mir (Petersburgo). https://en.wikipedia.org/wiki/The_Enchanted_Wanderer — "first published in Russkiy Mir newspaper in 1873". (Os meses divergem entre as fontes: usar só o ano.)
+- **A narrativa se passa a bordo, no lago Ládoga, de Konevets a Valaam, com escala em Korela**: texto do cap. 1, https://mybook.ru/author/nikolaj-leskov/ocharovannyj-strannik-1/read/ — «Мы плыли по Ладожскому озеру от острова Коневца к Валааму и на пути зашли по корабельной надобности в пристань к Кореле».
+- **Viagem de Leskov ao Ládoga e a Valaam em 1872**: https://ru.wikipedia.org/wiki/Очарованный_странник — «Летом 1872 года Лесков совершил путешествие по Ладожскому озеру на остров Валаам… и в город Корелу».
+
+## Adalbert Stifter e Bunte Steine (verificado em 29/11/2026)
+
+- **Nascimento e morte**: 23 out. 1805, Oberplan, Boêmia (hoje Horní Planá, Tchéquia); 28 jan. 1868, Linz. https://de.wikipedia.org/wiki/Adalbert_Stifter
+- **Também pintor**: mesma página — "Schriftsteller, Maler und Pädagoge"; "1839 entstanden die ersten wichtigeren Gemälde".
+- **Bunte Steine**: 1853, 2 volumes, Gustav Heckenast (Pest), subtítulo "Ein Festgeschenk". Vol. 1: Granit, Kalkstein, Turmalin; vol. 2: Bergkristall, Katzensilber, Bergmilch. https://de.wikipedia.org/wiki/Bunte_Steine ; Projekt Gutenberg: "Zuerst erschienen: 1853".
+- **Prefácio, "lei suave"**: https://www.projekt-gutenberg.org/authors/adalbert-stifter/books/bunte-steine/chapter/2 — „Wir wollen das sanfte Gesetz zu erblicken suchen, wodurch das menschliche Geschlecht geleitet wird.“ e „Das Wehen der Luft, das Rieseln des Wassers, das Wachsen der Getreide, das Wogen des Meeres, das Grünen der Erde, das Glänzen des Himmels, das Schimmern der Gestirne halte ich für groß“. (Nos posts, só a nossa tradução em português.)
+- **Versões anteriores** (https://de.wikipedia.org/wiki/Bunte_Steine; o almanaque saía com a data do ano seguinte): Bergkristall = "Der heilige Abend" (1845); Turmalin = "Der Pförtner im Herrenhause" (1851, almanaque para 1852); Granit = "Die Pechbrenner" (1848, para 1849); Kalkstein = "Der arme Wohlthäter" (1847, para 1848); Bergmilch = "Wirkungen eines weißen Mantels" (1843); Katzensilber sem versão anterior.
+
+## Usado nos carrosséis
+
+| Frase | Fonte |
+| --- | --- |
+| Dostoiévski nasce em Moscou, 1821; O Duplo em 1846, aos 24; Noites Brancas em 1848; preso em 1849, oito meses na Fortaleza de Pedro e Paulo; 22/12/1849, leitura da sentença de morte na Praça Semiónovski | seção Dostoiévski acima |
+| Leskov 1831 (Gorokhovo, Oriol) – 1895 (Petersburgo); viagem ao Ládoga em 1872; O Peregrino Encantado em 1873, Russkii Mir; travessia Konevets → Valaam, escala em Korela | seção Leskov |
+| Stifter 1805 (Oberplan, hoje Horní Planá) – 1868 (Linz); também pintor, primeiras pinturas importantes em 1839; Bunte Steine 1853, seis narrativas; "lei suave" do prefácio (tradução nossa) | seção Stifter |
