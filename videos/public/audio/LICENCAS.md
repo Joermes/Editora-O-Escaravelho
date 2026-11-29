@@ -5,6 +5,7 @@
 | Arquivo | Origem | Licença | Uso |
 | --- | --- | --- | --- |
 | `musica/noturno.mp3` | ElevenLabs Music (modelo `eleven_music_v2_5`), gerada em 29/11/2026 pelo conector da conta do selo. Prompt: piano solo com cordas graves, noturno lento em tom menor, ~66 bpm, instrumental. Volume nivelado em −18 LUFS. | Termos do ElevenLabs para o plano da conta (Starter em 29/11/2026). **Conferir nos termos do plano se o uso comercial em redes sociais está coberto** antes de impulsionar/anunciar. | trilha dos Reels (Petersburgo, Dostoiévski) |
+| `musica/pastoral.mp3` | ElevenLabs Music (`eleven_music_v2_5`), gerada em 29/11/2026 pelo conector da conta do selo. Prompt: peça pastoral de câmara (cordas, clarinete, piano), conto alpino de inverno, ~72 bpm, instrumental. Nivelada em −18 LUFS. | Termos do ElevenLabs para o plano da conta (conferir uso comercial). | trilha dos posts de Stifter |
 | `voz/<ponte>.mp3` | ElevenLabs TTS (`eleven_v4`), voz "Jacob L. - Clear eLearning & Explainers" (`09A6pRiVqoyvb0aGCjup`, biblioteca de vozes do ElevenLabs), gerada por `scripts/gerar_voz.py`, sem processamento. | Idem (termos do plano). | narração |
 
 ## CC0 (acervo do V-deos)
