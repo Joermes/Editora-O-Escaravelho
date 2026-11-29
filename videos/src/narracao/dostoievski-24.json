@@ -1,0 +1,321 @@
+{
+ "arquivo": "audio/voz/dostoievski-24.mp3",
+ "duracao": 22.282,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "e7245f247f49",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "abre",
+   "inicio": 0.0,
+   "fim": 6.84,
+   "palavras": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "enredo",
+   "inicio": 7.04,
+   "fim": 12.0,
+   "palavras": [
+    11,
+    25
+   ]
+  },
+  {
+   "id": "ninguem",
+   "inicio": 12.227,
+   "fim": 13.84,
+   "palavras": [
+    25,
+    30
+   ]
+  },
+  {
+   "id": "preso",
+   "inicio": 14.128,
+   "fim": 16.72,
+   "palavras": [
+    30,
+    36
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 17.187,
+   "fim": 20.16,
+   "palavras": [
+    36,
+    43
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 20.24,
+   "fim": 22.32,
+   "palavras": [
+    43,
+    51
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Fevereiro",
+   "inicio": 0.0,
+   "fim": 0.56
+  },
+  {
+   "t": "de",
+   "inicio": 0.6,
+   "fim": 0.64
+  },
+  {
+   "t": "1846.",
+   "inicio": 0.8,
+   "fim": 2.88
+  },
+  {
+   "t": "Fiódor",
+   "inicio": 2.96,
+   "fim": 3.28
+  },
+  {
+   "t": "Dostoiévski,",
+   "inicio": 3.32,
+   "fim": 4.16
+  },
+  {
+   "t": "aos",
+   "inicio": 4.28,
+   "fim": 4.4
+  },
+  {
+   "t": "24",
+   "inicio": 4.453,
+   "fim": 4.88
+  },
+  {
+   "t": "anos,",
+   "inicio": 5.04,
+   "fim": 5.44
+  },
+  {
+   "t": "publica",
+   "inicio": 5.64,
+   "fim": 5.92
+  },
+  {
+   "t": "O",
+   "inicio": 6.08,
+   "fim": 6.16
+  },
+  {
+   "t": "Duplo.",
+   "inicio": 6.24,
+   "fim": 6.84
+  },
+  {
+   "t": "Um",
+   "inicio": 7.04,
+   "fim": 7.12
+  },
+  {
+   "t": "funcionário",
+   "inicio": 7.2,
+   "fim": 7.76
+  },
+  {
+   "t": "chega",
+   "inicio": 7.84,
+   "fim": 8.08
+  },
+  {
+   "t": "à",
+   "inicio": 8.12,
+   "fim": 8.16
+  },
+  {
+   "t": "repartição",
+   "inicio": 8.24,
+   "fim": 8.8
+  },
+  {
+   "t": "e",
+   "inicio": 8.96,
+   "fim": 9.04
+  },
+  {
+   "t": "encontra",
+   "inicio": 9.12,
+   "fim": 9.52
+  },
+  {
+   "t": "outro",
+   "inicio": 9.6,
+   "fim": 9.92
+  },
+  {
+   "t": "igual",
+   "inicio": 10.0,
+   "fim": 10.24
+  },
+  {
+   "t": "a",
+   "inicio": 10.32,
+   "fim": 10.36
+  },
+  {
+   "t": "ele.",
+   "inicio": 10.4,
+   "fim": 10.96
+  },
+  {
+   "t": "Até",
+   "inicio": 11.08,
+   "fim": 11.28
+  },
+  {
+   "t": "no",
+   "inicio": 11.36,
+   "fim": 11.44
+  },
+  {
+   "t": "nome.",
+   "inicio": 11.52,
+   "fim": 12.0
+  },
+  {
+   "t": "E",
+   "inicio": 12.227,
+   "fim": 12.24
+  },
+  {
+   "t": "ninguém",
+   "inicio": 12.32,
+   "fim": 12.64
+  },
+  {
+   "t": "acha",
+   "inicio": 12.72,
+   "fim": 12.96
+  },
+  {
+   "t": "isso",
+   "inicio": 13.0,
+   "fim": 13.12
+  },
+  {
+   "t": "estranho.",
+   "inicio": 13.24,
+   "fim": 13.84
+  },
+  {
+   "t": "Três",
+   "inicio": 14.128,
+   "fim": 14.24
+  },
+  {
+   "t": "anos",
+   "inicio": 14.32,
+   "fim": 14.48
+  },
+  {
+   "t": "depois,",
+   "inicio": 14.56,
+   "fim": 15.2
+  },
+  {
+   "t": "Dostoiévski",
+   "inicio": 15.24,
+   "fim": 15.92
+  },
+  {
+   "t": "seria",
+   "inicio": 16.0,
+   "fim": 16.16
+  },
+  {
+   "t": "preso.",
+   "inicio": 16.32,
+   "fim": 16.72
+  },
+  {
+   "t": "O",
+   "inicio": 17.187,
+   "fim": 17.2
+  },
+  {
+   "t": "Duplo.",
+   "inicio": 17.28,
+   "fim": 17.84
+  },
+  {
+   "t": "Nova",
+   "inicio": 18.0,
+   "fim": 18.16
+  },
+  {
+   "t": "tradução,",
+   "inicio": 18.24,
+   "fim": 18.96
+  },
+  {
+   "t": "direto",
+   "inicio": 19.12,
+   "fim": 19.44
+  },
+  {
+   "t": "do",
+   "inicio": 19.48,
+   "fim": 19.52
+  },
+  {
+   "t": "russo.",
+   "inicio": 19.6,
+   "fim": 20.16
+  },
+  {
+   "t": "Comente",
+   "inicio": 20.24,
+   "fim": 20.56
+  },
+  {
+   "t": "duplo,",
+   "inicio": 20.72,
+   "fim": 21.2
+  },
+  {
+   "t": "e",
+   "inicio": 21.24,
+   "fim": 21.28
+  },
+  {
+   "t": "eu",
+   "inicio": 21.32,
+   "fim": 21.36
+  },
+  {
+   "t": "te",
+   "inicio": 21.44,
+   "fim": 21.52
+  },
+  {
+   "t": "mando",
+   "inicio": 21.6,
+   "fim": 21.68
+  },
+  {
+   "t": "o",
+   "inicio": 21.72,
+   "fim": 21.76
+  },
+  {
+   "t": "link.",
+   "inicio": 21.92,
+   "fim": 22.32
+  }
+ ]
+}

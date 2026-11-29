@@ -11,6 +11,11 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 03 | `03-livros-do-curto-ao-longo` | carrossel | 8 imagemns |  |
 | 04 | `04-citacao-turmalin` | imagem | 1 imagem |  |
 | 05 | `05-reels-se-gostou-noites-brancas` | reels | MP4, 41 s |  |
+| 06 | `06-sabia-stifter-pintor` | imagem | 1 imagem |  |
+| 07 | `07-linha-do-tempo-1845-1873` | carrossel | 8 imagemns |  |
+| 08 | `08-citacao-peregrino` | imagem | 1 imagem |  |
+| 09 | `09-reels-leskov-ladoga` | reels | MP4, 32 s |  |
+| 10 | `10-kalkstein-diptico` | imagem | 1 imagem |  |
 
 ## Legendas
 
@@ -48,4 +53,37 @@ Se você amou Noites Brancas, precisa conhecer o outro Dostoiévski: dois anos a
 O Duplo (1846): um funcionário encontra na repartição outro homem igual a ele, até no nome. Nova tradução direta do russo.
 Comente DUPLO e eu te mando o link no direct. Ou nº 01 no link da bio, com amostra grátis.
 #dostoiévski #noitesbrancas #literaturarussa #booktokbrasil #clássicos
+
+### 06 · sabia-stifter-pintor
+
+Você sabia? Adalbert Stifter, o autor de Bergkristall e das Pedras Coloridas, também era pintor. Pintava paisagens; as primeiras telas importantes são de 1839.
+Na moldura, uma gravura da nossa edição de Bunte Steine.
+Comente STIFTER e eu te mando os links no direct. Ou nº 03 a 06 no link da bio, com amostra grátis.
+#stifter #literaturaalemã #vocêsabia #arte #clássicos
+
+### 07 · linha-do-tempo-1845-1873
+
+De 1845 a 1873: os nossos livros na ordem em que nasceram. A primeira versão de Bergkristall, O Duplo de um Dostoiévski de 24 anos, as versões antigas das Pedras Coloridas, a prisão de 1849, Bunte Steine e a viagem de Leskov ao lago Ládoga.
+Salve para consultar e comente o número do livro que você quer: eu te mando o link da amostra grátis.
+#literaturaclassica #dostoiévski #stifter #leskov #históriadaliteratura
+
+### 08 · citacao-peregrino
+
+"Você vai perecer muitas vezes e nunca vai perecer." O aviso que o morto traz em sonho a Iván Severiánitch, em O Peregrino Encantado, de Nikolai Leskov, na tradução de Otávio Serra.
+O aviso se cumpre à risca.
+Comente PEREGRINO e eu te mando o link no direct. Ou nº 02 no link da bio.
+#leskov #literaturarussa #citação #clássicos #livros
+
+### 09 · reels-leskov-ladoga
+
+Em 1872, Nikolai Leskov viajou pelo lago Ládoga até a ilha de Valaam, passando por Korela. No ano seguinte, publicou O Peregrino Encantado: a história de um homem enorme, de hábito de monge e bigode de hussardo, contada a bordo, nesse mesmo lago.
+Comente PEREGRINO e eu te mando o link no direct. Ou nº 02 no link da bio.
+#leskov #literaturarussa #rússia #clássicos #livros
+
+### 10 · kalkstein-diptico
+
+Batina remendada. Linho fino. O pároco é o homem mais pobre que o agrimensor já viu, mas guarda uma roupa branca de linho fino. E, nos dias de chuva forte, espera as crianças na beira do riacho.
+Kalkstein, A Pedra Calcária, de Adalbert Stifter, em tradução direta do alemão.
+Comente CALCÁRIA e eu te mando o link no direct. Ou nº 04 no link da bio.
+#stifter #literaturaalemã #livroscurtos #clássicos #contos
 

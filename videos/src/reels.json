@@ -1,0 +1,167 @@
+{
+  "_leia": "Reels curtos (1080x1920). roteiro = batidas com fala (e tag do eleven_v4 só onde a entrega muda) e tipo de cena. Narração: python3 scripts/gerar_voz.py <id> (procura em pontes.json e aqui). Fatos só com fonte em docs/fontes.md.",
+  "reels": [
+    {
+      "id": "leskov-ladoga",
+      "livro": "02",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": "audio/musica/noturno.mp3",
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "abre",
+          "fala": "Em 1872, Nikolai Leskov embarcou numa viagem pelo lago Ládoga.",
+          "titulo": "1872",
+          "sub": "Nikolai Leskov embarca no lago Ládoga"
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapa",
+          "fala": "De barco, até a ilha de Valaam, passando por Korela."
+        },
+        {
+          "id": "ano",
+          "tipo": "numero",
+          "fala": "No ano seguinte, publicou uma história contada a bordo, nesse mesmo lago.",
+          "de": 1872,
+          "para": 1873,
+          "texto": "uma história contada a bordo"
+        },
+        {
+          "id": "gigante",
+          "tipo": "texto",
+          "fala": "Um homem enorme, de hábito de monge e bigode de hussardo, conta a própria vida.",
+          "texto": "Hábito de monge.\nBigode de *hussardo.*"
+        },
+        {
+          "id": "profecia",
+          "tipo": "profecia",
+          "tag": "softly",
+          "fala": "Uma vida em que ele vai perecer muitas vezes… e nunca vai perecer.",
+          "texto": "“Você vai perecer muitas vezes e *nunca vai perecer.*”"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "O Peregrino Encantado. Tradução direta do russo."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente peregrino, e eu te mando o link.",
+          "palavra": "PEREGRINO"
+        }
+      ]
+    },
+    {
+      "id": "bergkristall-natal",
+      "livro": "06",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": "audio/musica/pastoral.mp3",
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "abre",
+          "fala": "Véspera de Natal, nos Alpes.",
+          "titulo": "24 de dezembro",
+          "sub": "Gschaid, nos Alpes",
+          "semRetrato": true
+        },
+        {
+          "id": "criancas",
+          "tipo": "gravura",
+          "fala": "Duas crianças saem para atravessar a montanha e voltar da casa dos avós.",
+          "gravura": "Bergkristall_B03_irmaos_caminho",
+          "texto": "Duas crianças.\nUma montanha."
+        },
+        {
+          "id": "neve",
+          "tipo": "gravura",
+          "tag": "serious",
+          "fala": "Mas a noite, a neve e o gelo mudam o caminho.",
+          "gravura": "Bergkristall_B05_marco_neve",
+          "texto": "A noite.\nA neve.\n*O gelo.*"
+        },
+        {
+          "id": "ano",
+          "tipo": "numero",
+          "fala": "Adalbert Stifter publicou a primeira versão em 1845, e a reescreveu para Bunte Steine, em 1853.",
+          "de": 1845,
+          "para": 1853,
+          "texto": "de “Der heilige Abend” a Bergkristall"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "Bergkristall, O Cristal de Rocha. Um conto de Natal, em tradução direta do alemão."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente cristal, e eu te mando o link.",
+          "palavra": "CRISTAL"
+        }
+      ]
+    },
+    {
+      "id": "dostoievski-24",
+      "livro": "01",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": "audio/musica/noturno.mp3",
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "abre",
+          "fala": "Fevereiro de 1846. Fiódor Dostoiévski, aos 24 anos, publica O Duplo.",
+          "titulo": "1846",
+          "sub": "Fiódor Dostoiévski, 24 anos"
+        },
+        {
+          "id": "enredo",
+          "tipo": "texto",
+          "fala": "Um funcionário chega à repartição e encontra outro igual a ele. Até no nome.",
+          "texto": "Outro igual a ele.\n*Até no nome.*"
+        },
+        {
+          "id": "ninguem",
+          "tipo": "texto",
+          "tag": "whispers",
+          "fala": "E ninguém acha isso estranho.",
+          "texto": "E ninguém acha\n*estranho.*"
+        },
+        {
+          "id": "preso",
+          "tipo": "numero",
+          "tag": "serious",
+          "fala": "Três anos depois, Dostoiévski seria preso.",
+          "de": 1846,
+          "para": 1849,
+          "texto": "preso com o círculo de Petrachévski"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "O Duplo. Nova tradução, direto do russo."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente duplo, e eu te mando o link.",
+          "palavra": "DUPLO"
+        }
+      ]
+    }
+  ]
+}

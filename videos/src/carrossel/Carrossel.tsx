@@ -76,6 +76,8 @@ const FundoPapel: React.FC = () => (
 // ---------------------------------------------------------------- peças
 /** Gravura do miolo como máscara: o traço ganha a cor pedida. */
 const Gravura: React.FC<{ nome: string; cor?: string; estilo?: React.CSSProperties }> = ({ nome, cor = COR.dourado, estilo }) => (
+  <>
+  <Img src={staticFile(`ilustracoes/mascaras/${nome}.webp`)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
   <div
     style={{
       background: cor,
@@ -90,6 +92,7 @@ const Gravura: React.FC<{ nome: string; cor?: string; estilo?: React.CSSProperti
       ...estilo,
     }}
   />
+  </>
 );
 
 /** Retrato em sépia (papel) ou duotom verde/dourado (fundo escuro), com moldura de passe-partout. */
