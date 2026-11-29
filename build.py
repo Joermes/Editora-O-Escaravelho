@@ -45,16 +45,17 @@ page = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O Escaravelho · clássicos traduzidos direto do original</title>
 <meta name="description" content="O Escaravelho publica clássicos em domínio público que ainda não tinham tradução em português, traduzidos direto do idioma original.">
+<link rel="icon" href="marca/escaravelho_icone_avatar_fechado.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{{--ink:#15130f;--ink2:#1f1c16;--paper:#ece4d3;--muted:#b3a88f;--gold:#c9a24a;--line:#3a342a}}
+:root{{--ink:#08271D;--ink2:#0d3326;--paper:#ece4d3;--muted:#b3a88f;--gold:#D7A55B;--line:#1f4a3a}}
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--ink);color:var(--paper);font:400 1.12rem/1.6 "EB Garamond",Georgia,serif}}
 a{{color:var(--gold)}}
 .wrap{{max-width:880px;margin:0 auto;padding:0 22px}}
 header{{text-align:center;padding:64px 0 40px;border-bottom:1px solid var(--line)}}
-.scarab{{width:58px;height:58px;color:var(--gold)}}
+.logo{{width:min(520px,88vw);height:auto;display:block;margin:0 auto}}
 h1{{font:600 clamp(2.4rem,8vw,3.6rem)/1.05 "Cormorant Garamond",serif;margin:14px 0 10px;letter-spacing:.02em}}
 .lema{{color:var(--muted);font-style:italic;margin:0 auto;max-width:30ch}}
 nav{{margin-top:26px;display:flex;gap:22px;justify-content:center;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase}}
@@ -83,8 +84,7 @@ footer{{margin-top:64px;padding:30px 0 48px;border-top:1px solid var(--line);tex
 </head>
 <body>
 <header class="wrap">
-  {SCARAB}
-  <h1>O Escaravelho</h1>
+  <h1><img class="logo" src="marca/escaravelho_logo_dourado_transparente.svg" alt="O Escaravelho"></h1>
   <p class="lema">Clássicos que ainda não tinham chegado ao português, traduzidos direto do original.</p>
   <nav><a href="#catalogo">Catálogo</a><a href="#selo">O selo</a></nav>
 </header>
