@@ -11,15 +11,47 @@ e = html.escape
 CAPA_WEB_LARGURA = 600
 
 
+def caminho_capa(b):
+    return b.get("capa") or b.get("capa_local")
+
+
+PREFIXO_ILUSTRACAO = {"Granit": "Granit_G", "Kalkstein": "Kalkstein_K", "Turmalin": "Turmalin_T", "Bergkristall": "Bergkristall_B", "Katzensilber": "Katzensilber_S", "Bergmilch": "Bergmilch_M"}
+ILUSTRACOES = ROOT / "videos" / "public" / "ilustracoes" / "bunte-steine"
+
+
+def gravuras(b, n=5):
+    """Ilustrações do miolo (traço escuro em fundo branco) viram máscaras: WebP só com alfa,
+    para o site pintar o traço de dourado sobre o verde ou de sépia sobre a página."""
+    prefixo = PREFIXO_ILUSTRACAO.get(b["titulo"])
+    if not prefixo:
+        return []
+    from PIL import Image, ImageOps
+    saida = []
+    for original in sorted(ILUSTRACOES.glob(prefixo + "*.jpg"))[:n]:
+        web = ROOT / "ilustracoes" / "web" / (original.stem + ".webp")
+        if not web.exists() or web.stat().st_mtime < original.stat().st_mtime:
+            web.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(original) as im:
+                cinza = ImageOps.autocontrast(im.convert("L"), cutoff=1)
+                cinza.thumbnail((720, 720), Image.LANCZOS)
+                alfa = ImageOps.invert(cinza).point(lambda v: 0 if v < 18 else min(255, int(v * 1.25)))
+                rgba = Image.new("RGBA", cinza.size, (255, 255, 255, 0))
+                rgba.putalpha(alfa)
+                rgba.save(web, "WEBP", quality=80, method=6)
+        with Image.open(web) as im:
+            saida.append((web.relative_to(ROOT).as_posix(), im.size))
+    return saida
+
+
 def capa_web(b):
-    original = ROOT / b["capa"]
+    original = ROOT / caminho_capa(b)
     web = ROOT / "capas" / "web" / (original.stem + ".webp")
     if not web.exists() or web.stat().st_mtime < original.stat().st_mtime:
         try:
             from PIL import Image
         except ImportError:
             print(f"aviso: Pillow não instalado; usando o original de {original.name} no site")
-            return b["capa"], None
+            return caminho_capa(b), None
         web.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(original) as im:
             altura = round(im.height * CAPA_WEB_LARGURA / im.width)
@@ -37,7 +69,7 @@ def acento(b):
     """Cor dominante (saturada) da capa, para a luz de fundo da seção do livro."""
     import colorsys
     from PIL import Image
-    with Image.open(ROOT / b["capa"]) as im:
+    with Image.open(ROOT / caminho_capa(b)) as im:
         px = list(im.convert("RGB").resize((40, 60)).get_flattened_data()) if hasattr(im, "get_flattened_data") else list(im.convert("RGB").resize((40, 60)).getdata())
     bons = [p for p in px if (lambda h, s_, v: s_ > 0.25 and 0.2 < v < 0.9)(*colorsys.rgb_to_hsv(*[c / 255 for c in p]))]
     if len(bons) < 60:
@@ -45,13 +77,19 @@ def acento(b):
     return "#%02x%02x%02x" % tuple(sum(c[i] for c in bons) // len(bons) for i in range(3))
 
 
-def livro3d(b, lazy=True):
-    """Modelo 3D do livro em CSS: capa, lombada com título, folhas, contracapa. Espessura pelas páginas."""
+def livro3d(b, lazy=True, abre=True):
+    """Modelo 3D do livro em CSS: capa que abre na dobradiça, guarda, folha de rosto (com gravura quando
+    houver), miolo com as folhas, lombada com título e número, contracapa. Espessura pelas páginas."""
     src, tam = capa_web(b)
     esp = max(0.035, b.get("paginas", 120) * 0.0572 / 152.4)  # fração da largura da capa
+    ilus = gravuras(b, 1) if abre else []
+    figura = f'<i class="gravura" style="--m:url({e(ilus[0][0])});aspect-ratio:{ilus[0][1][0]}/{ilus[0][1][1]}"></i>' if ilus else '<i class="fio"></i>'
+    rosto = f"""<div class="rosto"><small>{e(b['autor'])}</small><b>{e(b['titulo'])}</b>{figura}<small>tradução de {e(b['tradutor'])}</small></div>""" if abre else ""
     return f"""<div class="b3" style="--t:calc(var(--w)*{esp:.4f})">
-        <div class="capa"><img src="{e(src)}" width="{tam[0]}" height="{tam[1]}" alt="Capa de {e(b['titulo'])}, {e(b['autor'])}"{' loading="lazy"' if lazy else ' fetchpriority="high"'} decoding="async"></div>
-        <div class="verso"></div><div class="lombada"><span>{e(b['titulo'])}</span></div><div class="folhas"></div><div class="topo"></div><div class="pe"></div>
+        <div class="verso"></div>
+        <div class="miolo"><div class="folhas"></div><div class="topo"></div><div class="pe"></div>{rosto}</div>
+        <div class="lombada"><span>{e(b['titulo'])}</span><em>{b['numero']}</em></div>
+        <div class="tampa"><div class="capa"><img src="{e(src)}" width="{tam[0]}" height="{tam[1]}" alt="Capa de {e(b['titulo'])}, {e(b['autor'])}"{' loading="lazy"' if lazy else ' fetchpriority="high"'} decoding="async"></div><div class="guarda"></div></div>
       </div>"""
 
 
@@ -68,8 +106,15 @@ def card(b):
         ficha.append(b["serie"])
     ficha_html = "".join(f"<li>{e(x)}</li>" for x in ficha)
     chamada = f'<p class="chamada rev" style="--i:3">{e(b["chamada"])}</p>' if b.get("chamada") else ""
+    gs = gravuras(b)
+    fundo = f'<i class="gravura fundo" aria-hidden="true" style="--m:url({e(gs[-1][0])});aspect-ratio:{gs[-1][1][0]}/{gs[-1][1][1]}"></i>' if gs else ""
+    tira = ""
+    if len(gs) > 1:
+        itens = "".join(f'<i class="gravura rev" style="--i:{k};--m:url({e(g)});aspect-ratio:{w}/{h}"></i>' for k, (g, (w, h)) in enumerate(gs[:4]))
+        tira = f'<div class="wrap tira obs" aria-hidden="true"><p class="rotulo rev">Gravuras da edição</p><div class="fila">{itens}</div></div>'
     return f"""
   <section class="livro obs" id="n{n}" style="--acento:{acento(b)}">
+    {fundo}
     <div class="wrap grade">
       <div class="palco">
         <div class="numerao" aria-hidden="true">{n}</div>
@@ -92,12 +137,17 @@ def card(b):
         <p class="nota rev" style="--i:7">Abre na Amazon: a amostra e o e-book ficam na mesma página.</p>
       </div>
     </div>
+    {tira}
   </section>"""
 
 
 def breve(b):
     sub = f'<i>{e(b["subtitulo"])}</i>' if b.get("subtitulo") else ""
-    return f'<div class="fantasma rev" id="n{b["numero"]}" style="--i:{int(b["numero"]) % 3}"><span class="n" aria-hidden="true">{b["numero"]}</span><b>{e(b["titulo"])}</b>{sub}<small>{e(b["autor"])} · {e(b.get("serie",""))}</small></div>'
+    if caminho_capa(b):
+        livro = livro3d(b, abre=False)
+    else:
+        livro = f'<div class="b3 semcapa" style="--t:calc(var(--w)*0.08)"><div class="verso"></div><div class="miolo"><div class="folhas"></div><div class="topo"></div><div class="pe"></div></div><div class="lombada"><span>{e(b["titulo"])}</span><em>{b["numero"]}</em></div><div class="tampa"><div class="capa"><small>{e(b["autor"])}</small><b>{e(b["titulo"])}</b><small>em preparação</small></div></div></div>'
+    return f'<div class="fantasma rev" id="n{b["numero"]}" style="--i:{int(b["numero"]) % 4}"><div class="mini">{livro}</div><span class="n" aria-hidden="true">{b["numero"]}</span><b>{e(b["titulo"])}</b>{sub}<small>{e(b["autor"])} · {e(b.get("serie",""))}</small></div>'
 
 
 def logo_animado():
@@ -132,7 +182,11 @@ vitrine = [venda[0], venda[1], venda[-1]] if len(venda) >= 3 else venda
 leque = "".join(f'<div class="pos"><div class="flutua" style="--k:{k}">{livro3d(b, lazy=False)}</div></div>' for k, b in enumerate(vitrine))
 chips = "".join(f'<a href="#n{b["numero"]}" aria-label="Livro nº {b["numero"]}: {e(b["titulo"])}">{b["numero"]}</a>' for b in venda)
 og = SITE + capa_web(venda[0])[0]
-idiomas = sorted({b["idioma_original"] for b in data["livros"]}, reverse=True)
+idiomas = sorted({b["idioma_original"] for b in venda}, reverse=True)
+_trad = {}
+for b in data["livros"]:
+    _trad.setdefault(b["tradutor"], b["idioma_original"])
+tradutores = "".join(f"<div><b>{e(t)}</b><span>traduz do {e(i)}</span></div>" for t, i in _trad.items())
 
 page = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -195,8 +249,7 @@ page = f"""<!DOCTYPE html>
       <p class="rotulo rev">O selo</p>
       <p class="grande rev" style="--i:1">Cada língua tem o seu tradutor.</p>
       <div class="tradutores rev" style="--i:2">
-        <div><b>Otávio Serra</b><span>traduz do russo</span></div>
-        <div><b>Teodoro Schmidt</b><span>traduz do alemão</span></div>
+        {tradutores}
       </div>
     </div>
     <div>

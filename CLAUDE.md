@@ -5,7 +5,7 @@ Selo editorial que publica traduções novas, direto da língua de origem, de cl
 ## Estrutura
 
 - `livros.json` — catálogo, fonte única de verdade. Cada livro tem um `numero` fixo (01, 02...) que aparece nos vídeos ("nº 03 no link da bio") e vira âncora no site (`#n03`).
-- `build.py` — gera `index.html` a partir de `livros.json` (precisa de Pillow). Rodar `python3 build.py` depois de mudar o catálogo. O visual e o movimento ficam em `site.css` e `site.js`. O site existe para vender: cada livro é uma seção com o livro em 3D, a `chamada` (frase-gancho em `livros.json`, tirada da sinopse) e o botão da amostra grátis.
+- `build.py` — gera `index.html` a partir de `livros.json` (precisa de Pillow). Rodar `python3 build.py` depois de mudar o catálogo. O visual e o movimento ficam em `site.css` e `site.js`. O site existe para vender: cada livro é uma seção com o livro em 3D, a `chamada` (frase-gancho em `livros.json`, tirada da sinopse) e o botão da amostra grátis. O livro abre (folha de rosto com gravura) e as ilustrações do miolo (`videos/public/ilustracoes/`) viram máscaras em `ilustracoes/web/`, pintadas de dourado no site. Testar por http, não por `file://` (máscara de imagem exige mesma origem).
 - `capas/` — capas originais em alta (1707x2560), usadas nos vídeos; `capas/web/` tem as versões leves (WebP, 600 px) que o `build.py` gera para o site. `livros.json › capa` aponta o arquivo local; `capa_amazon` guarda o link original.
 - `index.html` — site publicado no GitHub Pages: https://joermes.github.io/Editora-O-Escaravelho/
 - `marca/` — logo vetorial. `escaravelho_logo_camadas.svg` tem as camadas separadas (chao, folhas, besouro, bola_O, letra_01..11) para animação.

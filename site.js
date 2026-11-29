@@ -62,6 +62,8 @@
       l.b3.style.setProperty("--rx", rx.toFixed(2) + "deg");
       l.b3.style.setProperty("--brilho", (50 + u * 120 + l.mx * 40).toFixed(1) + "%");
       l.num.style.setProperty("--py", (u * -70).toFixed(1) + "px");
+      // perto do centro da tela o livro entreabre sozinho (no celular não há ponteiro)
+      l.b3.style.setProperty("--abre", Math.abs(u) < 0.22 ? "34deg" : "0deg");
     }
   };
   const pedir = () => pedido || ((pedido = true), requestAnimationFrame(quadro));
