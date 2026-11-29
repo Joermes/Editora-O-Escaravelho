@@ -1,8 +1,9 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { Vinheta } from "./Vinheta";
 import { VINHETA_ANIMADA_DURACAO_S, VinhetaAnimada } from "./VinhetaAnimada";
 import { ComecoDoLivro, metadataComeco } from "./formatos/ComecoDoLivro";
+import { A as ALTURA_CARROSSEL, CARROSSEIS, Carrossel, L as LARGURA_SLIDE, numeroDeSlides } from "./carrossel/Carrossel";
 import { SeGostouLeia, planoSeGostou, pontePorId } from "./formatos/SeGostouLeia";
 
 export const RemotionRoot: React.FC = () => {
@@ -66,6 +67,10 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ ponte: "noites-brancas-o-duplo" }}
         calculateMetadata={({ props }) => ({ durationInFrames: planoSeGostou(pontePorId(props.ponte)).total })}
       />
+      {/* Carrosséis do Instagram (4:5): um painel por carrossel, fatiado por scripts/fatiar_carrossel.py */}
+      {CARROSSEIS.map((c) => (
+        <Still key={c.id} id={`Carrossel-${c.id}`} component={Carrossel} width={LARGURA_SLIDE * numeroDeSlides(c)} height={ALTURA_CARROSSEL} defaultProps={{ id: c.id }} />
+      ))}
     </>
   );
 };
