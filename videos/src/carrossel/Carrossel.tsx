@@ -252,6 +252,10 @@ const SlideNumero: React.FC<P> = ({ sl, claro, livro }) => (
     <div style={{ position: "absolute", left: M + 30, right: M + 30, top: 820, textAlign: "center", fontFamily: TEXTO, fontSize: 40, lineHeight: 1.4, color: claro ? "#3A3226" : "#DDD3BC", textWrap: "balance" }}>
       <Rico texto={s(sl.texto)} claro={claro} />
     </div>
+    {/* marco na linha do tempo: o ano desce até o fio contínuo */}
+    <div style={{ position: "absolute", left: L / 2 - 1, top: 1010, height: A - 132 - 1010, width: 2, background: `linear-gradient(${claro ? SEPIA : COR.dourado}00, ${claro ? SEPIA : COR.dourado})` }} />
+    <div style={{ position: "absolute", left: L / 2 - 13, top: A - 132 - 13, width: 26, height: 26, borderRadius: "50%", border: `3px solid ${claro ? SEPIA : COR.dourado}`, background: claro ? PAPEL : COR.verdeFundo }} />
+    <div style={{ position: "absolute", left: L / 2 - 6, top: A - 132 - 6, width: 12, height: 12, borderRadius: "50%", background: claro ? SEPIA : COR.dourado }} />
   </AbsoluteFill>
 );
 
@@ -305,19 +309,20 @@ const SlideFicha: React.FC<P> = ({ sl, livro, claro }) =>
 /** Fecho: palavra para comentar + número no link da bio. */
 const SlideCTA: React.FC<P> = ({ sl, c, livro, claro }) => (
   <AbsoluteFill style={{ alignItems: "center" }}>
-    {livro ? (
+    {livro && !sl.semLivro ? (
       <div style={{ position: "absolute", top: 150, transform: "scale(0.78)", transformOrigin: "50% 0" }}>
         <Livro3D livro={livro} src={capaLocal(livro)} largura={300} inicio={-400} angulo={-26} />
       </div>
     ) : null}
-    <div style={{ position: "absolute", top: livro ? 640 : 330, width: "100%", textAlign: "center" }}>
+    {s(sl.gravura) ? <Gravura nome={s(sl.gravura)} cor={claro ? SEPIA : COR.dourado} estilo={{ position: "absolute", left: M, right: M, top: 160, height: 420 }} /> : null}
+    <div style={{ position: "absolute", top: (livro && !sl.semLivro) || s(sl.gravura) ? 640 : 330, width: "100%", textAlign: "center" }}>
       <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 44, color: claro ? SEPIA : COR.douradoClaro }}>{s(sl.sobre, "Quer o link?")}</div>
       <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 36, letterSpacing: "0.3em", textTransform: "uppercase", color: claro ? TINTA : COR.papel, marginTop: 26 }}>Comente</div>
       <div style={{ display: "inline-block", marginTop: 18, padding: "14px 46px 18px", border: `3px solid ${COR.dourado}`, fontFamily: TITULO, fontWeight: 700, fontSize: 104, letterSpacing: "0.08em", color: COR.dourado, background: claro ? "rgba(8,39,29,0.92)" : "rgba(215,165,91,0.06)" }}>{c.palavra}</div>
-      <div style={{ fontFamily: TEXTO, fontSize: 34, color: claro ? "#3A3226" : "#DDD3BC", marginTop: 28 }}>e eu te mando o link no direct</div>
-      {livro ? (
+      <div style={{ fontFamily: TEXTO, fontSize: 34, color: claro ? "#3A3226" : "#DDD3BC", marginTop: 28 }}>{s(sl.linha, "e eu te mando o link no direct")}</div>
+      {livro || s(sl.rodape) ? (
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.22em", textTransform: "uppercase", color: claro ? SEPIA : COR.dourado, marginTop: 50 }}>
-          ou nº {livro.numero} no link da bio
+          {s(sl.rodape, `ou nº ${livro?.numero} no link da bio`)}
         </div>
       ) : null}
     </div>

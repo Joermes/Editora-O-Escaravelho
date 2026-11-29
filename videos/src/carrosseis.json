@@ -348,6 +348,216 @@
           "tipo": "cta"
         }
       ]
+    },
+    {
+      "id": "autor-dostoievski",
+      "categoria": "autor",
+      "livro": "01",
+      "palavra": "DUPLO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "retrato",
+          "sobre": "Moscou, 1821",
+          "titulo": "Antes de *Crime e Castigo*, havia um Dostoiévski de 24 anos.",
+          "tamanho": 70
+        },
+        {
+          "tipo": "numero",
+          "numero": "1821",
+          "unidade": "",
+          "texto": "Nasce em Moscou."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1846",
+          "unidade": "",
+          "texto": "Publica *O Duplo*, aos 24 anos, na revista *Otechestvennye Zapiski.*"
+        },
+        {
+          "tipo": "numero",
+          "numero": "1848",
+          "unidade": "",
+          "texto": "Na mesma revista, publica *Noites Brancas.*"
+        },
+        {
+          "tipo": "numero",
+          "numero": "1849",
+          "unidade": "",
+          "texto": "É preso com o círculo de Petrachévski. Passa oito meses na Fortaleza de Pedro e Paulo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "22 de dezembro de 1849",
+          "titulo": "Praça Semiónovski, Petersburgo.",
+          "texto": "Dostoiévski e os outros condenados ouvem a leitura da *sentença de morte.*",
+          "topo": 380
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Comece pelo jovem Dostoiévski"
+        }
+      ]
+    },
+    {
+      "id": "autor-leskov",
+      "categoria": "autor",
+      "livro": "02",
+      "palavra": "PEREGRINO",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "retrato",
+          "sobre": "1831 – 1895",
+          "titulo": "Nikolai *Leskov*, o contador de histórias da Rússia profunda.",
+          "tamanho": 70
+        },
+        {
+          "tipo": "numero",
+          "numero": "1831",
+          "unidade": "",
+          "texto": "Nasce em Gorokhovo, na província de Oriol."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1872",
+          "unidade": "",
+          "texto": "Viaja pelo lago Ládoga até a ilha de Valaam."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1873",
+          "unidade": "",
+          "texto": "Publica *O Peregrino Encantado* no jornal *Russkii Mir*, de Petersburgo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "O cenário",
+          "titulo": "A história é contada a bordo, numa travessia do Ládoga.",
+          "texto": "De Konevets a Valaam, com uma parada em Korela.",
+          "topo": 380
+        },
+        {
+          "tipo": "numero",
+          "numero": "1895",
+          "unidade": "",
+          "texto": "Morre em São Petersburgo."
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Embarque com ele"
+        }
+      ]
+    },
+    {
+      "id": "autor-stifter",
+      "categoria": "autor",
+      "palavra": "STIFTER",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "gravura:Bergkristall_B01_montanha",
+          "sobre": "1805 – 1868",
+          "titulo": "Adalbert Stifter, o escritor que *também pintava.*",
+          "tamanho": 80
+        },
+        {
+          "tipo": "numero",
+          "numero": "1805",
+          "unidade": "",
+          "texto": "Nasce em Oberplan, na Boêmia. Hoje, Horní Planá, na Tchéquia."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G06_pinheiro_triplo",
+          "rotulo": "O pintor",
+          "titulo": "Além de escritor, foi pintor de paisagens.",
+          "texto": "As primeiras pinturas importantes são de 1839."
+        },
+        {
+          "tipo": "numero",
+          "numero": "1853",
+          "unidade": "",
+          "texto": "Publica *Bunte Steine* (Pedras Coloridas): seis narrativas, cada uma com o nome de uma pedra."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "O prefácio",
+          "titulo": "A *lei suave.*",
+          "texto": "“O sopro do ar, o correr da água, o crescer do trigo… isso eu considero grande.”\nStifter quer enxergar a lei suave que guia a humanidade.",
+          "topo": 330,
+          "tamanho": 96
+        },
+        {
+          "tipo": "numero",
+          "numero": "1868",
+          "unidade": "",
+          "texto": "Morre em Linz."
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Quatro pedras já saíram",
+          "gravura": "Kalkstein_K01_calcario",
+          "linha": "e eu te mando os links no direct",
+          "rodape": "ou nº 03 a 06 no link da bio"
+        }
+      ]
+    },
+    {
+      "id": "dentro-bunte-steine",
+      "categoria": "dentro",
+      "palavra": "PEDRA",
+      "slides": [
+        {
+          "tipo": "capa",
+          "imagem": "gravura:Bergkristall_B07_gelo",
+          "sobre": "Adalbert Stifter, 1853",
+          "titulo": "Seis narrativas. Seis *pedras.*",
+          "tamanho": 110
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Granit_G01_pedra",
+          "rotulo": "nº 03 · Granit",
+          "titulo": "O Granito",
+          "texto": "O avô leva o neto para caminhar e conta como foi a *peste* naquela região."
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Kalkstein_K03_paroco",
+          "rotulo": "nº 04 · Kalkstein",
+          "titulo": "A Pedra Calcária",
+          "texto": "O pároco mais pobre do lugar guarda uma roupa de *linho fino.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Turmalin_T03_piano_partitura",
+          "rotulo": "nº 05 · Turmalin",
+          "titulo": "A Turmalina",
+          "texto": "A turmalina é escura, e o que aqui se conta é *muito escuro.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Bergkristall_B06_irmaos_neve",
+          "rotulo": "nº 06 · Bergkristall",
+          "titulo": "O Cristal de Rocha",
+          "texto": "Véspera de Natal. Duas crianças saem para *atravessar a montanha.*"
+        },
+        {
+          "tipo": "texto",
+          "gravura": "Katzensilber_S02_aveleira",
+          "rotulo": "Em breve · nº 07 e 08",
+          "titulo": "A Mica Prateada e O Leite de Montanha",
+          "texto": "As duas últimas pedras, e depois a coletânea completa."
+        },
+        {
+          "tipo": "cta",
+          "sobre": "Qual pedra é a sua?",
+          "linha": "com o nome da pedra, e eu te mando o link",
+          "rodape": "ou nº 03 a 06 no link da bio",
+          "gravura": "Bergkristall_B10_arvore_natal"
+        }
+      ]
     }
   ]
 }
