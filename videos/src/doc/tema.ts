@@ -61,6 +61,11 @@ export const slugAutor = (autor: string) =>
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-/** Capa local (public/capas/<numero>.jpg, baixada por scripts/baixar_capas.py), se existir. */
-export const capaLocal = (livro: Livro): string | undefined =>
-  getStaticFiles().some((f) => f.name === `capas/${livro.numero}.jpg`) ? staticFile(`capas/${livro.numero}.jpg`) : undefined;
+/** Capa em alta (public/capas/, copiada de capas/ da raiz por scripts/sincronizar_capas.py), se existir. */
+export const capaLocal = (livro: Livro): string | undefined => {
+  if (!livro.capa) {
+    return undefined;
+  }
+  const nome = `capas/${livro.capa.split("/").pop()}`;
+  return getStaticFiles().some((f) => f.name === nome) ? staticFile(nome) : undefined;
+};

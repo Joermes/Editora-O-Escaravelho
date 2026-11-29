@@ -6,6 +6,29 @@ ROOT = Path(__file__).parent
 data = json.loads((ROOT / "livros.json").read_text(encoding="utf-8"))
 e = html.escape
 
+# Capas: os originais em alta (1707x2560, usados nos vídeos) ficam em capas/;
+# o site usa uma versão leve em capas/web/ (600 px de largura, WebP), gerada aqui.
+CAPA_WEB_LARGURA = 600
+
+
+def capa_web(b):
+    original = ROOT / b["capa"]
+    web = ROOT / "capas" / "web" / (original.stem + ".webp")
+    if not web.exists() or web.stat().st_mtime < original.stat().st_mtime:
+        try:
+            from PIL import Image
+        except ImportError:
+            print(f"aviso: Pillow não instalado; usando o original de {original.name} no site")
+            return b["capa"], None
+        web.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(original) as im:
+            altura = round(im.height * CAPA_WEB_LARGURA / im.width)
+            im.convert("RGB").resize((CAPA_WEB_LARGURA, altura), Image.LANCZOS).save(web, "WEBP", quality=82, method=6)
+    from PIL import Image
+    with Image.open(web) as im:
+        tamanho = im.size
+    return web.relative_to(ROOT).as_posix(), tamanho
+
 SCARAB = """<svg class="scarab" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="32" cy="38" rx="13" ry="17"/><path d="M32 21v34"/><path d="M24 20c0-5 3.5-8 8-8s8 3 8 8"/><path d="M27 12l-4-6M37 12l4-6"/><path d="M19 30l-9-5M19 40l-10 2M21 49l-8 7M45 30l9-5M45 40l10 2M43 49l8 7"/></g></svg>"""
 
 
@@ -14,9 +37,11 @@ def card(b):
     sub = f'<span class="sub">{e(b["subtitulo"])}</span>' if b.get("subtitulo") else ""
     serie = f'<p class="serie">{e(b["serie"])}</p>' if b.get("serie") else ""
     url = f'https://www.amazon.com.br/dp/{b["asin"]}'
+    src, tam = capa_web(b)
+    dims = f' width="{tam[0]}" height="{tam[1]}"' if tam else ""
     return f"""
     <article class="livro" id="n{n}">
-      <a class="capa" href="{url}" target="_blank" rel="noopener"><img src="{e(b['capa'])}" alt="Capa de {e(b['titulo'])}" loading="lazy"></a>
+      <a class="capa" href="{url}" target="_blank" rel="noopener"><img src="{e(src)}"{dims} alt="Capa de {e(b['titulo'])}" loading="lazy" decoding="async"></a>
       <div class="info">
         <p class="num">Nº {n}</p>
         <h3>{e(b['titulo'])}{sub}</h3>
@@ -64,7 +89,7 @@ h2{{font:600 1.9rem "Cormorant Garamond",serif;margin:56px 0 8px}}
 .intro{{color:var(--muted);margin:0 0 28px}}
 .livro{{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:16px}}
 .livro:target{{background:var(--ink2);box-shadow:0 0 0 14px var(--ink2);border-radius:2px}}
-.capa img{{width:100%;display:block;border-radius:2px;box-shadow:0 8px 24px #0008}}
+.capa img{{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 8px 24px #0008}}
 .num{{color:var(--gold);font:600 .95rem "Cormorant Garamond",serif;letter-spacing:.18em;margin:0}}
 h3{{font:600 1.75rem/1.15 "Cormorant Garamond",serif;margin:4px 0 6px}}
 h3 .sub{{display:block;font-style:italic;font-weight:500;font-size:1.15rem;color:var(--muted)}}
