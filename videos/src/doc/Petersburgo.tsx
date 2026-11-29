@@ -198,6 +198,9 @@ export type PetersburgoProps = {
   /** Fração de janelas acesas. */
   acesas?: number;
   lampiaoPerto?: boolean;
+  /** Tamanho do quadro (padrão: o da composição). Útil nos carrosséis, onde a composição é um painel largo. */
+  largura?: number;
+  altura?: number;
 };
 
 export const Petersburgo: React.FC<PetersburgoProps> = ({
@@ -207,9 +210,14 @@ export const Petersburgo: React.FC<PetersburgoProps> = ({
   tilt = [0, 0],
   acesas = 0.35,
   lampiaoPerto = true,
+  largura,
+  altura,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames, width, height } = useVideoConfig();
+  const cfg = useVideoConfig();
+  const durationInFrames = cfg.durationInFrames;
+  const width = largura ?? cfg.width;
+  const height = altura ?? cfg.height;
   const t = frame / 30;
   const P = PALETAS[paleta];
   const u = interpolate(frame, [0, durationInFrames], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
