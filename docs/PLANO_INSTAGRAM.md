@@ -27,8 +27,24 @@ Postar todo dia vídeos curtos (Reels 9:16, 20 a 45 s) que levem leitores ao sit
 - Os livros não estão no Kindle Unlimited (domínio público não é elegível). Chamada certa: "leia a amostra grátis" ou "primeiro capítulo no site".
 - Legenda: primeira linha com gancho + palavras-chave (Dostoiévski, literatura russa, clássicos, livro curto...), CTA para o número no link, 3 a 5 hashtags no máximo.
 
+## Produção e postagem: achados de 30/11/2026
+Estudo completo (com fontes): https://claude.ai/artifact/Ry2iDL3AtcFSFc3GNJAA1C
+- **Reels de descoberta: 15 a 30 s.** Os nossos têm 23 a 43 s; os acima de 30 s ganham uma versão curta. Fecho com "nº XX no link da bio".
+- **Retenção manda:** gancho nos 3 primeiros segundos e fim que emenda no começo (replay conta).
+- **O teste de cada post: alguém mandaria isto a um amigo?** O envio por DM é o sinal que mais pesa para quem não segue. Variar o fim da legenda: em parte dos posts, em vez de "Comente X", pedir "mande para quem leu Noites Brancas".
+- **Duas aberturas por Reels** quando der: mesmo vídeo, primeiros 3 s diferentes (frase, imagem ou ordem das cenas), para teste A/B (Reels de teste, se o recurso aparecer; senão, postar em dias diferentes).
+- **Arquivo limpo:** nunca marca d'água de outro app, cena de filme, capa de outra editora ou vídeo baixado (regra de originalidade, 30/04/2026).
+- **Carrossel: até 20 slides**, e slides não vistos voltam para a pessoa depois; caprichar até o último. O formato mais salvo é o "leia este se você" com livros de comparação ("se gostou de Noites Brancas", "se leu Kafka").
+- **Cadência:** 1 Reels por dia + 3 carrosséis por semana (2 de convencer, 1 "leia este se você") + 1 bastidor da tradução a cada 2 semanas. Constância vale mais que volume. Horas de intervalo entre posts.
+- **Legenda:** primeira linha com autor, título e gênero (busca e Google); 5 hashtags no máximo.
+- **Rótulo de IA** ligado nos Reels narrados. Não marcar "perfil gerado por IA".
+- **Comentários "Comente X":** o Meta Business Suite não oferece a automação para a nossa conta; o Mestre responde à mão com o link direto da Amazon.
+
 ## Próximos passos
 1. Templates dos 5 formatos + versão curta da vinheta para fechamento.
 2. Calendário de 30 dias distribuindo livros e formatos (planilha ou `docs/calendario.md`).
 3. Renderizar a primeira semana em `videos/out/` com legendas em `docs/legendas/`.
 4. Primeiro capítulo de cada livro no site (precisa dos arquivos finais dos livros).
+5. Versões curtas (15 a 30 s) dos Reels acima de 30 s: 05 Noites Brancas (40 s), 09 Leskov (32 s), 22 Turmalin (42 s), 23 Bergkristall (43 s), 26 Dickens (31 s), 28 Granit (35 s). Pasta `instagram/fila/<post>/reels_curto.mp4`.
+6. Para os próximos Reels: entregar duas aberturas (`reels.mp4` e `reels_b.mp4`) e legenda alternativa com "mande para quem..." em `legenda_b.txt`.
+7. Carrosséis "leia este se você" para cada livro do catálogo (01 a 06), com livros de comparação.

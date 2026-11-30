@@ -30,6 +30,8 @@ Leia também: `docs/PLANO_INSTAGRAM.md` (formatos e regras de conteúdo), `docs/
 - **O 1º quadro já tem movimento e conteúdo**: nada de preto, logo parado ou fade longo. O título e o gancho aparecem no 1º segundo.
 - **Gancho verbal/escrito em até 2 s**: uma promessa ou estranheza concreta ("Um homem acorda e encontra outro igual a ele, até no nome").
 - **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: o ano que corre para trás na linha do tempo; "o que acontece com as crianças na neve?").
+- **Duração de descoberta: 15 a 30 s** (pesquisa de 30/11). Acima de 30 s só se a retenção justificar; entregar também a versão curta.
+- **Duas aberturas** quando der: mesmo corpo, 3 primeiros segundos diferentes, para testar qual segura mais.
 - **Sem spoiler do final** (formato "Em 30 segundos").
 - **Fecho que emenda no começo** quando der (a mesma imagem/cena do 1º quadro antes da chamada), para o replay.
 - **CTA concreto**: "leia a amostra grátis · nº XX no link da bio". Nunca Kindle Unlimited; nunca "inédito"/"primeira tradução" (ver CLAUDE.md).
@@ -93,4 +95,7 @@ Os dois primeiros templates (29/11) mediram 2–4 quebras/min e 42–57% parado:
 - [ ] Todo fato com fonte em `docs/fontes.md`? Nada de "inédito"/"primeira"?
 - [ ] Som em cada ação, ambiência contínua, silêncio antes da revelação?
 - [ ] Fecho com "nº XX no link da bio" e vinheta curta?
+- [ ] Duração entre 15 e 30 s (ou versão curta entregue junto)?
+- [ ] Alguém mandaria este vídeo a um amigo? Se não, o gancho ainda está fraco.
+- [ ] Arquivo limpo, sem marca d'água ou material de terceiros?
 - [ ] Folha de quadros do MP4 final conferida?
