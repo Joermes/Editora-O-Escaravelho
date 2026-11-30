@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Sequence, interpolate, interpolateColors, random, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, Sequence, interpolate, interpolateColors, random, staticFile, useCurrentFrame } from "remotion";
 import { Gravura } from "../carrossel/base";
 import { Livro3D } from "../doc/Livro3D";
 import { Grao } from "../doc/efeitos";
@@ -29,6 +29,18 @@ const em = (t: number, d: number) => zEm(t) + d;
 
 const yCam = (t: number) => interpolate(t, [0, 2.5, 3.4, 4.2, 5.0, 8.8, 32], [150, 110, -900, -1500, -950, 180, 180], { ...clamp, easing: Easing.inOut(Easing.sin) });
 const tiltCam = (t: number) => interpolate(t, [2.5, 3.4, 4.3, 5.4, 8.6], [0, 420, 60, -260, 0], { ...clamp, easing: Easing.inOut(Easing.sin) });
+
+/** Gravura com corpo: a silhueta preenchida (public/ilustracoes/silhuetas) fica atrás do traço, para o fundo não atravessar a figura. */
+const GravuraCheia: React.FC<{ nome: string; traco: string; corpo: string }> = ({ nome, traco, corpo }) => {
+  const sil = staticFile(`ilustracoes/silhuetas/${nome}.webp`);
+  return (
+    <>
+      <Img src={sil} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+      <div style={{ position: "absolute", inset: 0, background: corpo, WebkitMaskImage: `url(${sil})`, maskImage: `url(${sil})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" }} />
+      <Gravura nome={nome} cor={traco} estilo={{ position: "absolute", inset: 0 }} />
+    </>
+  );
+};
 
 const suave = Easing.bezier(0.16, 1, 0.3, 1);
 const r = (s: string, i: number) => random(`${s}-${i}`);
@@ -189,12 +201,12 @@ const Mundo: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
       {/* as duas crianças (gravura da edição) */}
       <No x={Math.sin(t * 0.8) * 30} y={CHAO + 8} z={zKid} w={540} h={678} perto={[200, 420]} longe={[1500, 2300]} opacidade={interpolate(t, [8.3, 9.0, 16.0, 17.0], [0, 1, 1, 0], clamp)}>
         <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 100%", transform: `translateY(${-Math.abs(passo) * 9}px) rotate(${passo * 1.6}deg)` }}>
-          <Gravura nome="Bergkristall_B03_irmaos_caminho" cor="#16222F" estilo={{ position: "absolute", inset: 0 }} />
+          <GravuraCheia nome="Bergkristall_B03_irmaos_caminho" traco="#16222F" corpo="#F3ECDD" />
         </div>
       </No>
       {/* o marco na neve */}
       <No x={-470} y={CHAO + 10} z={em(15.0, 620)} w={420} h={468} perto={[170, 380]} longe={[2400, 3200]}>
-        <Gravura nome="Bergkristall_B05_marco_neve" cor="#16222F" estilo={{ position: "absolute", inset: 0 }} />
+        <GravuraCheia nome="Bergkristall_B05_marco_neve" traco="#16222F" corpo="#F3ECDD" />
       </No>
 
       {/* ---------- a boca do gelo ---------- */}
