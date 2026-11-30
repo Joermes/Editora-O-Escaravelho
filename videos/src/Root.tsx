@@ -4,6 +4,7 @@ import { Vinheta } from "./Vinheta";
 import { VINHETA_ANIMADA_DURACAO_S, VinhetaAnimada } from "./VinhetaAnimada";
 import { ComecoDoLivro, metadataComeco } from "./formatos/ComecoDoLivro";
 import { POSTS } from "./carrossel/posts";
+import { CRISTAL_FILME_QUADROS, CristalFilme } from "./filmes/CristalFilme";
 import { IDS_REELS, ReelCurto, planoReel, reelPorId } from "./formatos/ReelCurto";
 import { A as ALTURA_CARROSSEL, CARROSSEIS, Carrossel, L as LARGURA_SLIDE, numeroDeSlides } from "./carrossel/Carrossel";
 import { SeGostouLeia, planoSeGostou, pontePorId } from "./formatos/SeGostouLeia";
@@ -76,6 +77,8 @@ export const RemotionRoot: React.FC = () => {
       {POSTS.map((p) => (
         <Still key={p.id} id={`Post-${p.id}`} component={p.componente} width={p.largura * p.slides} height={p.altura} />
       ))}
+      {/* Filmes: mundo em profundidade, câmera contínua (src/filmes) */}
+      <Composition id="Filme-cristal" component={CristalFilme} durationInFrames={CRISTAL_FILME_QUADROS} fps={30} width={1080} height={1920} />
       {/* Reels curtos de fato (src/reels.json) */}
       {IDS_REELS.map((id) => (
         <Composition key={id} id={`Reel-${id}`} component={ReelCurto} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ reel: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoReel(reelPorId(props.reel)).total })} />
