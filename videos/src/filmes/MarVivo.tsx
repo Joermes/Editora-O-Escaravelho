@@ -221,7 +221,7 @@ export const MarVivo: React.FC = () => {
         <VinhetaCurta />
       </Sequence>
 
-      <Trilha arquivo="audio/musica/goldberg-var25.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.5} sobVoz={0.28} />
+      <Trilha arquivo="audio/musica/chopin-mazurca-op17-4.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.5} sobVoz={0.28} />
       <Som arquivo={NAR.arquivo} em={0} />
       <Som arquivo={SFX.soproLongo} em={0.2 * FPS} volume={0.22} />
       <Som arquivo={SFX.pagina} em={(T.nome - 0.5) * FPS} volume={0.3} />

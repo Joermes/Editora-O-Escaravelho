@@ -155,7 +155,7 @@ export const DuploVivo: React.FC = () => {
         <VinhetaCurta />
       </Sequence>
 
-      <Trilha arquivo="audio/musica/goldberg-var25.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.5} sobVoz={0.28} />
+      <Trilha arquivo="audio/musica/chopin-noturno-b49.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.5} sobVoz={0.28} />
       <Som arquivo={NAR.arquivo} em={0} />
       <Som arquivo={SFX.soproLongo} em={3.3 * FPS} volume={0.2} />
       <Som arquivo="audio/sfx/papel/bookOpen.ogg" em={T.abre * FPS} volume={0.5} />

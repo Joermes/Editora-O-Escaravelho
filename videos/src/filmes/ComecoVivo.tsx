@@ -379,7 +379,7 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
       </Sequence>
 
       <Trilha
-        arquivo="audio/musica/goldberg-aria.mp3"
+        arquivo={(reel as { trilha?: string }).trilha ?? "audio/musica/goldberg-aria.mp3"}
         falas={[{ inicio: 0, fim: Math.round(nar.duracao * FPS) }]}
         volume={0.5}
         sobVoz={0.28}

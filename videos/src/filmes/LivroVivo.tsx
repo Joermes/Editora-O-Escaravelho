@@ -424,7 +424,7 @@ export const LivroVivo: React.FC = () => {
         <VinhetaCurta />
       </Sequence>
 
-      <Trilha arquivo="audio/musica/pastoral.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.6} sobVoz={0.3} />
+      <Trilha arquivo="audio/musica/goldberg-var25.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.6} sobVoz={0.3} />
       <Som arquivo={NAR.arquivo} em={0} />
       <Som arquivo={SFX.soproLongo} em={3.1 * FPS} volume={0.22} />
       <Som arquivo="audio/sfx/papel/bookOpen.ogg" em={T.abre * FPS} volume={0.5} />
