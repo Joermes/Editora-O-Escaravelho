@@ -75,7 +75,7 @@ const Ceu: React.FC<{ t: number; tilt: number }> = ({ t, tilt }) => {
 // ---------------------------------------------------------------- texto no espaço
 /** Frase que mora no mundo: nasce ao longe quando é dita, cresce e atravessa a câmera. */
 const Texto: React.FC<{ quando: number; x?: number; dy?: number; children: React.ReactNode; tam?: number; cor?: string; italico?: boolean; linhas?: number; d?: number }> = ({ quando, x = 0, dy = -260, children, tam = 110, cor = "#FFFFFF", italico, linhas = 1, d = 900 }) => (
-  <No x={x} y={yCam(quando + 0.7) + dy} z={em(quando, d)} w={1200} h={tam * 1.12 * linhas} ancora="centro" perto={[280, 500]} longe={[d + 40, d + 260]}>
+  <No x={x} y={yCam(quando + 0.7) + dy} z={em(quando, d)} w={1200} h={tam * 1.12 * linhas} ancora="centro" perto={[430, 640]} longe={[d + 40, d + 260]}>
     <div style={{ width: 1200, textAlign: "center", fontFamily: TITULO, fontWeight: 600, fontStyle: italico ? "italic" : "normal", fontSize: tam, lineHeight: 1.12, color: cor, whiteSpace: "pre-line", textShadow: cor === "#16222F" || cor === "#8A5A14" ? "0 0 30px rgba(255,255,255,0.9), 0 0 8px rgba(255,255,255,0.8)" : "0 6px 40px rgba(0,0,0,0.6), 0 0 12px rgba(0,0,0,0.4)" }}>{children}</div>
   </No>
 );
@@ -245,7 +245,7 @@ const Textos: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => (
       CHARLES DICKENS · LONDRES
     </Texto>
 
-    <Texto quando={5.3} dy={-300} tam={44} cor="#16222F">
+    <Texto quando={5.75} dy={-300} tam={44} cor="#16222F">
       ADALBERT STIFTER PUBLICA
     </Texto>
     <Texto quando={6.6} dy={-360} tam={120} cor="#16222F" italico linhas={2}>
@@ -373,7 +373,7 @@ export const CristalFilme: React.FC = () => {
         </AbsoluteFill>
       </CamCtx.Provider>
 
-      <Ano t={t} de={1843} ate={1845} t0={3.5} t1={4.5} entra={3.0} sai={5.5} y={360} cor={t < 3.9 ? COR.douradoClaro : "#16222F"} rotulo={(a) => (a < 1845 ? "Londres" : "dois anos depois")} />
+      <Ano t={t} de={1843} ate={1845} t0={3.5} t1={4.5} entra={3.0} sai={5.3} y={360} cor={t < 3.9 ? COR.douradoClaro : "#16222F"} rotulo={(a) => (a < 1845 ? "Londres" : "dois anos depois")} />
       <Ano t={t} de={1845} ate={1853} t0={17.5} t1={19.2} entra={17.3} sai={20.5} y={300} cor="#E6F5FF" rotulo={(a) => (a < 1853 ? "o conto de 1845" : "ele reescreve o conto")} />
 
       <Fecho t={t} />
