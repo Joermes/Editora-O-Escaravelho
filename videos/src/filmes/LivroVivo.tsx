@@ -91,8 +91,8 @@ const PopUp: React.FC<{ rec: Rec; x: number; z: number; h: number; u: number; gi
   }
   const w = h * rec.aspecto;
   return (
-    <group position={[x, TOPO + 0.001 + y, z]} rotation={[(1 - u) * 88 * GRAU, giro, 0]}>
-      <mesh position={[0, h / 2, 0]} castShadow receiveShadow>
+    <group position={[x, TOPO + 0.002 + y, z]} rotation={[(1 - Math.min(1, u)) * 72 * GRAU, giro, 0]} scale={[1, Math.max(0.04, Math.min(1, u * 1.15)), 1]}>
+      <mesh position={[0, h / 2, 0]} castShadow={u > 0.45}>
         <planeGeometry args={[w, h]} />
         <meshStandardMaterial map={rec.tex} alphaTest={0.5} side={THREE.DoubleSide} roughness={0.95} />
       </mesh>
@@ -214,7 +214,7 @@ const Cena: React.FC<{ t: number; imgs: Record<string, HTMLImageElement> }> = ({
       <color attach="background" args={["#0B0806"]} />
       <fogExp2 attach="fog" args={["#0B0806", 0.42]} />
       <hemisphereLight args={[corCeu, "#2A1A10", 0.55 + noite * 0.25]} />
-      <directionalLight position={[-1.3, 1.9, 1.3]} color={corChave} intensity={1.9 - noite * 0.9} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.004}>
+      <directionalLight position={[-1.3, 1.9, 1.3]} color={corChave} intensity={1.9 - noite * 0.9 + dePe * 1.3} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.004}>
         <orthographicCamera attach="shadow-camera" args={[-1.3, 1.3, 1.3, -1.3, 0.1, 6]} />
       </directionalLight>
       {/* a vela */}
@@ -396,7 +396,7 @@ export const LivroVivo: React.FC = () => {
       </Frase>
 
       {/* fecho: título em português e chamada, sobre o livro de pé */}
-      <div style={{ position: "absolute", left: 60, right: 60, top: 150, textAlign: "center", opacity: interpolate(t, [T.fecha + 1.5, T.fecha + 2.2, T.chamada - 0.2, T.chamada + 0.2], [0, 1, 1, 0], clamp) }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 150, textAlign: "center", opacity: interpolate(t, [T.fecha + 1.1, T.fecha + 1.7, T.chamada - 0.2, T.chamada + 0.2], [0, 1, 1, 0], clamp) }}>
         <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 112, lineHeight: 1, color: "#F4EBD7", textShadow: "0 6px 40px rgba(0,0,0,0.8)" }}>O Cristal de Rocha</div>
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 46, color: COR.douradoClaro, marginTop: 16, textShadow: "0 3px 20px rgba(0,0,0,0.9)" }}>Adalbert Stifter · tradução direta do alemão</div>
       </div>
