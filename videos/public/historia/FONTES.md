@@ -11,3 +11,17 @@ Também usado no piloto: `autores/dostoievski.jpg` (K. Trutóvski, 1847; ver `au
 ## Pedidos pendentes (o Wikimedia barrou os downloads desta sessão com erro 429)
 Para a versão final do piloto, baixar pelo navegador e pôr nesta pasta:
 - `execucao-petrachevtsy.gif` — https://commons.wikimedia.org/wiki/File:PetrashevtsyExecution.gif (conferir na página o autor e a situação de direitos antes de usar).
+
+## Um Conto de Natal (episódio 2)
+As oito ilustrações de John Leech (1817–1864) da 1ª edição de *A Christmas Carol* (Londres, Chapman & Hall, 1843), exemplar da University of Toronto (Kelly Library) digitalizado no Internet Archive: https://archive.org/details/1843christmascar00dickuoft (marcado NOT_IN_COPYRIGHT). Domínio público. Páginas baixadas em 30/11/2026 e recortadas para tirar a margem e a legenda, sem outra alteração.
+
+| Arquivo | Ilustração | Página do scan |
+| --- | --- | --- |
+| `carol/leech-fezziwig.jpg` | "Mr. Fezziwig's Ball" (gravura colorida à mão, frontispício) | n7 |
+| `carol/leech-marley.jpg` | "Marley's Ghost" (colorida à mão) | n39 |
+| `carol/leech-fantasmas-no-ar.jpg` | os fantasmas no ar (xilogravura) | n52 |
+| `carol/leech-primeiro-espirito.jpg` | Scrooge apaga o primeiro espírito (xilogravura) | n88 |
+| `carol/leech-natal-presente.jpg` | "Scrooge's third Visitor", o Espírito do Natal Presente (colorida à mão) | n92 |
+| `carol/leech-ignorancia-e-miseria.jpg` | Ignorância e Miséria (xilogravura) | n136 |
+| `carol/leech-ultimo-espirito.jpg` | "The Last of the Spirits" (colorida à mão) | n168 |
+| `carol/leech-scrooge-e-bob.jpg` | Scrooge e Bob Cratchit (xilogravura) | n183 |

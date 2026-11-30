@@ -9,7 +9,19 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/tchaikovsky-patetica-1.mp3",
+   "trilha": [
+    {
+     "arquivo": "audio/musica/tchaikovsky-patetica-1-abertura.mp3",
+     "de": "inicio",
+     "ate": "abraco"
+    },
+    {
+     "arquivo": "audio/musica/tchaikovsky-patetica-1-tema.mp3",
+     "de": "czar",
+     "ate": "fim",
+     "volume": 1.15
+    }
+   ],
    "roteiro": [
     {
      "id": "abertura",

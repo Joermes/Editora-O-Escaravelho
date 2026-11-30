@@ -7,7 +7,10 @@ import { Legenda, type Narracao, type Palavra } from "../doc/narracao";
 import { VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
 import { COR, FPS, TITULO, clamp, livroPorNumero, type Livro } from "../doc/tema";
 import { NARRACOES } from "../narracao";
+import { CENAS_DICKENS } from "./dickens";
 import { CENAS_PELOTAO } from "./pelotao";
+
+const CENAS_POR_DOC: Record<string, Record<string, React.FC<PropsCena>>> = { "doc-pelotao": CENAS_PELOTAO, "doc-dickens": CENAS_DICKENS };
 
 // Documentários do selo (src/documentarios.json). Mesma gramática dos Reels:
 // narração numa tomada só, corte seco no começo da fala de cada batida, legenda
@@ -16,7 +19,8 @@ import { CENAS_PELOTAO } from "./pelotao";
 // episódio, que recebem `q(palavra)` para sincronizar gestos com a fala.
 
 export type BatidaDoc = { id: string; tipo: string; fala: string; pausa?: number; tag?: string } & Record<string, unknown>;
-export type Doc = { id: string; livro?: string; titulo?: string; trilha?: string; roteiro: BatidaDoc[] };
+export type Trilha = { arquivo: string; de?: string; ate?: string; volume?: number };
+export type Doc = { id: string; livro?: string; titulo?: string; trilha?: Trilha[]; roteiro: BatidaDoc[] };
 const DOCS = dados.documentarios as unknown as Doc[];
 export const docPorId = (id: string) => {
   const d = DOCS.find((x) => x.id === id);
@@ -86,9 +90,10 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
   const livro = d.livro ? livroPorNumero(d.livro) : undefined;
   const { nar, cenas, trechos, fim, total } = planoDoc(d);
   const f = useCurrentFrame();
-  const CENAS = CENAS_PELOTAO;
-  const czar = cenas.find((c) => c.b.id === "czar")?.inicio ?? fim;
-  const mira = cenas.find((c) => c.b.id === "abraco")?.inicio ?? fim; // a abertura da Patética some quando os soldados apontam
+  const CENAS = CENAS_POR_DOC[d.id] ?? {};
+  // trechos de trilha: de/ate = id de batida (ou "inicio"/"fim")
+  const quadro = (ref: string, padrao: number) => (ref === "inicio" ? 0 : ref === "fim" ? total : cenas.find((c) => c.b.id === ref)?.inicio ?? padrao);
+  const trilhas = (d.trilha ?? []).map((t) => ({ arquivo: t.arquivo, de: quadro(t.de ?? "inicio", 0), ate: quadro(t.ate ?? "fim", total), volume: t.volume ?? 1, saida: t.ate && t.ate !== "fim" ? 34 : 40 }));
   // trechos com fala (palavras a menos de 0,4 s viram um trecho só), para a trilha abaixar sob a voz
   const falas = React.useMemo(() => {
     const t: [number, number][] = [];
@@ -137,17 +142,19 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
       <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / total) * 100}%`, background: COR.dourado }} />
       <Legenda narracao={nar} ate={fim} y={1440} tarja />
       <Pelicula grao={0.08} vinheta={0.45} />
-      {/* trilha: a abertura da Patética até os soldados apontarem; o segundo tema a partir do perdão */}
-      <Audio
-        src={staticFile("audio/musica/tchaikovsky-patetica-1-abertura.mp3")}
-        volume={(fr) => duck(fr) * interpolate(fr, [0, 12], [0, 1], clamp) * interpolate(fr, [mira - 30, mira + 4], [1, 0], clamp)}
-      />
-      <Sequence from={czar - 4} layout="none">
-        <Audio
-          src={staticFile("audio/musica/tchaikovsky-patetica-1-tema.mp3")}
-          volume={(fr) => duck(fr + czar - 4) * 1.15 * interpolate(fr, [0, 40], [0.3, 1], clamp) * interpolate(fr, [total - czar - 40, total - czar - 4], [1, 0], clamp)}
-        />
-      </Sequence>
+      {/* trilha: trechos de música presos a batidas (documentarios.json › trilha) */}
+      {trilhas.map((t, k) => (
+        <Sequence key={k} from={Math.max(0, t.de - 4)} durationInFrames={t.ate - Math.max(0, t.de - 4)} layout="none">
+          <Audio
+            src={staticFile(t.arquivo)}
+            volume={(fr) => {
+              const abs = fr + Math.max(0, t.de - 4);
+              const dur = t.ate - Math.max(0, t.de - 4);
+              return duck(abs) * t.volume * interpolate(fr, [0, t.de === 0 ? 12 : 40], [t.de === 0 ? 0 : 0.3, 1], clamp) * interpolate(fr, [dur - t.saida, dur - 2], [1, 0], clamp);
+            }}
+          />
+        </Sequence>
+      ))}
       {/* voz em trechos (as pausas ficam entre eles) */}
       {trechos.map((t, k) => (
         <Sequence key={k} from={Math.round(t.em * FPS)} durationInFrames={Math.round((t.ate - t.de) * FPS) + 1} layout="none">
