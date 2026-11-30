@@ -219,7 +219,7 @@ const CenaCela: React.FC<PropsCena> = ({ dur, q }) => {
             const g = Math.floor(i / 5);
             const j = i % 5;
             const x = 150 + (g % 4) * 120 + j * 18;
-            const y = 900 + Math.floor(g / 4) * 120;
+            const y = 1080 + Math.floor(g / 4) * 110;
             return j === 4 ? (
               <line key={i} x1={x - 80} y1={y + 70} x2={x + 6} y2={y + 10} stroke="#B9AE93" strokeWidth={5} opacity={0.75} />
             ) : (

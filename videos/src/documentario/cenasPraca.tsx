@@ -90,7 +90,7 @@ export const CenaAbertura: React.FC<PropsCena> = ({ dur, q }) => {
       <Neve n={120} semente="abertura" vento={0.9} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <Entra em={0} dur={10}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 38, letterSpacing: "0.34em", color: COR.papel, textShadow: sombraTexto }}>PETERSBURGO · DEZEMBRO DE 1849</div>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 32, letterSpacing: "0.22em", color: COR.papel, textShadow: sombraTexto }}>PETERSBURGO · DEZEMBRO DE 1849</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo={SOM.vento} em={0} volume={0.5} />
