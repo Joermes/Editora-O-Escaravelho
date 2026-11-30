@@ -26,12 +26,12 @@ export const LIVRO_VIVO_QUADROS = FIM + Math.round(VINHETA_CURTA_S * FPS);
 const T = { abre: 5.0, criancas: 8.9, noite: 13.7, vira: 16.0, gelo: 17.3, titulo: 20.9, fecha: 22.3, livro: 22.67, chamada: 25.76 };
 
 // medidas do livro (metros): a capa tem proporção 2:3
-const W = 0.42;
-const D = 0.63;
-const MIOLO = 0.02;
-const CAPA = 0.012;
-const TOPO = MIOLO + CAPA;
-const GRAU = Math.PI / 180;
+export const W = 0.42;
+export const D = 0.63;
+export const MIOLO = 0.02;
+export const CAPA = 0.012;
+export const TOPO = MIOLO + CAPA;
+export const GRAU = Math.PI / 180;
 
 const B = (n: string) => [`ilustracoes/mascaras/Bergkristall_${n}.webp`, `ilustracoes/silhuetas/Bergkristall_${n}.webp`];
 const GRAVURAS = ["B01_montanha", "B03_irmaos_caminho", "B05_marco_neve", "B06_irmaos_neve", "B07_gelo", "B08_abrigo_rocha"];
@@ -42,12 +42,13 @@ const TEXTO_2 = "Uma das mais belas festas a Igreja celebra quase no meio do inv
 
 const suave = Easing.bezier(0.16, 1, 0.3, 1);
 const vaivem = Easing.inOut(Easing.cubic);
-const rampa = (t: number, a: number, b: number, e: (x: number) => number = vaivem) => interpolate(t, [a, b], [0, 1], { ...clamp, easing: e });
+export const rampa = (t: number, a: number, b: number, e: (x: number) => number = vaivem) => interpolate(t, [a, b], [0, 1], { ...clamp, easing: e });
 const r = (s: string, i: number) => random(`${s}-${i}`);
 
 // ---------------------------------------------------------------- câmera
-type V3 = [number, number, number];
-const CAMERA: { t: number; pos: V3; alvo: V3 }[] = [
+export type V3 = [number, number, number];
+export type Chave = { t: number; pos: V3; alvo: V3 };
+const CAMERA: Chave[] = [
   { t: 0, pos: [-0.95, 0.66, 1.52], alvo: [-0.6, 0.07, 0.5] },
   { t: 3.2, pos: [-0.82, 0.54, 1.38], alvo: [-0.58, 0.08, 0.5] },
   { t: 5.7, pos: [-0.04, 1.55, 0.95], alvo: [0, 0.02, 0.06] },
@@ -60,8 +61,7 @@ const CAMERA: { t: number; pos: V3; alvo: V3 }[] = [
 ];
 
 /** Spline de Catmull-Rom no tempo: a câmera passa pelos pontos sem parar em nenhum. */
-const naCurva = (t: number, campo: "pos" | "alvo"): V3 => {
-  const K = CAMERA;
+export const naCurva = (K: Chave[], t: number, campo: "pos" | "alvo"): V3 => {
   let i = 0;
   while (i < K.length - 2 && t > K[i + 1].t) {
     i++;
@@ -82,11 +82,11 @@ const naCurva = (t: number, campo: "pos" | "alvo"): V3 => {
 };
 
 // ---------------------------------------------------------------- peças
-type Rec = { tex: THREE.Texture; aspecto: number };
+export type Rec = { tex: THREE.Texture; aspecto: number };
 
 /** Recorte de papel em pé sobre a página; `u` = 0 deitado (livro fechando), 1 de pé. */
-const PopUp: React.FC<{ rec: Rec; x: number; z: number; h: number; u: number; giro?: number; y?: number }> = ({ rec, x, z, h, u, giro = 0, y = 0 }) => {
-  if (u <= 0.03) {
+export const PopUp: React.FC<{ rec: Rec; x: number; z: number; h: number; u: number; giro?: number; y?: number }> = ({ rec, x, z, h, u, giro = 0, y = 0 }) => {
+  if (u <= 0.1) {
     return null;
   }
   const w = h * rec.aspecto;
@@ -188,8 +188,8 @@ const Cena: React.FC<{ t: number; imgs: Record<string, HTMLImageElement> }> = ({
   }, [imgs]);
 
   // câmera: curva contínua + respiração de câmera na mão, bem leve
-  const p = naCurva(t, "pos");
-  const a = naCurva(t, "alvo");
+  const p = naCurva(CAMERA, t, "pos");
+  const a = naCurva(CAMERA, t, "alvo");
   camera.position.set(p[0] + Math.sin(t * 0.5) * 0.006, p[1] + Math.sin(t * 0.7) * 0.004, p[2]);
   camera.lookAt(a[0], a[1], a[2]);
 

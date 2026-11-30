@@ -321,12 +321,12 @@ export const madeira = () => {
   return t;
 };
 
-/** Capa de um livro antigo de 1843, com o título gravado a ouro (capa tipográfica, não a de nenhuma edição real). */
-export const capaAntiga = () => {
+/** Capa de um livro antigo, com o título gravado a ouro (capa tipográfica, não a de nenhuma edição real). */
+export const capaAntiga = (o: { autor: string; titulo: string[]; local: string; ano: string; cor: string } = { autor: "Charles Dickens", titulo: ["Um Conto", "de Natal"], local: "Londres", ano: "1843", cor: "#5C1F1B" }) => {
   const W = 800;
   const H = 1200;
   const [c, x] = tela(W, H);
-  x.fillStyle = "#5C1F1B";
+  x.fillStyle = o.cor;
   x.fillRect(0, 0, W, H);
   grao(x, W, H, "couro", 0.07);
   const ouro = "#D9B36A";
@@ -338,14 +338,228 @@ export const capaAntiga = () => {
   x.fillStyle = ouro;
   x.textAlign = "center";
   x.font = "600 44px 'Cormorant Garamond'";
-  x.fillText("C H A R L E S   D I C K E N S", W / 2, 300);
-  x.font = "italic 700 150px 'Cormorant Garamond'";
-  x.fillText("Um Conto", W / 2, 540);
-  x.fillText("de Natal", W / 2, 700);
+  x.fillText(o.autor.toUpperCase().split("").join(" "), W / 2, 300);
+  const tam = Math.max(...o.titulo.map((l) => l.length)) > 9 ? 124 : 150;
+  x.font = `italic 700 ${tam}px 'Cormorant Garamond'`;
+  o.titulo.forEach((l, i) => x.fillText(l, W / 2, 540 + i * (tam + 12)));
   x.fillRect(W / 2 - 90, 780, 180, 4);
   x.font = "600 50px 'Cormorant Garamond'";
-  x.fillText("L O N D R E S", W / 2, 920);
+  x.fillText(o.local.toUpperCase().split("").join(" "), W / 2, 920);
   x.font = "700 84px 'Cormorant Garamond'";
-  x.fillText("1843", W / 2, 1030);
+  x.fillText(o.ano, W / 2, 1030);
   return textura(c);
+};
+
+/** Silhueta de papel preto: um funcionário de cartola, sobretudo e bengala (recorte à moda do século XIX). */
+export const funcionarioPapel = (cor = "#15181D") => {
+  const W = 320;
+  const H = 720;
+  const [c, x] = tela(W, H);
+  x.fillStyle = cor;
+  x.strokeStyle = cor;
+  // cartola
+  x.fillRect(118, 40, 74, 96);
+  x.beginPath();
+  x.ellipse(155, 138, 62, 9, 0, 0, 7);
+  x.fill();
+  // cabeça e pescoço
+  x.beginPath();
+  x.ellipse(155, 180, 34, 40, 0, 0, 7);
+  x.fill();
+  x.fillRect(138, 208, 34, 34);
+  // sobretudo
+  x.beginPath();
+  x.moveTo(96, 250);
+  x.quadraticCurveTo(155, 222, 214, 250);
+  x.quadraticCurveTo(236, 262, 238, 300);
+  x.lineTo(252, 540);
+  x.lineTo(60, 540);
+  x.lineTo(72, 300);
+  x.quadraticCurveTo(74, 262, 96, 250);
+  x.fill();
+  // braços
+  x.lineCap = "round";
+  x.lineWidth = 30;
+  x.beginPath();
+  x.moveTo(84, 276);
+  x.lineTo(70, 430);
+  x.moveTo(228, 276);
+  x.lineTo(246, 420);
+  x.stroke();
+  // pernas e sapatos
+  x.fillRect(104, 536, 40, 150);
+  x.fillRect(168, 536, 40, 150);
+  x.beginPath();
+  x.ellipse(116, 690, 34, 13, 0, 0, 7);
+  x.ellipse(196, 690, 34, 13, 0, 0, 7);
+  x.fill();
+  // bengala
+  x.lineWidth = 7;
+  x.beginPath();
+  x.moveTo(250, 418);
+  x.lineTo(270, 700);
+  x.stroke();
+  // detalhes riscados no papel: gola, botões, aba
+  x.strokeStyle = "rgba(242,234,216,0.75)";
+  x.lineWidth = 3;
+  x.beginPath();
+  x.moveTo(132, 244);
+  x.lineTo(155, 330);
+  x.lineTo(178, 244);
+  x.moveTo(155, 330);
+  x.lineTo(155, 538);
+  x.moveTo(120, 100);
+  x.lineTo(190, 100);
+  x.stroke();
+  x.fillStyle = "rgba(242,234,216,0.8)";
+  [360, 410, 460].forEach((y) => {
+    x.beginPath();
+    x.arc(170, y, 5, 0, 7);
+    x.fill();
+  });
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Casario de Petersburgo em papel recortado: fachadas, janelas em arco, uma cúpula e uma agulha. */
+export const cidadePapel = (semente: string, cor: string, acesas = 0.3) => {
+  const W = 1400;
+  const H = 640;
+  const [c, x] = tela(W, H);
+  let px = 0;
+  let i = 0;
+  x.lineJoin = "round";
+  while (px < W) {
+    const w = 150 + random(`${semente}w${i}`) * 150;
+    const h = 250 + random(`${semente}h${i}`) * 200;
+    const y = H - h;
+    x.fillStyle = cor;
+    x.strokeStyle = TINTA;
+    x.lineWidth = 4;
+    x.fillRect(px, y, w, h);
+    x.strokeRect(px, y, w, h);
+    const tipo = random(`${semente}t${i}`);
+    if (tipo > 0.82) {
+      // agulha
+      x.beginPath();
+      x.moveTo(px + w / 2 - 22, y);
+      x.lineTo(px + w / 2, y - 210);
+      x.lineTo(px + w / 2 + 22, y);
+      x.closePath();
+      x.fill();
+      x.stroke();
+    } else if (tipo > 0.64) {
+      // cúpula
+      x.beginPath();
+      x.arc(px + w / 2, y, w * 0.3, Math.PI, 0);
+      x.closePath();
+      x.fill();
+      x.stroke();
+      x.fillRect(px + w / 2 - 4, y - w * 0.3 - 40, 8, 40);
+    } else {
+      // frontão
+      x.beginPath();
+      x.moveTo(px - 4, y);
+      x.lineTo(px + w / 2, y - 36);
+      x.lineTo(px + w + 4, y);
+      x.closePath();
+      x.fill();
+      x.stroke();
+    }
+    x.fillStyle = "rgba(20,28,34,0.25)";
+    x.fillRect(px, y + 14, w, 5);
+    const colunas = Math.floor(w / 46);
+    const andares = Math.floor(h / 82);
+    for (let a = 0; a < andares; a++) {
+      for (let b = 0; b < colunas; b++) {
+        const jx = px + 18 + b * ((w - 36) / colunas);
+        const jy = y + 34 + a * 82;
+        const acesa = random(`${semente}j${i}-${a}-${b}`) < acesas;
+        x.fillStyle = acesa ? "#F6C56A" : "rgba(20,28,34,0.55)";
+        x.beginPath();
+        x.moveTo(jx, jy + 44);
+        x.lineTo(jx, jy + 12);
+        x.arc(jx + 11, jy + 12, 11, Math.PI, 0);
+        x.lineTo(jx + 22, jy + 44);
+        x.closePath();
+        x.fill();
+      }
+    }
+    px += w;
+    i++;
+  }
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Etiqueta de papel com um nome escrito. */
+export const etiquetaPapel = (nome: string) => {
+  const W = 420;
+  const H = 110;
+  const [c, x] = tela(W, H);
+  x.fillStyle = PAPEL;
+  x.fillRect(0, 0, W, H);
+  x.strokeStyle = TINTA;
+  x.lineWidth = 4;
+  x.strokeRect(3, 3, W - 6, H - 6);
+  x.fillStyle = TINTA;
+  x.textAlign = "center";
+  x.font = "italic 600 62px 'Cormorant Garamond'";
+  x.fillText(nome, W / 2, 76);
+  return { tex: textura(c), aspecto: W / H };
+};
+
+export type PalavraLida = { t: string; estado: "lida" | "agora" | "depois" };
+
+/**
+ * Página em que o texto vai sendo impresso enquanto é lido: palavras ditas a
+ * tinta, a palavra do momento em carmim, as próximas quase invisíveis.
+ * Devolve a textura e a função que redesenha a página a cada quadro.
+ */
+export const paginaLeitura = (cabeca: string, semente: string) => {
+  const W = 1024;
+  const H = 1536;
+  const [c, x] = tela(W, H);
+  const [fundo, xf] = tela(W, H);
+  xf.fillStyle = PAPEL;
+  xf.fillRect(0, 0, W, H);
+  grao(xf, W, H, semente);
+  xf.strokeStyle = "rgba(60,50,38,0.4)";
+  xf.lineWidth = 3;
+  xf.strokeRect(54, 54, W - 108, H - 108);
+  xf.lineWidth = 1;
+  xf.strokeRect(68, 68, W - 136, H - 136);
+  xf.textAlign = "center";
+  xf.fillStyle = "#3A3226";
+  xf.font = "600 28px 'Cormorant Garamond'";
+  xf.fillText(cabeca.toUpperCase().split("").join("  "), W / 2, 136);
+  const tex = textura(c);
+  const desenhar = (palavras: PalavraLida[], alfa: number) => {
+    x.globalAlpha = 1;
+    x.drawImage(fundo, 0, 0);
+    if (!palavras.length || alfa <= 0) {
+      tex.needsUpdate = true;
+      return;
+    }
+    const n = palavras.length;
+    const tam = n <= 9 ? 120 : n <= 14 ? 104 : n <= 21 ? 88 : 76;
+    x.font = `500 ${tam}px 'EB Garamond'`;
+    x.textAlign = "left";
+    const larg = W - 210;
+    const espaco = x.measureText(" ").width;
+    let px = 105;
+    let py = 300;
+    for (const p of palavras) {
+      const w = x.measureText(p.t).width;
+      if (px + w > 105 + larg && px > 105) {
+        px = 105;
+        py += tam * 1.22;
+      }
+      x.globalAlpha = alfa * (p.estado === "depois" ? 0.13 : 1);
+      x.fillStyle = p.estado === "agora" ? "#9C2B1F" : TINTA;
+      x.fillText(p.t, px, py);
+      px += w + espaco;
+    }
+    x.globalAlpha = 1;
+    tex.needsUpdate = true;
+  };
+  return { tex, desenhar };
 };

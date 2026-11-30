@@ -79,3 +79,15 @@ Verificado em 29/11/2026 (salvo indicação).
 
 - *A Christmas Carol*, publicado em Londres pela Chapman & Hall em 19 de dezembro de 1843, ilustrado por John Leech: https://en.wikipedia.org/wiki/A_Christmas_Carol — "first published in London by Chapman & Hall in 1843"; infobox "Published 19 December 1843"; "the first edition sold out by Christmas Eve".
 - Ponte com Bergkristall: primeira versão "Der heilige Abend" em 1845 (seção Stifter acima) → dois anos depois de Dickens.
+
+## Fadensommer (bastidores da tradução, post 31)
+
+- Fadensommer: "österreichisch, veraltend: Altweibersommer"; composição de Faden ("fio") + Sommer ("verão"). DWDS (eWDG 1967), https://www.dwds.de/wb/Fadensommer
+- Altweibersommer: "1. Fäden von Spinnen, die besonders im Herbst durch die Luft ziehen; 2. [übertragen] heitere Herbsttage, Nachsommer". DWDS, https://www.dwds.de/wb/Altweibersommer
+- A escolha "veranico dos fios" está na nota do tradutor (docs/textos_traducao_stifter.md). A coletânea não tem nota de rodapé própria para a palavra, então o post não cita "nota da edição" nem diz em qual conto ela aparece.
+
+## Robert Louis Stevenson, O Médico e o Monstro (ponte com O Duplo, post 32)
+
+- Strange Case of Dr Jekyll and Mr Hyde: novela publicada em Londres por Longmans, Green & Co., em 1886. en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde
+- Na novela, Jekyll se transforma em Hyde tomando uma poção (mesma página). Em O Duplo não há poção nem explicação: o duplo simplesmente aparece (sinopse do catálogo).
+- Ponte: O Duplo saiu em 1846 (seção Dostoiévski acima); 1886 − 1846 = quarenta anos antes.

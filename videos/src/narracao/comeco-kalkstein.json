@@ -1,0 +1,366 @@
+{
+ "arquivo": "audio/voz/comeco-kalkstein.mp3",
+ "duracao": 22.439,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "51a2284f388b",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 2.88,
+   "palavras": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 2.96,
+   "fim": 8.12,
+   "palavras": [
+    11,
+    25
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 8.4,
+   "fim": 12.32,
+   "palavras": [
+    25,
+    37
+   ]
+  },
+  {
+   "id": "l3",
+   "inicio": 12.36,
+   "fim": 15.04,
+   "palavras": [
+    37,
+    44
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 15.427,
+   "fim": 19.68,
+   "palavras": [
+    44,
+    53
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 19.76,
+   "fim": 22.48,
+   "palavras": [
+    53,
+    60
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Conto",
+   "inicio": 0.0,
+   "fim": 0.24
+  },
+  {
+   "t": "aqui",
+   "inicio": 0.267,
+   "fim": 0.427
+  },
+  {
+   "t": "uma",
+   "inicio": 0.48,
+   "fim": 0.613
+  },
+  {
+   "t": "história",
+   "inicio": 0.64,
+   "fim": 1.06
+  },
+  {
+   "t": "que",
+   "inicio": 1.12,
+   "fim": 1.28
+  },
+  {
+   "t": "uma",
+   "inicio": 1.36,
+   "fim": 1.44
+  },
+  {
+   "t": "vez",
+   "inicio": 1.52,
+   "fim": 1.68
+  },
+  {
+   "t": "nos",
+   "inicio": 1.76,
+   "fim": 1.84
+  },
+  {
+   "t": "contou",
+   "inicio": 1.96,
+   "fim": 2.16
+  },
+  {
+   "t": "um",
+   "inicio": 2.2,
+   "fim": 2.24
+  },
+  {
+   "t": "amigo,",
+   "inicio": 2.32,
+   "fim": 2.88
+  },
+  {
+   "t": "na",
+   "inicio": 2.96,
+   "fim": 3.04
+  },
+  {
+   "t": "qual",
+   "inicio": 3.12,
+   "fim": 3.36
+  },
+  {
+   "t": "nada",
+   "inicio": 3.52,
+   "fim": 3.76
+  },
+  {
+   "t": "de",
+   "inicio": 3.84,
+   "fim": 3.92
+  },
+  {
+   "t": "extraordinário",
+   "inicio": 4.04,
+   "fim": 4.56
+  },
+  {
+   "t": "acontece,",
+   "inicio": 4.64,
+   "fim": 5.44
+  },
+  {
+   "t": "e",
+   "inicio": 5.48,
+   "fim": 5.52
+  },
+  {
+   "t": "que",
+   "inicio": 5.6,
+   "fim": 5.68
+  },
+  {
+   "t": "mesmo",
+   "inicio": 5.8,
+   "fim": 6.0
+  },
+  {
+   "t": "assim",
+   "inicio": 6.12,
+   "fim": 6.4
+  },
+  {
+   "t": "eu",
+   "inicio": 6.56,
+   "fim": 6.72
+  },
+  {
+   "t": "não",
+   "inicio": 6.8,
+   "fim": 6.88
+  },
+  {
+   "t": "consegui",
+   "inicio": 6.96,
+   "fim": 7.32
+  },
+  {
+   "t": "esquecer.",
+   "inicio": 7.36,
+   "fim": 8.12
+  },
+  {
+   "t": "De",
+   "inicio": 8.4,
+   "fim": 8.48
+  },
+  {
+   "t": "dez",
+   "inicio": 8.6,
+   "fim": 8.72
+  },
+  {
+   "t": "ouvintes,",
+   "inicio": 8.8,
+   "fim": 9.6
+  },
+  {
+   "t": "nove",
+   "inicio": 9.64,
+   "fim": 9.92
+  },
+  {
+   "t": "vão",
+   "inicio": 9.96,
+   "fim": 10.08
+  },
+  {
+   "t": "censurar",
+   "inicio": 10.16,
+   "fim": 10.56
+  },
+  {
+   "t": "o",
+   "inicio": 10.64,
+   "fim": 10.68
+  },
+  {
+   "t": "homem",
+   "inicio": 10.72,
+   "fim": 10.96
+  },
+  {
+   "t": "que",
+   "inicio": 11.0,
+   "fim": 11.04
+  },
+  {
+   "t": "aparece",
+   "inicio": 11.12,
+   "fim": 11.44
+  },
+  {
+   "t": "na",
+   "inicio": 11.52,
+   "fim": 11.56
+  },
+  {
+   "t": "história;",
+   "inicio": 11.6,
+   "fim": 12.32
+  },
+  {
+   "t": "o",
+   "inicio": 12.36,
+   "fim": 12.4
+  },
+  {
+   "t": "décimo",
+   "inicio": 12.48,
+   "fim": 12.88
+  },
+  {
+   "t": "vai",
+   "inicio": 13.12,
+   "fim": 13.2
+  },
+  {
+   "t": "pensar",
+   "inicio": 13.28,
+   "fim": 13.6
+  },
+  {
+   "t": "nele",
+   "inicio": 13.68,
+   "fim": 13.84
+  },
+  {
+   "t": "com",
+   "inicio": 13.92,
+   "fim": 14.0
+  },
+  {
+   "t": "frequência.",
+   "inicio": 14.08,
+   "fim": 15.04
+  },
+  {
+   "t": "Kalkstein,",
+   "inicio": 15.427,
+   "fim": 16.12
+  },
+  {
+   "t": "de",
+   "inicio": 16.24,
+   "fim": 16.4
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 16.48,
+   "fim": 16.88
+  },
+  {
+   "t": "Stifter,",
+   "inicio": 16.96,
+   "fim": 17.6
+  },
+  {
+   "t": "na",
+   "inicio": 17.64,
+   "fim": 17.68
+  },
+  {
+   "t": "tradução",
+   "inicio": 17.76,
+   "fim": 18.24
+  },
+  {
+   "t": "de",
+   "inicio": 18.32,
+   "fim": 18.4
+  },
+  {
+   "t": "Teodoro",
+   "inicio": 18.48,
+   "fim": 18.88
+  },
+  {
+   "t": "Schmidt.",
+   "inicio": 18.96,
+   "fim": 19.68
+  },
+  {
+   "t": "Comente",
+   "inicio": 19.76,
+   "fim": 20.0
+  },
+  {
+   "t": "calcária,",
+   "inicio": 20.08,
+   "fim": 20.8
+  },
+  {
+   "t": "e",
+   "inicio": 20.84,
+   "fim": 20.88
+  },
+  {
+   "t": "receba",
+   "inicio": 21.04,
+   "fim": 21.28
+  },
+  {
+   "t": "a",
+   "inicio": 21.307,
+   "fim": 21.333
+  },
+  {
+   "t": "amostra",
+   "inicio": 21.36,
+   "fim": 21.68
+  },
+  {
+   "t": "grátis.",
+   "inicio": 21.76,
+   "fim": 22.48
+  }
+ ]
+}

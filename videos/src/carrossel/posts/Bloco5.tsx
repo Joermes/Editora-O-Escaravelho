@@ -17,6 +17,8 @@ export type Palavra = {
   gravura: string;
   livro: string;
   rodape: string;
+  /** rótulo do último parágrafo (padrão: "Nota da edição") */
+  rotuloNota?: string;
 };
 
 /** Ficha de dicionário do tradutor (reaproveitada nos posts 30 e 31). */
@@ -38,7 +40,7 @@ export const FichaPalavra: React.FC<{ p: Palavra; i?: number; total?: number }> 
         </div>
         <div style={{ position: "absolute", left: 130, right: 50, top: 120 }}>
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 30, color: SEPIA }}>no original, em alemão:</div>
-          <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: p.alemao.length > 11 ? 120 : 150, lineHeight: 1, color: TINTA, letterSpacing: "0.01em" }}>
+          <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: p.alemao.length > 10 ? 104 : p.alemao.length > 7 ? 126 : 150, lineHeight: 1, color: TINTA, letterSpacing: "0.01em" }}>
             {p.destaque ? (
               <>
                 {partes[0]}
@@ -64,7 +66,7 @@ export const FichaPalavra: React.FC<{ p: Palavra; i?: number; total?: number }> 
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontStyle: "italic", fontSize: p.escolha.length > 14 ? 84 : 110, lineHeight: 1.0, color: "#7A4E1C" }}>{p.escolha}</div>
         </div>
         <div style={{ position: "absolute", left: 130, right: 50, top: 900, fontFamily: TEXTO, fontSize: 31, lineHeight: 1.42, color: "#3A3226" }}>
-          <span style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 22, letterSpacing: "0.24em", textTransform: "uppercase", color: SEPIA }}>Nota da edição · </span>
+          <span style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 22, letterSpacing: "0.24em", textTransform: "uppercase", color: SEPIA }}>{p.rotuloNota ?? "Nota da edição"} · </span>
           {p.nota}
         </div>
       </div>
