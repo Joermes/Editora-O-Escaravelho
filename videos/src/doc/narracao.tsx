@@ -52,7 +52,7 @@ export const blocosDeLegenda = (n: Narracao, max = 3): { palavras: Palavra[]; in
 };
 
 /** Legenda sincronizada: bloco curto, a palavra dita acende em dourado. */
-export const Legenda: React.FC<{ narracao: Narracao; y?: number; ate?: number; ocultar?: [number, number][] }> = ({ narracao, y = 1400, ate, ocultar = [] }) => {
+export const Legenda: React.FC<{ narracao: Narracao; y?: number; ate?: number; ocultar?: [number, number][]; tarja?: boolean }> = ({ narracao, y = 1400, ate, ocultar = [], tarja = false }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const blocos = React.useMemo(() => blocosDeLegenda(narracao), [narracao]);
@@ -80,6 +80,7 @@ export const Legenda: React.FC<{ narracao: Narracao; y?: number; ate?: number; o
           textShadow: "0 3px 22px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.9), 0 0 2px #000",
         }}
       >
+        <span style={tarja ? { display: "inline-block", background: "rgba(4,21,15,0.78)", borderRadius: 18, padding: "6px 22px 12px", boxShadow: "0 8px 30px rgba(0,0,0,0.35)" } : undefined}>
         {bloco.palavras.map((w, i) => {
           const dita = t >= w.inicio - 0.03;
           const agora = t >= w.inicio - 0.03 && t < w.fim + 0.08;
@@ -89,6 +90,7 @@ export const Legenda: React.FC<{ narracao: Narracao; y?: number; ate?: number; o
             </span>
           );
         })}
+        </span>
       </div>
     </AbsoluteFill>
   );

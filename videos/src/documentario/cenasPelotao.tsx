@@ -127,8 +127,12 @@ const CenaRelogio: React.FC<PropsCena> = ({ dur, q }) => {
   const fr = (f % 30) / 30;
   const seg = passo + interpolate(fr, [0, 0.12, 0.2], [0, 1.08, 1], clamp);
   const arco = interpolate(f, [tMin - 6, tMin + 16], [0, 1], { ...clamp, easing: mola }) * (1 - (f - tMin) / 1800);
-  const cam = { x: 0, y: interpolate(f, [0, dur], [40, -30]), zoom: interpolate(f, [0, dur], [0.92, 1.12], { ...clamp, easing: suave }) };
   const tNome = q("Fiódor");
+  // até o nome: o relógio inteiro, girando; no nome, corte para o mostrador de perto
+  const perto = f >= tNome;
+  const cam = perto
+    ? { x: interpolate(f, [tNome, dur], [-40, 30]), y: interpolate(f, [tNome, dur], [-180, -240]), zoom: interpolate(f, [tNome, dur], [1.55, 1.85], { ...clamp, easing: suave }) }
+    : { x: interpolate(f, [0, tNome], [60, -30]), y: interpolate(f, [0, tNome], [60, -40]), zoom: interpolate(f, [0, tNome], [0.82, 1.08], { ...clamp, easing: suave }) };
   return (
     <Palco camera={cam} fundo={COR.verdeFundo}>
       <Plano z={3}>
@@ -139,7 +143,7 @@ const CenaRelogio: React.FC<PropsCena> = ({ dur, q }) => {
       </Plano>
       <Plano z={1} sombra={22}>
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingTop: 0 }}>
-          <div style={{ transform: `scale(0.9) rotate(${interpolate(f, [0, dur], [-6, 3])}deg)` }}>
+          <div style={{ transform: `scale(0.9) rotate(${interpolate(f, [0, dur], [-14, 8])}deg)` }}>
             <Relogio seg={seg} arco={arco} />
           </div>
         </AbsoluteFill>
@@ -150,9 +154,9 @@ const CenaRelogio: React.FC<PropsCena> = ({ dur, q }) => {
         </Entra>
         <TituloFenda texto="1849" inicio={q("mil") - 4} tamanho={200} cor={COR.dourado} passo={3} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 600 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
         <Entra em={tNome}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, color: COR.papel, textShadow: sombraTexto }}>Fiódor Dostoiévski, 28 anos</div>
+          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 52, color: COR.papel, textShadow: sombraTexto, background: "rgba(4,21,15,0.7)", padding: "4px 26px 10px", borderRadius: 14 }}>Fiódor Dostoiévski, 28 anos</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo={SOM.relogio} em={0} volume={0.55} />
@@ -164,14 +168,14 @@ const CenaRelogio: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 2. carta
 const CenaCarta: React.FC<PropsCena> = ({ dur }) => {
   const f = useCurrentFrame();
-  const cam = { x: interpolate(f, [0, dur], [-30, 30]), y: 0, zoom: interpolate(f, [0, dur], [1.04, 1.12]), giro: interpolate(f, [0, dur], [-1.5, 0.5]) };
+  const cam = { x: interpolate(f, [0, dur], [-60, 50]), y: interpolate(f, [0, dur], [40, -30]), zoom: interpolate(f, [0, dur], [0.98, 1.16]), giro: interpolate(f, [0, dur], [-3, 1]) };
   return (
     <Palco camera={cam} fundo="#2A1E10">
       <Plano z={1.6}>
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 70% 30%, #6B4A22, #1E150B 75%)" }} />
       </Plano>
       <Plano z={1} sombra={26}>
-        <Folha style={{ left: 70, right: 70, top: 250, bottom: 420, transform: "rotate(-2deg)" }}>
+        <Folha style={{ left: 70, right: 70, top: 220, bottom: 560, transform: "rotate(-2deg)" }}>
           <div style={{ position: "absolute", left: 80, right: 70, top: 90, fontFamily: TEXTO, fontStyle: "italic" }}>
             <Escrita linhas={["Fortaleza de Pedro e Paulo,", "22 de dezembro."]} inicio={0} fim={30} style={{ fontSize: 46, lineHeight: 1.35, textAlign: "right" }} />
             <div style={{ height: 70 }} />
@@ -238,7 +242,7 @@ const CenaPreso: React.FC<PropsCena> = ({ dur, q }) => {
   const entra = prog(f, 0, 18);
   return (
     <AbsoluteFill style={{ transform: `translate(${tr.x}px,${tr.y}px)` }}>
-      <Petersburgo paleta="noite" zoom={[1.05, 1.18]} pan={[60, -80]} acesas={0.25} />
+      <Petersburgo paleta="noite" zoom={[1.0, 1.32]} pan={[120, -160]} acesas={0.25} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(2,10,7,0.1), rgba(2,10,7,0.65))" }} />
       <div style={{ position: "absolute", left: 120, right: 120, top: 560, height: 560, transform: `translateY(${(1 - entra) * 700}px) rotate(${-3 + entra * 1.5}deg)`, boxShadow: "0 30px 70px rgba(0,0,0,0.7)" }}>
         <Folha style={{ inset: 0 }} cor="#E8DDC3">
@@ -258,7 +262,7 @@ const CenaPreso: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 5. cela
 const CenaCela: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const cam = { x: interpolate(f, [0, dur], [20, -20]), y: 0, zoom: interpolate(f, [0, dur], [1.15, 1.02], { ...clamp, easing: suave }) };
+  const cam = { x: interpolate(f, [0, dur], [70, -60]), y: interpolate(f, [0, dur], [-40, 40]), zoom: interpolate(f, [0, dur], [1.32, 1.02], { ...clamp, easing: suave }) };
   const riscos = Math.floor(interpolate(f, [6, dur - 14], [0, 40], clamp));
   const tOito = q("Oito");
   return (
@@ -282,6 +286,7 @@ const CenaCela: React.FC<PropsCena> = ({ dur, q }) => {
           ))}
         </div>
         <Feixes cor="#BFD3D8" forca={0.28} angulo={-22} x={52} />
+        <Poeira n={70} semente="cela" cor="#D8E4E6" forca={0.8} />
       </Plano>
       <Plano z={1}>
         {/* riscos na parede: dias contados */}
@@ -403,7 +408,7 @@ const CenaMapa: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 7. multidão
 const CenaMultidao: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const cam = { x: interpolate(f, [0, dur], [-60, 60], { ...clamp, easing: suave }), y: interpolate(f, [0, dur], [30, -10]), zoom: 1.08 };
+  const cam = { x: interpolate(f, [0, dur], [-110, 110], { ...clamp, easing: suave }), y: interpolate(f, [0, dur], [40, -20]), zoom: interpolate(f, [0, dur], [1.04, 1.16]) };
   const tTres = q("Três");
   const n = Math.round(interpolate(f, [tTres - 4, tTres + 22], [0, 3000], { ...clamp, easing: Easing.out(Easing.cubic) }));
   const tSil = q("silêncio");
@@ -420,16 +425,16 @@ const CenaMultidao: React.FC<PropsCena> = ({ dur, q }) => {
         </svg>
       </Plano>
       <Plano z={3}>
-        <Multidao y={1100} escala={0.55} cor="#76857D" semente="m1" />
+        <Multidao y={1060} escala={0.7} cor="#76857D" semente="m1" />
       </Plano>
       <Plano z={2}>
-        <Multidao y={1220} escala={0.8} cor="#4A5A52" semente="m2" />
+        <Multidao y={1170} escala={1.05} cor="#4A5A52" semente="m2" />
       </Plano>
       <Plano z={1.3} sombra={8}>
-        <Multidao y={1420} escala={1.2} cor="#1C2A24" semente="m3" />
+        <Multidao y={1330} escala={1.6} cor="#1C2A24" semente="m3" />
       </Plano>
       <Plano z={0.8} sombra={14}>
-        <Multidao y={1780} escala={2.2} cor={PAPEL.recorte} semente="m4" densidade={0.9} />
+        <Multidao y={1640} escala={3.0} cor={PAPEL.recorte} semente="m4" densidade={0.9} />
       </Plano>
       <Neve n={120} semente="multidao" vento={0.8} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 380 }}>

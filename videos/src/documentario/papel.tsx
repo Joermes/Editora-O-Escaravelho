@@ -188,7 +188,7 @@ export const Figura: React.FC<{
       </g>
     );
   } else if (pose === "soldado") {
-    const ang = interpolate(mira, [0, 1], [-82, -4]) * sentido;
+    const ang = interpolate(mira, [0, 1], [-82, -4]);
     corpo = (
       <g>
         {/* barretina */}
@@ -198,7 +198,7 @@ export const Figura: React.FC<{
         <path d="M-9,-80 L-10,-44 L-12,-30 L12,-30 L10,-44 L9,-80 Z" fill={cor} />
         <path d="M-5,-31 L-6,0 L-1.5,0 L0,-24 L1.5,0 L6,0 L5,-31 Z" fill={cor} />
         {/* braços e fuzil girando no ombro */}
-        <g transform={`translate(${6 * sentido},-74) rotate(${ang})`}>
+        <g transform={`translate(${6 * sentido},-74) scale(${sentido},1) rotate(${ang})`}>
           <rect x={0} y={-2.2} width={20} height={4.4} rx={2} fill={cor} />
           <rect x={4} y={-1.3} width={62} height={2.6} fill={cor} />
           <rect x={63} y={-0.7} width={10} height={1.4} fill={cor} />

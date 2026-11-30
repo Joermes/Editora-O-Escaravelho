@@ -104,13 +104,13 @@ const CenaSentenca: React.FC<PropsCena> = ({ dur, q }) => {
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 40%, #3B2C18, #0E0A05 80%)" }} />
       </Plano>
       <Plano z={1} sombra={24}>
-        <Folha style={{ left: 90, right: 90, top: 300, bottom: 470 }} cor="#EDE3C9">
+        <Folha style={{ left: 90, right: 90, top: 260, bottom: 540 }} cor="#EDE3C9">
           <div style={{ position: "absolute", left: 70, right: 70, top: 70, textAlign: "center", color: PAPEL.tinta }}>
             <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 64, letterSpacing: "0.3em" }}>SENTENÇA</div>
             <div style={{ height: 3, background: PAPEL.tinta, margin: "18px 120px 40px" }} />
             <Escrita linhas={["Os réus do processo", "de Petrachévski", "são condenados à", "pena de morte"]} inicio={4} fim={Math.max(30, tFuz - 4)} style={{ fontFamily: TEXTO, fontSize: 60, lineHeight: 1.4 }} />
           </div>
-          <Carimbo texto="FUZILAMENTO" em={tFuz + 2} x={450} y={800} giro={-7} tamanho={86} />
+          <Carimbo texto="FUZILAMENTO" em={tFuz + 2} x={450} y={760} giro={-7} tamanho={86} />
         </Folha>
       </Plano>
       <Som arquivo={SFX.pagina} em={0} volume={0.4} />
@@ -225,7 +225,10 @@ const CenaPostes: React.FC<PropsCena> = ({ dur, q }) => {
   const tVenda = q("vendados");
   const venda = prog(f, tVenda - 2, tVenda + 14);
   const amarra = prog(f, q("amarrados") - 4, q("amarrados") + 14);
-  const cam = { x: interpolate(f, [0, dur], [80, -40], { ...clamp, easing: suave }), y: interpolate(f, [0, dur], [60, 0]), zoom: interpolate(f, [0, dur], [1.0, 1.22], { ...clamp, easing: suave }) };
+  const tPrim = q("primeiros");
+  const cam = f < tPrim
+    ? { x: interpolate(f, [0, tPrim], [120, 40]), y: interpolate(f, [0, tPrim], [60, 30]), zoom: interpolate(f, [0, tPrim], [0.95, 1.08]) }
+    : { x: interpolate(f, [tPrim, dur], [-200, -260]), y: interpolate(f, [tPrim, dur], [180, 140]), zoom: interpolate(f, [tPrim, dur], [1.6, 1.85], { ...clamp, easing: suave }) };
   return (
     <Palco camera={cam}>
       <FundoPraca />
@@ -426,7 +429,7 @@ const CenaTambor: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 16. o czar
 const CenaCzar: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const cam = { x: interpolate(f, [0, dur], [-20, 20]), y: interpolate(f, [0, dur], [30, -20]), zoom: interpolate(f, [0, dur], [1.0, 1.1], { ...clamp, easing: suave }) };
+  const cam = { x: interpolate(f, [0, dur], [-50, 40]), y: interpolate(f, [0, dur], [50, -30]), zoom: interpolate(f, [0, dur], [0.98, 1.16], { ...clamp, easing: suave }) };
   const tVida = q("vida");
   return (
     <AbsoluteFill>
@@ -435,13 +438,13 @@ const CenaCzar: React.FC<PropsCena> = ({ dur, q }) => {
           <Folha style={{ inset: -100 }} cor="#E4D8BC" borda={0.4} />
         </Plano>
         <Plano z={1} sombra={22}>
-          <div style={{ position: "absolute", left: 230, top: 260, width: 620, height: 800, borderRadius: "50%", overflow: "hidden", border: `10px solid ${COR.dourado}`, boxShadow: "0 0 0 4px #5E3F16" }}>
+          <div style={{ position: "absolute", left: 265, top: 230, width: 550, height: 710, borderRadius: "50%", overflow: "hidden", border: `10px solid ${COR.dourado}`, boxShadow: "0 0 0 4px #5E3F16" }}>
             <Img src={staticFile("historia/nicolau-i-kruger-1852.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", transform: `scale(${interpolate(f, [0, dur], [1.12, 1.24])})`, filter: "sepia(0.25) contrast(1.05)" }} />
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 1090, textAlign: "center", fontFamily: TEXTO, fontStyle: "italic", fontSize: 30, color: "#5E5340" }}>Nicolau I, retrato de Franz Krüger (1852)</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 965, textAlign: "center", fontFamily: TEXTO, fontStyle: "italic", fontSize: 30, color: "#5E5340" }}>Nicolau I, retrato de Franz Krüger (1852)</div>
         </Plano>
         <Plano z={0.85} sombra={16}>
-          <Folha style={{ left: 120, right: 120, top: 1180, height: 260, transform: `translateY(${(1 - prog(f, 6, 26)) * 500}px) rotate(1.5deg)` }} cor="#F2E9D3">
+          <Folha style={{ left: 120, right: 120, top: 1040, height: 250, transform: `translateY(${(1 - prog(f, 6, 26)) * 500}px) rotate(1.5deg)` }} cor="#F2E9D3">
             <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 50px", fontFamily: TITULO, fontWeight: 600, fontSize: 56, lineHeight: 1.1, color: PAPEL.tinta }}>
               <div>
                 Sua Majestade Imperial
@@ -517,7 +520,7 @@ const CenaFarsa: React.FC<PropsCena> = ({ dur, q }) => {
           ))}
         </svg>
       </AbsoluteFill>
-      <Carimbo texto="ENCENAÇÃO" em={tEnc + 2} x={540} y={420} giro={-6} tamanho={110} cor="#C9A04F" />
+      <Carimbo texto="ENCENAÇÃO" em={tEnc + 2} x={540} y={760} giro={-6} tamanho={110} cor="#F1D7A6" />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 560 }}>
         <Entra em={tSo}>
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 52, color: COR.douradoClaro, textShadow: sombraTexto }}>só um deles sabia</div>
@@ -607,13 +610,16 @@ const CenaSiberia: React.FC<PropsCena> = ({ dur, q }) => {
 const CenaCitacao: React.FC<PropsCena> = ({ b, dur, q }) => {
   const f = useCurrentFrame();
   const vela = 0.85 + 0.1 * Math.sin(f / 9) + 0.05 * Math.sin(f / 4.3);
-  const cam = { x: 0, y: interpolate(f, [0, dur], [30, -30]), zoom: interpolate(f, [0, dur], [1.0, 1.08]) };
+  const cam = { x: interpolate(f, [0, dur], [-40, 40]), y: interpolate(f, [0, dur], [60, -60]), zoom: interpolate(f, [0, dur], [1.0, 1.18]) };
   const tCit = q("cada");
   return (
     <AbsoluteFill>
       <Palco camera={cam} fundo="#1A1208">
         <Plano z={1.4}>
           <Folha style={{ inset: -60 }} cor="#E9DDC2" borda={0.55} />
+        </Plano>
+        <Plano z={0.6}>
+          <Poeira n={60} semente="vela" cor="#8A5A22" forca={0.9} />
         </Plano>
         <Plano z={0.8}>
           <AbsoluteFill style={{ background: `radial-gradient(ellipse 65% 45% at 50% 46%, rgba(255,214,150,${0.32 * vela}), rgba(40,24,8,0.55) 85%)`, mixBlendMode: "multiply" }} />
@@ -636,13 +642,13 @@ const CenaIdiota: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: titulo ? COR.verdeFundo : PAPEL.claro }}>
       {!titulo ? (
-        <>
-          <Folha style={{ inset: 0 }} cor="#EDE3C9" />
+        <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, tId], [1.0, 1.14])}) rotate(${interpolate(f, [0, tId], [-2, 1])}deg) translateY(${interpolate(f, [0, tId], [40, -40])}px)` }}>
+          <Folha style={{ inset: -80 }} cor="#EDE3C9" />
           <div style={{ position: "absolute", left: 100, right: 100, top: 520, fontFamily: TEXTO, fontStyle: "italic", fontSize: 54, lineHeight: 1.6, color: PAPEL.tinta, opacity: 0.85 }}>
             <Escrita linhas={["“…esses cinco minutos", "lhe pareciam um prazo", "infinito, uma riqueza", "imensa…”"]} inicio={0} fim={tId - 8} style={{}} />
           </div>
-          <div style={{ position: "absolute", left: 100, right: 100, bottom: 360, fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.2em", color: "#7A6440" }}>O IDIOTA · PARTE I, CAP. 5 · TRADUÇÃO NOSSA</div>
-        </>
+          <div style={{ position: "absolute", left: 100, right: 100, top: 420, fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.2em", color: "#7A6440" }}>O IDIOTA · PARTE I, CAP. 5 · TRADUÇÃO NOSSA</div>
+        </AbsoluteFill>
       ) : (
         <>
           <Feixes forca={0.25} angulo={12} x={55} />
@@ -669,8 +675,8 @@ const CenaPartido: React.FC<PropsCena> = ({ b, dur, q }) => {
   const dir = `polygon(100% 0%, ${corte}, 100% 100%)`;
   const caixa: React.CSSProperties = { left: 240, top: 380, width: 600, height: 800 };
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${COR.verdeMedio}, ${COR.verdeFundo} 75%)` }}>
-      <Poeira n={40} semente="partido" />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${COR.verdeMedio}, ${COR.verdeFundo} 75%)`, transform: `scale(${interpolate(f, [0, dur], [1.12, 0.96])})` }}>
+      <Poeira n={60} semente="partido" />
       {[esq, dir].map((clip, k) => (
         <div key={k} style={{ position: "absolute", inset: 0, clipPath: undefined, transform: `translateX(${(k ? 1 : -1) * abre * 70}px) rotate(${(k ? 1 : -1) * abre * 3}deg)`, filter: "drop-shadow(0 20px 30px rgba(0,0,0,0.6))" }}>
           <div style={{ position: "absolute", ...caixa, clipPath: clip, background: PAPEL.claro, padding: 24, boxSizing: "border-box" }}>
@@ -698,7 +704,9 @@ const CenaDuplo: React.FC<PropsCena> = ({ dur, q }) => {
   const t24 = q("vinte");
   const tHomem = q("homem");
   const separa = prog(f, tHomem - 4, tHomem + 24, Easing.inOut(Easing.cubic));
-  const cam = { x: 0, y: 0, zoom: interpolate(f, [0, dur], [1.0, 1.08]) };
+  const cam = f < tHomem - 4
+    ? { x: interpolate(f, [0, tHomem], [0, 20]), y: interpolate(f, [0, tHomem], [-260, -200]), zoom: interpolate(f, [0, tHomem], [1.7, 1.85]) }
+    : { x: 0, y: interpolate(f, [tHomem, dur], [40, 0]), zoom: interpolate(f, [tHomem, dur], [0.95, 1.1], { ...clamp, easing: suave }) };
   return (
     <Palco camera={cam} fundo={COR.verdeFundo}>
       <Plano z={2}>

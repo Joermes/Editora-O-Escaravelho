@@ -72,6 +72,15 @@ export const planoDoc = (d: Doc) => {
   return { nar, cenas, trechos, fim, total: fim + VINHETA };
 };
 
+/** Câmera leve por cima de cada cena: aproxima nas cenas pares, afasta nas ímpares (nunca um plano parado). */
+const Empurrao: React.FC<{ dur: number; i: number; children: React.ReactNode }> = ({ dur, i, children }) => {
+  const f = useCurrentFrame();
+  const u = interpolate(f, [0, dur], [0, 1], clamp);
+  const z = i % 2 ? 1.09 - 0.09 * u : 1 + 0.09 * u;
+  const x = (i % 3 === 0 ? -1 : 1) * 22 * (u - 0.5);
+  return <AbsoluteFill style={{ transform: `scale(${z}) translateX(${x}px)`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
+};
+
 export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
   const d = docPorId(doc);
   const livro = d.livro ? livroPorNumero(d.livro) : undefined;
@@ -93,7 +102,9 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
         };
         return (
           <Sequence key={b.id} from={inicio} durationInFrames={dur} name={b.id}>
-            {C ? <C b={b} dur={dur} q={q} nar={nar} livro={livro} inicio={inicio} /> : <AbsoluteFill style={{ background: "#300" }} />}
+            <Empurrao dur={dur} i={i}>
+              {C ? <C b={b} dur={dur} q={q} nar={nar} livro={livro} inicio={inicio} /> : <AbsoluteFill style={{ background: "#300" }} />}
+            </Empurrao>
           </Sequence>
         );
       })}
@@ -104,7 +115,7 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
         O Escaravelho · documentário
       </div>
       <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / total) * 100}%`, background: COR.dourado }} />
-      <Legenda narracao={nar} ate={fim} y={1430} />
+      <Legenda narracao={nar} ate={fim} y={1440} tarja />
       <Pelicula grao={0.08} vinheta={0.45} />
       {/* trilha: a abertura da Patética até os soldados apontarem; o segundo tema a partir do perdão */}
       <Audio
