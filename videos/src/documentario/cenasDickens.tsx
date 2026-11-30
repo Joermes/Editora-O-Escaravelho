@@ -50,6 +50,16 @@ const Rotulo: React.FC<{ em: number; texto: string; cor?: string; y?: number }> 
   </AbsoluteFill>
 );
 
+/** Câmera na mão: aproxima devagar com uma deriva orgânica (nunca um plano parado). */
+const Mao: React.FC<{ dur: number; children: React.ReactNode; de?: number; ate?: number }> = ({ dur, children, de = 1.0, ate = 1.22 }) => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, dur], [de, ate], { ...clamp, easing: suave });
+  const x = Math.sin(f / 23) * 18 + Math.sin(f / 9.7) * 5;
+  const y = Math.cos(f / 29) * 14 + Math.sin(f / 11.3) * 4;
+  const r = Math.sin(f / 37) * 1.2;
+  return <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(${z})`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
+};
+
 /** Luz de vela: halo quente que respira devagar (sem cintilar por quadro). */
 const Vela: React.FC<{ x?: string; y?: string; forca?: number }> = ({ x = "50%", y = "40%", forca = 1 }) => {
   const f = useCurrentFrame();
@@ -158,7 +168,7 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
         <Plano z={0.75} sombra={14}>
           {/* contas que caem sobre a mesa */}
           {Array.from({ length: 7 }, (_, i) => {
-            const t0 = tDiv - 6 + i * 4;
+            const t0 = tDiv - 2 + i * 4;
             const u = prog(f, t0, t0 + 16, Easing.out(Easing.cubic));
             const x = 120 + random(`cx${i}`) * 640;
             const y = 900 + random(`cy${i}`) * 420;
@@ -181,7 +191,7 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
         </Entra>
       </AbsoluteFill>
       {Array.from({ length: 4 }, (_, i) => (
-        <Som key={i} arquivo={SFX.pagina} em={tDiv - 4 + i * 5} volume={0.5} />
+        <Som key={i} arquivo={SFX.pagina} em={tDiv + i * 4} volume={0.5} />
       ))}
       <Som arquivo={S.relogio} em={0} volume={0.3} />
     </AbsoluteFill>
@@ -309,6 +319,7 @@ const CenaMarreta: React.FC<PropsCena> = ({ dur, q }) => {
   const golpe = prog(f, tMar - 10, tMar, Easing.in(Easing.cubic));
   const tr = tremida(f, tMar, 22);
   return (
+    <Mao dur={dur}>
     <AbsoluteFill style={{ background: "#EDE3C9", transform: `translate(${tr.x}px,${tr.y}px)` }}>
       <Folha style={{ inset: -40 }} cor="#EDE3C9" />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 420 }}>
@@ -332,6 +343,7 @@ const CenaMarreta: React.FC<PropsCena> = ({ dur, q }) => {
       <Som arquivo={S.carimbo} em={tMar} volume={1} />
       <Som arquivo={SFX.sino} em={tMar} volume={0.25} />
     </AbsoluteFill>
+    </Mao>
   );
 };
 
@@ -342,6 +354,7 @@ const CenaSemanas: React.FC<PropsCena> = ({ dur, q }) => {
   const sem = Math.min(6, Math.floor(interpolate(f, [2, tConto - 6], [1, 6.99], clamp)));
   const rosto = prog(f, tConto - 6, tConto + 10);
   return (
+    <Mao dur={dur}>
     <AbsoluteFill>
       <Mesa />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 480, opacity: 1 - rosto }}>
@@ -352,9 +365,11 @@ const CenaSemanas: React.FC<PropsCena> = ({ dur, q }) => {
         <Img src={staticFile("historia/carol/folha-de-rosto-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </div>
       <Vela x="50%" y="40%" forca={0.6} />
+      <Poeira n={60} semente="semanas" forca={0.8} />
       <Som arquivo={S.pena} em={0} volume={0.45} />
       <Som arquivo={SFX.livro} em={tConto - 4} volume={0.5} />
     </AbsoluteFill>
+    </Mao>
   );
 };
 
@@ -364,6 +379,7 @@ const CenaAposta: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tGrav = q("quatro");
   return (
+    <Mao dur={dur}>
     <AbsoluteFill>
       <Mesa />
       <Folha style={{ left: 120, right: 120, top: 260, height: 420, transform: "rotate(-2deg)" }} cor="#EFE4C8">
@@ -387,6 +403,7 @@ const CenaAposta: React.FC<PropsCena> = ({ dur, q }) => {
         <Som key={p} arquivo={SFX.pagina} em={tGrav + i * 5} volume={0.35} />
       ))}
     </AbsoluteFill>
+    </Mao>
   );
 };
 
@@ -397,6 +414,7 @@ const CenaLancamento: React.FC<PropsCena> = ({ dur, q }) => {
   const tEsg = q("Esgotaram");
   const n = Math.round(interpolate(f, [tSeis - 4, tSeis + 20], [0, 6000], { ...clamp, easing: Easing.out(Easing.cubic) }));
   return (
+    <Mao dur={dur}>
     <AbsoluteFill style={{ background: "#E9DEC4" }}>
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.0, 1.08])})` }}>
         <Folha style={{ inset: -40 }} cor="#E9DEC4" />
@@ -417,6 +435,7 @@ const CenaLancamento: React.FC<PropsCena> = ({ dur, q }) => {
       <Som arquivo={S.carimbo} em={tEsg + 4} volume={0.9} />
       <Som arquivo={SFX.livro} em={tSeis} volume={0.4} />
     </AbsoluteFill>
+    </Mao>
   );
 };
 
@@ -577,6 +596,7 @@ const CenaPiratas: React.FC<PropsCena> = ({ dur, q }) => {
   const tPir = q("piratas");
   const tPro = q("processo");
   return (
+    <Mao dur={dur}>
     <AbsoluteFill style={{ background: "#0E0A06" }}>
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.02, 1.12])})` }}>
         {/* a cópia pirata: o mesmo livro, vagabundo, empilhado */}
@@ -605,6 +625,7 @@ const CenaPiratas: React.FC<PropsCena> = ({ dur, q }) => {
         <Som key={i} arquivo={SFX.livro} em={tPir - 6 + i * 4} volume={0.25} />
       ))}
     </AbsoluteFill>
+    </Mao>
   );
 };
 
@@ -638,7 +659,7 @@ const CenaLeituras: React.FC<PropsCena> = ({ dur, q }) => {
             <Figura x={540} y={1090} h={360} pose="casaco" cor="#0A0603" semente="leitor" balanco={0.8} />
             <rect x={500} y={1040} width={80} height={14} fill="#EFE6D2" />
           </Svg>
-          <AbsoluteFill style={{ background: "radial-gradient(ellipse 260px 420px at 540px 900px, rgba(255,214,150,0.35), rgba(0,0,0,0) 100%)", mixBlendMode: "screen" }} />
+          <AbsoluteFill style={{ background: `radial-gradient(ellipse 260px 420px at ${540 + Math.sin(f / 18) * 60}px 900px, rgba(255,214,150,0.4), rgba(0,0,0,0) 100%)`, mixBlendMode: "screen" }} />
         </Plano>
         <Plano z={0.8} sombra={12}>
           <Multidao y={1640} escala={1.8} cor="#080503" semente="plateia" />
@@ -666,6 +687,7 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
   const V = { x: 760, y: 1120 };
   const tVes = q("véspera");
   return (
+    <Mao dur={dur}>
     <AbsoluteFill style={{ background: PAPEL.claro }}>
       <AbsoluteFill style={{ transform: `scale(${interpolate(u, [0, 1], [1.6, 1.15])}) translate(${interpolate(u, [0, 1], [220, -150])}px, ${interpolate(u, [0, 1], [120, -120])}px)` }}>
         <Folha style={{ inset: -300 }} cor="#ECE2C8" borda={0.25} />
@@ -696,6 +718,7 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
       <Neve n={70} semente="stifter" vento={0.8} cor="#FFFFFF" forca={0.6} />
       <Som arquivo={S.carruagem} em={0} volume={0.25} />
     </AbsoluteFill>
+    </Mao>
   );
 };
 
