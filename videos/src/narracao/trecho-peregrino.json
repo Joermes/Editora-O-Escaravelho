@@ -1,0 +1,591 @@
+{
+ "arquivo": "audio/voz/trecho-peregrino.mp3",
+ "duracao": 40.751,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "07adb28700a4",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 5.44,
+   "palavras": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 5.68,
+   "fim": 13.2,
+   "palavras": [
+    17,
+    36
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 13.653,
+   "fim": 22.6,
+   "palavras": [
+    36,
+    60
+   ]
+  },
+  {
+   "id": "l3",
+   "inicio": 22.88,
+   "fim": 33.16,
+   "palavras": [
+    60,
+    87
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 33.507,
+   "fim": 38.0,
+   "palavras": [
+    87,
+    98
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 38.08,
+   "fim": 40.8,
+   "palavras": [
+    98,
+    105
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Naquela",
+   "inicio": 0.0,
+   "fim": 0.4
+  },
+  {
+   "t": "mesma",
+   "inicio": 0.48,
+   "fim": 0.72
+  },
+  {
+   "t": "noite",
+   "inicio": 0.8,
+   "fim": 1.12
+  },
+  {
+   "t": "veio",
+   "inicio": 1.2,
+   "fim": 1.36
+  },
+  {
+   "t": "até",
+   "inicio": 1.44,
+   "fim": 1.6
+  },
+  {
+   "t": "mim,",
+   "inicio": 1.64,
+   "fim": 2.0
+  },
+  {
+   "t": "em",
+   "inicio": 2.08,
+   "fim": 2.16
+  },
+  {
+   "t": "visão,",
+   "inicio": 2.4,
+   "fim": 2.88
+  },
+  {
+   "t": "esse",
+   "inicio": 3.0,
+   "fim": 3.12
+  },
+  {
+   "t": "monge",
+   "inicio": 3.2,
+   "fim": 3.52
+  },
+  {
+   "t": "que",
+   "inicio": 3.56,
+   "fim": 3.6
+  },
+  {
+   "t": "eu",
+   "inicio": 3.64,
+   "fim": 3.68
+  },
+  {
+   "t": "tinha",
+   "inicio": 3.76,
+   "fim": 3.92
+  },
+  {
+   "t": "açoitado",
+   "inicio": 3.96,
+   "fim": 4.4
+  },
+  {
+   "t": "até",
+   "inicio": 4.48,
+   "fim": 4.68
+  },
+  {
+   "t": "a",
+   "inicio": 4.72,
+   "fim": 4.76
+  },
+  {
+   "t": "morte.",
+   "inicio": 4.8,
+   "fim": 5.44
+  },
+  {
+   "t": "Digo:",
+   "inicio": 5.68,
+   "fim": 6.0
+  },
+  {
+   "t": "“O",
+   "inicio": 6.24,
+   "fim": 6.32
+  },
+  {
+   "t": "que",
+   "inicio": 6.36,
+   "fim": 6.4
+  },
+  {
+   "t": "você",
+   "inicio": 6.48,
+   "fim": 6.64
+  },
+  {
+   "t": "quer",
+   "inicio": 6.72,
+   "fim": 6.88
+  },
+  {
+   "t": "de",
+   "inicio": 6.96,
+   "fim": 7.04
+  },
+  {
+   "t": "mim?",
+   "inicio": 7.08,
+   "fim": 7.44
+  },
+  {
+   "t": "Vá",
+   "inicio": 7.48,
+   "fim": 7.56
+  },
+  {
+   "t": "embora!”",
+   "inicio": 7.6,
+   "fim": 8.4
+  },
+  {
+   "t": "E",
+   "inicio": 8.48,
+   "fim": 8.52
+  },
+  {
+   "t": "ele",
+   "inicio": 8.56,
+   "fim": 8.64
+  },
+  {
+   "t": "responde:",
+   "inicio": 8.72,
+   "fim": 9.28
+  },
+  {
+   "t": "“Você”,",
+   "inicio": 9.6,
+   "fim": 10.32
+  },
+  {
+   "t": "diz,",
+   "inicio": 10.36,
+   "fim": 10.72
+  },
+  {
+   "t": "“decidiu",
+   "inicio": 10.96,
+   "fim": 11.44
+  },
+  {
+   "t": "minha",
+   "inicio": 11.52,
+   "fim": 11.68
+  },
+  {
+   "t": "vida",
+   "inicio": 11.84,
+   "fim": 12.08
+  },
+  {
+   "t": "sem",
+   "inicio": 12.24,
+   "fim": 12.4
+  },
+  {
+   "t": "penitência.”",
+   "inicio": 12.48,
+   "fim": 13.2
+  },
+  {
+   "t": "“Pois",
+   "inicio": 13.653,
+   "fim": 13.76
+  },
+  {
+   "t": "aqui”,",
+   "inicio": 13.84,
+   "fim": 14.4
+  },
+  {
+   "t": "diz,",
+   "inicio": 14.44,
+   "fim": 14.8
+  },
+  {
+   "t": "“está",
+   "inicio": 14.96,
+   "fim": 15.24
+  },
+  {
+   "t": "o",
+   "inicio": 15.28,
+   "fim": 15.32
+  },
+  {
+   "t": "sinal",
+   "inicio": 15.36,
+   "fim": 15.76
+  },
+  {
+   "t": "para",
+   "inicio": 15.84,
+   "fim": 15.92
+  },
+  {
+   "t": "você:",
+   "inicio": 16.0,
+   "fim": 16.64
+  },
+  {
+   "t": "você",
+   "inicio": 16.72,
+   "fim": 16.88
+  },
+  {
+   "t": "vai",
+   "inicio": 16.96,
+   "fim": 17.04
+  },
+  {
+   "t": "perecer",
+   "inicio": 17.12,
+   "fim": 17.52
+  },
+  {
+   "t": "muitas",
+   "inicio": 17.68,
+   "fim": 18.08
+  },
+  {
+   "t": "vezes",
+   "inicio": 18.16,
+   "fim": 18.56
+  },
+  {
+   "t": "e",
+   "inicio": 18.72,
+   "fim": 18.8
+  },
+  {
+   "t": "nunca",
+   "inicio": 19.04,
+   "fim": 19.28
+  },
+  {
+   "t": "vai",
+   "inicio": 19.36,
+   "fim": 19.44
+  },
+  {
+   "t": "perecer,",
+   "inicio": 19.52,
+   "fim": 20.24
+  },
+  {
+   "t": "até",
+   "inicio": 20.32,
+   "fim": 20.48
+  },
+  {
+   "t": "que",
+   "inicio": 20.56,
+   "fim": 20.64
+  },
+  {
+   "t": "chegue",
+   "inicio": 20.72,
+   "fim": 21.0
+  },
+  {
+   "t": "a",
+   "inicio": 21.04,
+   "fim": 21.08
+  },
+  {
+   "t": "sua",
+   "inicio": 21.12,
+   "fim": 21.28
+  },
+  {
+   "t": "real",
+   "inicio": 21.36,
+   "fim": 21.68
+  },
+  {
+   "t": "perdição.”",
+   "inicio": 21.76,
+   "fim": 22.6
+  },
+  {
+   "t": "Ele",
+   "inicio": 22.88,
+   "fim": 23.04
+  },
+  {
+   "t": "desapareceu,",
+   "inicio": 23.12,
+   "fim": 24.08
+  },
+  {
+   "t": "e",
+   "inicio": 24.12,
+   "fim": 24.16
+  },
+  {
+   "t": "eu",
+   "inicio": 24.2,
+   "fim": 24.24
+  },
+  {
+   "t": "acordei",
+   "inicio": 24.32,
+   "fim": 24.8
+  },
+  {
+   "t": "e",
+   "inicio": 24.88,
+   "fim": 24.96
+  },
+  {
+   "t": "esqueci",
+   "inicio": 25.04,
+   "fim": 25.36
+  },
+  {
+   "t": "tudo",
+   "inicio": 25.52,
+   "fim": 25.68
+  },
+  {
+   "t": "aquilo,",
+   "inicio": 25.8,
+   "fim": 26.32
+  },
+  {
+   "t": "e",
+   "inicio": 26.36,
+   "fim": 26.4
+  },
+  {
+   "t": "nem",
+   "inicio": 26.48,
+   "fim": 26.64
+  },
+  {
+   "t": "imaginava",
+   "inicio": 26.84,
+   "fim": 27.28
+  },
+  {
+   "t": "que",
+   "inicio": 27.36,
+   "fim": 27.44
+  },
+  {
+   "t": "todas",
+   "inicio": 27.6,
+   "fim": 27.92
+  },
+  {
+   "t": "essas",
+   "inicio": 28.0,
+   "fim": 28.16
+  },
+  {
+   "t": "perdições",
+   "inicio": 28.24,
+   "fim": 28.88
+  },
+  {
+   "t": "fossem,",
+   "inicio": 28.96,
+   "fim": 29.44
+  },
+  {
+   "t": "logo",
+   "inicio": 29.56,
+   "fim": 29.68
+  },
+  {
+   "t": "em",
+   "inicio": 29.72,
+   "fim": 29.76
+  },
+  {
+   "t": "seguida,",
+   "inicio": 29.84,
+   "fim": 30.4
+  },
+  {
+   "t": "começar",
+   "inicio": 30.52,
+   "fim": 30.8
+  },
+  {
+   "t": "de",
+   "inicio": 30.88,
+   "fim": 30.96
+  },
+  {
+   "t": "fato",
+   "inicio": 31.2,
+   "fim": 31.52
+  },
+  {
+   "t": "uma",
+   "inicio": 31.76,
+   "fim": 32.0
+  },
+  {
+   "t": "atrás",
+   "inicio": 32.12,
+   "fim": 32.4
+  },
+  {
+   "t": "da",
+   "inicio": 32.44,
+   "fim": 32.48
+  },
+  {
+   "t": "outra.",
+   "inicio": 32.56,
+   "fim": 33.16
+  },
+  {
+   "t": "O",
+   "inicio": 33.507,
+   "fim": 33.52
+  },
+  {
+   "t": "Peregrino",
+   "inicio": 33.6,
+   "fim": 34.0
+  },
+  {
+   "t": "Encantado,",
+   "inicio": 34.08,
+   "fim": 34.88
+  },
+  {
+   "t": "de",
+   "inicio": 34.92,
+   "fim": 34.96
+  },
+  {
+   "t": "Nikolai",
+   "inicio": 35.04,
+   "fim": 35.44
+  },
+  {
+   "t": "Leskov,",
+   "inicio": 35.56,
+   "fim": 36.16
+  },
+  {
+   "t": "na",
+   "inicio": 36.2,
+   "fim": 36.24
+  },
+  {
+   "t": "tradução",
+   "inicio": 36.32,
+   "fim": 36.72
+  },
+  {
+   "t": "de",
+   "inicio": 36.8,
+   "fim": 36.88
+  },
+  {
+   "t": "Otávio",
+   "inicio": 37.0,
+   "fim": 37.36
+  },
+  {
+   "t": "Serra.",
+   "inicio": 37.44,
+   "fim": 38.0
+  },
+  {
+   "t": "Comente",
+   "inicio": 38.08,
+   "fim": 38.4
+  },
+  {
+   "t": "peregrino,",
+   "inicio": 38.48,
+   "fim": 39.04
+  },
+  {
+   "t": "e",
+   "inicio": 39.08,
+   "fim": 39.12
+  },
+  {
+   "t": "receba",
+   "inicio": 39.2,
+   "fim": 39.6
+  },
+  {
+   "t": "a",
+   "inicio": 39.627,
+   "fim": 39.653
+  },
+  {
+   "t": "amostra",
+   "inicio": 39.68,
+   "fim": 40.08
+  },
+  {
+   "t": "grátis.",
+   "inicio": 40.16,
+   "fim": 40.8
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { Narracao } from "../doc/narracao";
 import { clamp } from "../doc/tema";
 import { GRAU, PopUp, TOPO, rampa, type Rec } from "./LivroVivo";
-import { barcoPapel, camaPapel, cavaloPapel, dorminhocoPapel, ilhaPapel, janelaPapel, ondaPapel, povoadoPapel, relogioPapel } from "./papel";
+import { barcoPapel, camaPapel, cavaloPapel, dorminhocoPapel, etiquetaPapel, funcionarioPapel, ilhaPapel, janelaPapel, meninoNaPalhaPapel, ondaPapel, povoadoPapel, relogioPapel, vultoMongePapel } from "./papel";
 
 // Cenários de papel para os "Começos do livro" de livros sem gravuras na
 // edição. Cada um desenha as próprias peças (papel.ts) e diz quando sobem,
@@ -17,6 +17,8 @@ export type Cenario = {
   /** 0 = luz quente da vela, 1 = luz fria */
   noite?: (c: Contexto) => number;
   corCapa?: string;
+  /** título corrente da página de pé (padrão: "Começo do livro · título") */
+  cabeca?: string;
 };
 
 const salto = Easing.out(Easing.back(1.4));
@@ -119,4 +121,62 @@ const uBarco = (rec: Rec, x: number, balanco: number, u: number) =>
     </group>
   );
 
-export const CENARIOS: Record<string, Cenario> = { "comeco-duplo": DUPLO, "comeco-peregrino": PEREGRINO };
+// ---------------------------------------------------------------- O Duplo, cap. V: o desconhecido na cama dele
+const DUPLO_TRECHO: Cenario = {
+  corCapa: "#2A2F3A",
+  cabeca: "O Duplo · capítulo V",
+  texturas: () => ({ janela: janelaPapel(), cama: camaPapel(), homem: funcionarioPapel(), etiqueta: etiquetaPapel("Goliádkin") }),
+  noite: ({ t, nar }) => interpolate(t, [0, ini(nar, "l3"), ini(nar, "l3") + 2.5], [0.85, 0.85, 0.5], clamp),
+  pecas: ({ t, nar, tFecha }, tx) => {
+    const some = 1 - rampa(t, tFecha - 0.25, tFecha + 0.3);
+    const sobe = (q: number, d = 0.9) => rampa(t, q, q + d, salto) * some;
+    const tGrito = ini(nar, "l1");
+    const tReconhece = ini(nar, "l2");
+    const tDuplo = dita(nar, "duplo");
+    const treme = interpolate(t, [tGrito, tGrito + 0.4, tReconhece, tReconhece + 0.6], [0, 1, 1, 0], clamp);
+    const aceno = Math.sin(t * 2.2) * 0.035; // ele acena com a cabeça, amigavelmente
+    // Goliádkin entra pela esquerda e para no limiar; depois recua meio passo
+    const xEle = interpolate(t, [0.9, 2.4, tReconhece, tReconhece + 1.2], [-0.24, -0.135, -0.135, -0.155], { ...clamp, easing: Easing.inOut(Easing.sin) });
+    return (
+      <>
+        <PopUp rec={tx.janela} x={0.1} z={0.05} h={0.25} u={sobe(0.5)} />
+        {/* o desconhecido, sentado na cama: de capote e de chapéu */}
+        <PopUp rec={tx.homem} x={0.06} z={0.3} h={0.21} u={sobe(0.9, 1.1)} y={0.012} giro={Math.PI + aceno} />
+        <PopUp rec={tx.cama} x={0.035} z={0.33} h={0.14} u={sobe(0.6)} />
+        {/* Goliádkin, no limiar do quarto */}
+        <PopUp rec={tx.homem} x={xEle + Math.sin(t * 38) * 0.0018 * treme} z={0.44} h={0.21} u={sobe(1.0)} giro={Math.sin(t * 31) * 0.02 * treme} />
+        {/* o mesmo nome nos dois */}
+        <PopUp rec={tx.etiqueta} x={-0.13} z={0.535} h={0.026} u={sobe(tDuplo - 0.3, 0.6)} />
+        <PopUp rec={tx.etiqueta} x={0.075} z={0.535} h={0.026} u={sobe(tDuplo, 0.6)} />
+      </>
+    );
+  },
+};
+
+// ---------------------------------------------------------------- O Peregrino, cap. II: o monge morto e o sinal
+const PEREGRINO_TRECHO: Cenario = {
+  corCapa: "#2B2620",
+  cabeca: "O Peregrino Encantado · capítulo II",
+  texturas: () => ({ menino: meninoNaPalhaPapel(), monge: vultoMongePapel(), o0: ondaPapel("t0", "#1B2338"), o1: ondaPapel("t1", "#262F4A"), o2: ondaPapel("t2", "#323D5E") }),
+  noite: ({ t, nar }) => interpolate(t, [0, ini(nar, "l3"), ini(nar, "l3") + 3], [0.9, 0.9, 0.3], clamp),
+  pecas: ({ t, nar, tFecha }, tx) => {
+    const some = 1 - rampa(t, tFecha - 0.25, tFecha + 0.3);
+    const sobe = (q: number, d = 0.9) => rampa(t, q, q + d, salto) * some;
+    const tSome = ini(nar, "l3");
+    const tPerdicoes = dita(nar, "perdições");
+    // o monge sobe devagar atrás do menino, inclina-se ao falar, e desaparece
+    const uMonge = rampa(t, 1.2, 3.4, Easing.out(Easing.cubic)) * (1 - rampa(t, tSome, tSome + 0.9)) * some;
+    return (
+      <>
+        <PopUp rec={tx.monge} x={0.07} z={0.2} h={0.27} u={uMonge} giro={-0.25} y={0.012 + Math.sin(t * 1.1) * 0.005} />
+        <PopUp rec={tx.menino} x={-0.05} z={0.38} h={0.095} u={sobe(0.5)} />
+        {/* as perdições, uma atrás da outra */}
+        {(["o0", "o1", "o2"] as const).map((k, i) => (
+          <PopUp key={k} rec={tx[k]} x={Math.sin(t * 0.8 + i * 2) * 0.02} z={0.12 + i * 0.07} h={0.2 - i * 0.045} u={sobe(tPerdicoes + i * 0.55, 0.8)} />
+        ))}
+      </>
+    );
+  },
+};
+
+export const CENARIOS: Record<string, Cenario> = { "comeco-duplo": DUPLO, "comeco-peregrino": PEREGRINO, "trecho-duplo": DUPLO_TRECHO, "trecho-peregrino": PEREGRINO_TRECHO };
