@@ -97,3 +97,64 @@ Verificado em 29/11/2026 (salvo indicação).
 - A primeira versão da narrativa se chamava "Чернозёмный Телемак" ("Telêmaco da Terra Negra"): https://en.wikipedia.org/wiki/The_Enchanted_Wanderer — "In January Leskov sent the first version of the story, entitled Black Earth Telemachus (Черноземный Телемак) to The Russian Messenger, but Mikhail Katkov rejected it."
 - Telêmaco é o filho de Odisseu (Ulisses) na Odisseia de Homero.
 - "Nasceu servo" e a frase do morto ("você vai perecer muitas vezes e nunca vai perecer"): sinopse do catálogo (livros.json).
+
+## Documentário piloto: 22 de dezembro de 1849, a falsa execução (verificado em 30/11/2026)
+
+Fonte primária: **carta de Dostoiévski ao irmão Mikhail, 22 dez. 1849, Fortaleza de Pedro e Paulo** — Ф. М. Достоевский, Собр. соч. в 15 тт., Наука, 1996, т. 15, с. 81–85: https://rvb.ru/dostoevski/01text/vol15/01text/381.htm
+Notas da mesma edição (И. А. Битюгова, т. 15, с. 678–679): https://rvb.ru/dostoevski/02comm/381.htm
+Contexto: https://ru.wikipedia.org/wiki/Петрашевцы (seção «Инсценировка казни»).
+As citações da carta nos vídeos são tradução nossa do russo; o original não aparece na tela.
+
+| Frase no vídeo | Fonte e trecho |
+| --- | --- |
+| 22 de dezembro de 1849, praça Semiónovski | seção Dostoiévski acima (data juliana; 3 jan. 1850 no gregoriano); carta: «Сегодня 22 декабря нас отвезли на Семеновский плац» |
+| tinha 28 anos | nascimento em nov. 1821 (seção Dostoiévski) |
+| preso em abril com um grupo que discutia ideias proibidas | seção Dostoiévski (prisão 23 abr. 1849, círculo de Petrachévski); Петрашевцы: «будучи все в той или иной мере „вольнодумцами"» |
+| oito meses sozinho numa cela da Fortaleza de Pedro e Paulo | Петрашевцы: «из Петропавловской крепости (где каждый из них провёл 8 месяцев в одиночном заключении)» |
+| levados de carruagem; pela janela, uma multidão | carta: «Из окон кареты, когда везли на Семен<овский> плац, я видел бездну народа» |
+| a polícia contou três mil pessoas, em silêncio | nota 6: relatório da III Seção, «народа было на Семеновском плацу 3000 человек; всё было тихо» |
+| vinte e um graus negativos; tiraram os casacos | nota 10: «Стоял мороз в 21 градус» (escala Réaumur, a da época; o vídeo diz só "vinte e um graus negativos"); Петрашевцы: «На 21-градусном морозе с них сняли верхнюю одежду» |
+| leram a sentença de morte por fuzilamento | carta: «Там всем нам прочли смертный приговор»; Петрашевцы: «приговорены к смертной казни — расстрелу» |
+| a cruz, as espadas quebradas sobre a cabeça, as camisas brancas | carta: «дали приложиться к кресту, переломили над головою шпаги и устроили наш предсмертный туалет (белые рубахи)» |
+| chamavam de três em três; os três primeiros amarrados aos postes, olhos vendados | carta: «Затем троих поставили к столбу»; Петрашевцы: «Петрашевскому, Момбелли и Григорьеву завязали глаза и привязали к столбу. Офицер скомандовал солдатам целиться» |
+| ele era o sexto; restava não mais que um minuto de vida | carta: «Я стоял шестым, вызывали по трое, след<овательно>, я был во второй очереди и жить мне оставалось не более минуты» |
+| abraçou os amigos ao lado (Pleschéiev, Dúrov) | carta: «Я успел тоже обнять Плещеева, Дурова, которые были возле, и проститься с ними» |
+| os tambores tocaram a retirada; o czar lhes concedia a vida | carta: «Наконец ударили отбой, привязанных к столбу привели назад, и нам прочли, что его императорское величество дарует нам жизнь» |
+| o czar era Nicolau I | reinou de 1825 a 1855: https://en.wikipedia.org/wiki/Nicholas_I_of_Russia |
+| o perdão já existia; era encenação; só um sabia (Kachkin, por um cochicho) | Петрашевцы: «обряда инсценировки приготовлений к публичной казни, которому подверглись осуждённые, не знавшие о том, что они помилованы» e «Один Кашкин, которому стоявший возле него обер-полицеймейстер Галахов успел шепнуть, что все будут помилованы, знал, что всё это — только церемония» |
+| Grigóriev enlouqueceu | Петрашевцы: «Григорьев, который и без того от одиночного заключения несколько повредился в уме, в эти минуты совсем его лишился» |
+| quatro anos de trabalhos forçados na Sibéria (Omsk), depois soldado raso | Петрашевцы: «Достоевскому — каторга на 4 года с отдачей потом в рядовые»; nota 1: «Каторжные работы Достоевский отбывал <...> в Омской крепости» |
+| "a vida é um dom, a vida é felicidade, cada minuto podia ser um século de felicidade" | carta: «Жизнь — дар, жизнь — счастье, каждая минута могла быть веком счастья» |
+| "será que nunca mais vou pegar na pena?" | carta: «Неужели никогда я не возьму пера в руки?» |
+| "dói partir-se em dois" | carta: «Больно переломить себя надвое, перервать сердце пополам» |
+| três quartos de hora com a ideia da morte | carta: «три четверти часа прожил с этой мыслию» |
+| anos depois, pôs aquele minuto em O Idiota | nota 9: «Переживания Достоевского в ожидании смертной казни <...> нашли отражение в романе „Идиот", в рассказе князя Мышкина» |
+| aos 24 anos tinha publicado O Duplo, um homem que encontra outro igual a ele | seção O Duplo (fev. 1846) e sinopse do nº 01 |
+| na tela, trecho de O Idiota: "esses cinco minutos lhe pareciam um prazo infinito, uma riqueza imensa" | Идиот, parte I, cap. 5 (relato do príncipe Míchkin): «эти пять минут казались ему бесконечным сроком, огромным богатством» — https://www.livelib.ru/work/1016113021/quotes-idiot-fjodor-dostoevskij/~4 ; texto integral em https://ilibrary.ru/text/94/index.html. Tradução nossa. |
+| "ele fez a conta: chamavam de três em três, e ele era o sexto" (roteiro v2) | carta: «Я стоял шестым, вызывали по трое, след<овательно>, я был во второй очереди» |
+| "ninguém lhe conta a sentença" | Петрашевцы: «До отправки на плац петрашевцам ничего не сообщалось ни о смертном приговоре (дореформенный суд был заочным), ни об их реальной судьбе» |
+| "um chefe de polícia tinha cochichado para ele" | Петрашевцы: «Кашкин, которому стоявший возле него обер-полицеймейстер Галахов успел шепнуть, что все будут помилованы» (обер-полицеймейстер = chefe da polícia da capital) |
+
+## Documentário 2: Dickens e o Natal (verificado em 30/11/2026)
+
+Fontes: FORSTER = John Forster, *The Life of Charles Dickens* (amigo de Dickens; transcreve as cartas), OCR: https://archive.org/download/lifeofcharlesdic00fors_0/lifeofcharlesdic00fors_0_djvu.txt · WP-Carol = https://en.wikipedia.org/wiki/A_Christmas_Carol · V&A = https://www.vam.ac.uk/articles/the-first-christmas-card · UCSC = https://dickens.ucsc.edu/?p=1991 · Senate House = https://london.ac.uk/sites/default/files/shl/Dickens_Exhibition_Guide_v002%20%281%29.pdf
+
+| Frase no vídeo | Fonte e trecho |
+| --- | --- |
+| Dickens famoso e endividado em 1843 | FORSTER, carta de 10/2/1844: «My year's bills, unpaid, are so terrific…»; «Chuzzlewit had fallen short of all the expectations formed of it in regard to sale» |
+| à noite, andava quilômetros pelas ruas escuras; chorava, ria e chorava de novo | FORSTER: «how he wept over it, and laughed, and wept again… and how he walked thinking of it fifteen and twenty miles about the black streets of London, many and many a night after all sober folks had gone to bed» |
+| o Natal inglês estava em declínio; as festas antigas eram lembrança | UCSC: «A Christmas Carol was written when English Christmas traditions had been in a centuries-old decline» e «By the time the Carol was written in 1843, the lavish celebrations of the past were a distant, quaint memory» |
+| naquele ano, um relatório do Parlamento expôs o trabalho de crianças pobres | WP-Carol: «In February 1843 the Second Report of the Children's Employment Commission was published» |
+| pensou num panfleto; uma história bateria vinte vezes mais forte, como uma marreta | Senate House (guia com o Charles Dickens Museum): «he planned to write a pamphlet entitled An Appeal to the People of England, on behalf of the Poor Man's Child. However, he decided a novella would have more impact like 'a Sledge hammer...come down with twenty times the force'» |
+| escreveu em seis semanas | WP-Carol: «it was completed in six weeks»; Smithsonian: «Starting in October 1843, Dickens wrote the tale in just six weeks» (https://www.smithsonianmag.com/smart-news/a-christmas-carol-marvelously-captured-the-holidays-victorian-spirit-and-inspired-new-traditions-for-centuries-to-come-180985649/) |
+| pagou a edição do próprio bolso | WP-Carol: «Dickens arranged to pay for the publishing himself, in exchange for a percentage of the profits» |
+| quatro gravuras coloridas à mão (John Leech) | WP-Carol: «four hand-coloured etchings and four black-and-white wood engravings»; conferido no exemplar de 1843 (public/historia/FONTES.md) |
+| 19 de dezembro; seis mil exemplares; esgotaram antes do Natal | WP-Carol: «Published on 19 December… the first run of 6,000 copies sold out by Christmas Eve» (Forster diz que esgotou no primeiro dia; o vídeo usa a forma cautelosa) |
+| Scrooge, o fantasma do sócio e os três espíritos | enredo do livro (Project Gutenberg, https://www.gutenberg.org/ebooks/46) |
+| no mesmo mês, mil cartões impressos com votos de Feliz Natal, o primeiro cartão à venda | V&A: «Cole's diary entry for 17 December 1843 records, 'In the Evg Horsley came & brought his design for Christmas Cards.'», «printing a thousand copies», «offered for sale at a shilling a piece» |
+| esperava mil libras, ganhou duzentas e trinta | FORSTER, carta de 10/2/1844: «The first six thousand copies show a profit of £230! … I had set my heart and soul upon a Thousand, clear» |
+| pagou do bolso o processo contra os piratas que copiaram o livro | FORSTER: «The pirates… are beaten flat» (carta de 18/1/1844) e «he had himself to pay all the costs incurred on his own behalf» |
+| leu a história em voz alta para plateias até o ano da morte (1870) | WP-Carol: «He read the tale in an abbreviated version 127 times, until 1870 (the year of his death)»; https://brightonmuseums.org.uk/discovery/history-stories/charles-dickens-at-the-royal-pavilion/ : «A Christmas Carol proved to be Dickens' last public reading in March 1870» |
+| dois anos depois, Stifter publicou sua história de véspera de Natal; depois a chamou de Bergkristall | seção Stifter acima ("Der heilige Abend", 1845; Bergkristall em Bunte Steine, 1853); NDB: «mit der Weihnachtsgeschichte 'Bergkristall' (ursprünglich 'Der hl. Abend')» (https://www.deutsche-biographie.de/sfz81434.html) |
+| duas crianças perdidas na neve de uma montanha, na véspera de Natal | https://de.wikipedia.org/wiki/Bergkristall_(Stifter): «zwei Kindern, die sich am Heiligabend… auf dem Rückweg im Schneetreiben verirren» |
+| Não usar: "todo mundo trabalhava no Natal" (a Lei das Fábricas de 1833 já dava folga no dia 25 às crianças das fábricas) | https://education-uk.org/documents/acts/1833-factories-act.html |
