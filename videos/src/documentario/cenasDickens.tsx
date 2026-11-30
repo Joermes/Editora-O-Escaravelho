@@ -143,7 +143,9 @@ const Londres: React.FC<{ camera: { x: number; y: number; zoom: number }; andar?
 const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tDiv = q("dívidas");
-  const cam = { x: interpolate(f, [0, dur], [20, -20]), y: interpolate(f, [0, dur], [40, -40]), zoom: interpolate(f, [0, dur], [1.0, 1.15], { ...clamp, easing: suave }) };
+  const cam = f < tDiv - 4
+    ? { x: interpolate(f, [0, tDiv], [40, -20]), y: interpolate(f, [0, tDiv], [60, -40]), zoom: interpolate(f, [0, tDiv], [0.95, 1.2], { ...clamp, easing: suave }) }
+    : { x: interpolate(f, [tDiv, dur], [-60, 40]), y: interpolate(f, [tDiv, dur], [380, 330]), zoom: interpolate(f, [tDiv, dur], [1.55, 1.75], { ...clamp, easing: suave }) };
   return (
     <AbsoluteFill>
       <Palco camera={cam} fundo="#120C06">
@@ -193,11 +195,12 @@ const CenaCaminhada: React.FC<PropsCena> = ({ dur, q }) => {
   const perto = f >= tChora;
   const cam = !perto
     ? { x: interpolate(f, [0, tChora], [-260, 160]), y: 40, zoom: 1.02 }
-    : { x: interpolate(f, [tChora, dur], [60, 90]), y: interpolate(f, [tChora, dur], [-180, -220]), zoom: interpolate(f, [tChora, dur], [1.7, 1.9], { ...clamp, easing: suave }) };
+    : { x: interpolate(f, [tChora, dur], [-40, 160]), y: interpolate(f, [tChora, dur], [-200, -260]), zoom: interpolate(f, [tChora, dur], [1.6, 2.0], { ...clamp, easing: suave }) };
   const andar = perto ? -60 : interpolate(f, [0, tChora], [-420, 160]);
   return (
     <AbsoluteFill>
-      <Londres camera={cam} andar={-andar} />
+      <Londres camera={cam} andar={-andar} neblina={perto ? 2 : 1} />
+      {perto ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 40% at 50% 55%, rgba(243,199,122,0.22), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} /> : null}
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 320 }}>
         <Entra em={tChora}>
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 56, color: COR.papel, textShadow: sombraTexto, textAlign: "center", lineHeight: 1.25 }}>chora, ri,<br />e chora de novo</div>
@@ -216,14 +219,17 @@ const CenaCaminhada: React.FC<PropsCena> = ({ dur, q }) => {
 const CenaLaco: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tNada = q("nada");
-  const giro = interpolate(f, [0, dur], [-18, 10]);
+  const tNatal = q("Natal");
+  const perto = f >= tNatal - 2;
+  const giro = perto ? interpolate(f, [tNatal, dur], [4, -6]) : interpolate(f, [0, tNatal], [-24, 6]);
+  const zoomLivro = perto ? interpolate(f, [tNatal, dur], [1.9, 2.15]) : interpolate(f, [0, tNatal], [0.9, 1.05]);
   return (
     <AbsoluteFill>
       <Mesa />
       <Feixes forca={0.18} angulo={14} x={55} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 260, perspective: 1600 }}>
-        <div style={{ width: 520, height: 822, transform: `rotateY(${giro}deg) rotateX(6deg) scale(${interpolate(f, [0, dur], [0.95, 1.08])})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.6)", borderRadius: 6, overflow: "hidden" }}>
-          <Img src={staticFile("historia/carol/capa-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <div style={{ width: 520, height: 822, transform: `translateY(${perto ? 120 : 0}px) rotateY(${giro}deg) rotateX(6deg) scale(${zoomLivro})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.6)", borderRadius: 6, overflow: "hidden" }}>
+          <Img src={staticFile("historia/carol/capa-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 50%" }} />
           <AbsoluteFill style={{ background: `linear-gradient(105deg, rgba(255,240,210,0) ${interpolate(f, [0, dur], [-30, 120])}%, rgba(255,240,210,0.4) ${interpolate(f, [0, dur], [-20, 130])}%, rgba(255,240,210,0) ${interpolate(f, [0, dur], [-10, 140])}%)` }} />
         </div>
       </AbsoluteFill>
@@ -247,7 +253,7 @@ const CenaLembranca: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tLem = q("lembrança");
   const some = prog(f, tLem - 10, dur, suave);
-  const cam = { x: interpolate(f, [0, dur], [-40, 40]), y: interpolate(f, [0, dur], [30, -20]), zoom: interpolate(f, [0, dur], [1.05, 1.3], { ...clamp, easing: suave }) };
+  const cam = { x: interpolate(f, [0, dur], [-40, 40]), y: interpolate(f, [0, dur], [30, -20]), zoom: interpolate(f, [0, dur], [1.0, 1.55], { ...clamp, easing: suave }) };
   return (
     <AbsoluteFill style={{ background: "#E9DEC4" }}>
       <AbsoluteFill style={{ filter: `sepia(${0.3 + some * 0.6}) saturate(${1 - some * 0.8}) blur(${some * 3}px)`, opacity: 1 - some * 0.45 }}>
@@ -342,7 +348,7 @@ const CenaSemanas: React.FC<PropsCena> = ({ dur, q }) => {
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 300, lineHeight: 1, color: COR.dourado, textShadow: sombraTexto }}>{sem}</div>
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: COR.papel, textShadow: sombraTexto }}>{sem === 1 ? "semana" : "semanas"}</div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 200, top: 250, width: 680, height: 1170, opacity: rosto, transform: `scale(${0.9 + 0.1 * rosto}) rotate(${(1 - rosto) * -4}deg)`, boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
+      <div style={{ position: "absolute", left: 160, top: 360, width: 760, height: 760, opacity: rosto, transform: `scale(${0.9 + 0.1 * rosto}) rotate(${(1 - rosto) * -4}deg)`, boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
         <Img src={staticFile("historia/carol/folha-de-rosto-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </div>
       <Vela x="50%" y="40%" forca={0.6} />
@@ -482,8 +488,9 @@ const CenaCartao: React.FC<PropsCena> = ({ dur, q }) => {
   const tPrim = q("primeiro");
   const abre = prog(f, 2, 26, Easing.out(Easing.cubic));
   const pilha = prog(f, tMil - 4, tMil + 20);
+  const perto = f >= tPrim - 2;
   return (
-    <AbsoluteFill style={{ background: "#1B2A22" }}>
+    <AbsoluteFill style={{ background: "#1B2A22", transform: perto ? `scale(${interpolate(f, [tPrim, dur], [1.55, 1.7])}) translateY(${interpolate(f, [tPrim, dur], [230, 210])}px)` : `scale(${interpolate(f, [0, tPrim], [0.95, 1.08])})`, transformOrigin: "50% 30%" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 40%, #2E4A3C, #0E1712 80%)" }} />
       {/* pilha de cartões ao fundo */}
       {Array.from({ length: 12 }, (_, i) => (
@@ -535,7 +542,7 @@ const CenaContas: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill>
       <Mesa />
-      <Folha style={{ left: 110, right: 110, top: 300, bottom: 560, transform: `rotate(-1deg) scale(${interpolate(f, [0, dur], [0.98, 1.06])})` }} cor="#EFE4C8">
+      <Folha style={{ left: 110, right: 110, top: 300, bottom: 560, transform: f < tGan - 2 ? `rotate(-1deg) scale(${interpolate(f, [0, tGan], [0.92, 1.05])})` : `rotate(1deg) scale(${interpolate(f, [tGan, dur], [1.45, 1.6])}) translateY(${interpolate(f, [tGan, dur], [-90, -110])}px)`, transformOrigin: "50% 50%" }} cor="#EFE4C8">
         {/* linhas de livro-caixa */}
         <svg width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
           {Array.from({ length: 16 }, (_, i) => (
@@ -605,7 +612,10 @@ const CenaPiratas: React.FC<PropsCena> = ({ dur, q }) => {
 const CenaLeituras: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tLeu = q("Leu");
-  const cam = f < tLeu
+  const tMorte = q("morte");
+  const cam = f >= tMorte - 4
+    ? { x: 0, y: -200, zoom: interpolate(f, [tMorte, dur], [2.0, 2.2]) }
+    : f < tLeu
     ? { x: 0, y: interpolate(f, [0, tLeu], [-120, -80]), zoom: interpolate(f, [0, tLeu], [1.5, 1.4]) }
     : { x: interpolate(f, [tLeu, dur], [-30, 30]), y: 60, zoom: interpolate(f, [tLeu, dur], [0.98, 1.1], { ...clamp, easing: suave }) };
   return (
@@ -657,8 +667,8 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
   const tVes = q("véspera");
   return (
     <AbsoluteFill style={{ background: PAPEL.claro }}>
-      <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.0, 1.12])})` }}>
-        <Folha style={{ inset: -40 }} cor="#ECE2C8" borda={0.25} />
+      <AbsoluteFill style={{ transform: `scale(${interpolate(u, [0, 1], [1.6, 1.15])}) translate(${interpolate(u, [0, 1], [220, -150])}px, ${interpolate(u, [0, 1], [120, -120])}px)` }}>
+        <Folha style={{ inset: -300 }} cor="#ECE2C8" borda={0.25} />
         <Svg>
           {/* Europa estilizada: costa e Alpes (não é cartografia exata) */}
           <path d="M120,700 C200,640 260,700 320,760 C360,700 420,660 520,700 C640,640 780,700 900,680 L980,1300 C820,1360 640,1320 520,1360 C400,1380 260,1300 180,1250 C120,1100 100,880 120,700 Z" fill="#DCCFAE" stroke="#8A7A58" strokeWidth={3} />
