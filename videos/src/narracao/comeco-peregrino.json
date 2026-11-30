@@ -1,0 +1,417 @@
+{
+ "arquivo": "audio/voz/comeco-peregrino.mp3",
+ "duracao": 28.839,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "10126919c951",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 7.6,
+   "palavras": [
+    0,
+    21
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 8.0,
+   "fim": 16.48,
+   "palavras": [
+    21,
+    42
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 16.6,
+   "fim": 20.88,
+   "palavras": [
+    42,
+    54
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 21.267,
+   "fim": 25.92,
+   "palavras": [
+    54,
+    65
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 26.0,
+   "fim": 28.88,
+   "palavras": [
+    65,
+    72
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Navegávamos",
+   "inicio": 0.0,
+   "fim": 0.72
+  },
+  {
+   "t": "pelo",
+   "inicio": 0.76,
+   "fim": 0.96
+  },
+  {
+   "t": "lago",
+   "inicio": 1.0,
+   "fim": 1.28
+  },
+  {
+   "t": "Ládoga,",
+   "inicio": 1.36,
+   "fim": 2.0
+  },
+  {
+   "t": "da",
+   "inicio": 2.08,
+   "fim": 2.16
+  },
+  {
+   "t": "ilha",
+   "inicio": 2.24,
+   "fim": 2.4
+  },
+  {
+   "t": "de",
+   "inicio": 2.44,
+   "fim": 2.48
+  },
+  {
+   "t": "Konevets",
+   "inicio": 2.56,
+   "fim": 3.12
+  },
+  {
+   "t": "rumo",
+   "inicio": 3.2,
+   "fim": 3.4
+  },
+  {
+   "t": "a",
+   "inicio": 3.44,
+   "fim": 3.48
+  },
+  {
+   "t": "Valaam,",
+   "inicio": 3.52,
+   "fim": 4.24
+  },
+  {
+   "t": "e",
+   "inicio": 4.28,
+   "fim": 4.32
+  },
+  {
+   "t": "no",
+   "inicio": 4.36,
+   "fim": 4.4
+  },
+  {
+   "t": "caminho",
+   "inicio": 4.48,
+   "fim": 4.88
+  },
+  {
+   "t": "aportamos",
+   "inicio": 4.96,
+   "fim": 5.52
+  },
+  {
+   "t": "em",
+   "inicio": 5.56,
+   "fim": 5.6
+  },
+  {
+   "t": "Korela",
+   "inicio": 5.68,
+   "fim": 6.16
+  },
+  {
+   "t": "por",
+   "inicio": 6.24,
+   "fim": 6.32
+  },
+  {
+   "t": "necessidade",
+   "inicio": 6.36,
+   "fim": 7.04
+  },
+  {
+   "t": "do",
+   "inicio": 7.08,
+   "fim": 7.12
+  },
+  {
+   "t": "navio.",
+   "inicio": 7.2,
+   "fim": 7.6
+  },
+  {
+   "t": "Ali,",
+   "inicio": 8.0,
+   "fim": 8.56
+  },
+  {
+   "t": "muitos",
+   "inicio": 8.6,
+   "fim": 8.88
+  },
+  {
+   "t": "de",
+   "inicio": 8.96,
+   "fim": 9.04
+  },
+  {
+   "t": "nós",
+   "inicio": 9.08,
+   "fim": 9.28
+  },
+  {
+   "t": "quisemos",
+   "inicio": 9.36,
+   "fim": 9.68
+  },
+  {
+   "t": "descer",
+   "inicio": 9.76,
+   "fim": 10.08
+  },
+  {
+   "t": "à",
+   "inicio": 10.16,
+   "fim": 10.24
+  },
+  {
+   "t": "terra",
+   "inicio": 10.32,
+   "fim": 10.64
+  },
+  {
+   "t": "e",
+   "inicio": 10.8,
+   "fim": 10.88
+  },
+  {
+   "t": "fomos,",
+   "inicio": 10.96,
+   "fim": 11.44
+  },
+  {
+   "t": "em",
+   "inicio": 11.48,
+   "fim": 11.52
+  },
+  {
+   "t": "cavalinhos",
+   "inicio": 11.6,
+   "fim": 12.0
+  },
+  {
+   "t": "chúquichos",
+   "inicio": 12.08,
+   "fim": 12.64
+  },
+  {
+   "t": "bem",
+   "inicio": 12.72,
+   "fim": 12.88
+  },
+  {
+   "t": "dispostos,",
+   "inicio": 13.0,
+   "fim": 13.76
+  },
+  {
+   "t": "dar",
+   "inicio": 13.84,
+   "fim": 13.92
+  },
+  {
+   "t": "uma",
+   "inicio": 14.0,
+   "fim": 14.08
+  },
+  {
+   "t": "volta",
+   "inicio": 14.24,
+   "fim": 14.56
+  },
+  {
+   "t": "pelo",
+   "inicio": 14.6,
+   "fim": 14.8
+  },
+  {
+   "t": "povoadozinho",
+   "inicio": 14.88,
+   "fim": 15.52
+  },
+  {
+   "t": "deserto.",
+   "inicio": 15.64,
+   "fim": 16.48
+  },
+  {
+   "t": "Depois",
+   "inicio": 16.6,
+   "fim": 16.96
+  },
+  {
+   "t": "o",
+   "inicio": 17.12,
+   "fim": 17.16
+  },
+  {
+   "t": "capitão",
+   "inicio": 17.2,
+   "fim": 17.52
+  },
+  {
+   "t": "se",
+   "inicio": 17.6,
+   "fim": 17.68
+  },
+  {
+   "t": "aprontou",
+   "inicio": 17.72,
+   "fim": 18.16
+  },
+  {
+   "t": "para",
+   "inicio": 18.24,
+   "fim": 18.32
+  },
+  {
+   "t": "seguir",
+   "inicio": 18.4,
+   "fim": 18.64
+  },
+  {
+   "t": "viagem,",
+   "inicio": 18.72,
+   "fim": 19.36
+  },
+  {
+   "t": "e",
+   "inicio": 19.4,
+   "fim": 19.44
+  },
+  {
+   "t": "voltamos",
+   "inicio": 19.52,
+   "fim": 20.0
+  },
+  {
+   "t": "a",
+   "inicio": 20.027,
+   "fim": 20.053
+  },
+  {
+   "t": "navegar.",
+   "inicio": 20.08,
+   "fim": 20.88
+  },
+  {
+   "t": "O",
+   "inicio": 21.267,
+   "fim": 21.28
+  },
+  {
+   "t": "Peregrino",
+   "inicio": 21.36,
+   "fim": 21.84
+  },
+  {
+   "t": "Encantado,",
+   "inicio": 21.92,
+   "fim": 22.72
+  },
+  {
+   "t": "de",
+   "inicio": 22.76,
+   "fim": 22.8
+  },
+  {
+   "t": "Nikolai",
+   "inicio": 22.88,
+   "fim": 23.28
+  },
+  {
+   "t": "Leskov,",
+   "inicio": 23.4,
+   "fim": 24.0
+  },
+  {
+   "t": "na",
+   "inicio": 24.08,
+   "fim": 24.16
+  },
+  {
+   "t": "tradução",
+   "inicio": 24.24,
+   "fim": 24.64
+  },
+  {
+   "t": "de",
+   "inicio": 24.72,
+   "fim": 24.76
+  },
+  {
+   "t": "Otávio",
+   "inicio": 24.8,
+   "fim": 25.2
+  },
+  {
+   "t": "Serra.",
+   "inicio": 25.28,
+   "fim": 25.92
+  },
+  {
+   "t": "Comente",
+   "inicio": 26.0,
+   "fim": 26.32
+  },
+  {
+   "t": "peregrino,",
+   "inicio": 26.4,
+   "fim": 27.12
+  },
+  {
+   "t": "e",
+   "inicio": 27.16,
+   "fim": 27.2
+  },
+  {
+   "t": "receba",
+   "inicio": 27.28,
+   "fim": 27.68
+  },
+  {
+   "t": "a",
+   "inicio": 27.74,
+   "fim": 27.8
+  },
+  {
+   "t": "amostra",
+   "inicio": 27.86,
+   "fim": 28.08
+  },
+  {
+   "t": "grátis.",
+   "inicio": 28.16,
+   "fim": 28.88
+  }
+ ]
+}

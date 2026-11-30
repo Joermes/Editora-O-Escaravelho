@@ -19,6 +19,7 @@ import { NARRACOES } from "../narracao";
 import reels from "../reels.json";
 import { type Chave, PopUp, naCurva, rampa } from "./LivroVivo";
 import { Ambiente, Livro, texturaCapa } from "./cena3d";
+import { CENARIOS } from "./cenarios";
 import {
   madeira,
   paginaLeitura,
@@ -44,7 +45,7 @@ type Batida = {
 type Reel = { id: string; livro: string; roteiro: Batida[] };
 const REELS =
   (reels as { reels?: Reel[] }).reels ?? (reels as unknown as Reel[]);
-export const IDS_COMECO_VIVO = ["comeco-granit", "comeco-kalkstein"];
+export const IDS_COMECO_VIVO = ["comeco-granit", "comeco-kalkstein", "comeco-duplo", "comeco-peregrino"];
 
 const plano = (id: string) => {
   const reel = REELS.find((x) => x.id === id) as Reel;
@@ -92,11 +93,14 @@ const Cena: React.FC<{
         semente: `${id}-b`,
       }),
       gravuras: leituras.map((b) =>
-        recorteGravura(
-          imgs[arq(b.gravura as string)[0]],
-          imgs[arq(b.gravura as string)[1]],
-        ),
+        b.gravura
+          ? recorteGravura(
+              imgs[arq(b.gravura)[0]],
+              imgs[arq(b.gravura)[1]],
+            )
+          : null,
       ),
+      cenario: CENARIOS[id]?.texturas() ?? {},
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [imgs, id],
@@ -162,14 +166,21 @@ const Cena: React.FC<{
 
   return (
     <>
-      <Ambiente t={t} mesa={tx.mesa} fecho={dePe} />
+      <Ambiente
+        t={t}
+        mesa={tx.mesa}
+        fecho={dePe}
+        noite={(CENARIOS[id]?.noite?.({ t, nar, tFecha }) ?? 0) * (1 - fecha)}
+      />
       <Livro
         tampa={tampa}
         dePe={dePe}
         baixo={tx.baixo}
         fundo={tx.leitura.tex}
         capa={tx.capa}
+        corCapa={CENARIOS[id]?.corCapa}
       >
+        {CENARIOS[id]?.pecas({ t, nar, tFecha }, tx.cenario)}
         {leituras.map((bt, i) => {
           const ini = nar.batidas[i].inicio;
           const prox =
@@ -183,6 +194,9 @@ const Cena: React.FC<{
             ) *
             (1 - rampa(t, prox - 0.25, prox + 0.3));
           const rec = tx.gravuras[i];
+          if (!rec) {
+            return null;
+          }
           const h = Math.min(0.3, 0.36 / rec.aspecto);
           return <PopUp key={bt.id} rec={rec} x={0} z={0.27} h={h} u={u} />;
         })}
@@ -198,7 +212,7 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
   const { reel, nar, fim, total, tLivro, tChamada, leituras } = plano(id);
   const livro = livroPorNumero(reel.livro);
   const imgs = useImagens([
-    ...leituras.flatMap((b) => arq(b.gravura as string)),
+    ...leituras.flatMap((b) => (b.gravura ? arq(b.gravura) : [])),
     `capas/${(livro.capa as string).split("/").pop()}`,
   ]);
   const palavra = reel.roteiro.find((b) => b.tipo === "chamada")?.palavra ?? "";

@@ -583,6 +583,85 @@
     }
    ],
    "trilha": "audio/musica/chopin-mazurca-op17-4.mp3"
+  },
+  {
+   "id": "comeco-duplo",
+   "livro": "01",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "trilha": "audio/musica/chopin-preludio-op28-6.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "leitura",
+     "fala": "Faltava pouco para as oito da manhã quando o conselheiro titular Iákov Petróvitch Goliádkin despertou de um sono longo, bocejou, espreguiçou-se e abriu enfim de todo os olhos seus."
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "Uns dois minutos, aliás, ficou ele imóvel na cama, como homem ainda não de todo seguro se acordou ou se dorme ainda,"
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "tag": "softly",
+     "fala": "se é real e verdadeiro tudo o que agora se passa em volta dele, ou se é continuação de seus devaneios desordenados de sono."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "tag": "warmly",
+     "fala": "O Duplo, de Fiódor Dostoiévski, na tradução de Otávio Serra."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente duplo, e receba a amostra grátis.",
+     "palavra": "DUPLO"
+    }
+   ]
+  },
+  {
+   "id": "comeco-peregrino",
+   "livro": "02",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "trilha": "audio/musica/chopin-mazurca-op17-3.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "leitura",
+     "fala": "Navegávamos pelo lago Ládoga, da ilha de Konevets rumo a Valaam, e no caminho aportamos em Korela por necessidade do navio."
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "Ali, muitos de nós quisemos descer à terra e fomos, em cavalinhos chúquichos bem dispostos, dar uma volta pelo povoadozinho deserto."
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "fala": "Depois o capitão se aprontou para seguir viagem, e voltamos a navegar."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "tag": "warmly",
+     "fala": "O Peregrino Encantado, de Nikolai Leskov, na tradução de Otávio Serra."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente peregrino, e receba a amostra grátis.",
+     "palavra": "PEREGRINO"
+    }
+   ]
   }
  ]
 }

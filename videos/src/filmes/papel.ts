@@ -540,7 +540,7 @@ export const paginaLeitura = (cabeca: string, semente: string) => {
       return;
     }
     const n = palavras.length;
-    const tam = n <= 9 ? 120 : n <= 14 ? 104 : n <= 21 ? 88 : 76;
+    const tam = n <= 9 ? 120 : n <= 14 ? 104 : n <= 21 ? 88 : n <= 25 ? 76 : 66;
     x.font = `500 ${tam}px 'EB Garamond'`;
     x.textAlign = "left";
     const larg = W - 210;
@@ -815,5 +815,339 @@ export const faixaPapel = (linha1: string, linha2: string) => {
   x.font = "600 86px 'Cormorant Garamond'";
   x.fillStyle = "#7A4E1C";
   x.fillText(linha2, W / 2, 330);
+  return { tex: textura(c), aspecto: W / H };
+};
+
+// ---------------------------------------------------------------- peças dos Começos sem gravura (O Duplo, O Peregrino)
+
+/** Cama de papel, vista de lado: cabeceira, travesseiro e a colcha com o volume de quem dorme. */
+export const camaPapel = () => {
+  const W = 1100;
+  const H = 520;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 6;
+  // cabeceira e pé da cama
+  x.fillStyle = "#5A3D26";
+  x.fillRect(40, 60, 46, 440);
+  x.strokeRect(40, 60, 46, 440);
+  x.fillRect(1010, 230, 40, 270);
+  x.strokeRect(1010, 230, 40, 270);
+  x.beginPath();
+  x.arc(63, 60, 30, 0, 7);
+  x.fill();
+  x.stroke();
+  // estrado
+  x.fillRect(86, 400, 924, 44);
+  x.strokeRect(86, 400, 924, 44);
+  // travesseiro
+  x.fillStyle = "#FBF6E7";
+  x.beginPath();
+  x.ellipse(200, 300, 120, 56, -0.12, 0, 7);
+  x.fill();
+  x.stroke();
+  // colcha: sobe sobre os joelhos e cai até o pé da cama
+  x.fillStyle = "#7C8AA6";
+  x.beginPath();
+  x.moveTo(250, 400);
+  x.quadraticCurveTo(300, 250, 470, 255);
+  x.quadraticCurveTo(640, 190, 760, 280);
+  x.quadraticCurveTo(900, 300, 1010, 330);
+  x.lineTo(1010, 400);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.strokeStyle = "rgba(20,28,34,0.4)";
+  x.lineWidth = 3;
+  for (let i = 0; i < 9; i++) {
+    x.beginPath();
+    x.moveTo(330 + i * 76, 300 + Math.sin(i) * 20);
+    x.quadraticCurveTo(350 + i * 76, 350, 340 + i * 76, 396);
+    x.stroke();
+  }
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Um homem de camisola e touca de dormir, sentado na cama (busto). `cor` troca o papel: claro para ele, escuro para o outro. */
+export const dorminhocoPapel = (corPapel = "#F6EFDD", corTraco = TINTA) => {
+  const W = 420;
+  const H = 520;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.strokeStyle = corTraco;
+  x.lineWidth = 6;
+  x.fillStyle = corPapel;
+  // ombros e camisola
+  x.beginPath();
+  x.moveTo(40, 520);
+  x.quadraticCurveTo(50, 330, 210, 310);
+  x.quadraticCurveTo(370, 330, 380, 520);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  // pescoço e cabeça
+  x.fillRect(182, 262, 56, 60);
+  x.beginPath();
+  x.ellipse(210, 200, 78, 92, 0, 0, 7);
+  x.fill();
+  x.stroke();
+  // touca de dormir, com a ponta caída e o pompom
+  x.beginPath();
+  x.moveTo(126, 180);
+  x.quadraticCurveTo(150, 60, 250, 70);
+  x.quadraticCurveTo(360, 80, 372, 200);
+  x.quadraticCurveTo(330, 150, 296, 168);
+  x.quadraticCurveTo(210, 120, 126, 180);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.beginPath();
+  x.arc(372, 214, 18, 0, 7);
+  x.fill();
+  x.stroke();
+  // rosto: olhos bem abertos, sobrancelhas, boca miúda, gola
+  x.fillStyle = corTraco;
+  x.beginPath();
+  x.arc(180, 205, 9, 0, 7);
+  x.arc(240, 205, 9, 0, 7);
+  x.fill();
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(160, 178);
+  x.lineTo(198, 172);
+  x.moveTo(222, 172);
+  x.lineTo(260, 178);
+  x.moveTo(196, 252);
+  x.lineTo(224, 252);
+  x.moveTo(170, 330);
+  x.lineTo(210, 380);
+  x.lineTo(250, 330);
+  x.stroke();
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Janela alta de Petersburgo, com a manhã cinzenta lá fora e as cortinas abertas. */
+export const janelaPapel = () => {
+  const W = 520;
+  const H = 820;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#9AA6B8");
+  g.addColorStop(1, "#C9CCD0");
+  x.fillStyle = g;
+  x.fillRect(60, 40, 400, 720);
+  // telhados e uma agulha ao longe
+  x.fillStyle = "#6F7A8C";
+  x.fillRect(60, 560, 400, 200);
+  x.beginPath();
+  x.moveTo(300, 560);
+  x.lineTo(318, 380);
+  x.lineTo(336, 560);
+  x.closePath();
+  x.fill();
+  x.strokeStyle = "#3A2A1C";
+  x.lineWidth = 16;
+  x.strokeRect(60, 40, 400, 720);
+  x.lineWidth = 9;
+  x.beginPath();
+  x.moveTo(260, 40);
+  x.lineTo(260, 760);
+  x.moveTo(60, 290);
+  x.lineTo(460, 290);
+  x.moveTo(60, 530);
+  x.lineTo(460, 530);
+  x.stroke();
+  // cortinas
+  x.fillStyle = "#8C3A32";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 5;
+  const cortina = (x0: number, dir: number) => {
+    x.beginPath();
+    x.moveTo(x0, 10);
+    x.lineTo(x0 + dir * 150, 10);
+    x.quadraticCurveTo(x0 + dir * 120, 420, x0 + dir * 30, 800);
+    x.lineTo(x0, 800);
+    x.closePath();
+    x.fill();
+    x.stroke();
+  };
+  cortina(10, 1);
+  cortina(510, -1);
+  x.fillStyle = "#5A3D26";
+  x.fillRect(0, 0, W, 22);
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Relógio de parede marcando quase oito horas (o pêndulo é uma peça à parte, que balança). */
+export const relogioPapel = () => {
+  const W = 360;
+  const H = 520;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 6;
+  x.fillStyle = "#5A3D26";
+  x.beginPath();
+  x.moveTo(60, 120);
+  x.lineTo(180, 20);
+  x.lineTo(300, 120);
+  x.lineTo(300, 500);
+  x.lineTo(60, 500);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.fillStyle = "#FBF6E7";
+  x.beginPath();
+  x.arc(180, 200, 96, 0, 7);
+  x.fill();
+  x.stroke();
+  x.fillStyle = TINTA;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    x.beginPath();
+    x.arc(180 + Math.sin(a) * 78, 200 - Math.cos(a) * 78, i % 3 ? 4 : 7, 0, 7);
+    x.fill();
+  }
+  // ponteiros: 7h56
+  const ponteiro = (ang: number, comp: number, larg: number) => {
+    x.lineWidth = larg;
+    x.lineCap = "round";
+    x.beginPath();
+    x.moveTo(180, 200);
+    x.lineTo(180 + Math.sin(ang) * comp, 200 - Math.cos(ang) * comp);
+    x.stroke();
+  };
+  ponteiro(((7 + 56 / 60) / 12) * Math.PI * 2, 46, 9);
+  ponteiro((56 / 60) * Math.PI * 2, 70, 6);
+  x.fillStyle = "#2A1C12";
+  x.fillRect(110, 330, 140, 150);
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Povoado russo de papel: isbás de toras e uma igrejinha de madeira. */
+export const povoadoPapel = () => {
+  const W = 1300;
+  const H = 560;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 5;
+  const isba = (x0: number, w: number, h: number) => {
+    const y = H - h;
+    x.fillStyle = "#8A6A45";
+    x.fillRect(x0, y, w, h);
+    x.strokeRect(x0, y, w, h);
+    x.strokeStyle = "rgba(20,28,34,0.45)";
+    x.lineWidth = 3;
+    for (let ly = y + 22; ly < H; ly += 22) {
+      x.beginPath();
+      x.moveTo(x0, ly);
+      x.lineTo(x0 + w, ly);
+      x.stroke();
+    }
+    x.strokeStyle = TINTA;
+    x.lineWidth = 5;
+    x.fillStyle = "#4A3A2A";
+    x.beginPath();
+    x.moveTo(x0 - 18, y);
+    x.lineTo(x0 + w / 2, y - h * 0.55);
+    x.lineTo(x0 + w + 18, y);
+    x.closePath();
+    x.fill();
+    x.stroke();
+    x.fillStyle = "#2A1C12";
+    x.fillRect(x0 + w * 0.36, y + h * 0.35, w * 0.26, h * 0.34);
+  };
+  isba(40, 230, 170);
+  isba(330, 190, 150);
+  isba(880, 220, 165);
+  isba(1110, 170, 140);
+  // igrejinha de madeira: corpo, telhado em tenda, cúpula e cruz
+  x.fillStyle = "#9A7A52";
+  x.fillRect(590, H - 250, 200, 250);
+  x.strokeRect(590, H - 250, 200, 250);
+  x.fillStyle = "#4A3A2A";
+  x.beginPath();
+  x.moveTo(570, H - 250);
+  x.lineTo(690, H - 430);
+  x.lineTo(810, H - 250);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.fillStyle = "#C9A24F";
+  x.beginPath();
+  x.moveTo(690, H - 500);
+  x.bezierCurveTo(736, H - 470, 720, H - 432, 690, H - 428);
+  x.bezierCurveTo(660, H - 432, 644, H - 470, 690, H - 500);
+  x.fill();
+  x.stroke();
+  x.fillStyle = TINTA;
+  x.fillRect(687, H - 540, 6, 42);
+  x.fillRect(676, H - 528, 28, 6);
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Cavalinho de papel, de perfil. */
+export const cavaloPapel = (cor = "#6B4A2E") => {
+  const W = 520;
+  const H = 420;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.lineCap = "round";
+  x.strokeStyle = TINTA;
+  x.fillStyle = cor;
+  x.lineWidth = 5;
+  // pernas
+  [[150, 250, 138, 400], [200, 255, 206, 400], [340, 255, 330, 400], [384, 250, 396, 400]].forEach(([a, b, d, e]) => {
+    x.beginPath();
+    x.moveTo(a - 13, b);
+    x.lineTo(d - 9, e);
+    x.lineTo(d + 9, e);
+    x.lineTo(a + 13, b);
+    x.closePath();
+    x.fill();
+    x.stroke();
+  });
+  // corpo, pescoço e cabeça
+  x.beginPath();
+  x.ellipse(270, 220, 150, 68, 0, 0, 7);
+  x.fill();
+  x.stroke();
+  x.beginPath();
+  x.moveTo(350, 190);
+  x.quadraticCurveTo(400, 110, 420, 70);
+  x.lineTo(470, 60);
+  x.quadraticCurveTo(505, 100, 492, 138);
+  x.lineTo(456, 142);
+  x.quadraticCurveTo(440, 200, 410, 250);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  // orelha, crina, rabo, olho
+  x.beginPath();
+  x.moveTo(424, 68);
+  x.lineTo(430, 34);
+  x.lineTo(446, 64);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.fillStyle = "#2A1C12";
+  x.beginPath();
+  x.moveTo(416, 76);
+  x.quadraticCurveTo(360, 110, 346, 196);
+  x.quadraticCurveTo(386, 150, 432, 96);
+  x.closePath();
+  x.fill();
+  x.beginPath();
+  x.moveTo(124, 196);
+  x.quadraticCurveTo(50, 220, 60, 350);
+  x.quadraticCurveTo(96, 280, 132, 236);
+  x.closePath();
+  x.fill();
+  x.beginPath();
+  x.arc(466, 92, 5, 0, 7);
+  x.fill();
   return { tex: textura(c), aspecto: W / H };
 };

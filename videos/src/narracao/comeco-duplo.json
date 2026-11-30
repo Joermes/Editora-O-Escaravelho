@@ -1,0 +1,517 @@
+{
+ "arquivo": "audio/voz/comeco-duplo.mp3",
+ "duracao": 33.567,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "44d0dd8ee935",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 11.6,
+   "palavras": [
+    0,
+    29
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 11.84,
+   "fim": 19.2,
+   "palavras": [
+    29,
+    51
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 19.413,
+   "fim": 26.48,
+   "palavras": [
+    51,
+    75
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 26.867,
+   "fim": 30.88,
+   "palavras": [
+    75,
+    85
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 30.96,
+   "fim": 33.6,
+   "palavras": [
+    85,
+    92
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Faltava",
+   "inicio": 0.0,
+   "fim": 0.48
+  },
+  {
+   "t": "pouco",
+   "inicio": 0.56,
+   "fim": 0.8
+  },
+  {
+   "t": "para",
+   "inicio": 0.88,
+   "fim": 1.04
+  },
+  {
+   "t": "as",
+   "inicio": 1.12,
+   "fim": 1.2
+  },
+  {
+   "t": "oito",
+   "inicio": 1.24,
+   "fim": 1.36
+  },
+  {
+   "t": "da",
+   "inicio": 1.44,
+   "fim": 1.52
+  },
+  {
+   "t": "manhã",
+   "inicio": 1.6,
+   "fim": 1.92
+  },
+  {
+   "t": "quando",
+   "inicio": 2.08,
+   "fim": 2.24
+  },
+  {
+   "t": "o",
+   "inicio": 2.267,
+   "fim": 2.293
+  },
+  {
+   "t": "conselheiro",
+   "inicio": 2.32,
+   "fim": 2.8
+  },
+  {
+   "t": "titular",
+   "inicio": 2.88,
+   "fim": 3.36
+  },
+  {
+   "t": "Iákov",
+   "inicio": 3.44,
+   "fim": 3.84
+  },
+  {
+   "t": "Petróvitch",
+   "inicio": 3.92,
+   "fim": 4.48
+  },
+  {
+   "t": "Goliádkin",
+   "inicio": 4.52,
+   "fim": 5.12
+  },
+  {
+   "t": "despertou",
+   "inicio": 5.2,
+   "fim": 5.68
+  },
+  {
+   "t": "de",
+   "inicio": 5.76,
+   "fim": 5.84
+  },
+  {
+   "t": "um",
+   "inicio": 5.88,
+   "fim": 5.92
+  },
+  {
+   "t": "sono",
+   "inicio": 6.0,
+   "fim": 6.24
+  },
+  {
+   "t": "longo,",
+   "inicio": 6.32,
+   "fim": 6.96
+  },
+  {
+   "t": "bocejou,",
+   "inicio": 7.04,
+   "fim": 7.84
+  },
+  {
+   "t": "espreguiçou-se",
+   "inicio": 7.96,
+   "fim": 8.8
+  },
+  {
+   "t": "e",
+   "inicio": 8.96,
+   "fim": 9.04
+  },
+  {
+   "t": "abriu",
+   "inicio": 9.12,
+   "fim": 9.36
+  },
+  {
+   "t": "enfim",
+   "inicio": 9.48,
+   "fim": 9.76
+  },
+  {
+   "t": "de",
+   "inicio": 9.84,
+   "fim": 10.08
+  },
+  {
+   "t": "todo",
+   "inicio": 10.24,
+   "fim": 10.4
+  },
+  {
+   "t": "os",
+   "inicio": 10.48,
+   "fim": 10.56
+  },
+  {
+   "t": "olhos",
+   "inicio": 10.64,
+   "fim": 10.88
+  },
+  {
+   "t": "seus.",
+   "inicio": 11.0,
+   "fim": 11.6
+  },
+  {
+   "t": "Uns",
+   "inicio": 11.84,
+   "fim": 12.04
+  },
+  {
+   "t": "dois",
+   "inicio": 12.08,
+   "fim": 12.24
+  },
+  {
+   "t": "minutos,",
+   "inicio": 12.32,
+   "fim": 12.8
+  },
+  {
+   "t": "aliás,",
+   "inicio": 12.88,
+   "fim": 13.28
+  },
+  {
+   "t": "ficou",
+   "inicio": 13.36,
+   "fim": 13.52
+  },
+  {
+   "t": "ele",
+   "inicio": 13.6,
+   "fim": 13.76
+  },
+  {
+   "t": "imóvel",
+   "inicio": 13.88,
+   "fim": 14.24
+  },
+  {
+   "t": "na",
+   "inicio": 14.32,
+   "fim": 14.4
+  },
+  {
+   "t": "cama,",
+   "inicio": 14.44,
+   "fim": 14.96
+  },
+  {
+   "t": "como",
+   "inicio": 15.08,
+   "fim": 15.2
+  },
+  {
+   "t": "homem",
+   "inicio": 15.32,
+   "fim": 15.52
+  },
+  {
+   "t": "ainda",
+   "inicio": 15.64,
+   "fim": 15.84
+  },
+  {
+   "t": "não",
+   "inicio": 15.92,
+   "fim": 16.0
+  },
+  {
+   "t": "de",
+   "inicio": 16.08,
+   "fim": 16.16
+  },
+  {
+   "t": "todo",
+   "inicio": 16.32,
+   "fim": 16.48
+  },
+  {
+   "t": "seguro",
+   "inicio": 16.56,
+   "fim": 16.96
+  },
+  {
+   "t": "se",
+   "inicio": 17.0,
+   "fim": 17.04
+  },
+  {
+   "t": "acordou",
+   "inicio": 17.12,
+   "fim": 17.6
+  },
+  {
+   "t": "ou",
+   "inicio": 17.84,
+   "fim": 17.92
+  },
+  {
+   "t": "se",
+   "inicio": 18.0,
+   "fim": 18.16
+  },
+  {
+   "t": "dorme",
+   "inicio": 18.2,
+   "fim": 18.48
+  },
+  {
+   "t": "ainda,",
+   "inicio": 18.6,
+   "fim": 19.2
+  },
+  {
+   "t": "se",
+   "inicio": 19.413,
+   "fim": 19.44
+  },
+  {
+   "t": "é",
+   "inicio": 19.48,
+   "fim": 19.52
+  },
+  {
+   "t": "real",
+   "inicio": 19.72,
+   "fim": 19.92
+  },
+  {
+   "t": "e",
+   "inicio": 19.96,
+   "fim": 20.0
+  },
+  {
+   "t": "verdadeiro",
+   "inicio": 20.08,
+   "fim": 20.64
+  },
+  {
+   "t": "tudo",
+   "inicio": 20.88,
+   "fim": 21.04
+  },
+  {
+   "t": "o",
+   "inicio": 21.08,
+   "fim": 21.12
+  },
+  {
+   "t": "que",
+   "inicio": 21.16,
+   "fim": 21.2
+  },
+  {
+   "t": "agora",
+   "inicio": 21.28,
+   "fim": 21.52
+  },
+  {
+   "t": "se",
+   "inicio": 21.6,
+   "fim": 21.68
+  },
+  {
+   "t": "passa",
+   "inicio": 21.76,
+   "fim": 21.973
+  },
+  {
+   "t": "em",
+   "inicio": 22.027,
+   "fim": 22.08
+  },
+  {
+   "t": "volta",
+   "inicio": 22.16,
+   "fim": 22.32
+  },
+  {
+   "t": "dele,",
+   "inicio": 22.4,
+   "fim": 22.96
+  },
+  {
+   "t": "ou",
+   "inicio": 23.04,
+   "fim": 23.12
+  },
+  {
+   "t": "se",
+   "inicio": 23.2,
+   "fim": 23.28
+  },
+  {
+   "t": "é",
+   "inicio": 23.32,
+   "fim": 23.36
+  },
+  {
+   "t": "continuação",
+   "inicio": 23.48,
+   "fim": 24.0
+  },
+  {
+   "t": "de",
+   "inicio": 24.08,
+   "fim": 24.16
+  },
+  {
+   "t": "seus",
+   "inicio": 24.2,
+   "fim": 24.32
+  },
+  {
+   "t": "devaneios",
+   "inicio": 24.4,
+   "fim": 24.88
+  },
+  {
+   "t": "desordenados",
+   "inicio": 24.96,
+   "fim": 25.6
+  },
+  {
+   "t": "de",
+   "inicio": 25.68,
+   "fim": 25.76
+  },
+  {
+   "t": "sono.",
+   "inicio": 25.84,
+   "fim": 26.48
+  },
+  {
+   "t": "O",
+   "inicio": 26.867,
+   "fim": 26.88
+  },
+  {
+   "t": "Duplo,",
+   "inicio": 26.96,
+   "fim": 27.52
+  },
+  {
+   "t": "de",
+   "inicio": 27.56,
+   "fim": 27.6
+  },
+  {
+   "t": "Fiódor",
+   "inicio": 27.68,
+   "fim": 28.08
+  },
+  {
+   "t": "Dostoiévski,",
+   "inicio": 28.16,
+   "fim": 29.04
+  },
+  {
+   "t": "na",
+   "inicio": 29.08,
+   "fim": 29.12
+  },
+  {
+   "t": "tradução",
+   "inicio": 29.2,
+   "fim": 29.68
+  },
+  {
+   "t": "de",
+   "inicio": 29.72,
+   "fim": 29.76
+  },
+  {
+   "t": "Otávio",
+   "inicio": 29.88,
+   "fim": 30.16
+  },
+  {
+   "t": "Serra.",
+   "inicio": 30.24,
+   "fim": 30.88
+  },
+  {
+   "t": "Comente",
+   "inicio": 30.96,
+   "fim": 31.28
+  },
+  {
+   "t": "duplo,",
+   "inicio": 31.36,
+   "fim": 31.84
+  },
+  {
+   "t": "e",
+   "inicio": 31.88,
+   "fim": 31.92
+  },
+  {
+   "t": "receba",
+   "inicio": 32.08,
+   "fim": 32.32
+  },
+  {
+   "t": "a",
+   "inicio": 32.36,
+   "fim": 32.4
+  },
+  {
+   "t": "amostra",
+   "inicio": 32.52,
+   "fim": 32.8
+  },
+  {
+   "t": "grátis.",
+   "inicio": 32.88,
+   "fim": 33.6
+  }
+ ]
+}
