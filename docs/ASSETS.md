@@ -107,3 +107,12 @@ Candidata já no repositório: `videos/public/audio/musica/exploration-theme.ogg
 ## 5. Retratos dos autores
 Só os que o Mestre colocar em `videos/public/autores/` (`dostoievski.jpg`, `leskov.jpg`, `stifter.jpg`), em domínio público,
 com a fonte anotada em `videos/public/autores/FONTES.md`. Os templates já têm o espaço reservado (moldura oval com duotom).
+
+## Livro pop-up em 3D (`Filme-cristal`): melhorias para a próxima versão
+
+O Mestre aprovou a direção ("85%"). Falta:
+
+- Virada da página com curvatura e mais luz (hoje a folha passa escura e rígida).
+- Neve em flocos redondos e macios (hoje são quadradinhos, visíveis de perto).
+- Mesa mais rica: pilha de livros antigos, tinteiro, relógio de bolso.
+- Já no código, ainda sem render: os recortes crescem da página (sem borrão preto ao deitar) e o fecho tem mais luz e título mais cedo.
