@@ -6,7 +6,7 @@ import { SFX, Som } from "../doc/som";
 import { COR, TEXTO, TITULO, capaLocal, clamp } from "../doc/tema";
 import { Palavras, TituloFenda } from "../doc/tipografia";
 import type { PropsCena } from "./Documentario";
-import { Entra, RetratoD, Rico, SOM, sombraTexto } from "./cenasPelotao";
+import { Entra, Relogio, RetratoD, Rico, SOM, sombraTexto } from "./cenasPelotao";
 import { CeuGeada, ChaoNeve, Carimbo, Escrita, Fibra, Figura, Folha, Neve, PAPEL, Palco, Plano, Poste, prog, suave, tremida } from "./papel";
 
 // Cenas da praça em diante: sentença, ritual, postes, pelotão, perdão, a carta e o fecho.
@@ -272,7 +272,7 @@ const CenaMira: React.FC<PropsCena> = ({ dur }) => {
   const cam = { x: interpolate(f, [0, dur], [120, 40]), y: 120, zoom: interpolate(f, [0, dur], [1.5, 1.62]) };
   return (
     <Palco camera={cam}>
-      <FundoPraca escuro={0.35} />
+      <FundoPraca escuro={0.62} />
       <Plano z={1.3}>
         <Svg>
           <path d="M-200,1390 C300,1370 700,1410 1300,1380 L1300,2100 L-200,2100 Z" fill="#C9C6B8" />
@@ -622,14 +622,18 @@ const CenaCitacao: React.FC<PropsCena> = ({ b, dur, q }) => {
           <Poeira n={60} semente="vela" cor="#8A5A22" forca={0.9} />
         </Plano>
         <Plano z={0.8}>
-          <AbsoluteFill style={{ background: `radial-gradient(ellipse 65% 45% at 50% 46%, rgba(255,214,150,${0.32 * vela}), rgba(40,24,8,0.55) 85%)`, mixBlendMode: "multiply" }} />
+          <AbsoluteFill style={{ background: `radial-gradient(ellipse 65% 45% at ${interpolate(f, [0, dur], [30, 68])}% ${interpolate(f, [0, dur], [40, 52])}%, rgba(255,214,150,${0.32 * vela}), rgba(40,24,8,0.6) 85%)`, mixBlendMode: "multiply" }} />
         </Plano>
       </Palco>
-      <AbsoluteFill style={{ justifyContent: "center", padding: "0 90px", paddingBottom: 260 }}>
+      <div style={{ position: "absolute", left: 540, top: 330, transform: `translate(-50%,-50%) scale(${interpolate(f, [0, dur], [0.36, 0.42])}) rotate(${interpolate(f, [0, dur], [-10, 6])}deg)`, opacity: prog(f, 0, 12), filter: "drop-shadow(0 20px 30px rgba(0,0,0,0.5))" }}>
+        <Relogio seg={Math.floor(f / 30) + interpolate((f % 30) / 30, [0, 0.12, 0.2], [0, 1.08, 1], clamp)} arco={0} />
+      </div>
+      <AbsoluteFill style={{ justifyContent: "center", padding: "0 90px", paddingBottom: 160 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.3em", color: "#7A6440", textAlign: "center", marginBottom: 40, opacity: prog(f, 2, 14) }}>22 DE DEZEMBRO, NA CELA</div>
         <Palavras texto={String(b.citacao ?? "")} inicio={tCit} passo={5} tamanho={96} fonte="titulo" cor={PAPEL.tinta} corDestaque={PAPEL.vermelho} alinhamento="center" sombra={false} entrelinha={1.1} />
       </AbsoluteFill>
       <Som arquivo={SOM.pena} em={tCit} volume={0.35} />
+      <Som arquivo={SOM.relogio} em={0} volume={0.3} />
     </AbsoluteFill>
   );
 };
@@ -705,8 +709,9 @@ const CenaDuplo: React.FC<PropsCena> = ({ dur, q }) => {
   const tHomem = q("homem");
   const separa = prog(f, tHomem - 4, tHomem + 24, Easing.inOut(Easing.cubic));
   const cam = f < tHomem - 4
-    ? { x: interpolate(f, [0, tHomem], [0, 20]), y: interpolate(f, [0, tHomem], [-260, -200]), zoom: interpolate(f, [0, tHomem], [1.7, 1.85]) }
-    : { x: 0, y: interpolate(f, [tHomem, dur], [40, 0]), zoom: interpolate(f, [tHomem, dur], [0.95, 1.1], { ...clamp, easing: suave }) };
+    ? { x: interpolate(f, [0, tHomem], [150, 110]), y: interpolate(f, [0, tHomem], [-40, -90]), zoom: interpolate(f, [0, tHomem], [1.35, 1.6]) }
+    : { x: interpolate(f, [tHomem, dur], [60, 0]), y: interpolate(f, [tHomem, dur], [60, 0]), zoom: interpolate(f, [tHomem, dur], [0.92, 1.12], { ...clamp, easing: suave }) };
+  const chama = 0.85 + 0.15 * Math.sin(f / 5) * Math.sin(f / 13);
   return (
     <Palco camera={cam} fundo={COR.verdeFundo}>
       <Plano z={2}>
@@ -719,13 +724,16 @@ const CenaDuplo: React.FC<PropsCena> = ({ dur, q }) => {
           {/* lampião de Petersburgo */}
           <rect x={530} y={760} width={20} height={740} fill="#020B07" />
           <path d="M505,760 L575,760 L560,690 L520,690 Z" fill="#020B07" />
-          <circle cx={540} cy={730} r={24} fill="#FFD58A" opacity={0.9} />
-          <Figura x={540 - separa * 230} y={1500} h={520} pose="casaco" cor="#020B07" semente="d1" />
-          <g opacity={separa}>
-            <Figura x={540 + separa * 230} y={1500} h={520} pose="casaco" cor="#020B07" semente="d1" />
+          <circle cx={540} cy={730} r={24} fill="#FFD58A" opacity={0.9 * chama} />
+          <g opacity={0.35 + 0.65 * separa}>
+            <Figura x={720 - separa * 380} y={1500} h={520} pose="casaco" cor="#020B07" semente="d1" />
           </g>
+          <Figura x={720} y={1500} h={520} pose="casaco" cor="#020B07" semente="d1" />
         </Svg>
-        <AbsoluteFill style={{ background: "radial-gradient(circle at 540px 730px, rgba(255,213,138,0.35), rgba(0,0,0,0) 420px)", mixBlendMode: "screen" }} />
+        <AbsoluteFill style={{ background: `radial-gradient(circle at 540px 730px, rgba(255,213,138,${0.4 * chama}), rgba(0,0,0,0) 460px)`, mixBlendMode: "screen" }} />
+      </Plano>
+      <Plano z={0.7}>
+        <Poeira n={70} semente="neblina-duplo" cor="#9DB3A8" forca={0.7} deriva={f * 2} />
       </Plano>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <Entra em={t24}>
@@ -755,6 +763,7 @@ const CenaLivro: React.FC<PropsCena> = ({ livro }) => {
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 34, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.dourado, opacity: prog(f, 10, 24) }}>Nova tradução direta do russo</div>
       </AbsoluteFill>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #FFE9C4, rgba(215,165,91,0.4) 50%, rgba(0,0,0,0) 85%)", opacity: interpolate(f, [0, 12], [0.85, 0], clamp), mixBlendMode: "screen" }} />
       <Som arquivo={SFX.livro} em={8} volume={0.6} />
       <Som arquivo={SFX.sino} em={0} volume={0.25} />
     </AbsoluteFill>
@@ -767,9 +776,9 @@ const CenaChamada: React.FC<PropsCena> = ({ b, livro }) => {
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 55% at 50% 38%, ${COR.verdeMedio}, ${COR.verdeFundo} 72%)` }}>
       <Feixes forca={0.2} angulo={14} x={55} />
       <Poeira n={45} semente="chamada-doc" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 520 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 520, transform: `scale(${1 + f * 0.0018}) translateY(${-f * 0.6}px)` }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 44, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.papel }}>Comente</div>
-        <div style={{ marginTop: 26, padding: "16px 56px 22px", border: `4px solid ${COR.dourado}`, fontFamily: TITULO, fontWeight: 700, fontSize: 130, letterSpacing: "0.08em", color: COR.dourado, transform: `scale(${interpolate(f, [2, 14], [1.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) })})`, opacity: interpolate(f, [2, 8], [0, 1], clamp) }}>{String(b.palavra ?? "")}</div>
+        <div style={{ marginTop: 26, padding: "16px 56px 22px", border: `4px solid ${COR.dourado}`, boxShadow: `0 0 ${30 + 20 * Math.sin(f / 8)}px rgba(215,165,91,0.35)`, fontFamily: TITULO, fontWeight: 700, fontSize: 130, letterSpacing: "0.08em", color: COR.dourado, transform: `scale(${interpolate(f, [2, 14], [1.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) })})`, opacity: interpolate(f, [2, 8], [0, 1], clamp) }}>{String(b.palavra ?? "")}</div>
         <div style={{ fontFamily: TEXTO, fontSize: 46, color: "#DDD3BC", marginTop: 34 }}>e receba o link da amostra grátis no direct</div>
         {livro ? <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 38, letterSpacing: "0.22em", textTransform: "uppercase", color: COR.dourado, marginTop: 50 }}>ou nº {livro.numero} no link da bio</div> : null}
       </AbsoluteFill>

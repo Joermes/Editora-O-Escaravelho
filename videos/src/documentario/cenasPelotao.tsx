@@ -454,5 +454,5 @@ const CenaMultidao: React.FC<PropsCena> = ({ dur, q }) => {
   );
 };
 
-export { CenaCarta, CenaCela, CenaMapa, CenaMultidao, CenaPreso, CenaRebobina, CenaRelogio, Rico, RetratoD, SOM, Entra, sombraTexto };
+export { CenaCarta, CenaCela, CenaMapa, CenaMultidao, CenaPreso, CenaRebobina, CenaRelogio, Relogio, Rico, RetratoD, SOM, Entra, sombraTexto };
 
