@@ -184,6 +184,17 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
         </Plano>
         <Vela x="50%" y="35%" />
       </Palco>
+      {f >= tDiv + 2 ? (
+        <AbsoluteFill style={{ background: "#EFE4C8", transform: `scale(${interpolate(f, [tDiv, dur], [1.05, 1.18])}) rotate(${interpolate(f, [tDiv, dur], [-3, 1])}deg)` }}>
+          <Folha style={{ inset: -40 }} cor="#EFE4C8" />
+          <div style={{ position: "absolute", left: 120, right: 120, top: 560, fontFamily: TITULO, color: PAPEL.tinta }}>
+            <div style={{ fontSize: 44, letterSpacing: "0.3em" }}>CONTA · 1843</div>
+            <div style={{ height: 3, background: PAPEL.tinta, margin: "18px 0 30px" }} />
+            <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 54, lineHeight: 1.6 }}>Sr. C. Dickens<br />a pagar</div>
+          </div>
+          <Carimbo texto="EM ATRASO" em={tDiv + 8} x={560} y={1060} giro={-8} tamanho={90} />
+        </AbsoluteFill>
+      ) : null}
       <Rotulo em={0} texto="LONDRES · OUTUBRO DE 1843" />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1110 }}>
         <Entra em={q("Charles")}>
@@ -194,6 +205,7 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
         <Som key={i} arquivo={SFX.pagina} em={tDiv + i * 4} volume={0.5} />
       ))}
       <Som arquivo={S.relogio} em={0} volume={0.3} />
+      <Som arquivo={S.carimbo} em={tDiv + 8} volume={0.7} />
     </AbsoluteFill>
   );
 };
@@ -211,14 +223,17 @@ const CenaCaminhada: React.FC<PropsCena> = ({ dur, q }) => {
     <AbsoluteFill>
       <Londres camera={cam} andar={-andar} neblina={perto ? 2 : 1} />
       {perto ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 40% at 50% 55%, rgba(243,199,122,0.22), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} /> : null}
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 320 }}>
-        <Entra em={tChora}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 56, color: COR.papel, textShadow: sombraTexto, textAlign: "center", lineHeight: 1.25 }}>chora, ri,<br />e chora de novo</div>
-        </Entra>
-        <Entra em={tChora + 18}>
-          <div style={{ marginTop: 18, fontFamily: TITULO, fontWeight: 600, fontSize: 26, letterSpacing: "0.24em", color: COR.dourado, textShadow: sombraTexto }}>JOHN FORSTER, AMIGO DE DICKENS</div>
-        </Entra>
-      </AbsoluteFill>
+      {perto ? (
+        <AbsoluteFill style={{ background: "#2A1C0E" }}>
+          <Folha style={{ left: 110, right: 110, top: 420, height: 720, transform: `rotate(${interpolate(f, [tChora, dur], [-3, 1])}deg) scale(${interpolate(f, [tChora, dur], [1.0, 1.1])})` }} cor="#EFE4C8">
+            <div style={{ position: "absolute", inset: "70px 70px", fontFamily: TEXTO, fontStyle: "italic", color: PAPEL.tinta }}>
+              <Escrita linhas={["“…como chorava", "e ria, e chorava", "de novo…”"]} inicio={tChora} fim={dur - 6} style={{ fontSize: 86, lineHeight: 1.25 }} />
+              <div style={{ marginTop: 40, fontFamily: TITULO, fontStyle: "normal", fontWeight: 600, fontSize: 28, letterSpacing: "0.22em", color: "#7A6440" }}>JOHN FORSTER, AMIGO DE DICKENS</div>
+            </div>
+          </Folha>
+          <Vela x="50%" y="45%" forca={0.6} />
+        </AbsoluteFill>
+      ) : null}
       {Array.from({ length: 12 }, (_, k) => (k * 11 < dur ? <Som key={k} arquivo={S.passo(k)} em={k * 11} volume={0.3} /> : null))}
       <Som arquivo={S.vento} em={0} volume={0.35} />
     </AbsoluteFill>
@@ -339,6 +354,7 @@ const CenaMarreta: React.FC<PropsCena> = ({ dur, q }) => {
           <rect x={-90} y={-470} width={180} height={90} rx={10} fill="#2B2B2B" />
         </g>
       </svg>
+      <AbsoluteFill style={{ background: "#FFF6E0", opacity: interpolate(f, [tMar, tMar + 8], [0.75, 0], clamp), pointerEvents: "none" }} />
       <Som arquivo={S.pena} em={tHist - 8} volume={0.4} />
       <Som arquivo={S.carimbo} em={tMar} volume={1} />
       <Som arquivo={SFX.sino} em={tMar} volume={0.25} />
@@ -639,6 +655,17 @@ const CenaLeituras: React.FC<PropsCena> = ({ dur, q }) => {
     : f < tLeu
     ? { x: 0, y: interpolate(f, [0, tLeu], [-120, -80]), zoom: interpolate(f, [0, tLeu], [1.5, 1.4]) }
     : { x: interpolate(f, [tLeu, dur], [-30, 30]), y: 60, zoom: interpolate(f, [tLeu, dur], [0.98, 1.1], { ...clamp, easing: suave }) };
+  if (f < tLeu - 2) {
+    return (
+      <AbsoluteFill style={{ background: "#1C1108" }}>
+        <div style={{ position: "absolute", left: 250, top: 380, width: 580, height: 916, transform: `rotate(${interpolate(f, [0, tLeu], [-6, 2])}deg) scale(${interpolate(f, [0, tLeu], [1.0, 1.12])})`, boxShadow: "0 30px 70px rgba(0,0,0,0.6)", overflow: "hidden", borderRadius: 6 }}>
+          <Img src={staticFile("historia/carol/capa-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 50%" }} />
+        </div>
+        <Vela x="50%" y="40%" forca={0.6} />
+        <Poeira n={40} semente="leituras-capa" />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill>
       <Palco camera={cam} fundo="#120A05">
@@ -716,6 +743,20 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
         </Entra>
       </AbsoluteFill>
       <Neve n={70} semente="stifter" vento={0.8} cor="#FFFFFF" forca={0.6} />
+      {f >= tVes - 4 ? (
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, #0A1420 0%, #1E3546 60%, #49606E 100%)", transform: `scale(${interpolate(f, [tVes, dur], [1.0, 1.12])})` }}>
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            <path d="M-100,1300 L180,820 L330,1010 L540,640 L760,980 L900,800 L1180,1300 Z" fill="#DCE6EB" />
+            <path d="M540,640 L600,740 L560,720 L520,760 L490,730 Z M180,820 L220,890 L170,870 Z M900,800 L940,860 L890,850 Z" fill="#FFFFFF" />
+            <path d="M-100,1500 L1180,1500 L1180,1300 L-100,1300 Z" fill="#9FB3BF" />
+            <path d="M-100,2000 L-100,1420 C300,1380 700,1460 1180,1400 L1180,2000 Z" fill="#E9EFF2" />
+          </svg>
+          <Neve n={160} semente="stifter-montanha" vento={1.2} />
+          <AbsoluteFill style={{ alignItems: "center", paddingTop: 320 }}>
+            <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.34em", color: COR.papel, textShadow: sombraTexto, opacity: prog(f, tVes, tVes + 12) }}>VÉSPERA DE NATAL, NOS ALPES</div>
+          </AbsoluteFill>
+        </AbsoluteFill>
+      ) : null}
       <Som arquivo={S.carruagem} em={0} volume={0.25} />
     </AbsoluteFill>
     </Mao>
