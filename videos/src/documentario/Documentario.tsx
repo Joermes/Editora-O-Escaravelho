@@ -89,6 +89,26 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
   const CENAS = CENAS_PELOTAO;
   const czar = cenas.find((c) => c.b.id === "czar")?.inicio ?? fim;
   const mira = cenas.find((c) => c.b.id === "mira")?.inicio ?? fim;
+  // trechos com fala (palavras a menos de 0,4 s viram um trecho só), para a trilha abaixar sob a voz
+  const falas = React.useMemo(() => {
+    const t: [number, number][] = [];
+    nar.palavras.forEach((w) => {
+      const a = Math.round(w.inicio * FPS);
+      const b = Math.round(w.fim * FPS);
+      if (t.length && a - t[t.length - 1][1] < 12) t[t.length - 1][1] = b;
+      else t.push([a, b]);
+    });
+    return t;
+  }, [nar]);
+  // volume da trilha: 0,07 sob a voz, 0,18 nos respiros (a trilha está ~9 dB acima da voz)
+  const duck = (fr: number) => {
+    let v = 1;
+    for (const [a, b] of falas) {
+      const d = fr < a ? interpolate(fr, [a - 8, a], [1, 0], clamp) : interpolate(fr, [b, b + 14], [0, 1], clamp);
+      v = Math.min(v, d);
+    }
+    return 0.07 + 0.11 * v;
+  };
   return (
     <AbsoluteFill style={{ background: COR.verdeFundo, fontVariantNumeric: "lining-nums" }}>
       {cenas.map(({ b, inicio, dur, i }) => {
@@ -120,12 +140,12 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
       {/* trilha: a abertura da Patética até os soldados apontarem; o segundo tema a partir do perdão */}
       <Audio
         src={staticFile("audio/musica/tchaikovsky-patetica-1-abertura.mp3")}
-        volume={(fr) => 0.5 * interpolate(fr, [0, 12], [0, 1], clamp) * interpolate(fr, [mira - 30, mira + 4], [1, 0], clamp)}
+        volume={(fr) => duck(fr) * interpolate(fr, [0, 12], [0, 1], clamp) * interpolate(fr, [mira - 30, mira + 4], [1, 0], clamp)}
       />
       <Sequence from={czar - 4} layout="none">
         <Audio
           src={staticFile("audio/musica/tchaikovsky-patetica-1-tema.mp3")}
-          volume={(fr) => 0.5 * interpolate(fr, [0, 40], [0.3, 1], clamp) * interpolate(fr, [total - czar - 40, total - czar - 4], [1, 0], clamp)}
+          volume={(fr) => duck(fr + czar - 4) * 1.15 * interpolate(fr, [0, 40], [0.3, 1], clamp) * interpolate(fr, [total - czar - 40, total - czar - 4], [1, 0], clamp)}
         />
       </Sequence>
       {/* voz em trechos (as pausas ficam entre eles) */}
