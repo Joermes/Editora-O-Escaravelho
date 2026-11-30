@@ -544,6 +544,7 @@ const CenaChamada: React.FC<PropsCena> = ({ b, livro }) => {
         <div style={{ fontFamily: TEXTO, fontSize: 46, color: "#DDD3BC", marginTop: 34 }}>e receba o link da amostra grátis no direct</div>
         {livro ? <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 38, letterSpacing: "0.22em", textTransform: "uppercase", color: COR.dourado, marginTop: 50 }}>ou nº {livro.numero} no link da bio</div> : null}
       </AbsoluteFill>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #FFE9C4, rgba(215,165,91,0.4) 50%, rgba(0,0,0,0) 85%)", opacity: interpolate(f, [0, 12], [0.8, 0], clamp), mixBlendMode: "screen" }} />
       <Som arquivo={SOM.relogio} em={0} volume={0.35} />
     </AbsoluteFill>
   );
