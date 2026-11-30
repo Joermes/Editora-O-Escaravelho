@@ -418,6 +418,7 @@ export const Carimbo: React.FC<{ texto: string; em: number; x: number; y: number
         fontSize: tamanho,
         letterSpacing: "0.12em",
         mixBlendMode: "multiply",
+        whiteSpace: "nowrap",
         WebkitMaskImage: "radial-gradient(circle at 30% 40%, #000 55%, rgba(0,0,0,0.75) 70%, #000 85%)",
       }}
     >

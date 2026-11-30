@@ -619,7 +619,7 @@ const CenaPiratas: React.FC<PropsCena> = ({ dur, q }) => {
   const tPir = q("piratas");
   const tPro = q("processo");
   return (
-    <Mao dur={dur}>
+    <Mao dur={dur} ate={1.1}>
     <AbsoluteFill style={{ background: "#0E0A06" }}>
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.02, 1.12])})` }}>
         {/* a cópia pirata: o mesmo livro, vagabundo, empilhado */}
@@ -639,7 +639,7 @@ const CenaPiratas: React.FC<PropsCena> = ({ dur, q }) => {
             <div style={{ fontSize: 96, fontWeight: 700, marginTop: 30 }}>PROCESSO</div>
             <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 44, marginTop: 10 }}>Dickens contra os piratas</div>
           </div>
-          <Carimbo texto="CUSTAS: O AUTOR" em={tPro + 14} x={390} y={380} giro={-6} tamanho={52} />
+          <Carimbo texto="CUSTAS DO AUTOR" em={tPro + 14} x={390} y={370} giro={-6} tamanho={46} />
         </Folha>
       </AbsoluteFill>
       <Vela x="50%" y="30%" forca={0.6} />
@@ -753,8 +753,8 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
         <div style={{ position: "absolute", left: 70, top: 640, width: 400, height: 560, background: "#EFE6D2", padding: 12, boxSizing: "border-box", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: "rotate(-3deg)" }}>
           <Img src={staticFile("historia/carol/leech-scrooge-e-bob.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
-        <div style={{ position: "absolute", left: 610, top: 640, width: 400, height: 560, background: "#16242E", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
-          <div style={{ position: "absolute", inset: 10, background: "#DCE8EE", ...mascara("Bergkristall_B01_montanha") }} />
+        <div style={{ position: "absolute", left: 610, top: 640, width: 400, height: 560, background: "#EEF2F3", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 10, background: "#1E3546", ...mascara("Bergkristall_B01_montanha") }} />
         </div>
         <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
           <line x1={270} y1={1290} x2={270 + 540 * linha} y2={1290} stroke={PAPEL.vermelho} strokeWidth={6} strokeLinecap="round" />
