@@ -45,6 +45,8 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 37 | `37-reels-odisseia-peregrino` | reels | MP4, 27 s |  |
 | 38 | `38-quarto-dos-retratos` | imagem | 1 imagem |  |
 | 39 | `39-mande-para-quem-le` | imagem | 1 imagem |  |
+| 40 | `40-reels-comeco-duplo` | reels | MP4, 37 s |  |
+| 41 | `41-reels-comeco-peregrino` | reels | MP4, 32 s |  |
 
 ## Legendas
 
@@ -314,4 +316,18 @@ Comente TURMALINA e eu te mando o link da amostra grátis no direct. Ou nº 05 n
 Mande para aquele amigo que só lê clássico. Seis clássicos em traduções novas, direto da língua de origem: do russo, por Otávio Serra; do alemão, por Teodoro Schmidt.
 Marque a pessoa aqui embaixo. A amostra grátis de todos está no link da bio.
 #clássicos #dicadelivro #literaturarussa #literaturaalemã #presentedenatal
+
+### 40 · reels-comeco-duplo
+
+"Faltava pouco para as oito da manhã quando o conselheiro titular Iákov Petróvitch Goliádkin despertou de um sono longo." E ficou uns dois minutos imóvel na cama, sem saber se tinha acordado ou se ainda dormia.
+O começo de O Duplo, de Fiódor Dostoiévski, em nova tradução direta do russo, de Otávio Serra.
+Comente DUPLO e eu te mando o link da amostra grátis no direct. Ou nº 01 no link da bio.
+#dostoiévski #oduplo #começodolivro #literaturarussa #clássicos
+
+### 41 · reels-comeco-peregrino
+
+"Navegávamos pelo lago Ládoga, da ilha de Konevets rumo a Valaam, e no caminho aportamos em Korela por necessidade do navio." É num barco que começa O Peregrino Encantado, e é ali que um passageiro enorme vai contar a própria vida.
+O começo do livro de Nikolai Leskov, em tradução direta do russo, de Otávio Serra.
+Comente PEREGRINO e eu te mando o link da amostra grátis no direct. Ou nº 02 no link da bio.
+#leskov #operegrinoencantado #começodolivro #literaturarussa #clássicos
 
