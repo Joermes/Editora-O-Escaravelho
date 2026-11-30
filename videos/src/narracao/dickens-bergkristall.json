@@ -1,0 +1,430 @@
+{
+ "arquivo": "audio/voz/dickens-bergkristall.mp3",
+ "duracao": 28.604,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "aeb1bfd668a7",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "abre",
+   "inicio": 0.0,
+   "fim": 3.24,
+   "palavras": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "ano",
+   "inicio": 3.44,
+   "fim": 8.68,
+   "palavras": [
+    10,
+    24
+   ]
+  },
+  {
+   "id": "criancas",
+   "inicio": 8.88,
+   "fim": 13.56,
+   "palavras": [
+    24,
+    35
+   ]
+  },
+  {
+   "id": "neve",
+   "inicio": 13.904,
+   "fim": 17.12,
+   "palavras": [
+    35,
+    45
+   ]
+  },
+  {
+   "id": "reescreve",
+   "inicio": 17.36,
+   "fim": 22.32,
+   "palavras": [
+    45,
+    56
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 22.674,
+   "fim": 25.6,
+   "palavras": [
+    56,
+    64
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 25.76,
+   "fim": 28.64,
+   "palavras": [
+    64,
+    71
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Se",
+   "inicio": 0.0,
+   "fim": 0.16
+  },
+  {
+   "t": "você",
+   "inicio": 0.2,
+   "fim": 0.48
+  },
+  {
+   "t": "ama",
+   "inicio": 0.56,
+   "fim": 0.8
+  },
+  {
+   "t": "Um",
+   "inicio": 0.84,
+   "fim": 0.88
+  },
+  {
+   "t": "Conto",
+   "inicio": 1.04,
+   "fim": 1.32
+  },
+  {
+   "t": "de",
+   "inicio": 1.36,
+   "fim": 1.44
+  },
+  {
+   "t": "Natal,",
+   "inicio": 1.48,
+   "fim": 1.96
+  },
+  {
+   "t": "de",
+   "inicio": 2.0,
+   "fim": 2.08
+  },
+  {
+   "t": "Charles",
+   "inicio": 2.16,
+   "fim": 2.48
+  },
+  {
+   "t": "Dickens…",
+   "inicio": 2.6,
+   "fim": 3.24
+  },
+  {
+   "t": "Dois",
+   "inicio": 3.44,
+   "fim": 3.6
+  },
+  {
+   "t": "anos",
+   "inicio": 3.68,
+   "fim": 3.84
+  },
+  {
+   "t": "depois,",
+   "inicio": 3.92,
+   "fim": 4.48
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 4.56,
+   "fim": 4.96
+  },
+  {
+   "t": "Stifter",
+   "inicio": 5.04,
+   "fim": 5.44
+  },
+  {
+   "t": "publicou,",
+   "inicio": 5.6,
+   "fim": 6.08
+  },
+  {
+   "t": "em",
+   "inicio": 6.12,
+   "fim": 6.16
+  },
+  {
+   "t": "alemão,",
+   "inicio": 6.24,
+   "fim": 6.8
+  },
+  {
+   "t": "a",
+   "inicio": 6.84,
+   "fim": 6.88
+  },
+  {
+   "t": "sua",
+   "inicio": 6.96,
+   "fim": 7.2
+  },
+  {
+   "t": "própria",
+   "inicio": 7.28,
+   "fim": 7.52
+  },
+  {
+   "t": "história",
+   "inicio": 7.64,
+   "fim": 7.92
+  },
+  {
+   "t": "de",
+   "inicio": 7.96,
+   "fim": 8.0
+  },
+  {
+   "t": "Natal.",
+   "inicio": 8.08,
+   "fim": 8.68
+  },
+  {
+   "t": "Sem",
+   "inicio": 8.88,
+   "fim": 9.04
+  },
+  {
+   "t": "fantasmas:",
+   "inicio": 9.12,
+   "fim": 10.0
+  },
+  {
+   "t": "duas",
+   "inicio": 10.16,
+   "fim": 10.32
+  },
+  {
+   "t": "crianças,",
+   "inicio": 10.4,
+   "fim": 11.12
+  },
+  {
+   "t": "uma",
+   "inicio": 11.2,
+   "fim": 11.28
+  },
+  {
+   "t": "montanha",
+   "inicio": 11.36,
+   "fim": 11.84
+  },
+  {
+   "t": "e",
+   "inicio": 12.08,
+   "fim": 12.16
+  },
+  {
+   "t": "a",
+   "inicio": 12.2,
+   "fim": 12.24
+  },
+  {
+   "t": "véspera",
+   "inicio": 12.32,
+   "fim": 12.76
+  },
+  {
+   "t": "de",
+   "inicio": 12.8,
+   "fim": 12.88
+  },
+  {
+   "t": "Natal.",
+   "inicio": 12.92,
+   "fim": 13.56
+  },
+  {
+   "t": "A",
+   "inicio": 13.904,
+   "fim": 13.92
+  },
+  {
+   "t": "noite,",
+   "inicio": 14.0,
+   "fim": 14.64
+  },
+  {
+   "t": "a",
+   "inicio": 14.68,
+   "fim": 14.72
+  },
+  {
+   "t": "neve",
+   "inicio": 14.8,
+   "fim": 15.2
+  },
+  {
+   "t": "e",
+   "inicio": 15.227,
+   "fim": 15.253
+  },
+  {
+   "t": "o",
+   "inicio": 15.28,
+   "fim": 15.36
+  },
+  {
+   "t": "gelo",
+   "inicio": 15.44,
+   "fim": 15.76
+  },
+  {
+   "t": "mudam",
+   "inicio": 16.0,
+   "fim": 16.32
+  },
+  {
+   "t": "o",
+   "inicio": 16.36,
+   "fim": 16.4
+  },
+  {
+   "t": "caminho.",
+   "inicio": 16.48,
+   "fim": 17.12
+  },
+  {
+   "t": "Em",
+   "inicio": 17.36,
+   "fim": 17.44
+  },
+  {
+   "t": "1853,",
+   "inicio": 17.52,
+   "fim": 19.28
+  },
+  {
+   "t": "ele",
+   "inicio": 19.36,
+   "fim": 19.44
+  },
+  {
+   "t": "reescreveu",
+   "inicio": 19.52,
+   "fim": 20.08
+  },
+  {
+   "t": "o",
+   "inicio": 20.133,
+   "fim": 20.187
+  },
+  {
+   "t": "conto",
+   "inicio": 20.24,
+   "fim": 20.56
+  },
+  {
+   "t": "e",
+   "inicio": 20.64,
+   "fim": 20.72
+  },
+  {
+   "t": "o",
+   "inicio": 20.76,
+   "fim": 20.8
+  },
+  {
+   "t": "chamou",
+   "inicio": 20.88,
+   "fim": 21.2
+  },
+  {
+   "t": "de",
+   "inicio": 21.28,
+   "fim": 21.36
+  },
+  {
+   "t": "Bergkristall.",
+   "inicio": 21.52,
+   "fim": 22.32
+  },
+  {
+   "t": "O",
+   "inicio": 22.674,
+   "fim": 22.697
+  },
+  {
+   "t": "Cristal",
+   "inicio": 22.72,
+   "fim": 23.2
+  },
+  {
+   "t": "de",
+   "inicio": 23.24,
+   "fim": 23.28
+  },
+  {
+   "t": "Rocha.",
+   "inicio": 23.36,
+   "fim": 23.96
+  },
+  {
+   "t": "Tradução",
+   "inicio": 24.08,
+   "fim": 24.48
+  },
+  {
+   "t": "direta",
+   "inicio": 24.56,
+   "fim": 24.96
+  },
+  {
+   "t": "do",
+   "inicio": 25.0,
+   "fim": 25.04
+  },
+  {
+   "t": "alemão.",
+   "inicio": 25.12,
+   "fim": 25.6
+  },
+  {
+   "t": "Comente",
+   "inicio": 25.76,
+   "fim": 26.08
+  },
+  {
+   "t": "cristal,",
+   "inicio": 26.16,
+   "fim": 26.8
+  },
+  {
+   "t": "e",
+   "inicio": 26.84,
+   "fim": 26.88
+  },
+  {
+   "t": "receba",
+   "inicio": 26.96,
+   "fim": 27.36
+  },
+  {
+   "t": "a",
+   "inicio": 27.387,
+   "fim": 27.413
+  },
+  {
+   "t": "amostra",
+   "inicio": 27.44,
+   "fim": 27.84
+  },
+  {
+   "t": "grátis.",
+   "inicio": 27.92,
+   "fim": 28.64
+  }
+ ]
+}

@@ -1,0 +1,648 @@
+{
+ "arquivo": "audio/voz/comeco-bergkristall.mp3",
+ "duracao": 40.986,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "e38a196972b7",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 3.8,
+   "palavras": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 4.0,
+   "fim": 7.92,
+   "palavras": [
+    9,
+    19
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 7.96,
+   "fim": 11.92,
+   "palavras": [
+    19,
+    30
+   ]
+  },
+  {
+   "id": "l3",
+   "inicio": 11.96,
+   "fim": 18.16,
+   "palavras": [
+    30,
+    48
+   ]
+  },
+  {
+   "id": "l4",
+   "inicio": 18.4,
+   "fim": 22.48,
+   "palavras": [
+    48,
+    61
+   ]
+  },
+  {
+   "id": "l5",
+   "inicio": 22.52,
+   "fim": 26.48,
+   "palavras": [
+    61,
+    75
+   ]
+  },
+  {
+   "id": "l6",
+   "inicio": 26.52,
+   "fim": 33.52,
+   "palavras": [
+    75,
+    95
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 33.904,
+   "fim": 38.24,
+   "palavras": [
+    95,
+    104
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 38.32,
+   "fim": 41.04,
+   "palavras": [
+    104,
+    111
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Nossa",
+   "inicio": 0.0,
+   "fim": 0.24
+  },
+  {
+   "t": "Igreja",
+   "inicio": 0.28,
+   "fim": 0.72
+  },
+  {
+   "t": "celebra",
+   "inicio": 0.8,
+   "fim": 1.2
+  },
+  {
+   "t": "diversas",
+   "inicio": 1.36,
+   "fim": 1.92
+  },
+  {
+   "t": "festas",
+   "inicio": 2.0,
+   "fim": 2.4
+  },
+  {
+   "t": "que",
+   "inicio": 2.44,
+   "fim": 2.48
+  },
+  {
+   "t": "tocam",
+   "inicio": 2.64,
+   "fim": 2.96
+  },
+  {
+   "t": "o",
+   "inicio": 3.0,
+   "fim": 3.04
+  },
+  {
+   "t": "coração.",
+   "inicio": 3.12,
+   "fim": 3.8
+  },
+  {
+   "t": "Dificilmente",
+   "inicio": 4.0,
+   "fim": 4.72
+  },
+  {
+   "t": "se",
+   "inicio": 4.8,
+   "fim": 4.88
+  },
+  {
+   "t": "pode",
+   "inicio": 4.96,
+   "fim": 5.12
+  },
+  {
+   "t": "imaginar",
+   "inicio": 5.24,
+   "fim": 5.6
+  },
+  {
+   "t": "algo",
+   "inicio": 5.72,
+   "fim": 5.84
+  },
+  {
+   "t": "mais",
+   "inicio": 6.0,
+   "fim": 6.16
+  },
+  {
+   "t": "gracioso",
+   "inicio": 6.24,
+   "fim": 6.8
+  },
+  {
+   "t": "que",
+   "inicio": 6.84,
+   "fim": 6.88
+  },
+  {
+   "t": "o",
+   "inicio": 6.92,
+   "fim": 6.96
+  },
+  {
+   "t": "Pentecostes,",
+   "inicio": 7.0,
+   "fim": 7.92
+  },
+  {
+   "t": "e",
+   "inicio": 7.96,
+   "fim": 8.0
+  },
+  {
+   "t": "dificilmente",
+   "inicio": 8.04,
+   "fim": 8.88
+  },
+  {
+   "t": "algo",
+   "inicio": 9.0,
+   "fim": 9.12
+  },
+  {
+   "t": "mais",
+   "inicio": 9.28,
+   "fim": 9.52
+  },
+  {
+   "t": "sério",
+   "inicio": 9.56,
+   "fim": 9.92
+  },
+  {
+   "t": "e",
+   "inicio": 9.96,
+   "fim": 10.0
+  },
+  {
+   "t": "mais",
+   "inicio": 10.16,
+   "fim": 10.32
+  },
+  {
+   "t": "sagrado",
+   "inicio": 10.4,
+   "fim": 10.88
+  },
+  {
+   "t": "que",
+   "inicio": 10.92,
+   "fim": 10.96
+  },
+  {
+   "t": "a",
+   "inicio": 11.0,
+   "fim": 11.04
+  },
+  {
+   "t": "Páscoa.",
+   "inicio": 11.12,
+   "fim": 11.92
+  },
+  {
+   "t": "A",
+   "inicio": 11.96,
+   "fim": 12.0
+  },
+  {
+   "t": "tristeza",
+   "inicio": 12.08,
+   "fim": 12.64
+  },
+  {
+   "t": "e",
+   "inicio": 12.68,
+   "fim": 12.72
+  },
+  {
+   "t": "a",
+   "inicio": 12.747,
+   "fim": 12.773
+  },
+  {
+   "t": "melancolia",
+   "inicio": 12.8,
+   "fim": 13.44
+  },
+  {
+   "t": "da",
+   "inicio": 13.48,
+   "fim": 13.52
+  },
+  {
+   "t": "Semana",
+   "inicio": 13.6,
+   "fim": 13.92
+  },
+  {
+   "t": "Santa,",
+   "inicio": 14.0,
+   "fim": 14.56
+  },
+  {
+   "t": "e",
+   "inicio": 14.6,
+   "fim": 14.64
+  },
+  {
+   "t": "depois",
+   "inicio": 14.72,
+   "fim": 15.04
+  },
+  {
+   "t": "a",
+   "inicio": 15.08,
+   "fim": 15.12
+  },
+  {
+   "t": "solenidade",
+   "inicio": 15.2,
+   "fim": 15.84
+  },
+  {
+   "t": "do",
+   "inicio": 15.92,
+   "fim": 16.0
+  },
+  {
+   "t": "domingo,",
+   "inicio": 16.08,
+   "fim": 16.56
+  },
+  {
+   "t": "nos",
+   "inicio": 16.64,
+   "fim": 16.72
+  },
+  {
+   "t": "acompanham",
+   "inicio": 16.88,
+   "fim": 17.36
+  },
+  {
+   "t": "pela",
+   "inicio": 17.413,
+   "fim": 17.52
+  },
+  {
+   "t": "vida.",
+   "inicio": 17.6,
+   "fim": 18.16
+  },
+  {
+   "t": "Uma",
+   "inicio": 18.4,
+   "fim": 18.56
+  },
+  {
+   "t": "das",
+   "inicio": 18.68,
+   "fim": 18.8
+  },
+  {
+   "t": "mais",
+   "inicio": 18.88,
+   "fim": 19.12
+  },
+  {
+   "t": "belas",
+   "inicio": 19.2,
+   "fim": 19.52
+  },
+  {
+   "t": "festas",
+   "inicio": 19.6,
+   "fim": 20.0
+  },
+  {
+   "t": "a",
+   "inicio": 20.08,
+   "fim": 20.12
+  },
+  {
+   "t": "Igreja",
+   "inicio": 20.16,
+   "fim": 20.48
+  },
+  {
+   "t": "celebra",
+   "inicio": 20.56,
+   "fim": 20.96
+  },
+  {
+   "t": "quase",
+   "inicio": 21.04,
+   "fim": 21.36
+  },
+  {
+   "t": "no",
+   "inicio": 21.44,
+   "fim": 21.52
+  },
+  {
+   "t": "meio",
+   "inicio": 21.6,
+   "fim": 21.76
+  },
+  {
+   "t": "do",
+   "inicio": 21.8,
+   "fim": 21.84
+  },
+  {
+   "t": "inverno,",
+   "inicio": 21.92,
+   "fim": 22.48
+  },
+  {
+   "t": "quando",
+   "inicio": 22.52,
+   "fim": 22.64
+  },
+  {
+   "t": "as",
+   "inicio": 22.72,
+   "fim": 22.8
+  },
+  {
+   "t": "noites",
+   "inicio": 22.88,
+   "fim": 23.2
+  },
+  {
+   "t": "são",
+   "inicio": 23.32,
+   "fim": 23.44
+  },
+  {
+   "t": "quase",
+   "inicio": 23.48,
+   "fim": 23.76
+  },
+  {
+   "t": "as",
+   "inicio": 23.84,
+   "fim": 23.92
+  },
+  {
+   "t": "mais",
+   "inicio": 24.0,
+   "fim": 24.16
+  },
+  {
+   "t": "longas",
+   "inicio": 24.24,
+   "fim": 24.64
+  },
+  {
+   "t": "e",
+   "inicio": 24.72,
+   "fim": 24.8
+  },
+  {
+   "t": "os",
+   "inicio": 24.88,
+   "fim": 24.96
+  },
+  {
+   "t": "dias",
+   "inicio": 25.04,
+   "fim": 25.28
+  },
+  {
+   "t": "os",
+   "inicio": 25.36,
+   "fim": 25.44
+  },
+  {
+   "t": "mais",
+   "inicio": 25.52,
+   "fim": 25.76
+  },
+  {
+   "t": "curtos,",
+   "inicio": 25.84,
+   "fim": 26.48
+  },
+  {
+   "t": "quando",
+   "inicio": 26.52,
+   "fim": 26.64
+  },
+  {
+   "t": "o",
+   "inicio": 26.68,
+   "fim": 26.72
+  },
+  {
+   "t": "sol",
+   "inicio": 26.8,
+   "fim": 27.04
+  },
+  {
+   "t": "incide",
+   "inicio": 27.16,
+   "fim": 27.52
+  },
+  {
+   "t": "mais",
+   "inicio": 27.56,
+   "fim": 27.76
+  },
+  {
+   "t": "obliquamente",
+   "inicio": 27.84,
+   "fim": 28.48
+  },
+  {
+   "t": "sobre",
+   "inicio": 28.56,
+   "fim": 28.72
+  },
+  {
+   "t": "nossas",
+   "inicio": 28.8,
+   "fim": 29.12
+  },
+  {
+   "t": "paragens",
+   "inicio": 29.2,
+   "fim": 29.68
+  },
+  {
+   "t": "e",
+   "inicio": 29.76,
+   "fim": 29.84
+  },
+  {
+   "t": "a",
+   "inicio": 29.88,
+   "fim": 29.92
+  },
+  {
+   "t": "neve",
+   "inicio": 30.0,
+   "fim": 30.24
+  },
+  {
+   "t": "cobre",
+   "inicio": 30.32,
+   "fim": 30.72
+  },
+  {
+   "t": "todos",
+   "inicio": 30.88,
+   "fim": 31.04
+  },
+  {
+   "t": "os",
+   "inicio": 31.12,
+   "fim": 31.2
+  },
+  {
+   "t": "campos:",
+   "inicio": 31.32,
+   "fim": 32.0
+  },
+  {
+   "t": "a",
+   "inicio": 32.04,
+   "fim": 32.08
+  },
+  {
+   "t": "festa",
+   "inicio": 32.32,
+   "fim": 32.64
+  },
+  {
+   "t": "do",
+   "inicio": 32.72,
+   "fim": 32.8
+  },
+  {
+   "t": "Natal.",
+   "inicio": 32.96,
+   "fim": 33.52
+  },
+  {
+   "t": "Bergkristall,",
+   "inicio": 33.904,
+   "fim": 34.76
+  },
+  {
+   "t": "de",
+   "inicio": 34.88,
+   "fim": 34.96
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 35.04,
+   "fim": 35.52
+  },
+  {
+   "t": "Stifter,",
+   "inicio": 35.6,
+   "fim": 36.12
+  },
+  {
+   "t": "na",
+   "inicio": 36.24,
+   "fim": 36.32
+  },
+  {
+   "t": "tradução",
+   "inicio": 36.44,
+   "fim": 36.88
+  },
+  {
+   "t": "de",
+   "inicio": 36.92,
+   "fim": 36.96
+  },
+  {
+   "t": "Teodoro",
+   "inicio": 37.04,
+   "fim": 37.52
+  },
+  {
+   "t": "Schmidt.",
+   "inicio": 37.6,
+   "fim": 38.24
+  },
+  {
+   "t": "Comente",
+   "inicio": 38.32,
+   "fim": 38.64
+  },
+  {
+   "t": "cristal,",
+   "inicio": 38.68,
+   "fim": 39.36
+  },
+  {
+   "t": "e",
+   "inicio": 39.387,
+   "fim": 39.413
+  },
+  {
+   "t": "receba",
+   "inicio": 39.44,
+   "fim": 39.84
+  },
+  {
+   "t": "a",
+   "inicio": 39.88,
+   "fim": 39.92
+  },
+  {
+   "t": "amostra",
+   "inicio": 40.0,
+   "fim": 40.32
+  },
+  {
+   "t": "grátis.",
+   "inicio": 40.4,
+   "fim": 41.04
+  }
+ ]
+}

@@ -27,6 +27,12 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 19 | `19-seis-pedras` | imagem | 1 imagem |  |
 | 20 | `20-turmalin-dossie` | imagem | 1 imagem |  |
 | 21 | `21-peregrino-retrato-falado` | imagem | 1 imagem |  |
+| 22 | `22-reels-comeco-turmalin` | reels | MP4, 43 s |  |
+| 23 | `23-reels-comeco-bergkristall` | reels | MP4, 44 s |  |
+| 24 | `24-bastidor-joch-colo` | imagem | 1 imagem |  |
+| 25 | `25-kalkstein-decimo` | imagem | 1 imagem |  |
+| 26 | `26-reels-dickens-bergkristall` | reels | MP4, 32 s |  |
+| 27 | `27-bastidor-zeitlose` | imagem | 1 imagem |  |
 
 ## Legendas
 
@@ -173,4 +179,45 @@ Hábito de monge + bigode de hussardo = Iván Severiánitch, o gigante que entra
 O Peregrino Encantado, de Nikolai Leskov, em tradução direta do russo.
 Comente PEREGRINO e eu te mando o link no direct. Ou nº 02 no link da bio.
 #leskov #literaturarussa #clássicos #livros #aventura
+
+### 22 · reels-comeco-turmalin
+
+"A turmalina é escura, e o que aqui se conta é muito escuro." É assim que Adalbert Stifter abre Turmalin: um aviso antes de entrar numa história de Viena que ele compara a uma carta triste.
+O começo do livro, na tradução direta do alemão de Teodoro Schmidt.
+Comente TURMALINA e eu te mando o link da amostra grátis no direct. Ou nº 05 no link da bio.
+#stifter #literaturaalemã #começodolivro #livroscurtos #clássicos
+
+### 23 · reels-comeco-bergkristall
+
+Dezembro começou. Bergkristall abre falando das festas da Igreja, Pentecostes, Páscoa, Semana Santa, até chegar a uma das mais belas, celebrada quase no meio do inverno, quando a neve cobre todos os campos: a festa do Natal.
+O começo do conto de Natal de Adalbert Stifter, na tradução direta do alemão de Teodoro Schmidt.
+Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#natal #stifter #contodenatal #literaturaalemã #clássicos
+
+### 24 · bastidor-joch-colo
+
+Bastidores da tradução: Joch. Em alemão, a palavra é a canga que une dois bois; nas montanhas, é a passagem baixa na crista, entre dois picos. Em Bergkristall, o tradutor escolheu "colo": uma passagem ou depressão entre elevações da montanha.
+Uma palavra pequena que decide a paisagem inteira.
+Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#tradução #bastidoresdatradução #stifter #literaturaalemã #clássicos
+
+### 25 · kalkstein-decimo
+
+"De dez ouvintes, nove vão censurar o homem que aparece na história; o décimo vai pensar nele com frequência." A primeira frase de Kalkstein, de Adalbert Stifter.
+Você seria o décimo? Responde aqui embaixo.
+Comente CALCÁRIA e eu te mando o link da amostra grátis no direct. Ou nº 04 no link da bio.
+#stifter #primeirafrase #literaturaalemã #livroscurtos #clássicos
+
+### 26 · reels-dickens-bergkristall
+
+Se você ama Um Conto de Natal, de Charles Dickens (Londres, 1843), leia Bergkristall. Dois anos depois de Dickens, Adalbert Stifter publicou a sua própria história de Natal, e em 1853 a reescreveu com o nome de Bergkristall. Sem fantasmas: duas crianças, uma montanha e a véspera de Natal.
+O Cristal de Rocha, em tradução direta do alemão.
+Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#natal #dickens #contodenatal #stifter #clássicos
+
+### 27 · bastidor-zeitlose
+
+Bastidores da tradução: Zeitlose. O nome alemão dessa flor de outono guarda dentro dele a palavra Zeit, "tempo". Em português ela é o açafrão-do-outono, e o tempo some do nome. Na fala da avó, em Katzensilber, a sequência das flores continua a representar as etapas da vida; a nota da edição explica o que o português não consegue carregar.
+Katzensilber, A Mica Prateada, nº 07 do selo, chega em breve.
+#tradução #bastidoresdatradução #stifter #literaturaalemã #embreve
 

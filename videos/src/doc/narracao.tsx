@@ -52,12 +52,12 @@ export const blocosDeLegenda = (n: Narracao, max = 3): { palavras: Palavra[]; in
 };
 
 /** Legenda sincronizada: bloco curto, a palavra dita acende em dourado. */
-export const Legenda: React.FC<{ narracao: Narracao; y?: number; ate?: number }> = ({ narracao, y = 1400, ate }) => {
+export const Legenda: React.FC<{ narracao: Narracao; y?: number; ate?: number; ocultar?: [number, number][] }> = ({ narracao, y = 1400, ate, ocultar = [] }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const blocos = React.useMemo(() => blocosDeLegenda(narracao), [narracao]);
   const bloco = blocos.find((b) => t >= b.inicio - 0.04 && t < b.fim);
-  if (!bloco || (ate !== undefined && frame > ate)) {
+  if (!bloco || (ate !== undefined && frame > ate) || ocultar.some(([a, b]) => frame >= a && frame < b)) {
     return null;
   }
   const entra = interpolate(t, [bloco.inicio - 0.04, bloco.inicio + 0.1], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
