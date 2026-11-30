@@ -3,6 +3,8 @@ import comecoKalkstein from "./comeco-kalkstein.json";
 import medicoDuplo from "./medico-duplo.json";
 import bergkristall73 from "./bergkristall-73.json";
 import odisseiaPeregrino from "./odisseia-peregrino.json";
+import comecoDuplo from "./comeco-duplo.json";
+import comecoPeregrino from "./comeco-peregrino.json";
 import bergkristallNatal from "./bergkristall-natal.json";
 import comecoBergkristall from "./comeco-bergkristall.json";
 import comecoTurmalin from "./comeco-turmalin.json";
@@ -16,6 +18,8 @@ import type { Narracao } from "../doc/narracao";
 export const NARRACOES: Record<string, Narracao> = {
   "bergkristall-73": bergkristall73 as Narracao,
   "odisseia-peregrino": odisseiaPeregrino as Narracao,
+  "comeco-duplo": comecoDuplo as Narracao,
+  "comeco-peregrino": comecoPeregrino as Narracao,
   "comeco-granit": comecoGranit as Narracao,
   "comeco-kalkstein": comecoKalkstein as Narracao,
   "medico-duplo": medicoDuplo as Narracao,
