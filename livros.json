@@ -111,7 +111,8 @@
       "idioma_original": "alemão",
       "serie": "Bunte Steine, livro 5",
       "status": "em_breve",
-      "capa_local": "capas/originais_kdp/07-katzensilber.jpg"
+      "capa_local": "capas/originais_kdp/07-katzensilber.jpg",
+      "capa": "capas/07-katzensilber.jpg"
     },
     {
       "numero": "08",
@@ -122,7 +123,8 @@
       "idioma_original": "alemão",
       "serie": "Bunte Steine, livro 6",
       "status": "em_breve",
-      "capa_local": "capas/originais_kdp/08-bergmilch.jpg"
+      "capa_local": "capas/originais_kdp/08-bergmilch.jpg",
+      "capa": "capas/08-bergmilch.jpg"
     },
     {
       "numero": "09",
@@ -133,7 +135,8 @@
       "idioma_original": "alemão",
       "serie": "coletânea completa",
       "status": "em_breve",
-      "capa_local": "capas/originais_kdp/09-bunte-steine-coletanea.jpg"
+      "capa_local": "capas/originais_kdp/09-bunte-steine-coletanea.jpg",
+      "capa": "capas/09-bunte-steine-coletanea.jpg"
     },
     {
       "numero": "10",
@@ -144,7 +147,8 @@
       "idioma_original": "tcheco",
       "ano_original": "1924",
       "serie": "tradução direta do tcheco",
-      "status": "em_breve"
+      "status": "em_breve",
+      "capa": "capas/10-krakatit.jpg"
     }
   ]
 }
