@@ -33,6 +33,12 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 25 | `25-kalkstein-decimo` | imagem | 1 imagem |  |
 | 26 | `26-reels-dickens-bergkristall` | reels | MP4, 32 s |  |
 | 27 | `27-bastidor-zeitlose` | imagem | 1 imagem |  |
+| 28 | `28-reels-comeco-granit` | reels | MP4, 36 s |  |
+| 29 | `29-reels-comeco-kalkstein` | reels | MP4, 25 s |  |
+| 30 | `30-palavras-que-ficaram` | carrossel | 6 imagemns |  |
+| 31 | `31-bastidor-fadensommer` | imagem | 1 imagem |  |
+| 32 | `32-reels-medico-duplo` | reels | MP4, 23 s |  |
+| 33 | `33-quiz-comecos` | imagem | 1 imagem |  |
 
 ## Legendas
 
@@ -220,4 +226,45 @@ Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no 
 Bastidores da tradução: Zeitlose. O nome alemão dessa flor de outono guarda dentro dele a palavra Zeit, "tempo". Em português ela é o açafrão-do-outono, e o tempo some do nome. Na fala da avó, em Katzensilber, a sequência das flores continua a representar as etapas da vida; a nota da edição explica o que o português não consegue carregar.
 Katzensilber, A Mica Prateada, nº 07 do selo, chega em breve.
 #tradução #bastidoresdatradução #stifter #literaturaalemã #embreve
+
+### 28 · reels-comeco-granit
+
+"Diante da casa onde nasci, a casa paterna, bem junto à porta de entrada, há uma pedra grande e octogonal." Granit começa numa pedra tão antiga que ninguém se lembra de quando foi colocada ali.
+O começo do livro, na tradução direta do alemão de Teodoro Schmidt, com as gravuras da edição.
+Comente GRANITO e eu te mando o link da amostra grátis no direct. Ou nº 03 no link da bio.
+#stifter #começodolivro #literaturaalemã #livroscurtos #clássicos
+
+### 29 · reels-comeco-kalkstein
+
+"Conto aqui uma história que uma vez nos contou um amigo, na qual nada de extraordinário acontece, e que mesmo assim eu não consegui esquecer." De dez ouvintes, nove vão censurar o homem da história. O décimo vai pensar nele com frequência.
+O começo de Kalkstein, de Adalbert Stifter, na tradução direta do alemão de Teodoro Schmidt.
+Comente CALCÁRIA e eu te mando o link da amostra grátis no direct. Ou nº 04 no link da bio.
+#stifter #começodolivro #literaturaalemã #livroscurtos #clássicos
+
+### 30 · palavras-que-ficaram
+
+Quatro palavras que a gente não traduziu: Katzensilber, Bergmilch, Weihnacht e firn. Em Bunte Steine, de Adalbert Stifter, elas ficaram em alemão, e as notas da edição explicam cada uma no ponto em que aparece.
+Traduzir também é saber o que deixar como está. Qual delas você não conhecia?
+Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#tradução #bastidoresdatradução #stifter #literaturaalemã #clássicos
+
+### 31 · bastidor-fadensommer
+
+Bastidores da tradução: Fadensommer. Faden é "fio", Sommer é "verão": a palavra austríaca antiga para os dias quentes do outono, quando os fios de teia voam no ar. O português tem o veranico, mas sem os fios. Na tradução de Teodoro Schmidt, virou "veranico dos fios".
+Bunte Steine, de Adalbert Stifter, direto do alemão. Amostra grátis no link da bio.
+#tradução #bastidoresdatradução #stifter #literaturaalemã #clássicos
+
+### 32 · reels-medico-duplo
+
+Se você gostou de O Médico e o Monstro, de Stevenson (Londres, 1886), leia O Duplo. Quarenta anos antes, em Petersburgo, Dostoiévski já tinha escrito o seu duplo. Sem poção: um funcionário encontra outro igual a ele, até no nome. E ninguém acha isso estranho.
+O Duplo, em nova tradução direta do russo.
+Comente DUPLO e eu te mando o link da amostra grátis no direct. Ou nº 01 no link da bio.
+#dostoiévski #oduplo #omédicoeomonstro #literaturarussa #clássicos
+
+### 33 · quiz-comecos
+
+Quiz: qual livro começa assim? Três começos de Adalbert Stifter (A, B e C) e três títulos: Bergkristall, Granit e Kalkstein. Comente a sua combinação.
+A resposta vai nos comentários amanhã.
+Os três em tradução direta do alemão, com amostra grátis no link da bio: nº 03, 04 e 06.
+#quizliterário #stifter #primeirafrase #literaturaalemã #clássicos
 

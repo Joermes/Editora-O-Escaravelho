@@ -27,6 +27,7 @@ Ficaram de fora: as trilhas chiptune e cyberpunk (não combinam) e o `whip.wav` 
 | `sfx/sopro/whoosh-01/03/05/08.wav` | cortes de "Wierd Whooshes" — https://opengameart.org/content/wierd-whooshes | bosslevelaudio | CC0 | sopro discreto nas transições com máscara |
 | `sfx/sopro/whoosh2.wav` | "Air Whoosh" — https://opengameart.org/content/air-whoosh | pyranostudios | CC0 | sopro de ar longo (5 s), para a fenda de luz |
 | `musica/exploration-theme.ogg` | "Exploration Theme" — https://opengameart.org/content/exploration-theme | megaconde | CC0 | trilha ambiente de 2:14. **A avaliar pelo Mestre**: ainda não foi ouvida aqui; usar só se o clima servir |
+| `musica/goldberg-aria.mp3`, `musica/goldberg-var25.mp3` | "The Open Goldberg Variations" (J. S. Bach, BWV 988), Ária e Variação 25, primeiros 70 s — https://archive.org/details/The_Open_Goldberg_Variations-11823 | Kimiko Ishizaka (piano) | CC0 | trilha dos filmes em 3D: a Ária para os Começos do Livro, a Variação 25 (lenta, sombria) para O Duplo |
 
 Ao adicionar áudio novo: só com licença clara (CC0 de preferência; CC BY só anotando o crédito exigido),
 uma linha nesta tabela com origem, autor e licença, e o arquivo de licença do pacote junto quando houver.

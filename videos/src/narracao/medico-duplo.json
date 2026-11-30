@@ -1,0 +1,336 @@
+{
+ "arquivo": "audio/voz/medico-duplo.mp3",
+ "duracao": 20.428,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "7a6fe2aa596d",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "abre",
+   "inicio": 0.0,
+   "fim": 3.52,
+   "palavras": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "anos",
+   "inicio": 3.56,
+   "fim": 8.24,
+   "palavras": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "igual",
+   "inicio": 8.672,
+   "fim": 13.04,
+   "palavras": [
+    23,
+    35
+   ]
+  },
+  {
+   "id": "estranho",
+   "inicio": 13.08,
+   "fim": 14.68,
+   "palavras": [
+    35,
+    40
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 14.947,
+   "fim": 17.76,
+   "palavras": [
+    40,
+    47
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 17.84,
+   "fim": 20.48,
+   "palavras": [
+    47,
+    54
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Se",
+   "inicio": 0.0,
+   "fim": 0.08
+  },
+  {
+   "t": "você",
+   "inicio": 0.16,
+   "fim": 0.32
+  },
+  {
+   "t": "gostou",
+   "inicio": 0.4,
+   "fim": 0.8
+  },
+  {
+   "t": "de",
+   "inicio": 0.88,
+   "fim": 0.96
+  },
+  {
+   "t": "O",
+   "inicio": 1.12,
+   "fim": 1.2
+  },
+  {
+   "t": "Médico",
+   "inicio": 1.28,
+   "fim": 1.68
+  },
+  {
+   "t": "e",
+   "inicio": 1.707,
+   "fim": 1.733
+  },
+  {
+   "t": "o",
+   "inicio": 1.76,
+   "fim": 1.8
+  },
+  {
+   "t": "Monstro,",
+   "inicio": 1.84,
+   "fim": 2.4
+  },
+  {
+   "t": "de",
+   "inicio": 2.44,
+   "fim": 2.48
+  },
+  {
+   "t": "Stevenson…",
+   "inicio": 2.56,
+   "fim": 3.52
+  },
+  {
+   "t": "Quarenta",
+   "inicio": 3.56,
+   "fim": 3.96
+  },
+  {
+   "t": "anos",
+   "inicio": 4.0,
+   "fim": 4.24
+  },
+  {
+   "t": "antes,",
+   "inicio": 4.32,
+   "fim": 4.72
+  },
+  {
+   "t": "em",
+   "inicio": 4.8,
+   "fim": 4.88
+  },
+  {
+   "t": "Petersburgo,",
+   "inicio": 4.96,
+   "fim": 5.84
+  },
+  {
+   "t": "Dostoiévski",
+   "inicio": 5.88,
+   "fim": 6.56
+  },
+  {
+   "t": "já",
+   "inicio": 6.6,
+   "fim": 6.72
+  },
+  {
+   "t": "tinha",
+   "inicio": 6.8,
+   "fim": 6.96
+  },
+  {
+   "t": "escrito",
+   "inicio": 7.04,
+   "fim": 7.36
+  },
+  {
+   "t": "o",
+   "inicio": 7.387,
+   "fim": 7.413
+  },
+  {
+   "t": "seu",
+   "inicio": 7.44,
+   "fim": 7.6
+  },
+  {
+   "t": "duplo.",
+   "inicio": 7.68,
+   "fim": 8.24
+  },
+  {
+   "t": "Sem",
+   "inicio": 8.672,
+   "fim": 8.72
+  },
+  {
+   "t": "poção:",
+   "inicio": 8.84,
+   "fim": 9.52
+  },
+  {
+   "t": "um",
+   "inicio": 9.6,
+   "fim": 9.68
+  },
+  {
+   "t": "funcionário",
+   "inicio": 9.8,
+   "fim": 10.24
+  },
+  {
+   "t": "encontra",
+   "inicio": 10.32,
+   "fim": 10.72
+  },
+  {
+   "t": "outro",
+   "inicio": 10.8,
+   "fim": 11.04
+  },
+  {
+   "t": "igual",
+   "inicio": 11.12,
+   "fim": 11.36
+  },
+  {
+   "t": "a",
+   "inicio": 11.44,
+   "fim": 11.52
+  },
+  {
+   "t": "ele,",
+   "inicio": 11.64,
+   "fim": 11.92
+  },
+  {
+   "t": "até",
+   "inicio": 12.04,
+   "fim": 12.2
+  },
+  {
+   "t": "no",
+   "inicio": 12.24,
+   "fim": 12.32
+  },
+  {
+   "t": "nome.",
+   "inicio": 12.4,
+   "fim": 13.04
+  },
+  {
+   "t": "E",
+   "inicio": 13.08,
+   "fim": 13.12
+  },
+  {
+   "t": "ninguém",
+   "inicio": 13.2,
+   "fim": 13.6
+  },
+  {
+   "t": "acha",
+   "inicio": 13.72,
+   "fim": 13.84
+  },
+  {
+   "t": "isso",
+   "inicio": 13.88,
+   "fim": 14.0
+  },
+  {
+   "t": "estranho.",
+   "inicio": 14.08,
+   "fim": 14.68
+  },
+  {
+   "t": "O",
+   "inicio": 14.947,
+   "fim": 14.96
+  },
+  {
+   "t": "Duplo.",
+   "inicio": 15.12,
+   "fim": 15.76
+  },
+  {
+   "t": "Nova",
+   "inicio": 15.88,
+   "fim": 16.0
+  },
+  {
+   "t": "tradução",
+   "inicio": 16.08,
+   "fim": 16.56
+  },
+  {
+   "t": "direta",
+   "inicio": 16.64,
+   "fim": 17.04
+  },
+  {
+   "t": "do",
+   "inicio": 17.08,
+   "fim": 17.12
+  },
+  {
+   "t": "russo.",
+   "inicio": 17.2,
+   "fim": 17.76
+  },
+  {
+   "t": "Comente",
+   "inicio": 17.84,
+   "fim": 18.16
+  },
+  {
+   "t": "duplo,",
+   "inicio": 18.28,
+   "fim": 18.64
+  },
+  {
+   "t": "e",
+   "inicio": 18.68,
+   "fim": 18.72
+  },
+  {
+   "t": "receba",
+   "inicio": 18.8,
+   "fim": 19.2
+  },
+  {
+   "t": "a",
+   "inicio": 19.26,
+   "fim": 19.32
+  },
+  {
+   "t": "amostra",
+   "inicio": 19.38,
+   "fim": 19.68
+  },
+  {
+   "t": "grátis.",
+   "inicio": 19.76,
+   "fim": 20.48
+  }
+ ]
+}

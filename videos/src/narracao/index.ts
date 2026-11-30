@@ -1,3 +1,6 @@
+import comecoGranit from "./comeco-granit.json";
+import comecoKalkstein from "./comeco-kalkstein.json";
+import medicoDuplo from "./medico-duplo.json";
 import bergkristallNatal from "./bergkristall-natal.json";
 import comecoBergkristall from "./comeco-bergkristall.json";
 import comecoTurmalin from "./comeco-turmalin.json";
@@ -9,6 +12,9 @@ import type { Narracao } from "../doc/narracao";
 
 // Índices de narração gerados por scripts/gerar_voz.py (pontes e Reels curtos).
 export const NARRACOES: Record<string, Narracao> = {
+  "comeco-granit": comecoGranit as Narracao,
+  "comeco-kalkstein": comecoKalkstein as Narracao,
+  "medico-duplo": medicoDuplo as Narracao,
   "noites-brancas-o-duplo": noitesBrancasODuplo,
   "leskov-ladoga": leskovLadoga,
   "bergkristall-natal": bergkristallNatal,

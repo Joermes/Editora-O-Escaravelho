@@ -1,0 +1,551 @@
+{
+ "arquivo": "audio/voz/comeco-granit.mp3",
+ "duracao": 32.914,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "160b9ded4710",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 8.96,
+   "palavras": [
+    0,
+    28
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 9.04,
+   "fim": 12.0,
+   "palavras": [
+    28,
+    36
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 12.08,
+   "fim": 19.76,
+   "palavras": [
+    36,
+    59
+   ]
+  },
+  {
+   "id": "l3",
+   "inicio": 19.8,
+   "fim": 25.373,
+   "palavras": [
+    59,
+    81
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 25.92,
+   "fim": 30.16,
+   "palavras": [
+    81,
+    90
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 30.24,
+   "fim": 32.96,
+   "palavras": [
+    90,
+    97
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Diante",
+   "inicio": 0.0,
+   "fim": 0.34
+  },
+  {
+   "t": "da",
+   "inicio": 0.4,
+   "fim": 0.52
+  },
+  {
+   "t": "casa",
+   "inicio": 0.56,
+   "fim": 0.747
+  },
+  {
+   "t": "onde",
+   "inicio": 0.8,
+   "fim": 1.01
+  },
+  {
+   "t": "nasci,",
+   "inicio": 1.04,
+   "fim": 1.44
+  },
+  {
+   "t": "a",
+   "inicio": 1.76,
+   "fim": 1.8
+  },
+  {
+   "t": "casa",
+   "inicio": 1.84,
+   "fim": 2.053
+  },
+  {
+   "t": "paterna,",
+   "inicio": 2.08,
+   "fim": 2.72
+  },
+  {
+   "t": "bem",
+   "inicio": 2.88,
+   "fim": 3.08
+  },
+  {
+   "t": "junto",
+   "inicio": 3.12,
+   "fim": 3.44
+  },
+  {
+   "t": "à",
+   "inicio": 3.48,
+   "fim": 3.52
+  },
+  {
+   "t": "porta",
+   "inicio": 3.6,
+   "fim": 3.84
+  },
+  {
+   "t": "de",
+   "inicio": 3.88,
+   "fim": 3.92
+  },
+  {
+   "t": "entrada,",
+   "inicio": 4.16,
+   "fim": 4.56
+  },
+  {
+   "t": "há",
+   "inicio": 4.6,
+   "fim": 4.68
+  },
+  {
+   "t": "uma",
+   "inicio": 4.72,
+   "fim": 4.8
+  },
+  {
+   "t": "pedra",
+   "inicio": 4.88,
+   "fim": 5.12
+  },
+  {
+   "t": "grande",
+   "inicio": 5.28,
+   "fim": 5.6
+  },
+  {
+   "t": "e",
+   "inicio": 5.64,
+   "fim": 5.68
+  },
+  {
+   "t": "octogonal,",
+   "inicio": 5.8,
+   "fim": 6.48
+  },
+  {
+   "t": "com",
+   "inicio": 6.52,
+   "fim": 6.56
+  },
+  {
+   "t": "a",
+   "inicio": 6.6,
+   "fim": 6.64
+  },
+  {
+   "t": "forma",
+   "inicio": 6.72,
+   "fim": 6.96
+  },
+  {
+   "t": "de",
+   "inicio": 7.0,
+   "fim": 7.04
+  },
+  {
+   "t": "um",
+   "inicio": 7.08,
+   "fim": 7.12
+  },
+  {
+   "t": "cubo",
+   "inicio": 7.2,
+   "fim": 7.52
+  },
+  {
+   "t": "bastante",
+   "inicio": 7.68,
+   "fim": 8.08
+  },
+  {
+   "t": "alongado.",
+   "inicio": 8.2,
+   "fim": 8.96
+  },
+  {
+   "t": "Suas",
+   "inicio": 9.04,
+   "fim": 9.2
+  },
+  {
+   "t": "faces",
+   "inicio": 9.28,
+   "fim": 9.6
+  },
+  {
+   "t": "laterais",
+   "inicio": 9.76,
+   "fim": 10.16
+  },
+  {
+   "t": "são",
+   "inicio": 10.24,
+   "fim": 10.32
+  },
+  {
+   "t": "talhadas",
+   "inicio": 10.4,
+   "fim": 10.88
+  },
+  {
+   "t": "de",
+   "inicio": 10.92,
+   "fim": 10.96
+  },
+  {
+   "t": "modo",
+   "inicio": 11.04,
+   "fim": 11.28
+  },
+  {
+   "t": "tosco,",
+   "inicio": 11.36,
+   "fim": 12.0
+  },
+  {
+   "t": "mas",
+   "inicio": 12.08,
+   "fim": 12.16
+  },
+  {
+   "t": "a",
+   "inicio": 12.24,
+   "fim": 12.28
+  },
+  {
+   "t": "face",
+   "inicio": 12.32,
+   "fim": 12.56
+  },
+  {
+   "t": "de",
+   "inicio": 12.64,
+   "fim": 12.72
+  },
+  {
+   "t": "cima",
+   "inicio": 12.76,
+   "fim": 13.04
+  },
+  {
+   "t": "ficou,",
+   "inicio": 13.12,
+   "fim": 13.6
+  },
+  {
+   "t": "de",
+   "inicio": 13.64,
+   "fim": 13.68
+  },
+  {
+   "t": "tanto",
+   "inicio": 13.92,
+   "fim": 14.16
+  },
+  {
+   "t": "se",
+   "inicio": 14.24,
+   "fim": 14.32
+  },
+  {
+   "t": "sentar",
+   "inicio": 14.44,
+   "fim": 14.64
+  },
+  {
+   "t": "nela,",
+   "inicio": 14.72,
+   "fim": 15.2
+  },
+  {
+   "t": "tão",
+   "inicio": 15.253,
+   "fim": 15.36
+  },
+  {
+   "t": "fina",
+   "inicio": 15.6,
+   "fim": 15.84
+  },
+  {
+   "t": "e",
+   "inicio": 15.88,
+   "fim": 15.92
+  },
+  {
+   "t": "lisa",
+   "inicio": 16.0,
+   "fim": 16.32
+  },
+  {
+   "t": "como",
+   "inicio": 16.4,
+   "fim": 16.56
+  },
+  {
+   "t": "se",
+   "inicio": 16.6,
+   "fim": 16.64
+  },
+  {
+   "t": "estivesse",
+   "inicio": 16.72,
+   "fim": 17.08
+  },
+  {
+   "t": "coberta",
+   "inicio": 17.12,
+   "fim": 17.6
+  },
+  {
+   "t": "pelo",
+   "inicio": 17.68,
+   "fim": 17.92
+  },
+  {
+   "t": "mais",
+   "inicio": 18.0,
+   "fim": 18.24
+  },
+  {
+   "t": "primoroso",
+   "inicio": 18.32,
+   "fim": 18.88
+  },
+  {
+   "t": "vidrado.",
+   "inicio": 18.96,
+   "fim": 19.76
+  },
+  {
+   "t": "A",
+   "inicio": 19.8,
+   "fim": 19.84
+  },
+  {
+   "t": "pedra",
+   "inicio": 19.92,
+   "fim": 20.24
+  },
+  {
+   "t": "é",
+   "inicio": 20.32,
+   "fim": 20.4
+  },
+  {
+   "t": "muito",
+   "inicio": 20.44,
+   "fim": 20.72
+  },
+  {
+   "t": "antiga,",
+   "inicio": 20.84,
+   "fim": 21.36
+  },
+  {
+   "t": "e",
+   "inicio": 21.4,
+   "fim": 21.44
+  },
+  {
+   "t": "ninguém",
+   "inicio": 21.52,
+   "fim": 21.76
+  },
+  {
+   "t": "se",
+   "inicio": 21.84,
+   "fim": 21.92
+  },
+  {
+   "t": "lembra",
+   "inicio": 22.0,
+   "fim": 22.24
+  },
+  {
+   "t": "de",
+   "inicio": 22.28,
+   "fim": 22.32
+  },
+  {
+   "t": "ter",
+   "inicio": 22.4,
+   "fim": 22.48
+  },
+  {
+   "t": "ouvido",
+   "inicio": 22.56,
+   "fim": 22.8
+  },
+  {
+   "t": "falar",
+   "inicio": 22.88,
+   "fim": 23.12
+  },
+  {
+   "t": "de",
+   "inicio": 23.2,
+   "fim": 23.28
+  },
+  {
+   "t": "uma",
+   "inicio": 23.36,
+   "fim": 23.44
+  },
+  {
+   "t": "época",
+   "inicio": 23.52,
+   "fim": 23.84
+  },
+  {
+   "t": "em",
+   "inicio": 23.88,
+   "fim": 23.92
+  },
+  {
+   "t": "que",
+   "inicio": 24.0,
+   "fim": 24.08
+  },
+  {
+   "t": "tenha",
+   "inicio": 24.12,
+   "fim": 24.32
+  },
+  {
+   "t": "sido",
+   "inicio": 24.4,
+   "fim": 24.56
+  },
+  {
+   "t": "colocada",
+   "inicio": 24.6,
+   "fim": 25.04
+  },
+  {
+   "t": "ali.",
+   "inicio": 25.16,
+   "fim": 25.373
+  },
+  {
+   "t": "Granit,",
+   "inicio": 25.92,
+   "fim": 26.72
+  },
+  {
+   "t": "de",
+   "inicio": 26.8,
+   "fim": 26.88
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 26.96,
+   "fim": 27.36
+  },
+  {
+   "t": "Stifter,",
+   "inicio": 27.44,
+   "fim": 28.08
+  },
+  {
+   "t": "na",
+   "inicio": 28.12,
+   "fim": 28.16
+  },
+  {
+   "t": "tradução",
+   "inicio": 28.24,
+   "fim": 28.72
+  },
+  {
+   "t": "de",
+   "inicio": 28.8,
+   "fim": 28.88
+  },
+  {
+   "t": "Teodoro",
+   "inicio": 28.96,
+   "fim": 29.44
+  },
+  {
+   "t": "Schmidt.",
+   "inicio": 29.52,
+   "fim": 30.16
+  },
+  {
+   "t": "Comente",
+   "inicio": 30.24,
+   "fim": 30.56
+  },
+  {
+   "t": "granito,",
+   "inicio": 30.68,
+   "fim": 31.2
+  },
+  {
+   "t": "e",
+   "inicio": 31.24,
+   "fim": 31.28
+  },
+  {
+   "t": "receba",
+   "inicio": 31.36,
+   "fim": 31.76
+  },
+  {
+   "t": "a",
+   "inicio": 31.787,
+   "fim": 31.813
+  },
+  {
+   "t": "amostra",
+   "inicio": 31.84,
+   "fim": 32.16
+  },
+  {
+   "t": "grátis.",
+   "inicio": 32.24,
+   "fim": 32.96
+  }
+ ]
+}
