@@ -12,6 +12,7 @@ import { LIVRO_VIVO_QUADROS, LivroVivo } from "./filmes/LivroVivo";
 import { IDS_REELS, ReelCurto, planoReel, reelPorId } from "./formatos/ReelCurto";
 import { A as ALTURA_CARROSSEL, CARROSSEIS, Carrossel, L as LARGURA_SLIDE, numeroDeSlides } from "./carrossel/Carrossel";
 import { SeGostouLeia, planoSeGostou, pontePorId } from "./formatos/SeGostouLeia";
+import { Documentario, IDS_DOCS, docPorId, planoDoc } from "./documentario/Documentario";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -92,6 +93,10 @@ export const RemotionRoot: React.FC = () => {
       {/* Reels curtos de fato (src/reels.json) */}
       {IDS_REELS.map((id) => (
         <Composition key={id} id={`Reel-${id}`} component={ReelCurto} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ reel: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoReel(reelPorId(props.reel)).total })} />
+      ))}
+      {/* Documentários (src/documentarios.json) */}
+      {IDS_DOCS.map((id) => (
+        <Composition key={id} id={`Doc-${id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc)).total })} />
       ))}
     </>
   );

@@ -97,3 +97,37 @@ Verificado em 29/11/2026 (salvo indicação).
 - A primeira versão da narrativa se chamava "Чернозёмный Телемак" ("Telêmaco da Terra Negra"): https://en.wikipedia.org/wiki/The_Enchanted_Wanderer — "In January Leskov sent the first version of the story, entitled Black Earth Telemachus (Черноземный Телемак) to The Russian Messenger, but Mikhail Katkov rejected it."
 - Telêmaco é o filho de Odisseu (Ulisses) na Odisseia de Homero.
 - "Nasceu servo" e a frase do morto ("você vai perecer muitas vezes e nunca vai perecer"): sinopse do catálogo (livros.json).
+
+## Documentário piloto: 22 de dezembro de 1849, a falsa execução (verificado em 30/11/2026)
+
+Fonte primária: **carta de Dostoiévski ao irmão Mikhail, 22 dez. 1849, Fortaleza de Pedro e Paulo** — Ф. М. Достоевский, Собр. соч. в 15 тт., Наука, 1996, т. 15, с. 81–85: https://rvb.ru/dostoevski/01text/vol15/01text/381.htm
+Notas da mesma edição (И. А. Битюгова, т. 15, с. 678–679): https://rvb.ru/dostoevski/02comm/381.htm
+Contexto: https://ru.wikipedia.org/wiki/Петрашевцы (seção «Инсценировка казни»).
+As citações da carta nos vídeos são tradução nossa do russo; o original não aparece na tela.
+
+| Frase no vídeo | Fonte e trecho |
+| --- | --- |
+| 22 de dezembro de 1849, praça Semiónovski | seção Dostoiévski acima (data juliana; 3 jan. 1850 no gregoriano); carta: «Сегодня 22 декабря нас отвезли на Семеновский плац» |
+| tinha 28 anos | nascimento em nov. 1821 (seção Dostoiévski) |
+| preso em abril com um grupo que discutia ideias proibidas | seção Dostoiévski (prisão 23 abr. 1849, círculo de Petrachévski); Петрашевцы: «будучи все в той или иной мере „вольнодумцами"» |
+| oito meses sozinho numa cela da Fortaleza de Pedro e Paulo | Петрашевцы: «из Петропавловской крепости (где каждый из них провёл 8 месяцев в одиночном заключении)» |
+| levados de carruagem; pela janela, uma multidão | carta: «Из окон кареты, когда везли на Семен<овский> плац, я видел бездну народа» |
+| a polícia contou três mil pessoas, em silêncio | nota 6: relatório da III Seção, «народа было на Семеновском плацу 3000 человек; всё было тихо» |
+| vinte e um graus negativos; tiraram os casacos | nota 10: «Стоял мороз в 21 градус» (escala Réaumur, a da época; o vídeo diz só "vinte e um graus negativos"); Петрашевцы: «На 21-градусном морозе с них сняли верхнюю одежду» |
+| leram a sentença de morte por fuzilamento | carta: «Там всем нам прочли смертный приговор»; Петрашевцы: «приговорены к смертной казни — расстрелу» |
+| a cruz, as espadas quebradas sobre a cabeça, as camisas brancas | carta: «дали приложиться к кресту, переломили над головою шпаги и устроили наш предсмертный туалет (белые рубахи)» |
+| chamavam de três em três; os três primeiros amarrados aos postes, olhos vendados | carta: «Затем троих поставили к столбу»; Петрашевцы: «Петрашевскому, Момбелли и Григорьеву завязали глаза и привязали к столбу. Офицер скомандовал солдатам целиться» |
+| ele era o sexto; restava não mais que um minuto de vida | carta: «Я стоял шестым, вызывали по трое, след<овательно>, я был во второй очереди и жить мне оставалось не более минуты» |
+| abraçou os amigos ao lado (Pleschéiev, Dúrov) | carta: «Я успел тоже обнять Плещеева, Дурова, которые были возле, и проститься с ними» |
+| os tambores tocaram a retirada; o czar lhes concedia a vida | carta: «Наконец ударили отбой, привязанных к столбу привели назад, и нам прочли, что его императорское величество дарует нам жизнь» |
+| o czar era Nicolau I | reinou de 1825 a 1855: https://en.wikipedia.org/wiki/Nicholas_I_of_Russia |
+| o perdão já existia; era encenação; só um sabia (Kachkin, por um cochicho) | Петрашевцы: «обряда инсценировки приготовлений к публичной казни, которому подверглись осуждённые, не знавшие о том, что они помилованы» e «Один Кашкин, которому стоявший возле него обер-полицеймейстер Галахов успел шепнуть, что все будут помилованы, знал, что всё это — только церемония» |
+| Grigóriev enlouqueceu | Петрашевцы: «Григорьев, который и без того от одиночного заключения несколько повредился в уме, в эти минуты совсем его лишился» |
+| quatro anos de trabalhos forçados na Sibéria (Omsk), depois soldado raso | Петрашевцы: «Достоевскому — каторга на 4 года с отдачей потом в рядовые»; nota 1: «Каторжные работы Достоевский отбывал <...> в Омской крепости» |
+| "a vida é um dom, a vida é felicidade, cada minuto podia ser um século de felicidade" | carta: «Жизнь — дар, жизнь — счастье, каждая минута могла быть веком счастья» |
+| "será que nunca mais vou pegar na pena?" | carta: «Неужели никогда я не возьму пера в руки?» |
+| "dói partir-se em dois" | carta: «Больно переломить себя надвое, перервать сердце пополам» |
+| três quartos de hora com a ideia da morte | carta: «три четверти часа прожил с этой мыслию» |
+| anos depois, pôs aquele minuto em O Idiota | nota 9: «Переживания Достоевского в ожидании смертной казни <...> нашли отражение в романе „Идиот", в рассказе князя Мышкина» |
+| aos 24 anos tinha publicado O Duplo, um homem que encontra outro igual a ele | seção O Duplo (fev. 1846) e sinopse do nº 01 |
+| na tela, trecho de O Idiota: "esses cinco minutos lhe pareciam um prazo infinito, uma riqueza imensa" | Идиот, parte I, cap. 5 (relato do príncipe Míchkin): «эти пять минут казались ему бесконечным сроком, огромным богатством» — https://www.livelib.ru/work/1016113021/quotes-idiot-fjodor-dostoevskij/~4 ; texto integral em https://ilibrary.ru/text/94/index.html. Tradução nossa. |

@@ -1,0 +1,155 @@
+{
+ "_leia": "Documentários do selo (1080x1920, estilo documental; referência de linguagem: Tinocando TV). roteiro = batidas com fala e tipo de cena (src/documentario/cenas). Narração: python3 scripts/gerar_voz.py <id>. Números por extenso na fala (a contagem de palavras prende os cortes). Todo fato com fonte em docs/fontes.md. Música diferente em cada vídeo. pausa = segundos de silêncio antes da fala da batida (o áudio é tocado em trechos; o arquivo não muda).",
+ "documentarios": [
+  {
+   "id": "doc-pelotao",
+   "livro": "01",
+   "titulo": "Um minuto de vida",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "trilha": "audio/musica/tchaikovsky-patetica-1.mp3",
+   "roteiro": [
+    {
+     "id": "gancho",
+     "tipo": "relogio",
+     "fala": "Vinte e dois de dezembro de mil oitocentos e quarenta e nove. Fiódor Dostoiévski tem vinte e oito anos… e um minuto de vida."
+    },
+    {
+     "id": "carta",
+     "tipo": "carta",
+     "fala": "Quem conta é ele mesmo, numa carta daquele dia.",
+     "data": "22 de dezembro"
+    },
+    {
+     "id": "volta",
+     "tipo": "rebobina",
+     "fala": "Mas como ele foi parar ali?",
+     "pausa": 0.25
+    },
+    {
+     "id": "preso",
+     "tipo": "preso",
+     "fala": "Em abril, foi preso com um grupo que discutia ideias proibidas."
+    },
+    {
+     "id": "cela",
+     "tipo": "cela",
+     "fala": "Oito meses sozinho, numa cela da Fortaleza de Pedro e Paulo."
+    },
+    {
+     "id": "caminho",
+     "tipo": "mapa",
+     "fala": "No dia vinte e dois, foram levados de carruagem até a praça Semiónovski."
+    },
+    {
+     "id": "multidao",
+     "tipo": "multidao",
+     "fala": "Pela janela, uma multidão. Três mil pessoas, segundo a polícia. Em silêncio."
+    },
+    {
+     "id": "frio",
+     "tipo": "frio",
+     "fala": "Vinte e um graus negativos. Mandaram tirar os casacos."
+    },
+    {
+     "id": "sentenca",
+     "tipo": "sentenca",
+     "fala": "E leram a sentença: morte por fuzilamento."
+    },
+    {
+     "id": "ritual",
+     "tipo": "ritual",
+     "fala": "Um padre com a cruz. Espadas quebradas sobre a cabeça deles. Camisas brancas de condenado."
+    },
+    {
+     "id": "postes",
+     "tipo": "postes",
+     "fala": "De três em três. Os primeiros foram amarrados aos postes, de olhos vendados."
+    },
+    {
+     "id": "mira",
+     "tipo": "mira",
+     "tag": "whispers",
+     "fala": "Os soldados apontaram.",
+     "pausa": 0.45
+    },
+    {
+     "id": "sexto",
+     "tipo": "sexto",
+     "tag": "serious",
+     "fala": "Dostoiévski era o sexto. Nas palavras dele: restava não mais que um minuto de vida.",
+     "citacao": "“Restava-me não mais que *um minuto de vida.*”"
+    },
+    {
+     "id": "abraco",
+     "tipo": "abraco",
+     "fala": "Abraçou os amigos ao lado e se despediu."
+    },
+    {
+     "id": "tambor",
+     "tipo": "tambor",
+     "fala": "Então… os tambores tocaram a retirada.",
+     "pausa": 1.1
+    },
+    {
+     "id": "czar",
+     "tipo": "czar",
+     "fala": "E leram outro papel: o czar lhes concedia a vida."
+    },
+    {
+     "id": "farsa",
+     "tipo": "farsa",
+     "fala": "O perdão já existia. Era tudo encenação, e só um deles sabia."
+    },
+    {
+     "id": "loucura",
+     "tipo": "loucura",
+     "fala": "Outro perdeu a razão ali mesmo."
+    },
+    {
+     "id": "siberia",
+     "tipo": "siberia",
+     "fala": "Dostoiévski pegou quatro anos de trabalhos forçados na Sibéria."
+    },
+    {
+     "id": "seculo",
+     "tipo": "citacao",
+     "tag": "softly",
+     "fala": "De volta à cela, escreveu ao irmão: cada minuto podia ser um século de felicidade.",
+     "citacao": "“Cada minuto podia ser\num *século de felicidade.*”"
+    },
+    {
+     "id": "idiota",
+     "tipo": "idiota",
+     "fala": "Ele voltou a escrever. E anos depois pôs aquele minuto num romance: O Idiota."
+    },
+    {
+     "id": "partido",
+     "tipo": "partido",
+     "fala": "Na mesma carta, ele escreve: dói partir-se em dois.",
+     "citacao": "“Dói *partir-se em dois.*”"
+    },
+    {
+     "id": "duplo",
+     "tipo": "duplo",
+     "tag": "warmly",
+     "fala": "Aos vinte e quatro anos, ele já tinha contado a história de um homem partido em dois."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "O Duplo. Nova tradução, direto do russo.",
+     "pausa": 0.5
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente duplo, e eu te mando o link da amostra grátis.",
+     "palavra": "DUPLO"
+    }
+   ]
+  }
+ ]
+}

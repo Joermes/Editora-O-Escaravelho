@@ -1,0 +1,128 @@
+import React from "react";
+import { Audio } from "@remotion/media";
+import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import dados from "../documentarios.json";
+import { Pelicula } from "../doc/efeitos";
+import { Legenda, type Narracao, type Palavra } from "../doc/narracao";
+import { VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
+import { COR, FPS, TITULO, clamp, livroPorNumero, type Livro } from "../doc/tema";
+import { NARRACOES } from "../narracao";
+import { CENAS_PELOTAO } from "./pelotao";
+
+// Documentários do selo (src/documentarios.json). Mesma gramática dos Reels:
+// narração numa tomada só, corte seco no começo da fala de cada batida, legenda
+// palavra a palavra. Novidades: `pausa` (silêncio antes de uma revelação: o
+// áudio é tocado em trechos, o arquivo fica intacto) e cenas próprias por
+// episódio, que recebem `q(palavra)` para sincronizar gestos com a fala.
+
+export type BatidaDoc = { id: string; tipo: string; fala: string; pausa?: number; tag?: string } & Record<string, unknown>;
+export type Doc = { id: string; livro?: string; titulo?: string; trilha?: string; roteiro: BatidaDoc[] };
+const DOCS = dados.documentarios as unknown as Doc[];
+export const docPorId = (id: string) => {
+  const d = DOCS.find((x) => x.id === id);
+  if (!d) throw new Error(`Documentário "${id}" não existe em documentarios.json`);
+  return d;
+};
+export const IDS_DOCS = DOCS.map((d) => d.id);
+
+export type PropsCena = {
+  b: BatidaDoc;
+  dur: number;
+  /** quadro (relativo à cena) em que a palavra é dita, a partir do começo da batida */
+  q: (palavra: string, ordem?: number) => number;
+  nar: Narracao;
+  livro?: Livro;
+  inicio: number;
+};
+
+const VINHETA = Math.round(VINHETA_CURTA_S * FPS);
+
+const limpa = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+
+export const planoDoc = (d: Doc) => {
+  const bruta = NARRACOES[d.id] as Narracao;
+  // deslocamento acumulado de cada batida (pausas inseridas antes dela)
+  const desloc: number[] = [];
+  let acc = 0;
+  d.roteiro.forEach((b) => {
+    acc += b.pausa ?? 0;
+    desloc.push(acc);
+  });
+  // trechos de áudio: corta no meio do silêncio entre a batida anterior e a que tem pausa
+  const trechos: { de: number; ate: number; em: number }[] = [];
+  let de = 0;
+  d.roteiro.forEach((b, i) => {
+    if (i > 0 && b.pausa) {
+      const corte = (bruta.batidas[i - 1].fim + bruta.batidas[i].inicio) / 2;
+      trechos.push({ de, ate: corte, em: de + desloc[i - 1] });
+      de = corte;
+    }
+  });
+  trechos.push({ de, ate: bruta.duracao, em: de + desloc[desloc.length - 1] });
+  // narração no tempo do vídeo
+  const idxBatida = (k: number) => bruta.batidas.findIndex((b) => k >= b.palavras[0] && k < b.palavras[1]);
+  const palavras: Palavra[] = bruta.palavras.map((w, k) => ({ ...w, t: w.t.normalize("NFC"), inicio: w.inicio + desloc[Math.max(0, idxBatida(k))], fim: w.fim + desloc[Math.max(0, idxBatida(k))] }));
+  const batidas = bruta.batidas.map((b, i) => ({ ...b, inicio: b.inicio + desloc[i], fim: b.fim + desloc[i] }));
+  const duracao = bruta.duracao + acc;
+  const nar: Narracao = { ...bruta, palavras, batidas, duracao };
+  const ini = batidas.map((b) => Math.round(b.inicio * FPS));
+  ini[0] = 0;
+  const fim = Math.round(duracao * FPS) + 20;
+  const cenas = d.roteiro.map((b, i) => ({ b, inicio: ini[i], dur: (ini[i + 1] ?? fim) - ini[i], i }));
+  return { nar, cenas, trechos, fim, total: fim + VINHETA };
+};
+
+export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
+  const d = docPorId(doc);
+  const livro = d.livro ? livroPorNumero(d.livro) : undefined;
+  const { nar, cenas, trechos, fim, total } = planoDoc(d);
+  const f = useCurrentFrame();
+  const CENAS = CENAS_PELOTAO;
+  const czar = cenas.find((c) => c.b.id === "czar")?.inicio ?? fim;
+  const mira = cenas.find((c) => c.b.id === "mira")?.inicio ?? fim;
+  return (
+    <AbsoluteFill style={{ background: COR.verdeFundo, fontVariantNumeric: "lining-nums" }}>
+      {cenas.map(({ b, inicio, dur, i }) => {
+        const C = CENAS[b.tipo];
+        const bat = nar.batidas[i];
+        const q = (palavra: string, ordem = 1) => {
+          const alvo = limpa(palavra);
+          const lista = nar.palavras.slice(bat.palavras[0], bat.palavras[1]).filter((w) => limpa(w.t).startsWith(alvo));
+          const w = lista[ordem - 1] ?? lista[0];
+          return Math.round((w ? w.inicio : bat.inicio) * FPS) - inicio;
+        };
+        return (
+          <Sequence key={b.id} from={inicio} durationInFrames={dur} name={b.id}>
+            {C ? <C b={b} dur={dur} q={q} nar={nar} livro={livro} inicio={inicio} /> : <AbsoluteFill style={{ background: "#300" }} />}
+          </Sequence>
+        );
+      })}
+      <Sequence from={fim - 6} durationInFrames={VINHETA + 6}>
+        <VinhetaCurta />
+      </Sequence>
+      <div style={{ position: "absolute", left: 60, top: 96, fontFamily: TITULO, fontWeight: 600, fontSize: 24, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.dourado, opacity: f < fim - 6 ? 0.8 : 0, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>
+        O Escaravelho · documentário
+      </div>
+      <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / total) * 100}%`, background: COR.dourado }} />
+      <Legenda narracao={nar} ate={fim} y={1430} />
+      <Pelicula grao={0.08} vinheta={0.45} />
+      {/* trilha: a abertura da Patética até os soldados apontarem; o segundo tema a partir do perdão */}
+      <Audio
+        src={staticFile("audio/musica/tchaikovsky-patetica-1-abertura.mp3")}
+        volume={(fr) => 0.5 * interpolate(fr, [0, 12], [0, 1], clamp) * interpolate(fr, [mira - 30, mira + 4], [1, 0], clamp)}
+      />
+      <Sequence from={czar - 4} layout="none">
+        <Audio
+          src={staticFile("audio/musica/tchaikovsky-patetica-1-tema.mp3")}
+          volume={(fr) => 0.5 * interpolate(fr, [0, 40], [0.3, 1], clamp) * interpolate(fr, [total - czar - 40, total - czar - 4], [1, 0], clamp)}
+        />
+      </Sequence>
+      {/* voz em trechos (as pausas ficam entre eles) */}
+      {trechos.map((t, k) => (
+        <Sequence key={k} from={Math.round(t.em * FPS)} durationInFrames={Math.round((t.ate - t.de) * FPS) + 1} layout="none">
+          <Audio src={staticFile(nar.arquivo)} trimBefore={Math.round(t.de * FPS)} trimAfter={Math.round(t.ate * FPS)} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};

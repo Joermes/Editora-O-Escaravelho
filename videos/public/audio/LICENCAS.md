@@ -27,6 +27,26 @@ Ficaram de fora: as trilhas chiptune e cyberpunk (não combinam) e o `whip.wav` 
 | `musica/exploration-theme.ogg` | "Exploration Theme" — https://opengameart.org/content/exploration-theme | megaconde | CC0 | trilha ambiente de 2:14. **A avaliar pelo Mestre**: ainda não foi ouvida aqui; usar só se o clima servir |
 | `musica/goldberg-aria.mp3`, `musica/goldberg-var25.mp3` | "The Open Goldberg Variations" (J. S. Bach, BWV 988), Ária e Variação 25, primeiros 70 s — https://archive.org/details/The_Open_Goldberg_Variations-11823 | Kimiko Ishizaka (piano) | CC0 | trilha dos filmes em 3D: a Ária para os Começos do Livro, a Variação 25 (lenta, sombria) para O Duplo |
 | `musica/chopin-*.mp3` (doze faixas: prelúdio op. 28 nº 6 e mazurca op. 17 nº 3; noturnos op. 9 nº 2, op. 15 nº 1, op. 27 nº 1, op. 32 nº 1, op. 55 nº 1, op. 72 nº 1, B. 49 e B. 108; prelúdio op. 28 nº 15; mazurca op. 17 nº 4), primeiros 75 s de cada | "Musopen - The Complete Chopin Collection" — https://archive.org/details/musopen-chopin | Musopen (vários pianistas) | CC0 | uma trilha diferente por Reels (a atribuição de cada vídeo está em `src/reels.json › trilha` e nos arquivos de `src/filmes/`) |
+| `musica/tchaikovsky-patetica-1-abertura.mp3`, `musica/tchaikovsky-patetica-1-tema.mp3` | P. I. Tchaikóvski, Sinfonia nº 6 "Patética", op. 74, 1º movimento: introdução e começo do Allegro (0:00–0:56) e segundo tema (4:23–5:13), niveladas e com fade. "Musopen Kickstarter Music (DVD Compilation)" — https://archive.org/details/musopen-dvd | Musopen (Orquestra Sinfônica Nacional Tcheca, gravação de 2012) | Domínio público (Public Domain Mark no item; o projeto Kickstarter do Musopen liberou as gravações em CC0: https://archive.org/details/MusopenKickstarterRecordings) | trilha do documentário piloto `doc-pelotao` (22/12/1849) |
+
+## CC0 (Freesound, efeitos do documentário piloto) — `sfx/doc/`
+
+Baixados em 30/11/2026 das prévias em alta do Freesound (https://freesound.org), todos **CC0 1.0**; cortados e nivelados com ffmpeg.
+
+| Arquivo | Som de origem | Autor | Uso |
+| --- | --- | --- | --- |
+| `sfx/doc/tambor.ogg` | "Military Snaredrum" — https://freesound.org/people/aUREa/sounds/475246/ | aUREa | os tambores tocam a retirada |
+| `sfx/doc/vento.ogg` | "Howling winter storm ambient sounds" — https://freesound.org/people/DBlover/sounds/505999/ | DBlover | vento da praça |
+| `sfx/doc/vento-cela.ogg` | "Winter wind whistling through window" — https://freesound.org/people/audible-edge/sounds/69512/ | audible-edge | vento na cela |
+| `sfx/doc/carruagem.ogg` | "Horse and Carriage" — https://freesound.org/people/chuckeazay22/sounds/653091/ | chuckeazay22 | carruagens até a praça |
+| `sfx/doc/cao-da-arma.ogg`, `cao-da-arma-2.ogg` | "old flintlock primer gun clicking" — https://freesound.org/people/N3pomuk/sounds/656397/ | N3pomuk | os soldados apontam |
+| `sfx/doc/coracao.ogg` | "SLOW HEARTBEAT" — https://freesound.org/people/daandraait/sounds/249716/ | daandraait | batida de coração |
+| `sfx/doc/pena.ogg` | "Quill pen writing on hard paper various speed" — https://freesound.org/people/marcoman89/sounds/194905/ | marcoman89 | a carta |
+| `sfx/doc/relogio.ogg` | "Antique Pocket Watch Ticking and Winding" — https://freesound.org/people/apintofmild/sounds/847217/ | apintofmild | o relógio de "um minuto de vida" |
+| `sfx/doc/corrente.ogg` | "chaindrop 1" — https://freesound.org/people/Logicogonist/sounds/799421/ | Logicogonist | correntes, Sibéria |
+| `sfx/doc/porta-cela.ogg` | "Cell door.aiff" — https://freesound.org/people/kd_jack/sounds/214234/ | kd_jack | porta da cela |
+| `sfx/doc/carimbo.ogg` | "Stamp" — https://freesound.org/people/kermite607/sounds/362622/ | kermite607 | carimbo da sentença |
+| `sfx/doc/espada.ogg` | "Cracking, snapping, and clanging (metal can)" — https://freesound.org/people/Ashley12275/sounds/518731/ | Ashley12275 | espada quebrada |
 
 Ao adicionar áudio novo: só com licença clara (CC0 de preferência; CC BY só anotando o crédito exigido),
 uma linha nesta tabela com origem, autor e licença, e o arquivo de licença do pacote junto quando houver.
