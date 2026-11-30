@@ -525,7 +525,7 @@ const CenaCartao: React.FC<PropsCena> = ({ dur, q }) => {
   const pilha = prog(f, tMil - 4, tMil + 20);
   const perto = f >= tPrim - 2;
   return (
-    <AbsoluteFill style={{ background: "#1B2A22", transform: perto ? `scale(${interpolate(f, [tPrim, dur], [1.55, 1.7])}) translateY(${interpolate(f, [tPrim, dur], [230, 210])}px)` : `scale(${interpolate(f, [0, tPrim], [0.95, 1.08])})`, transformOrigin: "50% 30%" }}>
+    <AbsoluteFill style={{ background: "#1B2A22", transform: perto ? `scale(${interpolate(f, [tPrim, dur], [1.25, 1.35])}) translateY(${interpolate(f, [tPrim, dur], [120, 100])}px)` : `scale(${interpolate(f, [0, tPrim], [0.95, 1.08])})`, transformOrigin: "50% 30%" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 40%, #2E4A3C, #0E1712 80%)" }} />
       {/* pilha de cartões ao fundo */}
       {Array.from({ length: 12 }, (_, i) => (
@@ -577,7 +577,7 @@ const CenaContas: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill>
       <Mesa />
-      <Folha style={{ left: 110, right: 110, top: 300, bottom: 560, transform: f < tGan - 2 ? `rotate(-1deg) scale(${interpolate(f, [0, tGan], [0.92, 1.05])})` : `rotate(1deg) scale(${interpolate(f, [tGan, dur], [1.45, 1.6])}) translateY(${interpolate(f, [tGan, dur], [-90, -110])}px)`, transformOrigin: "50% 50%" }} cor="#EFE4C8">
+      <Folha style={{ left: 110, right: 110, top: 300, bottom: 560, transform: f < tGan - 2 ? `rotate(-1deg) scale(${interpolate(f, [0, tGan], [0.92, 1.05])})` : `rotate(1deg) scale(${interpolate(f, [tGan, dur], [1.2, 1.3])}) translate(-40px, ${interpolate(f, [tGan, dur], [-60, -80])}px)`, transformOrigin: "50% 50%" }} cor="#EFE4C8">
         {/* linhas de livro-caixa */}
         <svg width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
           {Array.from({ length: 16 }, (_, i) => (
@@ -753,7 +753,7 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
           </svg>
           <Neve n={160} semente="stifter-montanha" vento={1.2} />
           <AbsoluteFill style={{ alignItems: "center", paddingTop: 320 }}>
-            <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.34em", color: COR.papel, textShadow: sombraTexto, opacity: prog(f, tVes, tVes + 12) }}>VÉSPERA DE NATAL, NOS ALPES</div>
+            <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.2em", color: COR.papel, textShadow: sombraTexto, opacity: prog(f, tVes, tVes + 12) }}>VÉSPERA DE NATAL, NOS ALPES</div>
           </AbsoluteFill>
         </AbsoluteFill>
       ) : null}
