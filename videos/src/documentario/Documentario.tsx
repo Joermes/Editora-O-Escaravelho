@@ -1,6 +1,6 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Freeze, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import dados from "../documentarios.json";
 import { Pelicula } from "../doc/efeitos";
 import { Legenda, type Narracao, type Palavra } from "../doc/narracao";
@@ -8,6 +8,9 @@ import { VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
 import { COR, FPS, TITULO, clamp, livroPorNumero, type Livro } from "../doc/tema";
 import { NARRACOES } from "../narracao";
 import { CENAS_DICKENS } from "./dickens";
+import { SemSom, Som } from "./som";
+import { DURACAO_TRANSICAO, Entrada, type TipoTransicao } from "./transicao";
+import { SFX } from "../doc/som";
 import { CENAS_PELOTAO } from "./pelotao";
 
 const CENAS_POR_DOC: Record<string, Record<string, React.FC<PropsCena>>> = { "doc-pelotao": CENAS_PELOTAO, "doc-dickens": CENAS_DICKENS };
@@ -18,7 +21,7 @@ const CENAS_POR_DOC: Record<string, Record<string, React.FC<PropsCena>>> = { "do
 // áudio é tocado em trechos, o arquivo fica intacto) e cenas próprias por
 // episódio, que recebem `q(palavra)` para sincronizar gestos com a fala.
 
-export type BatidaDoc = { id: string; tipo: string; fala: string; pausa?: number; tag?: string } & Record<string, unknown>;
+export type BatidaDoc = { id: string; tipo: string; fala: string; pausa?: number; tag?: string; transicao?: string } & Record<string, unknown>;
 export type Trilha = { arquivo: string; de?: string; ate?: string; volume?: number };
 export type Doc = { id: string; livro?: string; titulo?: string; trilha?: Trilha[]; roteiro: BatidaDoc[] };
 const DOCS = dados.documentarios as unknown as Doc[];
@@ -85,6 +88,11 @@ const Empurrao: React.FC<{ dur: number; i: number; children: React.ReactNode }> 
   return <AbsoluteFill style={{ transform: `scale(${z}) translateX(${x}px)`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };
 
+const Transicao: React.FC<{ tipo: TipoTransicao; children: React.ReactNode }> = ({ tipo, children }) => {
+  const f = useCurrentFrame();
+  return <Entrada tipo={tipo} u={(f + 1) / DURACAO_TRANSICAO[tipo]}>{children}</Entrada>;
+};
+
 export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
   const d = docPorId(doc);
   const livro = d.livro ? livroPorNumero(d.livro) : undefined;
@@ -126,11 +134,28 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
           return Math.round((w ? w.inicio : bat.inicio) * FPS) - inicio;
         };
         return (
-          <Sequence key={b.id} from={inicio} durationInFrames={dur} name={b.id}>
-            <Empurrao dur={dur} i={i}>
-              {C ? <C b={b} dur={dur} q={q} nar={nar} livro={livro} inicio={inicio} /> : <AbsoluteFill style={{ background: "#300" }} />}
-            </Empurrao>
-          </Sequence>
+          <React.Fragment key={b.id}>
+            <Sequence from={inicio} durationInFrames={dur} name={b.id}>
+              <Empurrao dur={dur} i={i}>
+                {C ? <C b={b} dur={dur} q={q} nar={nar} livro={livro} inicio={inicio} /> : <AbsoluteFill style={{ background: "#300" }} />}
+              </Empurrao>
+            </Sequence>
+            {/* transição: a cena nova (congelada no 1º quadro) é revelada por cima do fim da anterior */}
+            {b.transicao && inicio > 0 ? (
+              <Sequence from={inicio - DURACAO_TRANSICAO[b.transicao as TipoTransicao]} durationInFrames={DURACAO_TRANSICAO[b.transicao as TipoTransicao]} name={`${b.id}-transicao`}>
+                <Transicao tipo={b.transicao as TipoTransicao}>
+                  <Freeze frame={0}>
+                    <SemSom.Provider value={true}>
+                    <Empurrao dur={dur} i={i}>
+                      <C b={b} dur={dur} q={q} nar={nar} livro={livro} inicio={inicio} />
+                    </Empurrao>
+                    </SemSom.Provider>
+                  </Freeze>
+                </Transicao>
+                <Som arquivo={b.transicao === "pagina" ? SFX.pagina : SFX.sopro} em={0} volume={b.transicao === "pagina" ? 0.15 : 0.08} />
+              </Sequence>
+            ) : null}
+          </React.Fragment>
         );
       })}
       <Sequence from={fim - 6} durationInFrames={VINHETA + 6}>

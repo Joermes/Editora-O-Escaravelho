@@ -777,7 +777,6 @@ const CenaLivroB: React.FC<PropsCena> = ({ livro, q }) => {
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 34, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.dourado, opacity: prog(f, q("Escaravelho"), q("Escaravelho") + 14) }}>Tradução direta do alemão</div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #FFFFFF, rgba(220,232,238,0.4) 50%, rgba(0,0,0,0) 85%)", opacity: interpolate(f, [0, 12], [0.7, 0], clamp), mixBlendMode: "screen" }} />
       <Som arquivo={SFX.sino} em={0} volume={0.22} />
       <Som arquivo={SFX.livro} em={q("Bergkristall")} volume={0.5} />
     </AbsoluteFill>

@@ -177,17 +177,20 @@
     {
      "id": "caminha",
      "tipo": "caminhada",
-     "fala": "À noite, ele anda quilômetros pelas ruas escuras da cidade. Chora, ri, e chora de novo."
+     "fala": "À noite, ele anda quilômetros pelas ruas escuras da cidade. Chora, ri, e chora de novo.",
+     "transicao": "tinta"
     },
     {
      "id": "laco",
      "tipo": "laco",
-     "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso."
+     "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso.",
+     "transicao": "clarao"
     },
     {
      "id": "declinio",
      "tipo": "lembranca",
-     "fala": "Naquele tempo, o Natal inglês estava em declínio. As grandes festas antigas eram só lembrança."
+     "fala": "Naquele tempo, o Natal inglês estava em declínio. As grandes festas antigas eram só lembrança.",
+     "transicao": "pagina"
     },
     {
      "id": "relatorio",
@@ -202,7 +205,8 @@
     {
      "id": "semanas",
      "tipo": "semanas",
-     "fala": "Em seis semanas, terminou: Um Conto de Natal."
+     "fala": "Em seis semanas, terminou: Um Conto de Natal.",
+     "transicao": "tinta"
     },
     {
      "id": "aposta",
@@ -212,12 +216,14 @@
     {
      "id": "lancamento",
      "tipo": "lancamento",
-     "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal."
+     "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal.",
+     "transicao": "pagina"
     },
     {
      "id": "scrooge",
      "tipo": "marley",
-     "fala": "Um velho avarento, Scrooge, recebe numa noite o fantasma do antigo sócio…"
+     "fala": "Um velho avarento, Scrooge, recebe numa noite o fantasma do antigo sócio…",
+     "transicao": "fenda"
     },
     {
      "id": "espiritos",
@@ -227,13 +233,15 @@
     {
      "id": "cartao",
      "tipo": "cartao",
-     "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda."
+     "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda.",
+     "transicao": "tinta"
     },
     {
      "id": "dinheiro",
      "tipo": "contas",
      "fala": "E o dinheiro? Dickens esperava mil libras. Ganhou duzentas e trinta.",
-     "pausa": 0.4
+     "pausa": 0.4,
+     "transicao": "pagina"
     },
     {
      "id": "piratas",
@@ -243,19 +251,22 @@
     {
      "id": "leituras",
      "tipo": "leituras",
-     "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte."
+     "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte.",
+     "transicao": "clarao"
     },
     {
      "id": "stifter",
      "tipo": "stifter",
      "fala": "Dois anos depois, do outro lado da Europa, Adalbert Stifter publicou a sua própria história de véspera de Natal.",
-     "pausa": 0.3
+     "pausa": 0.3,
+     "transicao": "fenda"
     },
     {
      "id": "selo",
      "tipo": "livro",
      "fala": "Mais tarde, ele a chamou de Bergkristall. Aqui no Escaravelho, traduzimos do alemão.",
-     "tag": "warmly"
+     "tag": "warmly",
+     "transicao": "clarao"
     },
     {
      "id": "premissa",
