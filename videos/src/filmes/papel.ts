@@ -755,11 +755,6 @@ export const mongePapel = () => {
   x.lineTo(100, 330);
   x.closePath();
   x.fill();
-  // rosto
-  x.fillStyle = "#E9DFC8";
-  x.beginPath();
-  x.ellipse(210, 215, 52, 60, 0, 0, 7);
-  x.fill();
   // hábito: ombros largos, até o chão
   x.fillStyle = "#14161B";
   x.beginPath();
@@ -770,7 +765,7 @@ export const mongePapel = () => {
   x.closePath();
   x.fill();
   // bigode de hussardo, sobrancelhas, olhos
-  x.strokeStyle = "#14161B";
+  x.strokeStyle = "rgba(233,223,200,0.9)";
   x.lineCap = "round";
   x.lineWidth = 12;
   x.beginPath();

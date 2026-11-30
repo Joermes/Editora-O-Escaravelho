@@ -39,7 +39,7 @@ const CAM: Chave[] = [
   { t: 30, pos: [0, 0.58, 1.92], alvo: [0, 0.5, 0.5] },
 ];
 
-const ONDAS = Array.from({ length: 10 }).map((_, i) => ({ z: -0.12 + i * 0.085, h: 0.11 + i * 0.006, i }));
+const ONDAS = Array.from({ length: 13 }).map((_, i) => ({ z: -0.12 + i * 0.085, h: 0.11 + i * 0.006, i }));
 
 type Rec = { tex: THREE.Texture; aspecto: number };
 /** Peça de papel em pé (sem dobradiça): sobe de baixo do mar. */
@@ -56,7 +56,7 @@ const Cena: React.FC<{ t: number; imgs: Record<string, HTMLImageElement> }> = ({
   const tx = React.useMemo(
     () => ({
       ceu: paginaCenario({ topo: "#07132B", base: "#2C5890", semente: "ceu", estrelas: true }),
-      ondas: ONDAS.map((o) => ondaPapel(`o${o.i}`, ["#16365F", "#1B4273", "#214E86", "#285A96", "#3067A5", "#3974B2", "#4581BD", "#538EC6", "#639BCE", "#75A8D5"][o.i])),
+      ondas: ONDAS.map((o) => ondaPapel(`o${o.i}`, ["#16365F", "#1B4273", "#214E86", "#285A96", "#3067A5", "#3974B2", "#4581BD", "#538EC6", "#639BCE", "#75A8D5", "#82B1DA", "#8FBADF", "#9CC3E4"][o.i])),
       barco: barcoPapel(),
       konevets: ilhaPapel("kon", false),
       valaam: ilhaPapel("val", true),
@@ -92,7 +92,7 @@ const Cena: React.FC<{ t: number; imgs: Record<string, HTMLImageElement> }> = ({
         <planeGeometry args={[2.2, 1.5]} />
         <meshStandardMaterial map={tx.ceu} roughness={1} />
       </mesh>
-      <group position={[0.24, 1.3, -0.24]} rotation={[0, 0, Math.sin(t * 0.6) * 0.03]}>
+      <group position={[0.24, 1.3 + fim * 1.2, -0.24]} rotation={[0, 0, Math.sin(t * 0.6) * 0.03]}>
         <mesh position={[0, -0.3, 0]}>
           <boxGeometry args={[0.002, 0.6, 0.002]} />
           <meshBasicMaterial color="#C9B58E" />
@@ -105,7 +105,7 @@ const Cena: React.FC<{ t: number; imgs: Record<string, HTMLImageElement> }> = ({
       {Array.from({ length: 9 }).map((_, i) => {
         const comp = 0.18 + r("fio", i) * 0.3;
         return (
-          <group key={i} position={[-0.44 + i * 0.105 + (r("ex", i) - 0.5) * 0.04, 1.3, -0.2 + r("ez", i) * 0.1]} rotation={[0, 0, Math.sin(t * (0.5 + r("ef", i) * 0.5) + i) * 0.05]}>
+          <group key={i} position={[-0.44 + i * 0.105 + (r("ex", i) - 0.5) * 0.04, 1.3 + fim * 1.2, -0.2 + r("ez", i) * 0.1]} rotation={[0, 0, Math.sin(t * (0.5 + r("ef", i) * 0.5) + i) * 0.05]}>
             <mesh position={[0, -comp / 2, 0]}>
               <boxGeometry args={[0.0015, comp, 0.0015]} />
               <meshBasicMaterial color="#C9B58E" />
@@ -123,10 +123,10 @@ const Cena: React.FC<{ t: number; imgs: Record<string, HTMLImageElement> }> = ({
       <Peca rec={tx.valaam} x={0.3} z={-0.17} h={0.26} sobe={rampa(t, 1.2, 2.4, salto) * (1 - fim)} y={0.06} />
 
       {/* o gigante de hábito e bigode */}
-      <Peca rec={tx.monge} x={-0.16} z={-0.02} h={0.52} sobe={rampa(t, T.heroi, T.heroi + 1.3, suave) * (1 - fim)} y={0.02} giro={Math.sin(t * 0.8) * 0.012} />
+      <Peca rec={tx.monge} x={-0.17} z={-0.02} h={0.5} sobe={rampa(t, T.heroi, T.heroi + 1.3, suave) * (1 - fim)} y={0.02} giro={Math.sin(t * 0.8) * 0.012} />
 
       {/* a faixa com o primeiro nome do livro */}
-      <Peca rec={tx.faixa} x={0.02} z={0.14} h={0.2} sobe={rampa(t, T.nome - 0.5, T.nome + 0.4, salto) * (1 - rampa(t, T.heroi - 0.5, T.heroi + 0.2))} y={0.3} giro={Math.sin(t * 1.1) * 0.02} />
+      <Peca rec={tx.faixa} x={0.02} z={0.14} h={0.17} sobe={rampa(t, T.nome - 0.5, T.nome + 0.4, salto) * (1 - rampa(t, T.heroi - 0.5, T.heroi + 0.2))} y={0.2} giro={Math.sin(t * 1.1) * 0.02} />
 
       {/* o barco, entre duas fileiras de ondas */}
       <mesh position={[xBarco, 0.16 + balanco * 0.012 - fim * 0.5, 0.265]} rotation={[0, 0, balanco * 0.06]} castShadow>

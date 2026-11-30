@@ -99,7 +99,8 @@ const Folha: React.FC<{ q: number; frente: THREE.Texture; verso: THREE.Texture }
   const gv = React.useMemo(() => folha(q, true), [q]);
   return (
     <group position={[0, TOPO + 0.002, 0]}>
-      <mesh geometry={gf} castShadow receiveShadow>
+      {/* sem sombra rente às páginas: ela piscaria no instante em que a folha pousa */}
+      <mesh geometry={gf} castShadow={q > 0.12 && q < 0.88} receiveShadow>
         <meshStandardMaterial map={frente} roughness={0.95} side={THREE.FrontSide} />
       </mesh>
       <mesh geometry={gv} receiveShadow>
