@@ -6,6 +6,8 @@ import { ComecoDoLivro, metadataComeco } from "./formatos/ComecoDoLivro";
 import { POSTS } from "./carrossel/posts";
 import { ComecoVivo, IDS_COMECO_VIVO, quadrosComecoVivo } from "./filmes/ComecoVivo";
 import { DUPLO_VIVO_QUADROS, DuploVivo } from "./filmes/DuploVivo";
+import { FOLHEIA_QUADROS, FolheiaVivo } from "./filmes/FolheiaVivo";
+import { MAR_VIVO_QUADROS, MarVivo } from "./filmes/MarVivo";
 import { LIVRO_VIVO_QUADROS, LivroVivo } from "./filmes/LivroVivo";
 import { IDS_REELS, ReelCurto, planoReel, reelPorId } from "./formatos/ReelCurto";
 import { A as ALTURA_CARROSSEL, CARROSSEIS, Carrossel, L as LARGURA_SLIDE, numeroDeSlides } from "./carrossel/Carrossel";
@@ -81,6 +83,8 @@ export const RemotionRoot: React.FC = () => {
       ))}
       {/* Filmes em 3D (src/filmes): o livro pop-up. Renderizar com --gl=swangle */}
       <Composition id="Filme-cristal" component={LivroVivo} durationInFrames={LIVRO_VIVO_QUADROS} fps={30} width={1080} height={1920} />
+      <Composition id="Filme-bergkristall-73" component={FolheiaVivo} durationInFrames={FOLHEIA_QUADROS} fps={30} width={1080} height={1920} />
+      <Composition id="Filme-odisseia-peregrino" component={MarVivo} durationInFrames={MAR_VIVO_QUADROS} fps={30} width={1080} height={1920} />
       <Composition id="Filme-medico-duplo" component={DuploVivo} durationInFrames={DUPLO_VIVO_QUADROS} fps={30} width={1080} height={1920} />
       {IDS_COMECO_VIVO.map((id) => (
         <Composition key={id} id={`Filme-${id}`} component={ComecoVivo} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ reel: id }} calculateMetadata={({ props }) => ({ durationInFrames: quadrosComecoVivo(props.reel) })} />

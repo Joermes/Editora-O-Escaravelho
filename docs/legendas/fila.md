@@ -39,6 +39,12 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 31 | `31-bastidor-fadensommer` | imagem | 1 imagem |  |
 | 32 | `32-reels-medico-duplo` | reels | MP4, 23 s |  |
 | 33 | `33-quiz-comecos` | imagem | 1 imagem |  |
+| 34 | `34-bergkristall-seis-cenas` | carrossel | 8 imagemns |  |
+| 35 | `35-reels-bergkristall-73` | reels | MP4, 24 s |  |
+| 36 | `36-menino-das-pedras` | imagem | 1 imagem |  |
+| 37 | `37-reels-odisseia-peregrino` | reels | MP4, 27 s |  |
+| 38 | `38-quarto-dos-retratos` | imagem | 1 imagem |  |
+| 39 | `39-mande-para-quem-le` | imagem | 1 imagem |  |
 
 ## Legendas
 
@@ -267,4 +273,45 @@ Quiz: qual livro começa assim? Três começos de Adalbert Stifter (A, B e C) e 
 A resposta vai nos comentários amanhã.
 Os três em tradução direta do alemão, com amostra grátis no link da bio: nº 03, 04 e 06.
 #quizliterário #stifter #primeirafrase #literaturaalemã #clássicos
+
+### 34 · bergkristall-seis-cenas
+
+Um conto de Natal em seis cenas: a aldeia, a véspera, o colo entre as montanhas, a neve, o gelo e o Natal. Bergkristall, de Adalbert Stifter, com as gravuras da nossa edição. Sem contar o fim.
+O que aconteceu naquela noite? São 73 páginas, direto do alemão.
+Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#natal #contodenatal #stifter #literaturaalemã #clássicos
+
+### 35 · reels-bergkristall-73
+
+Um conto de Natal em 73 páginas. Véspera de Natal: duas crianças saem para voltar da casa dos avós. A noite, a neve e o gelo mudam o caminho, e o que acontece com elas entra para a história do lugar.
+Dá para ler numa tarde. Bergkristall, de Adalbert Stifter, em tradução direta do alemão.
+Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#natal #contodenatal #livroscurtos #stifter #clássicos
+
+### 36 · menino-das-pedras
+
+"Quando menino, eu trazia para casa, além de varas, ramos de arbusto e flores, também outras coisas que me alegravam quase mais ainda: toda sorte de pedras e coisas da terra." Assim começa o prefácio de Bunte Steine, as Pedras Coloridas de Adalbert Stifter. Cada conto do livro leva o nome de uma pedra.
+E você, o que trazia para casa quando era criança?
+Comente STIFTER e eu te mando os links das amostras grátis. Ou nº 03 a 06 no link da bio.
+#stifter #buntesteine #literaturaalemã #primeirafrase #clássicos
+
+### 37 · reels-odisseia-peregrino
+
+Se você gostou da Odisseia: antes de publicar O Peregrino Encantado, Nikolai Leskov deu a ele outro nome, Telêmaco da Terra Negra. Telêmaco, o filho de Ulisses. O herói de Leskov nasceu servo e ouviu de um morto: você vai perecer muitas vezes e nunca vai perecer.
+O Peregrino Encantado, em tradução direta do russo.
+Comente PEREGRINO e eu te mando o link da amostra grátis no direct. Ou nº 02 no link da bio.
+#leskov #odisseia #literaturarussa #operegrinoencantado #clássicos
+
+### 38 · quarto-dos-retratos
+
+Um quarto coberto de retratos de homens célebres. Quem mora aqui? Em Viena, o prédio inteiro o chama de Senhor Rentista: ele toca piano, pinta a óleo e passa os dias nesse quarto. Até que um ator famoso começa a frequentar a casa.
+Turmalin, de Adalbert Stifter, em tradução direta do alemão.
+Comente TURMALINA e eu te mando o link da amostra grátis no direct. Ou nº 05 no link da bio.
+#stifter #turmalin #mistério #literaturaalemã #clássicos
+
+### 39 · mande-para-quem-le
+
+Mande para aquele amigo que só lê clássico. Seis clássicos em traduções novas, direto da língua de origem: do russo, por Otávio Serra; do alemão, por Teodoro Schmidt.
+Marque a pessoa aqui embaixo. A amostra grátis de todos está no link da bio.
+#clássicos #dicadelivro #literaturarussa #literaturaalemã #presentedenatal
 

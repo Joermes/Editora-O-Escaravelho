@@ -91,3 +91,9 @@ Verificado em 29/11/2026 (salvo indicação).
 - Strange Case of Dr Jekyll and Mr Hyde: novela publicada em Londres por Longmans, Green & Co., em 1886. en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde
 - Na novela, Jekyll se transforma em Hyde tomando uma poção (mesma página). Em O Duplo não há poção nem explicação: o duplo simplesmente aparece (sinopse do catálogo).
 - Ponte: O Duplo saiu em 1846 (seção Dostoiévski acima); 1886 − 1846 = quarenta anos antes.
+
+## O Peregrino Encantado e a Odisseia (ponte, post 37)
+
+- A primeira versão da narrativa se chamava "Чернозёмный Телемак" ("Telêmaco da Terra Negra"): https://en.wikipedia.org/wiki/The_Enchanted_Wanderer — "In January Leskov sent the first version of the story, entitled Black Earth Telemachus (Черноземный Телемак) to The Russian Messenger, but Mikhail Katkov rejected it."
+- Telêmaco é o filho de Odisseu (Ulisses) na Odisseia de Homero.
+- "Nasceu servo" e a frase do morto ("você vai perecer muitas vezes e nunca vai perecer"): sinopse do catálogo (livros.json).

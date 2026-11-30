@@ -487,6 +487,97 @@
      "palavra": "DUPLO"
     }
    ]
+  },
+  {
+   "id": "bergkristall-73",
+   "livro": "06",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "roteiro": [
+    {
+     "id": "abre",
+     "tipo": "texto",
+     "fala": "Um conto de Natal… em setenta e três páginas."
+    },
+    {
+     "id": "saem",
+     "tipo": "texto",
+     "fala": "Véspera de Natal. Duas crianças saem para voltar da casa dos avós."
+    },
+    {
+     "id": "neve",
+     "tipo": "texto",
+     "tag": "serious",
+     "fala": "A noite, a neve e o gelo mudam o caminho."
+    },
+    {
+     "id": "lugar",
+     "tipo": "texto",
+     "fala": "E o que acontece com elas entra para a história do lugar."
+    },
+    {
+     "id": "tarde",
+     "tipo": "texto",
+     "tag": "warmly",
+     "fala": "Dá para ler numa tarde."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "Bergkristall, de Adalbert Stifter."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente cristal, e receba a amostra grátis.",
+     "palavra": "CRISTAL"
+    }
+   ]
+  },
+  {
+   "id": "odisseia-peregrino",
+   "livro": "02",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "roteiro": [
+    {
+     "id": "abre",
+     "tipo": "abre",
+     "fala": "Se você gostou da Odisseia…"
+    },
+    {
+     "id": "telemaco",
+     "tipo": "texto",
+     "fala": "Antes de publicar este livro, Nikolai Leskov deu a ele outro nome: Telêmaco da Terra Negra."
+    },
+    {
+     "id": "filho",
+     "tipo": "texto",
+     "fala": "Telêmaco, o filho de Ulisses."
+    },
+    {
+     "id": "heroi",
+     "tipo": "texto",
+     "tag": "serious",
+     "fala": "O herói dele nasceu servo, e ouviu de um morto: você vai perecer muitas vezes… e nunca vai perecer."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "tag": "warmly",
+     "fala": "O Peregrino Encantado. Tradução direta do russo."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente peregrino, e receba a amostra grátis.",
+     "palavra": "PEREGRINO"
+    }
+   ]
   }
  ]
 }

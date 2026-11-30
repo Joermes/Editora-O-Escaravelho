@@ -1,0 +1,361 @@
+{
+ "arquivo": "audio/voz/odisseia-peregrino.mp3",
+ "duracao": 24.268,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "1e5158d396ae",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "abre",
+   "inicio": 0.0,
+   "fim": 1.76,
+   "palavras": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "telemaco",
+   "inicio": 2.0,
+   "fim": 7.88,
+   "palavras": [
+    5,
+    21
+   ]
+  },
+  {
+   "id": "filho",
+   "inicio": 8.08,
+   "fim": 10.32,
+   "palavras": [
+    21,
+    26
+   ]
+  },
+  {
+   "id": "heroi",
+   "inicio": 10.64,
+   "fim": 17.64,
+   "palavras": [
+    26,
+    45
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 17.987,
+   "fim": 21.24,
+   "palavras": [
+    45,
+    52
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 21.36,
+   "fim": 24.32,
+   "palavras": [
+    52,
+    59
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Se",
+   "inicio": 0.0,
+   "fim": 0.08
+  },
+  {
+   "t": "você",
+   "inicio": 0.16,
+   "fim": 0.32
+  },
+  {
+   "t": "gostou",
+   "inicio": 0.4,
+   "fim": 0.72
+  },
+  {
+   "t": "da",
+   "inicio": 0.8,
+   "fim": 0.88
+  },
+  {
+   "t": "Odisseia…",
+   "inicio": 0.92,
+   "fim": 1.76
+  },
+  {
+   "t": "Antes",
+   "inicio": 2.0,
+   "fim": 2.24
+  },
+  {
+   "t": "de",
+   "inicio": 2.32,
+   "fim": 2.36
+  },
+  {
+   "t": "publicar",
+   "inicio": 2.4,
+   "fim": 2.8
+  },
+  {
+   "t": "este",
+   "inicio": 2.92,
+   "fim": 3.04
+  },
+  {
+   "t": "livro,",
+   "inicio": 3.16,
+   "fim": 3.6
+  },
+  {
+   "t": "Nikolai",
+   "inicio": 3.64,
+   "fim": 4.0
+  },
+  {
+   "t": "Leskov",
+   "inicio": 4.12,
+   "fim": 4.56
+  },
+  {
+   "t": "deu",
+   "inicio": 4.6,
+   "fim": 4.72
+  },
+  {
+   "t": "a",
+   "inicio": 4.76,
+   "fim": 4.8
+  },
+  {
+   "t": "ele",
+   "inicio": 4.88,
+   "fim": 5.04
+  },
+  {
+   "t": "outro",
+   "inicio": 5.16,
+   "fim": 5.36
+  },
+  {
+   "t": "nome:",
+   "inicio": 5.44,
+   "fim": 6.08
+  },
+  {
+   "t": "Telêmaco",
+   "inicio": 6.2,
+   "fim": 6.72
+  },
+  {
+   "t": "da",
+   "inicio": 6.8,
+   "fim": 6.88
+  },
+  {
+   "t": "Terra",
+   "inicio": 6.96,
+   "fim": 7.2
+  },
+  {
+   "t": "Negra.",
+   "inicio": 7.28,
+   "fim": 7.88
+  },
+  {
+   "t": "Telêmaco,",
+   "inicio": 8.08,
+   "fim": 8.88
+  },
+  {
+   "t": "o",
+   "inicio": 8.92,
+   "fim": 8.96
+  },
+  {
+   "t": "filho",
+   "inicio": 9.12,
+   "fim": 9.36
+  },
+  {
+   "t": "de",
+   "inicio": 9.4,
+   "fim": 9.44
+  },
+  {
+   "t": "Ulisses.",
+   "inicio": 9.52,
+   "fim": 10.32
+  },
+  {
+   "t": "O",
+   "inicio": 10.64,
+   "fim": 10.68
+  },
+  {
+   "t": "herói",
+   "inicio": 10.72,
+   "fim": 10.96
+  },
+  {
+   "t": "dele",
+   "inicio": 11.04,
+   "fim": 11.28
+  },
+  {
+   "t": "nasceu",
+   "inicio": 11.36,
+   "fim": 11.6
+  },
+  {
+   "t": "servo,",
+   "inicio": 11.68,
+   "fim": 12.32
+  },
+  {
+   "t": "e",
+   "inicio": 12.4,
+   "fim": 12.44
+  },
+  {
+   "t": "ouviu",
+   "inicio": 12.48,
+   "fim": 12.8
+  },
+  {
+   "t": "de",
+   "inicio": 12.84,
+   "fim": 12.88
+  },
+  {
+   "t": "um",
+   "inicio": 12.92,
+   "fim": 12.96
+  },
+  {
+   "t": "morto:",
+   "inicio": 13.04,
+   "fim": 13.84
+  },
+  {
+   "t": "você",
+   "inicio": 13.88,
+   "fim": 14.08
+  },
+  {
+   "t": "vai",
+   "inicio": 14.133,
+   "fim": 14.24
+  },
+  {
+   "t": "perecer",
+   "inicio": 14.32,
+   "fim": 14.64
+  },
+  {
+   "t": "muitas",
+   "inicio": 14.8,
+   "fim": 15.2
+  },
+  {
+   "t": "vezes…",
+   "inicio": 15.28,
+   "fim": 16.08
+  },
+  {
+   "t": "e",
+   "inicio": 16.12,
+   "fim": 16.16
+  },
+  {
+   "t": "nunca",
+   "inicio": 16.32,
+   "fim": 16.64
+  },
+  {
+   "t": "vai",
+   "inicio": 16.68,
+   "fim": 16.8
+  },
+  {
+   "t": "perecer.",
+   "inicio": 16.84,
+   "fim": 17.64
+  },
+  {
+   "t": "O",
+   "inicio": 17.987,
+   "fim": 18.0
+  },
+  {
+   "t": "Peregrino",
+   "inicio": 18.08,
+   "fim": 18.64
+  },
+  {
+   "t": "Encantado.",
+   "inicio": 18.72,
+   "fim": 19.56
+  },
+  {
+   "t": "Tradução",
+   "inicio": 19.68,
+   "fim": 20.16
+  },
+  {
+   "t": "direta",
+   "inicio": 20.24,
+   "fim": 20.56
+  },
+  {
+   "t": "do",
+   "inicio": 20.64,
+   "fim": 20.72
+  },
+  {
+   "t": "russo.",
+   "inicio": 20.84,
+   "fim": 21.24
+  },
+  {
+   "t": "Comente",
+   "inicio": 21.36,
+   "fim": 21.68
+  },
+  {
+   "t": "peregrino,",
+   "inicio": 21.84,
+   "fim": 22.56
+  },
+  {
+   "t": "e",
+   "inicio": 22.6,
+   "fim": 22.64
+  },
+  {
+   "t": "receba",
+   "inicio": 22.72,
+   "fim": 23.12
+  },
+  {
+   "t": "a",
+   "inicio": 23.18,
+   "fim": 23.24
+  },
+  {
+   "t": "amostra",
+   "inicio": 23.3,
+   "fim": 23.52
+  },
+  {
+   "t": "grátis.",
+   "inicio": 23.6,
+   "fim": 24.32
+  }
+ ]
+}
