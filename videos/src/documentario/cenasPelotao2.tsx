@@ -520,7 +520,7 @@ const CenaFarsa: React.FC<PropsCena> = ({ dur, q }) => {
           ))}
         </svg>
       </AbsoluteFill>
-      <Carimbo texto="ENCENAÇÃO" em={tEnc + 2} x={540} y={760} giro={-6} tamanho={110} cor="#F1D7A6" />
+      <Carimbo texto="ENCENAÇÃO" em={tEnc + 2} x={540} y={760} giro={-6} tamanho={84} cor="#F1D7A6" />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 560 }}>
         <Entra em={tSo}>
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 52, color: COR.douradoClaro, textShadow: sombraTexto }}>só um deles sabia</div>
