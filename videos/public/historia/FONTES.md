@@ -25,3 +25,9 @@ As oito ilustrações de John Leech (1817–1864) da 1ª edição de *A Christma
 | `carol/leech-ignorancia-e-miseria.jpg` | Ignorância e Miséria (xilogravura) | n136 |
 | `carol/leech-ultimo-espirito.jpg` | "The Last of the Spirits" (colorida à mão) | n168 |
 | `carol/leech-scrooge-e-bob.jpg` | Scrooge e Bob Cratchit (xilogravura) | n183 |
+| `carol/capa-1843.jpg` | capa da 1ª edição (tecido vermelho com ouro) | n0 |
+| `carol/folha-de-rosto-1843.jpg` | folha de rosto da 1ª edição | n8 |
+
+| Arquivo | Obra | Autor | Ano | Origem | Situação |
+| --- | --- | --- | --- | --- | --- |
+| `dickens-maclise-1839.jpg` | Retrato de Charles Dickens (gravura de Finden sobre a pintura de Daniel Maclise), frontispício da 1ª edição de *Nicholas Nickleby* | Daniel Maclise (1806–1870) / William Finden (1787–1852) | 1839 | https://archive.org/details/venturesoflifead00dickrich (University of California Libraries; NOT_IN_COPYRIGHT), página n7 | Domínio público. Recortado para tirar a margem e a legenda. |

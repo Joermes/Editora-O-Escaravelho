@@ -134,3 +134,27 @@ As citações da carta nos vídeos são tradução nossa do russo; o original n�
 | "ele fez a conta: chamavam de três em três, e ele era o sexto" (roteiro v2) | carta: «Я стоял шестым, вызывали по трое, след<овательно>, я был во второй очереди» |
 | "ninguém lhe conta a sentença" | Петрашевцы: «До отправки на плац петрашевцам ничего не сообщалось ни о смертном приговоре (дореформенный суд был заочным), ни об их реальной судьбе» |
 | "um chefe de polícia tinha cochichado para ele" | Петрашевцы: «Кашкин, которому стоявший возле него обер-полицеймейстер Галахов успел шепнуть, что все будут помилованы» (обер-полицеймейстер = chefe da polícia da capital) |
+
+## Documentário 2: Dickens e o Natal (verificado em 30/11/2026)
+
+Fontes: FORSTER = John Forster, *The Life of Charles Dickens* (amigo de Dickens; transcreve as cartas), OCR: https://archive.org/download/lifeofcharlesdic00fors_0/lifeofcharlesdic00fors_0_djvu.txt · WP-Carol = https://en.wikipedia.org/wiki/A_Christmas_Carol · V&A = https://www.vam.ac.uk/articles/the-first-christmas-card · UCSC = https://dickens.ucsc.edu/?p=1991 · Senate House = https://london.ac.uk/sites/default/files/shl/Dickens_Exhibition_Guide_v002%20%281%29.pdf
+
+| Frase no vídeo | Fonte e trecho |
+| --- | --- |
+| Dickens famoso e endividado em 1843 | FORSTER, carta de 10/2/1844: «My year's bills, unpaid, are so terrific…»; «Chuzzlewit had fallen short of all the expectations formed of it in regard to sale» |
+| à noite, andava quilômetros pelas ruas escuras; chorava, ria e chorava de novo | FORSTER: «how he wept over it, and laughed, and wept again… and how he walked thinking of it fifteen and twenty miles about the black streets of London, many and many a night after all sober folks had gone to bed» |
+| o Natal inglês estava em declínio; as festas antigas eram lembrança | UCSC: «A Christmas Carol was written when English Christmas traditions had been in a centuries-old decline» e «By the time the Carol was written in 1843, the lavish celebrations of the past were a distant, quaint memory» |
+| naquele ano, um relatório do Parlamento expôs o trabalho de crianças pobres | WP-Carol: «In February 1843 the Second Report of the Children's Employment Commission was published» |
+| pensou num panfleto; uma história bateria vinte vezes mais forte, como uma marreta | Senate House (guia com o Charles Dickens Museum): «he planned to write a pamphlet entitled An Appeal to the People of England, on behalf of the Poor Man's Child. However, he decided a novella would have more impact like 'a Sledge hammer...come down with twenty times the force'» |
+| escreveu em seis semanas | WP-Carol: «it was completed in six weeks»; Smithsonian: «Starting in October 1843, Dickens wrote the tale in just six weeks» (https://www.smithsonianmag.com/smart-news/a-christmas-carol-marvelously-captured-the-holidays-victorian-spirit-and-inspired-new-traditions-for-centuries-to-come-180985649/) |
+| pagou a edição do próprio bolso | WP-Carol: «Dickens arranged to pay for the publishing himself, in exchange for a percentage of the profits» |
+| quatro gravuras coloridas à mão (John Leech) | WP-Carol: «four hand-coloured etchings and four black-and-white wood engravings»; conferido no exemplar de 1843 (public/historia/FONTES.md) |
+| 19 de dezembro; seis mil exemplares; esgotaram antes do Natal | WP-Carol: «Published on 19 December… the first run of 6,000 copies sold out by Christmas Eve» (Forster diz que esgotou no primeiro dia; o vídeo usa a forma cautelosa) |
+| Scrooge, o fantasma do sócio e os três espíritos | enredo do livro (Project Gutenberg, https://www.gutenberg.org/ebooks/46) |
+| no mesmo mês, mil cartões impressos com votos de Feliz Natal, o primeiro cartão à venda | V&A: «Cole's diary entry for 17 December 1843 records, 'In the Evg Horsley came & brought his design for Christmas Cards.'», «printing a thousand copies», «offered for sale at a shilling a piece» |
+| esperava mil libras, ganhou duzentas e trinta | FORSTER, carta de 10/2/1844: «The first six thousand copies show a profit of £230! … I had set my heart and soul upon a Thousand, clear» |
+| pagou do bolso o processo contra os piratas que copiaram o livro | FORSTER: «The pirates… are beaten flat» (carta de 18/1/1844) e «he had himself to pay all the costs incurred on his own behalf» |
+| leu a história em voz alta para plateias até o ano da morte (1870) | WP-Carol: «He read the tale in an abbreviated version 127 times, until 1870 (the year of his death)»; https://brightonmuseums.org.uk/discovery/history-stories/charles-dickens-at-the-royal-pavilion/ : «A Christmas Carol proved to be Dickens' last public reading in March 1870» |
+| dois anos depois, Stifter publicou sua história de véspera de Natal; depois a chamou de Bergkristall | seção Stifter acima ("Der heilige Abend", 1845; Bergkristall em Bunte Steine, 1853); NDB: «mit der Weihnachtsgeschichte 'Bergkristall' (ursprünglich 'Der hl. Abend')» (https://www.deutsche-biographie.de/sfz81434.html) |
+| duas crianças perdidas na neve de uma montanha, na véspera de Natal | https://de.wikipedia.org/wiki/Bergkristall_(Stifter): «zwei Kindern, die sich am Heiligabend… auf dem Rückweg im Schneetreiben verirren» |
+| Não usar: "todo mundo trabalhava no Natal" (a Lei das Fábricas de 1833 já dava folga no dia 25 às crianças das fábricas) | https://education-uk.org/documents/acts/1833-factories-act.html |

@@ -152,6 +152,123 @@
      "palavra": "DUPLO"
     }
    ]
+  },
+  {
+   "id": "doc-dickens",
+   "livro": "06",
+   "titulo": "O livro que mudou o Natal",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "trilha": [
+    {
+     "arquivo": "audio/musica/schubert-d664-andante.mp3",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "roteiro": [
+    {
+     "id": "abre",
+     "tipo": "noite",
+     "fala": "Londres, outubro de mil oitocentos e quarenta e três. Charles Dickens é famoso, e está afundado em dívidas."
+    },
+    {
+     "id": "caminha",
+     "tipo": "caminhada",
+     "fala": "À noite, ele anda quilômetros pelas ruas escuras da cidade. Chora, ri, e chora de novo."
+    },
+    {
+     "id": "laco",
+     "tipo": "laco",
+     "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso."
+    },
+    {
+     "id": "declinio",
+     "tipo": "lembranca",
+     "fala": "Naquele tempo, o Natal inglês estava em declínio. As grandes festas antigas eram só lembrança."
+    },
+    {
+     "id": "relatorio",
+     "tipo": "relatorio",
+     "fala": "Naquele ano, um relatório do Parlamento tinha exposto o trabalho de crianças pobres."
+    },
+    {
+     "id": "marreta",
+     "tipo": "marreta",
+     "fala": "Dickens pensou num panfleto. Mas achou que uma história bateria vinte vezes mais forte. Como uma marreta."
+    },
+    {
+     "id": "semanas",
+     "tipo": "semanas",
+     "fala": "Em seis semanas, terminou: Um Conto de Natal."
+    },
+    {
+     "id": "aposta",
+     "tipo": "aposta",
+     "fala": "E fez uma aposta: pagou a edição do próprio bolso, com quatro gravuras coloridas à mão."
+    },
+    {
+     "id": "lancamento",
+     "tipo": "lancamento",
+     "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal."
+    },
+    {
+     "id": "scrooge",
+     "tipo": "marley",
+     "fala": "Um velho avarento, Scrooge, recebe numa noite o fantasma do antigo sócio…"
+    },
+    {
+     "id": "espiritos",
+     "tipo": "espiritos",
+     "fala": "e depois três espíritos, que mostram o Natal que ele perdeu, o que ele despreza e o que o espera."
+    },
+    {
+     "id": "cartao",
+     "tipo": "cartao",
+     "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda."
+    },
+    {
+     "id": "dinheiro",
+     "tipo": "contas",
+     "fala": "E o dinheiro? Dickens esperava mil libras. Ganhou duzentas e trinta.",
+     "pausa": 0.4
+    },
+    {
+     "id": "piratas",
+     "tipo": "piratas",
+     "fala": "E ainda pagou do bolso o processo contra os piratas que copiaram o livro."
+    },
+    {
+     "id": "leituras",
+     "tipo": "leituras",
+     "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte."
+    },
+    {
+     "id": "stifter",
+     "tipo": "stifter",
+     "fala": "Dois anos depois, do outro lado da Europa, Adalbert Stifter publicou a sua própria história de véspera de Natal.",
+     "pausa": 0.3
+    },
+    {
+     "id": "selo",
+     "tipo": "livro",
+     "fala": "Mais tarde, ele a chamou de Bergkristall. Aqui no Escaravelho, traduzimos do alemão.",
+     "tag": "warmly"
+    },
+    {
+     "id": "premissa",
+     "tipo": "premissa",
+     "fala": "Sem fantasmas: duas crianças perdidas na neve de uma montanha, na véspera de Natal."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente cristal, e eu te mando o link da amostra grátis.",
+     "palavra": "CRISTAL"
+    }
+   ]
   }
  ]
 }

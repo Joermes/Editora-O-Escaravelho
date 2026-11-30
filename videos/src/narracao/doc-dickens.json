@@ -1,0 +1,1608 @@
+{
+ "arquivo": "audio/voz/doc-dickens.mp3",
+ "duracao": 108.591,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "458611777d40",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "abre",
+   "inicio": 0.0,
+   "fim": 7.44,
+   "palavras": [
+    0,
+    18
+   ]
+  },
+  {
+   "id": "caminha",
+   "inicio": 7.52,
+   "fim": 14.16,
+   "palavras": [
+    18,
+    34
+   ]
+  },
+  {
+   "id": "laco",
+   "inicio": 14.4,
+   "fim": 19.68,
+   "palavras": [
+    34,
+    53
+   ]
+  },
+  {
+   "id": "declinio",
+   "inicio": 20.16,
+   "fim": 26.24,
+   "palavras": [
+    53,
+    68
+   ]
+  },
+  {
+   "id": "relatorio",
+   "inicio": 26.32,
+   "fim": 30.96,
+   "palavras": [
+    68,
+    81
+   ]
+  },
+  {
+   "id": "marreta",
+   "inicio": 31.36,
+   "fim": 38.08,
+   "palavras": [
+    81,
+    98
+   ]
+  },
+  {
+   "id": "semanas",
+   "inicio": 38.32,
+   "fim": 41.8,
+   "palavras": [
+    98,
+    106
+   ]
+  },
+  {
+   "id": "aposta",
+   "inicio": 42.0,
+   "fim": 47.2,
+   "palavras": [
+    106,
+    122
+   ]
+  },
+  {
+   "id": "lancamento",
+   "inicio": 47.76,
+   "fim": 53.12,
+   "palavras": [
+    122,
+    132
+   ]
+  },
+  {
+   "id": "scrooge",
+   "inicio": 53.16,
+   "fim": 57.92,
+   "palavras": [
+    132,
+    144
+   ]
+  },
+  {
+   "id": "espiritos",
+   "inicio": 57.96,
+   "fim": 64.12,
+   "palavras": [
+    144,
+    164
+   ]
+  },
+  {
+   "id": "cartao",
+   "inicio": 64.4,
+   "fim": 71.92,
+   "palavras": [
+    164,
+    185
+   ]
+  },
+  {
+   "id": "dinheiro",
+   "inicio": 72.4,
+   "fim": 77.12,
+   "palavras": [
+    185,
+    196
+   ]
+  },
+  {
+   "id": "piratas",
+   "inicio": 77.16,
+   "fim": 81.08,
+   "palavras": [
+    196,
+    210
+   ]
+  },
+  {
+   "id": "leituras",
+   "inicio": 81.36,
+   "fim": 87.6,
+   "palavras": [
+    210,
+    228
+   ]
+  },
+  {
+   "id": "stifter",
+   "inicio": 87.68,
+   "fim": 94.12,
+   "palavras": [
+    228,
+    247
+   ]
+  },
+  {
+   "id": "selo",
+   "inicio": 94.52,
+   "fim": 99.68,
+   "palavras": [
+    247,
+    260
+   ]
+  },
+  {
+   "id": "premissa",
+   "inicio": 99.76,
+   "fim": 105.28,
+   "palavras": [
+    260,
+    274
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 105.36,
+   "fim": 108.64,
+   "palavras": [
+    274,
+    285
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Londres,",
+   "inicio": 0.0,
+   "fim": 0.8
+  },
+  {
+   "t": "outubro",
+   "inicio": 0.88,
+   "fim": 1.36
+  },
+  {
+   "t": "de",
+   "inicio": 1.44,
+   "fim": 1.52
+  },
+  {
+   "t": "mil",
+   "inicio": 1.6,
+   "fim": 1.68
+  },
+  {
+   "t": "oitocentos",
+   "inicio": 1.76,
+   "fim": 2.32
+  },
+  {
+   "t": "e",
+   "inicio": 2.4,
+   "fim": 2.427
+  },
+  {
+   "t": "quarenta",
+   "inicio": 2.453,
+   "fim": 2.747
+  },
+  {
+   "t": "e",
+   "inicio": 2.773,
+   "fim": 2.8
+  },
+  {
+   "t": "três.",
+   "inicio": 2.88,
+   "fim": 3.68
+  },
+  {
+   "t": "Charles",
+   "inicio": 3.76,
+   "fim": 4.08
+  },
+  {
+   "t": "Dickens",
+   "inicio": 4.2,
+   "fim": 4.56
+  },
+  {
+   "t": "é",
+   "inicio": 4.6,
+   "fim": 4.64
+  },
+  {
+   "t": "famoso,",
+   "inicio": 4.72,
+   "fim": 5.44
+  },
+  {
+   "t": "e",
+   "inicio": 5.48,
+   "fim": 5.52
+  },
+  {
+   "t": "está",
+   "inicio": 5.64,
+   "fim": 5.813
+  },
+  {
+   "t": "afundado",
+   "inicio": 5.867,
+   "fim": 6.4
+  },
+  {
+   "t": "em",
+   "inicio": 6.44,
+   "fim": 6.48
+  },
+  {
+   "t": "dívidas.",
+   "inicio": 6.56,
+   "fim": 7.44
+  },
+  {
+   "t": "À",
+   "inicio": 7.52,
+   "fim": 7.56
+  },
+  {
+   "t": "noite,",
+   "inicio": 7.6,
+   "fim": 8.16
+  },
+  {
+   "t": "ele",
+   "inicio": 8.24,
+   "fim": 8.32
+  },
+  {
+   "t": "anda",
+   "inicio": 8.4,
+   "fim": 8.56
+  },
+  {
+   "t": "quilômetros",
+   "inicio": 8.68,
+   "fim": 9.28
+  },
+  {
+   "t": "pelas",
+   "inicio": 9.36,
+   "fim": 9.6
+  },
+  {
+   "t": "ruas",
+   "inicio": 9.64,
+   "fim": 9.84
+  },
+  {
+   "t": "escuras",
+   "inicio": 9.96,
+   "fim": 10.32
+  },
+  {
+   "t": "da",
+   "inicio": 10.4,
+   "fim": 10.44
+  },
+  {
+   "t": "cidade.",
+   "inicio": 10.48,
+   "fim": 11.24
+  },
+  {
+   "t": "Chora,",
+   "inicio": 11.52,
+   "fim": 12.24
+  },
+  {
+   "t": "ri,",
+   "inicio": 12.32,
+   "fim": 12.88
+  },
+  {
+   "t": "e",
+   "inicio": 12.92,
+   "fim": 12.96
+  },
+  {
+   "t": "chora",
+   "inicio": 13.12,
+   "fim": 13.4
+  },
+  {
+   "t": "de",
+   "inicio": 13.44,
+   "fim": 13.52
+  },
+  {
+   "t": "novo.",
+   "inicio": 13.6,
+   "fim": 14.16
+  },
+  {
+   "t": "Está",
+   "inicio": 14.4,
+   "fim": 14.693
+  },
+  {
+   "t": "escrevendo",
+   "inicio": 14.747,
+   "fim": 15.12
+  },
+  {
+   "t": "o",
+   "inicio": 15.16,
+   "fim": 15.2
+  },
+  {
+   "t": "livro",
+   "inicio": 15.32,
+   "fim": 15.52
+  },
+  {
+   "t": "que",
+   "inicio": 15.56,
+   "fim": 15.6
+  },
+  {
+   "t": "vai",
+   "inicio": 15.68,
+   "fim": 15.76
+  },
+  {
+   "t": "ajudar",
+   "inicio": 15.84,
+   "fim": 16.24
+  },
+  {
+   "t": "a",
+   "inicio": 16.28,
+   "fim": 16.32
+  },
+  {
+   "t": "mudar",
+   "inicio": 16.36,
+   "fim": 16.72
+  },
+  {
+   "t": "o",
+   "inicio": 16.76,
+   "fim": 16.8
+  },
+  {
+   "t": "Natal.",
+   "inicio": 16.84,
+   "fim": 17.28
+  },
+  {
+   "t": "E",
+   "inicio": 17.6,
+   "fim": 17.76
+  },
+  {
+   "t": "quase",
+   "inicio": 17.84,
+   "fim": 18.16
+  },
+  {
+   "t": "não",
+   "inicio": 18.187,
+   "fim": 18.24
+  },
+  {
+   "t": "vai",
+   "inicio": 18.32,
+   "fim": 18.4
+  },
+  {
+   "t": "ganhar",
+   "inicio": 18.48,
+   "fim": 18.8
+  },
+  {
+   "t": "nada",
+   "inicio": 18.88,
+   "fim": 19.12
+  },
+  {
+   "t": "com",
+   "inicio": 19.2,
+   "fim": 19.36
+  },
+  {
+   "t": "isso.",
+   "inicio": 19.44,
+   "fim": 19.68
+  },
+  {
+   "t": "Naquele",
+   "inicio": 20.16,
+   "fim": 20.48
+  },
+  {
+   "t": "tempo,",
+   "inicio": 20.56,
+   "fim": 21.04
+  },
+  {
+   "t": "o",
+   "inicio": 21.08,
+   "fim": 21.12
+  },
+  {
+   "t": "Natal",
+   "inicio": 21.16,
+   "fim": 21.44
+  },
+  {
+   "t": "inglês",
+   "inicio": 21.52,
+   "fim": 21.84
+  },
+  {
+   "t": "estava",
+   "inicio": 21.92,
+   "fim": 22.16
+  },
+  {
+   "t": "em",
+   "inicio": 22.24,
+   "fim": 22.28
+  },
+  {
+   "t": "declínio.",
+   "inicio": 22.32,
+   "fim": 23.12
+  },
+  {
+   "t": "As",
+   "inicio": 23.2,
+   "fim": 23.28
+  },
+  {
+   "t": "grandes",
+   "inicio": 23.36,
+   "fim": 23.68
+  },
+  {
+   "t": "festas",
+   "inicio": 23.76,
+   "fim": 24.08
+  },
+  {
+   "t": "antigas",
+   "inicio": 24.2,
+   "fim": 24.64
+  },
+  {
+   "t": "eram",
+   "inicio": 24.72,
+   "fim": 25.04
+  },
+  {
+   "t": "só",
+   "inicio": 25.08,
+   "fim": 25.2
+  },
+  {
+   "t": "lembrança.",
+   "inicio": 25.28,
+   "fim": 26.24
+  },
+  {
+   "t": "Naquele",
+   "inicio": 26.32,
+   "fim": 26.64
+  },
+  {
+   "t": "ano,",
+   "inicio": 26.72,
+   "fim": 27.12
+  },
+  {
+   "t": "um",
+   "inicio": 27.16,
+   "fim": 27.2
+  },
+  {
+   "t": "relatório",
+   "inicio": 27.28,
+   "fim": 27.76
+  },
+  {
+   "t": "do",
+   "inicio": 27.8,
+   "fim": 27.84
+  },
+  {
+   "t": "Parlamento",
+   "inicio": 27.92,
+   "fim": 28.48
+  },
+  {
+   "t": "tinha",
+   "inicio": 28.52,
+   "fim": 28.72
+  },
+  {
+   "t": "exposto",
+   "inicio": 28.84,
+   "fim": 29.227
+  },
+  {
+   "t": "o",
+   "inicio": 29.253,
+   "fim": 29.28
+  },
+  {
+   "t": "trabalho",
+   "inicio": 29.36,
+   "fim": 29.76
+  },
+  {
+   "t": "de",
+   "inicio": 29.8,
+   "fim": 29.84
+  },
+  {
+   "t": "crianças",
+   "inicio": 29.92,
+   "fim": 30.32
+  },
+  {
+   "t": "pobres.",
+   "inicio": 30.48,
+   "fim": 30.96
+  },
+  {
+   "t": "Dickens",
+   "inicio": 31.36,
+   "fim": 31.76
+  },
+  {
+   "t": "pensou",
+   "inicio": 31.84,
+   "fim": 32.16
+  },
+  {
+   "t": "num",
+   "inicio": 32.24,
+   "fim": 32.32
+  },
+  {
+   "t": "panfleto.",
+   "inicio": 32.44,
+   "fim": 33.12
+  },
+  {
+   "t": "Mas",
+   "inicio": 33.28,
+   "fim": 33.36
+  },
+  {
+   "t": "achou",
+   "inicio": 33.44,
+   "fim": 33.68
+  },
+  {
+   "t": "que",
+   "inicio": 33.76,
+   "fim": 33.84
+  },
+  {
+   "t": "uma",
+   "inicio": 33.92,
+   "fim": 34.0
+  },
+  {
+   "t": "história",
+   "inicio": 34.12,
+   "fim": 34.56
+  },
+  {
+   "t": "bateria",
+   "inicio": 34.6,
+   "fim": 35.04
+  },
+  {
+   "t": "vinte",
+   "inicio": 35.2,
+   "fim": 35.52
+  },
+  {
+   "t": "vezes",
+   "inicio": 35.6,
+   "fim": 35.92
+  },
+  {
+   "t": "mais",
+   "inicio": 36.0,
+   "fim": 36.16
+  },
+  {
+   "t": "forte.",
+   "inicio": 36.24,
+   "fim": 36.8
+  },
+  {
+   "t": "Como",
+   "inicio": 36.96,
+   "fim": 37.12
+  },
+  {
+   "t": "uma",
+   "inicio": 37.2,
+   "fim": 37.28
+  },
+  {
+   "t": "marreta.",
+   "inicio": 37.4,
+   "fim": 38.08
+  },
+  {
+   "t": "Em",
+   "inicio": 38.32,
+   "fim": 38.56
+  },
+  {
+   "t": "seis",
+   "inicio": 38.6,
+   "fim": 38.72
+  },
+  {
+   "t": "semanas,",
+   "inicio": 38.8,
+   "fim": 39.52
+  },
+  {
+   "t": "terminou:",
+   "inicio": 39.68,
+   "fim": 40.32
+  },
+  {
+   "t": "Um",
+   "inicio": 40.4,
+   "fim": 40.48
+  },
+  {
+   "t": "Conto",
+   "inicio": 40.64,
+   "fim": 41.0
+  },
+  {
+   "t": "de",
+   "inicio": 41.04,
+   "fim": 41.12
+  },
+  {
+   "t": "Natal.",
+   "inicio": 41.16,
+   "fim": 41.8
+  },
+  {
+   "t": "E",
+   "inicio": 42.0,
+   "fim": 42.08
+  },
+  {
+   "t": "fez",
+   "inicio": 42.16,
+   "fim": 42.32
+  },
+  {
+   "t": "uma",
+   "inicio": 42.36,
+   "fim": 42.4
+  },
+  {
+   "t": "aposta:",
+   "inicio": 42.56,
+   "fim": 43.2
+  },
+  {
+   "t": "pagou",
+   "inicio": 43.32,
+   "fim": 43.52
+  },
+  {
+   "t": "a",
+   "inicio": 43.56,
+   "fim": 43.6
+  },
+  {
+   "t": "edição",
+   "inicio": 43.72,
+   "fim": 44.0
+  },
+  {
+   "t": "do",
+   "inicio": 44.08,
+   "fim": 44.24
+  },
+  {
+   "t": "próprio",
+   "inicio": 44.28,
+   "fim": 44.56
+  },
+  {
+   "t": "bolso,",
+   "inicio": 44.64,
+   "fim": 45.12
+  },
+  {
+   "t": "com",
+   "inicio": 45.2,
+   "fim": 45.28
+  },
+  {
+   "t": "quatro",
+   "inicio": 45.44,
+   "fim": 45.68
+  },
+  {
+   "t": "gravuras",
+   "inicio": 45.76,
+   "fim": 46.24
+  },
+  {
+   "t": "coloridas",
+   "inicio": 46.32,
+   "fim": 46.8
+  },
+  {
+   "t": "à",
+   "inicio": 46.88,
+   "fim": 46.92
+  },
+  {
+   "t": "mão.",
+   "inicio": 46.96,
+   "fim": 47.2
+  },
+  {
+   "t": "Dezenove",
+   "inicio": 47.76,
+   "fim": 48.32
+  },
+  {
+   "t": "de",
+   "inicio": 48.4,
+   "fim": 48.48
+  },
+  {
+   "t": "dezembro.",
+   "inicio": 48.6,
+   "fim": 49.36
+  },
+  {
+   "t": "Seis",
+   "inicio": 49.44,
+   "fim": 49.68
+  },
+  {
+   "t": "mil",
+   "inicio": 49.84,
+   "fim": 50.0
+  },
+  {
+   "t": "exemplares.",
+   "inicio": 50.08,
+   "fim": 50.8
+  },
+  {
+   "t": "Esgotaram",
+   "inicio": 51.04,
+   "fim": 51.68
+  },
+  {
+   "t": "antes",
+   "inicio": 51.76,
+   "fim": 52.08
+  },
+  {
+   "t": "do",
+   "inicio": 52.16,
+   "fim": 52.24
+  },
+  {
+   "t": "Natal.",
+   "inicio": 52.28,
+   "fim": 53.12
+  },
+  {
+   "t": "Um",
+   "inicio": 53.16,
+   "fim": 53.2
+  },
+  {
+   "t": "velho",
+   "inicio": 53.28,
+   "fim": 53.48
+  },
+  {
+   "t": "avarento,",
+   "inicio": 53.52,
+   "fim": 54.24
+  },
+  {
+   "t": "Scrooge,",
+   "inicio": 54.32,
+   "fim": 54.96
+  },
+  {
+   "t": "recebe",
+   "inicio": 55.12,
+   "fim": 55.36
+  },
+  {
+   "t": "numa",
+   "inicio": 55.44,
+   "fim": 55.6
+  },
+  {
+   "t": "noite",
+   "inicio": 55.68,
+   "fim": 55.92
+  },
+  {
+   "t": "o",
+   "inicio": 55.96,
+   "fim": 56.0
+  },
+  {
+   "t": "fantasma",
+   "inicio": 56.08,
+   "fim": 56.64
+  },
+  {
+   "t": "do",
+   "inicio": 56.68,
+   "fim": 56.72
+  },
+  {
+   "t": "antigo",
+   "inicio": 56.8,
+   "fim": 57.12
+  },
+  {
+   "t": "sócio…",
+   "inicio": 57.28,
+   "fim": 57.92
+  },
+  {
+   "t": "e",
+   "inicio": 57.96,
+   "fim": 58.0
+  },
+  {
+   "t": "depois",
+   "inicio": 58.08,
+   "fim": 58.48
+  },
+  {
+   "t": "três",
+   "inicio": 58.72,
+   "fim": 58.96
+  },
+  {
+   "t": "espíritos,",
+   "inicio": 59.04,
+   "fim": 59.84
+  },
+  {
+   "t": "que",
+   "inicio": 59.88,
+   "fim": 59.92
+  },
+  {
+   "t": "mostram",
+   "inicio": 60.08,
+   "fim": 60.4
+  },
+  {
+   "t": "o",
+   "inicio": 60.48,
+   "fim": 60.52
+  },
+  {
+   "t": "Natal",
+   "inicio": 60.56,
+   "fim": 60.88
+  },
+  {
+   "t": "que",
+   "inicio": 60.92,
+   "fim": 60.96
+  },
+  {
+   "t": "ele",
+   "inicio": 61.04,
+   "fim": 61.12
+  },
+  {
+   "t": "perdeu,",
+   "inicio": 61.2,
+   "fim": 61.84
+  },
+  {
+   "t": "o",
+   "inicio": 61.88,
+   "fim": 61.92
+  },
+  {
+   "t": "que",
+   "inicio": 61.96,
+   "fim": 62.0
+  },
+  {
+   "t": "ele",
+   "inicio": 62.08,
+   "fim": 62.16
+  },
+  {
+   "t": "despreza",
+   "inicio": 62.28,
+   "fim": 62.8
+  },
+  {
+   "t": "e",
+   "inicio": 63.04,
+   "fim": 63.08
+  },
+  {
+   "t": "o",
+   "inicio": 63.12,
+   "fim": 63.16
+  },
+  {
+   "t": "que",
+   "inicio": 63.2,
+   "fim": 63.28
+  },
+  {
+   "t": "o",
+   "inicio": 63.32,
+   "fim": 63.36
+  },
+  {
+   "t": "espera.",
+   "inicio": 63.56,
+   "fim": 64.12
+  },
+  {
+   "t": "No",
+   "inicio": 64.4,
+   "fim": 64.48
+  },
+  {
+   "t": "mesmo",
+   "inicio": 64.56,
+   "fim": 64.8
+  },
+  {
+   "t": "mês,",
+   "inicio": 64.88,
+   "fim": 65.28
+  },
+  {
+   "t": "em",
+   "inicio": 65.32,
+   "fim": 65.36
+  },
+  {
+   "t": "Londres,",
+   "inicio": 65.44,
+   "fim": 66.0
+  },
+  {
+   "t": "saíram",
+   "inicio": 66.08,
+   "fim": 66.48
+  },
+  {
+   "t": "mil",
+   "inicio": 66.56,
+   "fim": 66.72
+  },
+  {
+   "t": "cartões",
+   "inicio": 66.8,
+   "fim": 67.2
+  },
+  {
+   "t": "impressos",
+   "inicio": 67.28,
+   "fim": 67.76
+  },
+  {
+   "t": "com",
+   "inicio": 67.84,
+   "fim": 67.92
+  },
+  {
+   "t": "votos",
+   "inicio": 68.0,
+   "fim": 68.32
+  },
+  {
+   "t": "de",
+   "inicio": 68.4,
+   "fim": 68.56
+  },
+  {
+   "t": "Feliz",
+   "inicio": 68.72,
+   "fim": 69.04
+  },
+  {
+   "t": "Natal.",
+   "inicio": 69.12,
+   "fim": 69.68
+  },
+  {
+   "t": "O",
+   "inicio": 69.84,
+   "fim": 69.92
+  },
+  {
+   "t": "primeiro",
+   "inicio": 70.0,
+   "fim": 70.48
+  },
+  {
+   "t": "cartão",
+   "inicio": 70.64,
+   "fim": 70.88
+  },
+  {
+   "t": "de",
+   "inicio": 70.96,
+   "fim": 71.0
+  },
+  {
+   "t": "Natal",
+   "inicio": 71.04,
+   "fim": 71.36
+  },
+  {
+   "t": "à",
+   "inicio": 71.4,
+   "fim": 71.44
+  },
+  {
+   "t": "venda.",
+   "inicio": 71.52,
+   "fim": 71.92
+  },
+  {
+   "t": "E",
+   "inicio": 72.4,
+   "fim": 72.44
+  },
+  {
+   "t": "o",
+   "inicio": 72.48,
+   "fim": 72.52
+  },
+  {
+   "t": "dinheiro?",
+   "inicio": 72.56,
+   "fim": 73.16
+  },
+  {
+   "t": "Dickens",
+   "inicio": 73.36,
+   "fim": 73.76
+  },
+  {
+   "t": "esperava",
+   "inicio": 73.88,
+   "fim": 74.24
+  },
+  {
+   "t": "mil",
+   "inicio": 74.4,
+   "fim": 74.56
+  },
+  {
+   "t": "libras.",
+   "inicio": 74.68,
+   "fim": 75.2
+  },
+  {
+   "t": "Ganhou",
+   "inicio": 75.36,
+   "fim": 75.68
+  },
+  {
+   "t": "duzentas",
+   "inicio": 75.76,
+   "fim": 76.24
+  },
+  {
+   "t": "e",
+   "inicio": 76.32,
+   "fim": 76.4
+  },
+  {
+   "t": "trinta.",
+   "inicio": 76.48,
+   "fim": 77.12
+  },
+  {
+   "t": "E",
+   "inicio": 77.16,
+   "fim": 77.2
+  },
+  {
+   "t": "ainda",
+   "inicio": 77.28,
+   "fim": 77.52
+  },
+  {
+   "t": "pagou",
+   "inicio": 77.64,
+   "fim": 77.84
+  },
+  {
+   "t": "do",
+   "inicio": 77.92,
+   "fim": 78.0
+  },
+  {
+   "t": "bolso",
+   "inicio": 78.08,
+   "fim": 78.32
+  },
+  {
+   "t": "o",
+   "inicio": 78.36,
+   "fim": 78.4
+  },
+  {
+   "t": "processo",
+   "inicio": 78.48,
+   "fim": 78.96
+  },
+  {
+   "t": "contra",
+   "inicio": 79.08,
+   "fim": 79.2
+  },
+  {
+   "t": "os",
+   "inicio": 79.24,
+   "fim": 79.28
+  },
+  {
+   "t": "piratas",
+   "inicio": 79.36,
+   "fim": 79.76
+  },
+  {
+   "t": "que",
+   "inicio": 79.8,
+   "fim": 79.84
+  },
+  {
+   "t": "copiaram",
+   "inicio": 79.92,
+   "fim": 80.4
+  },
+  {
+   "t": "o",
+   "inicio": 80.427,
+   "fim": 80.453
+  },
+  {
+   "t": "livro.",
+   "inicio": 80.48,
+   "fim": 81.08
+  },
+  {
+   "t": "Mesmo",
+   "inicio": 81.36,
+   "fim": 81.6
+  },
+  {
+   "t": "assim,",
+   "inicio": 81.68,
+   "fim": 82.16
+  },
+  {
+   "t": "nunca",
+   "inicio": 82.32,
+   "fim": 82.56
+  },
+  {
+   "t": "largou",
+   "inicio": 82.64,
+   "fim": 82.96
+  },
+  {
+   "t": "essa",
+   "inicio": 83.04,
+   "fim": 83.2
+  },
+  {
+   "t": "história.",
+   "inicio": 83.28,
+   "fim": 83.84
+  },
+  {
+   "t": "Leu",
+   "inicio": 84.0,
+   "fim": 84.16
+  },
+  {
+   "t": "em",
+   "inicio": 84.2,
+   "fim": 84.24
+  },
+  {
+   "t": "voz",
+   "inicio": 84.32,
+   "fim": 84.48
+  },
+  {
+   "t": "alta",
+   "inicio": 84.56,
+   "fim": 84.8
+  },
+  {
+   "t": "para",
+   "inicio": 84.88,
+   "fim": 84.96
+  },
+  {
+   "t": "plateias",
+   "inicio": 85.04,
+   "fim": 85.6
+  },
+  {
+   "t": "até",
+   "inicio": 85.68,
+   "fim": 86.0
+  },
+  {
+   "t": "o",
+   "inicio": 86.04,
+   "fim": 86.08
+  },
+  {
+   "t": "ano",
+   "inicio": 86.16,
+   "fim": 86.32
+  },
+  {
+   "t": "da",
+   "inicio": 86.4,
+   "fim": 86.48
+  },
+  {
+   "t": "sua",
+   "inicio": 86.56,
+   "fim": 86.72
+  },
+  {
+   "t": "morte.",
+   "inicio": 86.8,
+   "fim": 87.6
+  },
+  {
+   "t": "Dois",
+   "inicio": 87.68,
+   "fim": 87.84
+  },
+  {
+   "t": "anos",
+   "inicio": 87.92,
+   "fim": 88.16
+  },
+  {
+   "t": "depois,",
+   "inicio": 88.24,
+   "fim": 88.8
+  },
+  {
+   "t": "do",
+   "inicio": 88.84,
+   "fim": 88.88
+  },
+  {
+   "t": "outro",
+   "inicio": 88.96,
+   "fim": 89.2
+  },
+  {
+   "t": "lado",
+   "inicio": 89.28,
+   "fim": 89.44
+  },
+  {
+   "t": "da",
+   "inicio": 89.52,
+   "fim": 89.6
+  },
+  {
+   "t": "Europa,",
+   "inicio": 89.68,
+   "fim": 90.24
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 90.32,
+   "fim": 90.72
+  },
+  {
+   "t": "Stifter",
+   "inicio": 90.8,
+   "fim": 91.2
+  },
+  {
+   "t": "publicou",
+   "inicio": 91.28,
+   "fim": 91.68
+  },
+  {
+   "t": "a",
+   "inicio": 91.707,
+   "fim": 91.733
+  },
+  {
+   "t": "sua",
+   "inicio": 91.76,
+   "fim": 92.0
+  },
+  {
+   "t": "própria",
+   "inicio": 92.08,
+   "fim": 92.4
+  },
+  {
+   "t": "história",
+   "inicio": 92.52,
+   "fim": 92.8
+  },
+  {
+   "t": "de",
+   "inicio": 92.88,
+   "fim": 92.96
+  },
+  {
+   "t": "véspera",
+   "inicio": 93.04,
+   "fim": 93.4
+  },
+  {
+   "t": "de",
+   "inicio": 93.44,
+   "fim": 93.52
+  },
+  {
+   "t": "Natal.",
+   "inicio": 93.56,
+   "fim": 94.12
+  },
+  {
+   "t": "Mais",
+   "inicio": 94.52,
+   "fim": 94.56
+  },
+  {
+   "t": "tarde,",
+   "inicio": 94.68,
+   "fim": 95.12
+  },
+  {
+   "t": "ele",
+   "inicio": 95.2,
+   "fim": 95.28
+  },
+  {
+   "t": "a",
+   "inicio": 95.307,
+   "fim": 95.333
+  },
+  {
+   "t": "chamou",
+   "inicio": 95.36,
+   "fim": 95.68
+  },
+  {
+   "t": "de",
+   "inicio": 95.76,
+   "fim": 95.84
+  },
+  {
+   "t": "Bergkristall.",
+   "inicio": 96.0,
+   "fim": 97.2
+  },
+  {
+   "t": "Aqui",
+   "inicio": 97.24,
+   "fim": 97.44
+  },
+  {
+   "t": "no",
+   "inicio": 97.48,
+   "fim": 97.52
+  },
+  {
+   "t": "Escaravelho,",
+   "inicio": 97.56,
+   "fim": 98.24
+  },
+  {
+   "t": "traduzimos",
+   "inicio": 98.36,
+   "fim": 98.88
+  },
+  {
+   "t": "do",
+   "inicio": 98.92,
+   "fim": 98.96
+  },
+  {
+   "t": "alemão.",
+   "inicio": 99.08,
+   "fim": 99.68
+  },
+  {
+   "t": "Sem",
+   "inicio": 99.76,
+   "fim": 99.92
+  },
+  {
+   "t": "fantasmas:",
+   "inicio": 100.0,
+   "fim": 100.96
+  },
+  {
+   "t": "duas",
+   "inicio": 101.04,
+   "fim": 101.2
+  },
+  {
+   "t": "crianças",
+   "inicio": 101.28,
+   "fim": 101.68
+  },
+  {
+   "t": "perdidas",
+   "inicio": 101.76,
+   "fim": 102.32
+  },
+  {
+   "t": "na",
+   "inicio": 102.36,
+   "fim": 102.4
+  },
+  {
+   "t": "neve",
+   "inicio": 102.48,
+   "fim": 102.72
+  },
+  {
+   "t": "de",
+   "inicio": 102.8,
+   "fim": 102.84
+  },
+  {
+   "t": "uma",
+   "inicio": 102.88,
+   "fim": 102.96
+  },
+  {
+   "t": "montanha,",
+   "inicio": 103.04,
+   "fim": 103.68
+  },
+  {
+   "t": "na",
+   "inicio": 103.76,
+   "fim": 103.84
+  },
+  {
+   "t": "véspera",
+   "inicio": 103.92,
+   "fim": 104.36
+  },
+  {
+   "t": "de",
+   "inicio": 104.4,
+   "fim": 104.48
+  },
+  {
+   "t": "Natal.",
+   "inicio": 104.613,
+   "fim": 105.28
+  },
+  {
+   "t": "Comente",
+   "inicio": 105.36,
+   "fim": 105.68
+  },
+  {
+   "t": "cristal,",
+   "inicio": 105.72,
+   "fim": 106.4
+  },
+  {
+   "t": "e",
+   "inicio": 106.44,
+   "fim": 106.48
+  },
+  {
+   "t": "eu",
+   "inicio": 106.52,
+   "fim": 106.56
+  },
+  {
+   "t": "te",
+   "inicio": 106.64,
+   "fim": 106.72
+  },
+  {
+   "t": "mando",
+   "inicio": 106.84,
+   "fim": 106.96
+  },
+  {
+   "t": "o",
+   "inicio": 107.0,
+   "fim": 107.04
+  },
+  {
+   "t": "link",
+   "inicio": 107.16,
+   "fim": 107.28
+  },
+  {
+   "t": "da",
+   "inicio": 107.36,
+   "fim": 107.44
+  },
+  {
+   "t": "amostra",
+   "inicio": 107.56,
+   "fim": 107.84
+  },
+  {
+   "t": "grátis.",
+   "inicio": 107.92,
+   "fim": 108.64
+  }
+ ]
+}
