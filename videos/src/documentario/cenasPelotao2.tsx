@@ -467,8 +467,8 @@ const CenaIdiota: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 23. O Duplo: dois homens iguais
 const CenaDuplo: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const t24 = q("vinte");
-  const tHomem = q("Duplo");
+  const t24 = 0;
+  const tHomem = q("igual");
   const separa = prog(f, tHomem - 4, tHomem + 24, Easing.inOut(Easing.cubic));
   const cam = f < tHomem - 4
     ? { x: interpolate(f, [0, tHomem], [150, 110]), y: interpolate(f, [0, tHomem], [-40, -90]), zoom: interpolate(f, [0, tHomem], [1.35, 1.6]) }
@@ -498,11 +498,11 @@ const CenaDuplo: React.FC<PropsCena> = ({ dur, q }) => {
         <Poeira n={70} semente="neblina-duplo" cor="#9DB3A8" forca={0.7} deriva={f * 2} />
       </Plano>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
-        <Entra em={t24}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 150, lineHeight: 1, color: COR.dourado, textShadow: sombraTexto }}>1846</div>
+        <Entra em={t24 + 4}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.34em", color: COR.dourado, textShadow: sombraTexto }}>O DUPLO</div>
         </Entra>
-        <Entra em={t24 + 10}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, color: COR.papel, textShadow: sombraTexto }}>aos 24 anos</div>
+        <Entra em={tHomem + 14}>
+          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 54, color: COR.papel, textShadow: sombraTexto, marginTop: 16 }}>até no nome</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo="audio/sfx/passos/footstep_concrete_000.ogg" em={tHomem} volume={0.4} />

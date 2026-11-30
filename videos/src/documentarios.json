@@ -122,16 +122,16 @@
      "fala": "Anos depois, aquele minuto virou uma cena de O Idiota."
     },
     {
-     "id": "duplo",
-     "tipo": "duplo",
-     "fala": "E o Dostoiévski de antes da praça, aos vinte e quatro anos, está em O Duplo.",
-     "tag": "warmly"
+     "id": "selo",
+     "tipo": "livro",
+     "tag": "warmly",
+     "fala": "Aqui no Escaravelho, traduzimos do russo um livro que ele escreveu antes de tudo isso: O Duplo.",
+     "pausa": 0.3
     },
     {
-     "id": "livro",
-     "tipo": "livro",
-     "fala": "Nova tradução, direto do russo.",
-     "pausa": 0.3
+     "id": "premissa",
+     "tipo": "duplo",
+     "fala": "Um homem que encontra outro igual a ele, até no nome."
     },
     {
      "id": "chamada",
