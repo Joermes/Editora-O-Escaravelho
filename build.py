@@ -61,7 +61,7 @@ def capa_web(b):
         tamanho = im.size
     return web.relative_to(ROOT).as_posix(), tamanho
 
-SITE = "https://joermes.github.io/Editora-O-Escaravelho/"
+SITE = "https://editoraoescaravelho.github.io/"
 SETA = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
 
 
