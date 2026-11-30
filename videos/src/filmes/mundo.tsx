@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, random } from "remotion";
+import { Img, interpolate, random, staticFile } from "remotion";
 import { clamp } from "../doc/tema";
 
 // Motor dos "filmes": um mundo em profundidade atravessado por uma câmera
@@ -260,5 +260,35 @@ export const Neve: React.FC<{ t: number; n?: number; vento?: number; queda?: num
         return <div key={i} style={{ position: "absolute", left: sx, top: sy, width: tam + comp, height: tam, marginLeft: -(tam + comp) / 2, marginTop: -tam / 2, borderRadius: tam, background: "#FFFFFF", opacity: o, transform: `rotate(${ang}deg)`, zIndex: Math.round(200000 - dz) }} />;
       })}
     </>
+  );
+};
+
+// ---------------------------------------------------------------- recortes de gravura
+// Ilustrações de cenário geradas por scripts/gerar_arte.py (public/cenario):
+// recorte com corpo de papel e traço, mais a máscara das janelas acesas.
+
+const mascara = (src: string): React.CSSProperties => ({ WebkitMaskImage: `url(${src})`, maskImage: `url(${src})`, WebkitMaskSize: "100% 100%", maskSize: "100% 100%", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" });
+
+/**
+ * Um recorte de gravura. `tom` multiplica a cor (noite, sombra); `bruma` cobre
+ * com a cor do ar (perspectiva atmosférica); `luz` acende as janelas.
+ */
+export const Recorte: React.FC<{ nome: string; tom?: string; bruma?: string; brumaForca?: number; luz?: number; corLuz?: string; espelho?: boolean }> = ({ nome, tom, bruma, brumaForca = 0, luz = 0, corLuz = "#FFC56E", espelho }) => {
+  const src = staticFile(`cenario/${nome}.webp`);
+  const srcLuz = staticFile(`cenario/${nome}_luz.webp`);
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: espelho ? "scaleX(-1)" : undefined }}>
+      <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+      {tom ? <div style={{ position: "absolute", inset: 0, background: tom, mixBlendMode: "multiply", ...mascara(src) }} /> : null}
+      {bruma && brumaForca > 0 ? <div style={{ position: "absolute", inset: 0, background: bruma, opacity: brumaForca, ...mascara(src) }} /> : null}
+      {luz > 0 ? (
+        <>
+          <Img src={srcLuz} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+          <div style={{ position: "absolute", inset: 0, opacity: luz, filter: `drop-shadow(0 0 6px ${corLuz}) drop-shadow(0 0 22px ${corLuz})` }}>
+            <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, #FFE2A6, ${corLuz})`, ...mascara(srcLuz) }} />
+          </div>
+        </>
+      ) : null}
+    </div>
   );
 };

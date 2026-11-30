@@ -8,7 +8,7 @@ import { VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
 import { SFX, Som, Trilha } from "../doc/som";
 import { COR, FPS, TEXTO, TITULO, capaLocal, clamp, livroPorNumero } from "../doc/tema";
 import narracao from "../narracao/dickens-bergkristall.json";
-import { ALT, Aldeia, CHAO, CamCtx, Casario, LARG, Lasca, Neve, No, Nuvem, Pinheiros, Serra, trilho, type Cam } from "./mundo";
+import { ALT, CHAO, CamCtx, LARG, Lasca, Neve, No, Nuvem, Recorte, trilho, type Cam } from "./mundo";
 
 // "De Londres ao cristal": a ponte Dickens → Bergkristall num plano só.
 // A câmera sai de uma rua de Londres em 1843, sobe pelas nuvens, desce nos
@@ -20,15 +20,15 @@ const FIM = Math.round(NAR.duracao * FPS) + 16;
 export const CRISTAL_FILME_QUADROS = FIM + Math.round(VINHETA_CURTA_S * FPS);
 
 // velocidade da câmera (unidades por segundo): nunca para
-const T_V = [0, 2.7, 3.3, 4.0, 4.6, 8.8, 13.6, 14.4, 16.8, 17.5, 22.0, 22.5, 23.2, 32];
-const V = [380, 450, 3800, 3800, 330, 380, 430, 950, 800, 190, 190, 1600, 160, 110];
+const T_V = [0, 2.3, 3.4, 4.0, 5.0, 8.8, 13.4, 14.6, 16.6, 17.4, 22.0, 22.5, 23.4, 32];
+const V = [360, 420, 3300, 3300, 340, 380, 430, 820, 760, 300, 300, 1100, 150, 110];
 const Z = trilho(T_V, V, CRISTAL_FILME_QUADROS + 2, FPS);
 const zEm = (t: number) => Z[Math.max(0, Math.min(Z.length - 1, Math.round(t * FPS)))];
 /** z de um objeto que está a `d` da câmera no instante `t`. */
 const em = (t: number, d: number) => zEm(t) + d;
 
-const yCam = (t: number) => interpolate(t, [0, 2.5, 3.4, 4.2, 5.0, 8.8, 32], [150, 110, -900, -1500, -950, 180, 180], { ...clamp, easing: Easing.inOut(Easing.sin) });
-const tiltCam = (t: number) => interpolate(t, [2.5, 3.4, 4.3, 5.4, 8.6], [0, 420, 60, -260, 0], { ...clamp, easing: Easing.inOut(Easing.sin) });
+const yCam = (t: number) => interpolate(t, [0, 2.2, 3.4, 4.2, 5.2, 8.8, 32], [170, 150, -1000, -1500, -900, 180, 180], { ...clamp, easing: Easing.inOut(Easing.sin) });
+const tiltCam = (t: number) => interpolate(t, [2.2, 3.4, 4.3, 5.6, 8.8], [0, 380, 40, -220, 0], { ...clamp, easing: Easing.inOut(Easing.sin) });
 
 /** Gravura com corpo: a silhueta preenchida (public/ilustracoes/silhuetas) fica atrás do traço, para o fundo não atravessar a figura. */
 const GravuraCheia: React.FC<{ nome: string; traco: string; corpo: string }> = ({ nome, traco, corpo }) => {
@@ -66,19 +66,31 @@ const Ceu: React.FC<{ t: number; tilt: number }> = ({ t, tilt }) => {
           ))
         : null}
       {/* lua */}
-      <div style={{ position: "absolute", left: 720, top: 250 + tilt * 0.5, width: 150, height: 150, borderRadius: "50%", background: "radial-gradient(circle at 40% 40%, #FFFDF2, #E6E2C8)", boxShadow: "0 0 90px 40px rgba(255,250,220,0.28)", opacity: interpolate(t, [0, 3.0, 3.6, 14.2, 15.2, 17], [1, 1, 0, 0, 0.9, 0], clamp) }} />
+      <div style={{ position: "absolute", left: 720, top: 250 + tilt * 0.5, width: 150, height: 150, borderRadius: "50%", background: "radial-gradient(circle at 40% 40%, #FFFDF2, #E6E2C8)", boxShadow: "0 0 90px 40px rgba(255,250,220,0.28)", opacity: interpolate(t, [0, 3.0, 3.6, 14.2, 15.2, 17], [1, 1, 0, 0, 0, 0], clamp) }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: h, bottom: 0, background: `linear-gradient(180deg, ${chao1}, ${chao2})` }} />
     </AbsoluteFill>
   );
 };
 
-// ---------------------------------------------------------------- texto no espaço
-/** Frase que mora no mundo: nasce ao longe quando é dita, cresce e atravessa a câmera. */
-const Texto: React.FC<{ quando: number; x?: number; dy?: number; children: React.ReactNode; tam?: number; cor?: string; italico?: boolean; linhas?: number; d?: number }> = ({ quando, x = 0, dy = -260, children, tam = 110, cor = "#FFFFFF", italico, linhas = 1, d = 900 }) => (
-  <No x={x} y={yCam(quando + 0.7) + dy} z={em(quando, d)} w={1200} h={tam * 1.12 * linhas} ancora="centro" perto={[430, 640]} longe={[d + 40, d + 260]}>
-    <div style={{ width: 1200, textAlign: "center", fontFamily: TITULO, fontWeight: 600, fontStyle: italico ? "italic" : "normal", fontSize: tam, lineHeight: 1.12, color: cor, whiteSpace: "pre-line", textShadow: cor === "#16222F" || cor === "#8A5A14" ? "0 0 30px rgba(255,255,255,0.9), 0 0 8px rgba(255,255,255,0.8)" : "0 6px 40px rgba(0,0,0,0.6), 0 0 12px rgba(0,0,0,0.4)" }}>{children}</div>
-  </No>
-);
+// ---------------------------------------------------------------- frases
+/**
+ * Frase presa à câmera: entra quando é dita, respira (aproxima devagar) e sai
+ * antes da próxima. Fica sempre dentro da área segura: nenhuma letra é cortada.
+ */
+const Frase: React.FC<{ t: number; de: number; ate: number; y?: number; x?: number; children: React.ReactNode; tam?: number; cor?: string; italico?: boolean; contorno?: "claro" | "escuro" }> = ({ t, de, ate, y = 620, x = 0, children, tam = 110, cor = "#FFFFFF", italico, contorno = "escuro" }) => {
+  if (t < de - 0.05 || t > ate + 0.05) {
+    return null;
+  }
+  const entra = interpolate(t, [de, de + 0.45], [0, 1], { ...clamp, easing: suave });
+  const sai = interpolate(t, [ate - 0.3, ate], [1, 0], clamp);
+  const vida = interpolate(t, [de, ate], [0, 1], clamp);
+  const sombra = contorno === "claro" ? "0 0 34px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.9)" : "0 6px 44px rgba(0,0,0,0.7), 0 0 14px rgba(0,0,0,0.55)";
+  return (
+    <div style={{ position: "absolute", left: 70 + x, right: 70 - x, top: y, textAlign: "center", fontFamily: TITULO, fontWeight: 600, fontStyle: italico ? "italic" : "normal", fontSize: tam, lineHeight: 1.08, color: cor, whiteSpace: "pre-line", textShadow: sombra, opacity: entra * sai, transform: `translateY(${(1 - entra) * 46}px) scale(${0.94 + vida * 0.07})`, filter: entra < 1 ? `blur(${(1 - entra) * 10}px)` : undefined, letterSpacing: `${(1 - entra) * 0.06}em` }}>
+      {children}
+    </div>
+  );
+};
 
 // ---------------------------------------------------------------- contador de anos
 const Ano: React.FC<{ t: number; de: number; ate: number; t0: number; t1: number; entra: number; sai: number; y: number; rotulo: (ano: number) => string; cor?: string }> = ({ t, de, ate, t0, t1, entra, sai, y, rotulo, cor = COR.douradoClaro }) => {
@@ -99,192 +111,152 @@ const Ano: React.FC<{ t: number; de: number; ate: number; t0: number; t1: number
 };
 
 // ---------------------------------------------------------------- o mundo
-const POSTES = [460, 1150, 1900];
-const RUA = [700, 1020, 1360, 1750, 2200];
-const FILEIRAS = Array.from({ length: 26 }).map((_, i) => ({ z: em(4.8, 500) + i * 190, lado: i % 2 ? 1 : -1, i }));
-const LASCAS = Array.from({ length: 26 }).map((_, i) => {
-  const ang = r("la", i) * Math.PI * 2;
-  const raio = 560 + r("lr", i) * 380;
-  return { z: em(T.caverna, 260) + i * 60, x: Math.cos(ang) * raio, y: 180 + Math.sin(ang) * raio * 1.5, w: 240 + r("lw", i) * 320, h: 700 + r("lh", i) * 900, giro: (ang * 180) / Math.PI + 90, i };
+// tamanho (px) de cada recorte de public/cenario, para manter a proporção
+const PECAS = {
+  londres_fileira_a: [2752, 1008],
+  londres_fileira_b: [2674, 1126],
+  londres_horizonte: [2752, 528],
+  poste_gas: [276, 1386],
+  pinheiro_a: [556, 1336],
+  pinheiros_grupo: [2302, 1388],
+  aldeia: [2500, 1146],
+  serra_a: [2752, 680],
+  serra_b: [2752, 530],
+  cristal_unico: [436, 1350],
+  cristais: [1302, 1420],
+  rochedo_neve: [2446, 552],
+} as const;
+type NomePeca = keyof typeof PECAS;
+
+/** Um recorte de gravura no mundo: `larg` em unidades do mundo, altura pela proporção. Não some: só sai pela borda. */
+const Peca: React.FC<{ nome: NomePeca; x: number; z: number; larg: number; y?: number; o?: number } & Omit<React.ComponentProps<typeof Recorte>, "nome">> = ({ nome, x, z, larg, y = CHAO, o = 1, ...resto }) => {
+  const h = (larg * PECAS[nome][1]) / PECAS[nome][0];
+  return (
+    <No x={x} y={y} z={z} w={larg} h={h} perto={[2, 3]} opacidade={o}>
+      <Recorte nome={nome} {...resto} />
+    </No>
+  );
+};
+
+const NOITE = "#33457F";
+const AR_LONDRES = "#3B4877";
+const AR_ALPES = "#DCE6F0";
+
+const ARVORES = Array.from({ length: 30 }).map((_, i) => ({ z: em(4.7, 900) + i * 235, lado: i % 2 ? 1 : -1, x: 1330 + r("ax", i) * 1100, larg: 1250 + r("al", i) * 500, i }));
+const SOLTAS = Array.from({ length: 22 }).map((_, i) => ({ z: em(4.7, 700) + i * 320 + r("sz", i) * 120, lado: i % 2 ? -1 : 1, x: 640 + r("sx", i) * 420, larg: 250 + r("sl", i) * 130, i }));
+const ROCHAS = Array.from({ length: 12 }).map((_, i) => ({ z: em(5.2, 1200) + i * 590, lado: i % 2 ? 1 : -1, x: 1010 + r("rx", i) * 380, i }));
+const CRISTAIS = Array.from({ length: 46 }).map((_, i) => {
+  const ang = (i * 2.399963) % (Math.PI * 2); // ângulo áureo: espalha em volta do eixo sem repetir
+  const alt = 820 + r("ch", i) * 420;
+  const raio = 330 + r("cr", i) * 200 + alt / 2;
+  return { z: em(T.caverna, 520) + i * 50, x: Math.cos(ang) * raio, y: 180 + Math.sin(ang) * raio * 1.45, alt, giro: (ang * 180) / Math.PI - 90, i };
 });
 
 const Mundo: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
-  const zKid = cam.z + interpolate(t, [8.4, 10.2, 15.2, 17.0], [1900, 760, 760, 2600], { ...clamp, easing: Easing.inOut(Easing.sin) });
-  const passo = Math.sin(t * 7.2);
+  const zKid = cam.z + interpolate(t, [8.4, 10.4, 15.4, 17.0], [2100, 800, 800, 2400], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const passo = Math.sin(t * 6.4);
+  const dentro = interpolate(t, [T.caverna - 0.35, T.caverna + 0.15, T.explode - 0.05, T.explode + 0.2], [0, 1, 1, 0], clamp);
+  const fora = (t > 3.3 && t < T.caverna + 0.2) || t > T.explode ? 1 : 0;
+  const pisca = (i: number) => 0.9 + 0.1 * Math.sin(t * 2.1 + i * 1.7);
   return (
     <>
       {/* ---------- Londres, 1843 ---------- */}
-      <No x={0} y={CHAO} z={3300} w={5200} h={900} perto={[500, 1100]}>
-        <Casario semente="fundo" w={5200} h={900} cor="#39446E" acesas={0.22} />
-      </No>
-      {/* cúpula ao longe */}
-      <No x={-500} y={CHAO - 380} z={3600} w={900} h={1100} perto={[500, 1100]}>
-        <svg width={900} height={1100} viewBox="0 0 900 1100">
-          <path d="M150,1100 L150,620 C150,330 330,210 450,200 C570,210 750,330 750,620 L750,1100 Z" fill="#46527F" />
-          <rect x={415} y={60} width={70} height={150} fill="#46527F" />
-          <path d="M405,70 L450,0 L495,70 Z" fill="#46527F" />
-        </svg>
-      </No>
-      {RUA.map((z, i) => (
+      <Peca nome="londres_horizonte" x={0} z={5400} larg={11000} tom={NOITE} bruma={AR_LONDRES} brumaForca={0.62} />
+      <Peca nome="londres_fileira_a" x={-200} z={3500} larg={4200} tom={NOITE} bruma={AR_LONDRES} brumaForca={0.4} luz={pisca(9)} />
+      {[950, 1750, 2550].map((z, i) => (
         <React.Fragment key={z}>
-          <No x={-1750} y={CHAO} z={z} w={2700} h={820} perto={[150, 420]}>
-            <Casario semente={`e${i}`} w={2700} h={820} cor={["#0A0D1C", "#101530", "#171E40", "#1F2850", "#28325E"][i]} acesas={0.34} />
-          </No>
-          <No x={1750} y={CHAO} z={z + 90} w={2700} h={820} perto={[150, 420]}>
-            <Casario semente={`d${i}`} w={2700} h={820} cor={["#0A0D1C", "#101530", "#171E40", "#1F2850", "#28325E"][i]} acesas={0.34} />
-          </No>
+          <Peca nome={i % 2 ? "londres_fileira_b" : "londres_fileira_a"} x={-1600} z={z} larg={2500} tom={NOITE} bruma={AR_LONDRES} brumaForca={i * 0.14} luz={pisca(i)} espelho={i === 2} />
+          <Peca nome={i % 2 ? "londres_fileira_a" : "londres_fileira_b"} x={1600} z={z + 170} larg={2500} tom={NOITE} bruma={AR_LONDRES} brumaForca={i * 0.14 + 0.05} luz={pisca(i + 4)} espelho={i !== 1} />
         </React.Fragment>
       ))}
-      {POSTES.map((z, i) => (
-        <No key={z} x={i % 2 ? 330 : -330} y={CHAO} z={z} w={300} h={640} perto={[110, 300]}>
-          <div style={{ position: "absolute", left: 143, top: 150, width: 14, height: 490, background: "#05070E" }} />
-          <div style={{ position: "absolute", left: 120, top: 90, width: 60, height: 70, background: "#FFD489", clipPath: "polygon(20% 0, 80% 0, 100% 100%, 0 100%)", opacity: 0.85 + 0.15 * Math.sin(t * 9 + i) }} />
-          <div style={{ position: "absolute", left: -150, top: -180, width: 600, height: 600, background: "radial-gradient(circle, rgba(255,206,120,0.6), rgba(255,190,90,0.16) 35%, rgba(255,190,90,0) 65%)" }} />
-        </No>
-      ))}
-      {/* bruma da rua */}
-      {[900, 1500, 2100, 2700].map((z, i) => (
-        <No key={z} x={(i % 2 ? 1 : -1) * 200} y={CHAO + 120} z={z} w={3600} h={900} perto={[120, 500]} opacidade={0.28}>
-          <Nuvem semente={`br${i}`} w={3600} h={900} cor="150,165,215" />
+      {[700, 1420, 2150].map((z, i) => {
+        const lado = i % 2 ? 1 : -1;
+        return (
+          <React.Fragment key={z}>
+            <No x={lado * 300} y={CHAO - 520} z={z + 2} w={900} h={900} ancora="centro" perto={[2, 3]}>
+              <div style={{ width: 900, height: 900, background: "radial-gradient(circle, rgba(255,206,120,0.5), rgba(255,190,90,0.14) 32%, rgba(255,190,90,0) 62%)", opacity: 0.9 + 0.1 * Math.sin(t * 7 + i * 2) }} />
+            </No>
+            <Peca nome="poste_gas" x={lado * 300} z={z} larg={128} tom="#5A5F86" luz={1} corLuz="#FFD27A" />
+            {/* reflexo do lampião no calçamento molhado */}
+            <No x={lado * 300} y={CHAO + 46} z={z} w={520} h={90} perto={[2, 3]}>
+              <div style={{ width: 520, height: 90, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(255,200,110,0.55), rgba(255,190,90,0) 68%)" }} />
+            </No>
+          </React.Fragment>
+        );
+      })}
+      {/* bruma baixa da rua */}
+      {[1000, 1800, 2700, 3900].map((z, i) => (
+        <No key={z} x={(i % 2 ? 1 : -1) * 260} y={CHAO + 160} z={z} w={4200} h={760} perto={[160, 520]} opacidade={0.3}>
+          <Nuvem semente={`br${i}`} w={4200} h={760} cor="150,165,215" />
         </No>
       ))}
 
       {/* ---------- nuvens entre os dois mundos ---------- */}
       {Array.from({ length: 16 }).map((_, i) => (
-        <No key={i} x={(r("cx", i) - 0.5) * 3600} y={-900 - r("cy", i) * 1400} z={2500 + i * 190} w={2600} h={1500} ancora="centro" perto={[90, 600]} longe={[1500, 2400]}>
+        <No key={i} x={(r("cx", i) - 0.5) * 3600} y={-1000 - r("cy", i) * 1400} z={2700 + i * 190} w={2600} h={1500} ancora="centro" perto={[90, 600]} longe={[800, 1400]}>
           <Nuvem semente={`nu${i}`} w={2600} h={1500} />
         </No>
       ))}
 
       {/* ---------- os Alpes de Stifter ---------- */}
-      <No x={1500} y={CHAO} z={32000} w={52000} h={9500} longe={[26000, 29500]}>
-        <div style={{ transform: "scale(10)", transformOrigin: "0 0" }}><Serra semente="s1" w={5200} h={950} cor="#AFC0D2" neve="#F7FAFC" pontas={7} /></div>
-      </No>
-      <No x={-2500} y={CHAO} z={27000} w={44000} h={6200} longe={[21500, 24500]}>
-        <div style={{ transform: "scale(10)", transformOrigin: "0 0" }}><Serra semente="s2" w={4400} h={620} cor="#8FA5BC" neve="#F2F6FA" pontas={9} /></div>
-      </No>
+      <Peca nome="serra_a" x={-9000} z={34000} larg={30000} bruma={AR_ALPES} brumaForca={0.62} o={fora} />
+      <Peca nome="serra_a" x={20500} z={34000} larg={30000} bruma={AR_ALPES} brumaForca={0.62} espelho o={fora} />
       {/* a montanha do livro (gravura da edição) */}
-      <No x={200} y={CHAO} z={23500} w={13000} h={4960} longe={[18000, 21000]}>
-        <Gravura nome="Bergkristall_B01_montanha" cor="#1F3147" estilo={{ position: "absolute", inset: 0 }} />
+      <No x={300} y={CHAO} z={25500} w={15000} h={5720} perto={[2, 3]} opacidade={fora}>
+        <GravuraCheia nome="Bergkristall_B01_montanha" traco="#22344C" corpo="#EEF3F8" />
       </No>
-      <No x={3000} y={CHAO} z={21500} w={30000} h={2600} longe={[15500, 17500]}>
-        <div style={{ transform: "scale(10)", transformOrigin: "0 0" }}><Serra semente="s3" w={3000} h={260} cor="#6F8AA6" neve="#E8EFF5" pontas={11} /></div>
-      </No>
-      <No x={-1500} y={CHAO} z={19500} w={24000} h={1500} longe={[13000, 15000]}>
-        <div style={{ transform: "scale(10)", transformOrigin: "0 0" }}><Serra semente="s4" w={2400} h={150} cor="#4F6C88" neve="#DCE7F0" pontas={13} /></div>
-      </No>
-      {/* aldeia */}
-      <No x={1750} y={CHAO} z={em(8.6, 2600)} w={1900} h={900} perto={[600, 1100]} longe={[4200, 5200]}>
-        <Aldeia semente="al" w={1900} h={900} />
-      </No>
-      {FILEIRAS.map(({ z, lado, i }) => (
-        <No key={i} x={lado * (1180 + r("fx", i) * 700)} y={CHAO} z={z} w={1300} h={560 + r("fh", i) * 300} perto={[130, 380]} longe={[5200, 6400]}>
-          <Pinheiros semente={`p${i}`} w={1300} h={560 + r("fh", i) * 300} n={4} cor={i % 3 ? "#17322F" : "#1E3D3A"} />
-        </No>
+      <Peca nome="serra_b" x={-5450} z={22000} larg={11000} bruma={AR_ALPES} brumaForca={0.5} o={fora} />
+      <Peca nome="serra_b" x={5500} z={22000} larg={11000} bruma={AR_ALPES} brumaForca={0.5} espelho o={fora} />
+      <Peca nome="serra_b" x={-16400} z={22000} larg={11000} bruma={AR_ALPES} brumaForca={0.5} espelho o={fora} />
+      <Peca nome="serra_b" x={16450} z={22000} larg={11000} bruma={AR_ALPES} brumaForca={0.5} o={fora} />
+      <Peca nome="aldeia" x={2050} z={em(8.6, 3000)} larg={2500} luz={1} bruma={AR_ALPES} brumaForca={0.08} o={fora} />
+      {ARVORES.map((a) => (
+        <Peca key={a.i} nome="pinheiros_grupo" x={a.lado * a.x} z={a.z} larg={a.larg} espelho={a.i % 3 === 0} o={fora} />
       ))}
-      {/* dunas de neve: dão chão e paralaxe rente */}
-      {Array.from({ length: 30 }).map((_, i) => (
-        <No key={i} x={(r("dx", i) - 0.5) * 2600} y={CHAO + 40} z={em(4.8, 300) + i * 180} w={1500} h={150} perto={[90, 260]} longe={[3600, 4600]}>
-          <div style={{ width: 1500, height: 150, borderRadius: "50%", background: "radial-gradient(ellipse at 50% 20%, #FFFFFF, rgba(214,226,238,0.9) 55%, rgba(200,214,230,0) 72%)" }} />
-        </No>
+      {SOLTAS.map((a) => (
+        <Peca key={a.i} nome="pinheiro_a" x={a.lado * a.x} z={a.z} larg={a.larg} espelho={a.i % 2 === 0} o={fora} />
       ))}
-      {Array.from({ length: 14 }).map((_, i) => (
-        <No key={`a${i}`} x={(r("ax", i) - 0.5) * 3000} y={CHAO + 40} z={em(T.explode, 500) + i * 170} w={1700} h={170} perto={[90, 260]} opacidade={t > T.explode ? 1 : 0}>
-          <div style={{ width: 1700, height: 170, borderRadius: "50%", background: "radial-gradient(ellipse at 50% 20%, #FFFFFF, rgba(236,226,226,0.9) 55%, rgba(230,214,214,0) 72%)" }} />
-        </No>
+      {ROCHAS.map((a) => (
+        <Peca key={a.i} nome="rochedo_neve" x={a.lado * a.x} z={a.z} larg={900} y={CHAO + 30} espelho={a.i % 2 === 0} o={fora} />
       ))}
-      {Array.from({ length: 8 }).map((_, i) => (
-        <No key={`b${i}`} x={(i % 2 ? 1 : -1) * (1300 + r("bx", i) * 600)} y={CHAO} z={em(T.explode, 900) + i * 260} w={1300} h={700} perto={[130, 380]} opacidade={t > T.explode ? 1 : 0}>
-          <Pinheiros semente={`q${i}`} w={1300} h={700} n={4} />
+      {/* ondulações da neve: dão chão e paralaxe rente */}
+      {Array.from({ length: 56 }).map((_, i) => (
+        <No key={i} x={(r("dx", i) - 0.5) * 3000} y={CHAO + 60} z={em(4.7, 300) + i * 175} w={1700} h={150} perto={[150, 420]} opacidade={fora * 0.9}>
+          <div style={{ width: 1700, height: 150, borderRadius: "50%", background: "radial-gradient(ellipse at 50% 15%, rgba(255,255,255,0.95), rgba(206,220,234,0.75) 50%, rgba(200,214,230,0) 72%)" }} />
         </No>
       ))}
       {/* as duas crianças (gravura da edição) */}
-      <No x={Math.sin(t * 0.8) * 30} y={CHAO + 8} z={zKid} w={540} h={678} perto={[200, 420]} longe={[1500, 2300]} opacidade={interpolate(t, [8.3, 9.0, 16.0, 17.0], [0, 1, 1, 0], clamp)}>
-        <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 100%", transform: `translateY(${-Math.abs(passo) * 9}px) rotate(${passo * 1.6}deg)` }}>
+      <No x={Math.sin(t * 0.6) * 18} y={CHAO + 8} z={zKid} w={540} h={678} perto={[2, 3]} opacidade={interpolate(t, [8.3, 8.9, 16.8, 17.0], [0, 1, 1, 0], clamp)}>
+        <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 100%", transform: `translateY(${-Math.abs(passo) * 6}px) rotate(${passo * 0.9}deg)` }}>
           <GravuraCheia nome="Bergkristall_B03_irmaos_caminho" traco="#16222F" corpo="#F3ECDD" />
         </div>
       </No>
       {/* o marco na neve */}
-      <No x={-470} y={CHAO + 10} z={em(15.0, 620)} w={420} h={468} perto={[170, 380]} longe={[2400, 3200]}>
+      <No x={-640} y={CHAO + 10} z={em(15.2, 760)} w={420} h={468} perto={[2, 3]} opacidade={fora}>
         <GravuraCheia nome="Bergkristall_B05_marco_neve" traco="#16222F" corpo="#F3ECDD" />
       </No>
 
-      {/* ---------- a boca do gelo ---------- */}
-      <No x={0} y={180} z={em(T.caverna, 240)} w={7000} h={9000} ancora="centro" perto={[60, 200]} longe={[2600, 3400]}>
-        <svg width={7000} height={9000} viewBox="0 0 7000 9000">
-          <path fillRule="evenodd" d="M0,0 H7000 V9000 H0 Z M3500,3820 L3780,3990 L3960,4330 L3900,4760 L3700,5150 L3460,5230 L3200,5080 L3040,4700 L3020,4300 L3200,3980 Z" fill="#0A1930" />
-          <path d="M3500,3820 L3780,3990 L3960,4330 L3900,4760 L3700,5150 L3460,5230 L3200,5080 L3040,4700 L3020,4300 L3200,3980 Z" fill="none" stroke="#BFE4FF" strokeOpacity={0.7} strokeWidth={10} />
-        </svg>
+      {/* ---------- dentro do gelo ---------- */}
+      <No x={cam.x} y={cam.y} z={cam.z + 5200} w={6800} h={11600} ancora="centro" perto={[2, 3]} opacidade={dentro}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 50% 42% at 50% 50%, #7CC6F8, #1D5FA6 38%, #0A2247 68%, #040F24)" }} />
+        <Gravura nome="Bergkristall_B07_gelo" cor="rgba(215,240,255,0.42)" estilo={{ position: "absolute", left: 1700, top: 3100, width: 3400, height: 5400, transform: `scale(${1 + (t - T.caverna) * 0.025})` }} />
       </No>
-      {/* fundo do gelo: acompanha a câmera */}
-      <No x={cam.x} y={cam.y} z={cam.z + 2500} w={3200} h={5400} ancora="centro" opacidade={interpolate(t, [T.caverna - 0.5, T.caverna + 0.1, T.explode - 0.05, T.explode + 0.25], [0, 1, 1, 0], clamp)}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 55% 45% at 50% 50%, #5FB6F2, #154C8C 45%, #061730 80%)" }} />
-        <Gravura nome="Bergkristall_B07_gelo" cor="rgba(210,238,255,0.5)" estilo={{ position: "absolute", left: 700, top: 1300, width: 1800, height: 2800, transform: `scale(${1 + (t - T.caverna) * 0.03})` }} />
-      </No>
-      {LASCAS.map((l) => (
-        <No key={l.i} x={l.x} y={l.y} z={l.z} w={l.w} h={l.h} ancora="centro" perto={[70, 300]} longe={[1900, 2500]} opacidade={interpolate(t, [T.explode, T.explode + 0.3], [1, 0], clamp)}>
-          <div style={{ width: l.w, height: l.h, transform: `rotate(${l.giro + Math.sin(t * 0.9 + l.i) * 4}deg)`, filter: `brightness(${1 + 0.35 * Math.sin(t * 3 + l.i * 1.7)})` }}>
-            <Lasca semente={`k${l.i}`} w={l.w} h={l.h} tom={l.i % 3 ? "#8FD0FF" : "#C9B8FF"} />
-          </div>
-        </No>
+      {CRISTAIS.map((c) => {
+        const lado = c.alt * 1.1;
+        return (
+          <No key={c.i} x={c.x} y={c.y} z={c.z} w={lado} h={lado} ancora="centro" perto={[2, 3]} opacidade={dentro}>
+            <div style={{ position: "absolute", left: (lado - c.alt * 0.323) / 2, top: (lado - c.alt) / 2, width: c.alt * 0.323, height: c.alt, transform: `rotate(${c.giro}deg)` }}>
+              <Recorte nome="cristal_unico" tom={c.i % 3 ? "#9FD2FF" : "#C7BBFF"} bruma="#FFFFFF" brumaForca={0.1 + 0.12 * (0.5 + 0.5 * Math.sin(t * 2.4 + c.i * 1.3))} />
+            </div>
+          </No>
+        );
+      })}
+      {[-1, 1].map((lado) => (
+        <Peca key={lado} nome="cristais" x={lado * 760} y={180 + 1500} z={em(21.2, 900)} larg={900} tom="#9FD2FF" bruma="#FFFFFF" brumaForca={0.14} espelho={lado > 0} o={dentro} />
       ))}
     </>
   );
 };
-
-/** Os textos moram no mesmo espaço, mas acima da correção de cor. */
-const Textos: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => (
-  <>
-    <Texto quando={-0.6} dy={-430} tam={50} cor={COR.douradoClaro}>
-      SE VOCÊ AMA
-    </Texto>
-    <Texto quando={0.3} dy={-330} tam={150} italico linhas={2}>
-      {"Um Conto\nde Natal"}
-    </Texto>
-    <Texto quando={2.0} dy={-120} tam={46} cor={COR.douradoClaro}>
-      CHARLES DICKENS · LONDRES
-    </Texto>
-
-    <Texto quando={5.75} dy={-300} tam={44} cor="#16222F">
-      ADALBERT STIFTER PUBLICA
-    </Texto>
-    <Texto quando={6.6} dy={-360} tam={120} cor="#16222F" italico linhas={2}>
-      {"a sua história\nde Natal"}
-    </Texto>
-
-    <Texto quando={8.7} dy={-440} tam={112} cor="#16222F">
-      Sem fantasmas.
-    </Texto>
-    <Texto quando={10.0} x={-60} dy={-450} tam={112} cor="#16222F" italico>
-      Duas crianças,
-    </Texto>
-    <Texto quando={11.05} x={60} dy={-460} tam={118} cor="#16222F" italico>
-      uma montanha
-    </Texto>
-    <Texto quando={12.1} dy={-500} tam={112} cor="#8A5A14" linhas={2}>
-      {"e a véspera\nde Natal."}
-    </Texto>
-
-    <Texto quando={13.75} x={-120} dy={-520} tam={170} italico d={1100}>
-      A noite,
-    </Texto>
-    <Texto quando={14.55} x={140} dy={-380} tam={170} italico d={1150}>
-      a neve
-    </Texto>
-    <Texto quando={15.2} x={-80} dy={-240} tam={170} cor="#BFE4FF" italico d={1150}>
-      e o gelo
-    </Texto>
-    <Texto quando={15.95} dy={300} tam={70} cor={COR.douradoClaro} d={1150}>
-      MUDAM O CAMINHO
-    </Texto>
-
-    {/* o nome do conto, dentro do cristal */}
-    <No x={0} y={cam.y - 40} z={em(21.9, 760)} w={1200} h={260} ancora="centro" perto={[200, 420]} opacidade={interpolate(t, [T.titulo - 0.5, T.titulo + 0.2, T.explode, T.explode + 0.2], [0, 1, 1, 0], clamp)}>
-      <div style={{ width: 1200, textAlign: "center", fontFamily: TITULO, fontWeight: 600, fontSize: 34, letterSpacing: "0.3em", color: "#DDF1FF", textShadow: "0 0 24px rgba(120,200,255,0.9)" }}>E O CHAMOU DE</div>
-      <div style={{ width: 1200, textAlign: "center", fontFamily: TITULO, fontWeight: 700, fontStyle: "italic", fontSize: 132, lineHeight: 1.05, backgroundImage: `linear-gradient(105deg, #FFFFFF 0%, #BFE4FF ${(t - T.titulo) * 70 - 20}%, #FFFFFF ${(t - T.titulo) * 70}%, #9CCBFF ${(t - T.titulo) * 70 + 25}%, #FFFFFF 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: "drop-shadow(0 0 30px rgba(120,200,255,0.85))" }}>Bergkristall</div>
-    </No>
-  </>
-);
 
 // ---------------------------------------------------------------- fecho: livro e chamada
 const Fecho: React.FC<{ t: number }> = ({ t }) => {
@@ -335,46 +307,108 @@ const Fecho: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// ---------------------------------------------------------------- as frases do filme
+const Frases: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Frase t={t} de={0.0} ate={0.85} y={500} tam={54} cor={COR.douradoClaro}>
+      SE VOCÊ AMA
+    </Frase>
+    <Frase t={t} de={0.8} ate={3.05} y={470} tam={156} italico>
+      {"Um Conto\nde Natal"}
+    </Frase>
+    <Frase t={t} de={2.0} ate={3.05} y={850} tam={46} cor={COR.douradoClaro}>
+      CHARLES DICKENS · LONDRES
+    </Frase>
+
+    <Frase t={t} de={5.5} ate={6.75} y={520} tam={50} cor="#16222F" contorno="claro">
+      ADALBERT STIFTER PUBLICA
+    </Frase>
+    <Frase t={t} de={6.8} ate={8.75} y={480} tam={132} cor="#16222F" italico contorno="claro">
+      {"a sua história\nde Natal"}
+    </Frase>
+
+    <Frase t={t} de={8.9} ate={10.1} y={470} tam={128} cor="#16222F" contorno="claro">
+      Sem fantasmas.
+    </Frase>
+    <Frase t={t} de={10.15} ate={11.15} y={470} tam={128} cor="#16222F" italico contorno="claro">
+      Duas crianças,
+    </Frase>
+    <Frase t={t} de={11.2} ate={12.1} y={470} tam={128} cor="#16222F" italico contorno="claro">
+      uma montanha
+    </Frase>
+    <Frase t={t} de={12.15} ate={13.7} y={420} tam={128} cor="#8A5A14" contorno="claro">
+      {"e a véspera\nde Natal."}
+    </Frase>
+
+    <Frase t={t} de={13.9} ate={14.62} y={430} tam={190} italico>
+      A noite,
+    </Frase>
+    <Frase t={t} de={14.66} ate={15.2} y={430} tam={190} italico>
+      a neve
+    </Frase>
+    <Frase t={t} de={15.24} ate={15.95} y={430} tam={190} cor="#BFE4FF" italico>
+      e o gelo
+    </Frase>
+    <Frase t={t} de={16.0} ate={17.0} y={470} tam={104} cor={COR.douradoClaro}>
+      {"mudam\no caminho."}
+    </Frase>
+
+    {/* o nome do conto, dentro do cristal */}
+    {t > T.titulo - 0.4 && t < T.explode + 0.1 ? (
+      <div style={{ position: "absolute", left: 60, right: 60, top: 760, textAlign: "center", opacity: interpolate(t, [T.titulo - 0.4, T.titulo + 0.3, T.explode - 0.1, T.explode + 0.1], [0, 1, 1, 0], clamp), transform: `scale(${interpolate(t, [T.titulo - 0.4, T.explode], [0.9, 1.06], clamp)})` }}>
+        <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 44, letterSpacing: "0.3em", color: "#DDF1FF", textShadow: "0 0 24px rgba(120,200,255,0.9)" }}>E O CHAMOU DE</div>
+        <div style={{ fontFamily: TITULO, fontWeight: 700, fontStyle: "italic", fontSize: 168, lineHeight: 1.15, backgroundImage: `linear-gradient(105deg, #FFFFFF ${(t - T.titulo) * 80 - 60}%, #CFE9FF ${(t - T.titulo) * 80 - 30}%, #FFFFFF ${(t - T.titulo) * 80}%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: "drop-shadow(0 0 28px rgba(120,200,255,0.9))" }}>Bergkristall</div>
+      </div>
+    ) : null}
+  </>
+);
+
 // ---------------------------------------------------------------- o filme
 export const CristalFilme: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
+  const nevasca = interpolate(t, [13.6, 14.6, 16.6, 17.1], [0, 1, 1, 0], clamp);
   const cam: Cam = {
-    x: Math.sin(t * 0.7) * 40 + Math.sin(t * 1.9) * 10 + interpolate(t, [13.9, 15, 17], [0, 1, 0], clamp) * Math.sin(t * 11) * 14,
-    y: yCam(t) + Math.sin(t * 1.3) * 10,
+    // deriva lenta de câmera na mão: sem tranco, sem rolar o horizonte
+    x: Math.sin(t * 0.45) * 26 + Math.sin(t * 1.1) * 6,
+    y: yCam(t) + Math.sin(t * 0.8) * 6,
     z: Z[Math.min(Z.length - 1, f)],
     tilt: tiltCam(t),
   };
   const vel = interpolate(t, T_V, V, clamp);
-  const nevasca = interpolate(t, [13.6, 14.6, 16.6, 17.1], [0, 1, 1, 0], clamp);
-  const rolo = Math.sin(t * 0.9) * 0.5 + interpolate(t, [3.2, 3.7, 4.4], [0, -3, 0], clamp) + nevasca * Math.sin(t * 5) * 0.8;
-  const zoom = 1.03 + interpolate(t, [T.explode - 0.3, T.explode, T.explode + 0.6], [0, 0.18, 0], clamp);
+  const zoom = 1.02 + interpolate(t, [T.explode - 0.4, T.explode, T.explode + 0.7], [0, 0.1, 0], { ...clamp, easing: Easing.inOut(Easing.sin) });
   // correção de cor por multiplicação: escurece para a noite, esquenta no amanhecer
   const grade = interpolateColors(t, [0, 13.4, 14.8, 16.9, 17.3, 22.4, 23.2], ["#FFFFFF", "#FFFFFF", "#44568C", "#3A4C84", "#FFFFFF", "#FFFFFF", "#FFE3BC"]);
-  const branco = interpolate(t, [3.25, 3.75, 4.15, 5.0], [0, 0.94, 0.94, 0], clamp) + interpolate(t, [T.explode - 0.15, T.explode, T.explode + 0.15, T.explode + 0.9], [0, 1, 1, 0], clamp);
+  const branco = interpolate(t, [3.15, 3.75, 4.15, 5.1], [0, 0.96, 0.96, 0], { ...clamp, easing: Easing.inOut(Easing.sin) }) + interpolate(t, [T.explode - 0.18, T.explode, T.explode + 0.15, T.explode + 1.0], [0, 1, 1, 0], clamp);
+  const azul = interpolate(t, [T.caverna - 0.55, T.caverna - 0.1, T.caverna + 0.5], [0, 0.92, 0], clamp);
+  const horizonte = ALT / 2 + cam.tilt;
+  const corBruma = interpolateColors(t, [0, 3.3, 4.6, 13.4, 15, 22.4, 23.4], ["#56629A", "#56629A", "#FFFFFF", "#FFFFFF", "#5E74AE", "#5E74AE", "#FFE6C4"]);
   const fimFilme = f >= FIM - 6;
   return (
     <AbsoluteFill style={{ background: "#03060F", fontVariantNumeric: "lining-nums" }}>
       <CamCtx.Provider value={cam}>
-        <AbsoluteFill style={{ transform: `scale(${zoom}) rotate(${rolo}deg)` }}>
+        <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
           <Ceu t={t} tilt={cam.tilt} />
           <AbsoluteFill style={{ overflow: "hidden" }}>
             <Mundo t={t} cam={cam} />
+            {/* névoa no horizonte: funde o pé das montanhas com o chão */}
+            <div style={{ position: "absolute", left: 0, right: 0, top: horizonte - 190, height: 420, background: `linear-gradient(180deg, transparent, ${corBruma} 46%, transparent)`, opacity: interpolate(t, [T.caverna - 0.3, T.caverna, T.explode, T.explode + 0.3], [0.7, 0, 0, 0.6], clamp), zIndex: 191000 }} />
           </AbsoluteFill>
           <AbsoluteFill style={{ background: grade, mixBlendMode: "multiply" }} />
-          {/* luz quente de baixo em Londres, frio no gelo */}
-          <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 40% at 50% 100%, rgba(255,180,90,0.35), rgba(255,180,90,0) 70%)", mixBlendMode: "screen", opacity: interpolate(t, [0, 2.8, 3.4], [1, 1, 0], clamp) }} />
+          {/* luz quente do gás, de baixo, em Londres */}
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 38% at 50% 100%, rgba(255,176,84,0.16), rgba(255,180,90,0) 70%)", mixBlendMode: "screen", opacity: interpolate(t, [0, 2.6, 3.3], [1, 1, 0], clamp) }} />
           <AbsoluteFill style={{ overflow: "hidden" }}>
-            <Neve t={t} n={190} vento={60 + nevasca * 900} queda={240 + nevasca * 260} velocidade={vel} forca={interpolate(t, [0, 3.2, 3.6, 4.8, 5.4, 16.9, 17.2], [0.8, 0.8, 0, 0, 0.9, 1, 0], clamp)} />
-            <Textos t={t} cam={cam} />
+            <Neve t={t} n={200} vento={50 + nevasca * 820} queda={230 + nevasca * 240} velocidade={vel} forca={interpolate(t, [0, 3.1, 3.5, 4.9, 5.6, 16.7, 17.1], [0.85, 0.85, 0, 0, 0.9, 1, 0], clamp)} />
           </AbsoluteFill>
+          <AbsoluteFill style={{ background: "#DCE8F4", opacity: nevasca * 0.14 }} />
           <AbsoluteFill style={{ background: "#F3F7FB", opacity: Math.min(1, branco) }} />
-          <AbsoluteFill style={{ background: "#DCE8F4", opacity: nevasca * 0.16 }} />
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, #BFE4FF, #2E78C8 70%)", opacity: azul }} />
         </AbsoluteFill>
       </CamCtx.Provider>
 
-      <Ano t={t} de={1843} ate={1845} t0={3.5} t1={4.5} entra={3.0} sai={5.3} y={360} cor={t < 3.9 ? COR.douradoClaro : "#16222F"} rotulo={(a) => (a < 1845 ? "Londres" : "dois anos depois")} />
-      <Ano t={t} de={1845} ate={1853} t0={17.5} t1={19.2} entra={17.3} sai={20.5} y={300} cor="#E6F5FF" rotulo={(a) => (a < 1853 ? "o conto de 1845" : "ele reescreve o conto")} />
+      <Ano t={t} de={1843} ate={1845} t0={3.5} t1={4.5} entra={3.1} sai={5.4} y={330} cor={t < 3.4 ? COR.douradoClaro : "#16222F"} rotulo={(a) => (a < 1845 ? "Londres" : "dois anos depois")} />
+      <Ano t={t} de={1845} ate={1853} t0={17.6} t1={19.3} entra={17.45} sai={20.4} y={330} cor="#E6F5FF" rotulo={(a) => (a < 1853 ? "o conto de 1845" : "ele reescreve o conto")} />
+      <Frases t={t} />
 
       <Fecho t={t} />
 
@@ -384,25 +418,26 @@ export const CristalFilme: React.FC = () => {
           <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / CRISTAL_FILME_QUADROS) * 100}%`, background: COR.dourado }} />
         </>
       )}
-      <Legenda narracao={NAR} y={1560} ate={FIM} ocultar={[[Math.round(T.livro * FPS), FIM]]} />
+      {/* a legenda falada só entra onde não há frase na tela dizendo o mesmo */}
+      <Legenda narracao={NAR} y={1560} ate={FIM} ocultar={[[0, Math.round(3.2 * FPS)], [Math.round(6.7 * FPS), Math.round(17.2 * FPS)], [Math.round(20.6 * FPS), FIM]]} />
       {/* vinheta nas bordas e grão */}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 62% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5))", pointerEvents: "none" }} />
-      <Grao intensidade={0.07} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 64% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42))", pointerEvents: "none" }} />
+      <Grao intensidade={0.06} />
       <Sequence from={FIM - 6}>
         <VinhetaCurta />
       </Sequence>
 
       <Trilha arquivo="audio/musica/pastoral.mp3" falas={[{ inicio: 0, fim: Math.round(NAR.duracao * FPS) }]} volume={0.6} sobVoz={0.3} />
       <Som arquivo={NAR.arquivo} em={0} />
-      <Som arquivo={SFX.soproLongo} em={3.1 * FPS} volume={0.4} />
-      <Som arquivo={SFX.sino} em={4.5 * FPS} volume={0.22} />
-      {[9.2, 9.75, 10.3, 10.85, 11.4, 11.95, 12.5, 13.05].map((s, i) => (
-        <Som key={s} arquivo={`audio/sfx/passos/footstep_snow_00${i % 3}.ogg`} em={s * FPS} volume={0.3} />
+      <Som arquivo={SFX.soproLongo} em={3.0 * FPS} volume={0.32} />
+      <Som arquivo={SFX.sino} em={4.5 * FPS} volume={0.18} />
+      {[9.2, 9.82, 10.44, 11.06, 11.68, 12.3, 12.92].map((s, i) => (
+        <Som key={s} arquivo={`audio/sfx/passos/footstep_snow_00${i % 3}.ogg`} em={s * FPS} volume={0.22} />
       ))}
-      <Som arquivo={SFX.soproLongo} em={13.8 * FPS} volume={0.45} />
-      <Som arquivo={SFX.sopro} em={16.7 * FPS} volume={0.35} />
-      <Som arquivo={SFX.sino} em={(T.explode - 0.05) * FPS} volume={0.4} />
-      <Som arquivo={SFX.livro} em={(T.livro + 0.5) * FPS} volume={0.5} />
+      <Som arquivo={SFX.soproLongo} em={13.7 * FPS} volume={0.38} />
+      <Som arquivo={SFX.sopro} em={16.6 * FPS} volume={0.28} />
+      <Som arquivo={SFX.sino} em={(T.explode - 0.05) * FPS} volume={0.34} />
+      <Som arquivo={SFX.livro} em={(T.livro + 0.5) * FPS} volume={0.45} />
     </AbsoluteFill>
   );
 };
