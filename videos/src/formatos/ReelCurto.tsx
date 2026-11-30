@@ -37,7 +37,7 @@ const mola = Easing.bezier(0.16, 1, 0.3, 1);
 const s = (v: unknown, p = "") => (typeof v === "string" ? v : p);
 const Rico: React.FC<{ t: string }> = ({ t }) => <>{t.split("*").map((x, i) => (i % 2 ? <i key={i} style={{ color: COR.dourado }}>{x}</i> : <React.Fragment key={i}>{x}</React.Fragment>))}</>;
 
-type P = { b: Batida; livro?: Livro };
+type P = { b: Batida; livro?: Livro; nar?: Narracao; idx?: number; inicio?: number; reel?: Reel };
 
 const Fundo: React.FC<{ tom?: string }> = ({ tom = COR.verdeMedio }) => {
   const f = useCurrentFrame();
@@ -79,7 +79,7 @@ const CenaAbre: React.FC<P> = ({ b, livro }) => {
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,21,15,0.2) 20%, ${COR.verdeFundo} 75%)` }} />
       {b.semRetrato ? <Poeira n={120} semente="neve-abre" cor="#F4F7F8" /> : <Agua y={1380} />}
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 820 }}>
-        <TituloFenda texto={s(b.titulo)} inicio={4} tamanho={s(b.titulo).length > 6 ? 150 : 300} cor={COR.dourado} passo={s(b.titulo).length > 6 ? 1.6 : 3} />
+        <TituloFenda texto={s(b.titulo)} inicio={4} tamanho={s(b.titulo).length > 14 ? 104 : s(b.titulo).length > 6 ? 150 : 300} cor={COR.dourado} passo={s(b.titulo).length > 6 ? 1.6 : 3} />
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 54, color: COR.papel, opacity: interpolate(f, [20, 34], [0, 1], clamp), marginTop: 10, textAlign: "center", padding: "0 80px" }}>{s(b.sub)}</div>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -234,7 +234,49 @@ const CenaChamada: React.FC<P> = ({ b, livro }) => {
   );
 };
 
-const CENAS: Record<string, React.FC<P>> = { abre: CenaAbre, gravura: CenaGravura, mapa: CenaMapa, numero: CenaNumero, texto: CenaTexto, profecia: CenaProfecia, livro: CenaLivro, chamada: CenaChamada };
+/** Leitura do começo do livro: o trecho na tela, cada palavra acende quando é lida, sobre a gravura do livro. */
+const CenaLeitura: React.FC<P> = ({ b, nar, idx = 0, inicio = 0, livro }) => {
+  const f = useCurrentFrame();
+  const { durationInFrames: dur } = useVideoConfig();
+  if (!nar) return null;
+  const bat = nar.batidas[idx];
+  const palavras = nar.palavras.slice(bat.palavras[0], bat.palavras[1]);
+  const t = (inicio + f) / FPS;
+  const nome = s(b.gravura);
+  const n = palavras.length;
+  const tam = n > 17 ? 64 : n > 12 ? 72 : 84;
+  return (
+    <AbsoluteFill style={{ background: COR.verdeFundo }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 60% at 50% 35%, #123B2D, ${COR.verdeFundo} 75%)` }} />
+      {nome ? (
+        <>
+          <Img src={staticFile(`ilustracoes/mascaras/${nome}.webp`)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+          <div style={{ position: "absolute", left: 60, right: 60, top: 150, height: 760, background: COR.dourado, opacity: interpolate(f, [0, 14], [0, 0.32], clamp), WebkitMaskImage: `url(${staticFile(`ilustracoes/mascaras/${nome}.webp`)})`, maskImage: `url(${staticFile(`ilustracoes/mascaras/${nome}.webp`)})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", transform: `scale(${interpolate(f, [0, dur], [1.0, 1.07])})` }} />
+        </>
+      ) : null}
+      <Poeira n={40} semente={`leitura-${idx}`} />
+      <div style={{ position: "absolute", left: 80, right: 80, top: 210, fontFamily: TITULO, fontWeight: 600, fontSize: 28, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.dourado, textAlign: "center" }}>
+        Começo do livro{livro ? ` · ${livro.titulo}` : ""}
+      </div>
+      <AbsoluteFill style={{ justifyContent: "center", padding: "0 90px", paddingTop: 260 }}>
+        <div style={{ fontFamily: TEXTO, fontSize: tam, lineHeight: 1.34, textAlign: "left" }}>
+          {palavras.map((w, k) => {
+            const lida = t >= w.inicio - 0.02;
+            const agora = lida && t < w.fim + 0.1;
+            return (
+              <span key={k} style={{ color: agora ? COR.dourado : lida ? COR.papel : "rgba(239,230,210,0.28)", textShadow: agora ? "0 0 18px rgba(215,165,91,0.5)" : "0 2px 12px rgba(0,0,0,0.6)", transition: "none" }}>
+                {w.t}{" "}
+              </span>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
+      {livro ? <div style={{ position: "absolute", left: 90, right: 90, bottom: 250, fontFamily: TEXTO, fontStyle: "italic", fontSize: 30, color: "#BFB49B", textAlign: "center" }}>{livro.autor} · tradução de {livro.tradutor}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+const CENAS: Record<string, React.FC<P>> = { leitura: CenaLeitura, abre: CenaAbre, gravura: CenaGravura, mapa: CenaMapa, numero: CenaNumero, texto: CenaTexto, profecia: CenaProfecia, livro: CenaLivro, chamada: CenaChamada };
 
 export const ReelCurto: React.FC<{ reel: string }> = ({ reel }) => {
   const r = reelPorId(reel);
@@ -243,11 +285,11 @@ export const ReelCurto: React.FC<{ reel: string }> = ({ reel }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: COR.verdeFundo, fontVariantNumeric: "lining-nums" }}>
-      {cenas.map(({ b, inicio, dur }) => {
+      {cenas.map(({ b, inicio, dur }, k) => {
         const C = CENAS[b.tipo];
         return (
           <Sequence key={b.id} from={inicio} durationInFrames={dur} name={b.id}>
-            {C ? <C b={b} livro={livro} /> : null}
+            {C ? <C b={b} livro={livro} nar={nar} idx={k} inicio={inicio} reel={r} /> : null}
             <ClaraoInicio />
           </Sequence>
         );
@@ -259,7 +301,7 @@ export const ReelCurto: React.FC<{ reel: string }> = ({ reel }) => {
         O Escaravelho{livro ? ` · nº ${livro.numero}` : ""}
       </div>
       <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / total) * 100}%`, background: COR.dourado }} />
-      <Legenda narracao={nar} ate={fim} />
+      <Legenda narracao={nar} ate={fim} ocultar={cenas.filter((c) => c.b.tipo === "leitura").map((c) => [c.inicio, c.inicio + c.dur] as [number, number])} />
       <Pelicula grao={0.1} vinheta={0.5} />
       <Trilha arquivo={r.trilha ?? "audio/musica/noturno.mp3"} falas={[{ inicio: 0, fim: Math.round(nar.duracao * FPS) }]} volume={0.55} sobVoz={0.3} />
       <Som arquivo={nar.arquivo} em={0} />

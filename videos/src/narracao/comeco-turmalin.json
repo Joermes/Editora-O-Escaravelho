@@ -1,0 +1,624 @@
+{
+ "arquivo": "audio/voz/comeco-turmalin.mp3",
+ "duracao": 39.889,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "40b237f0186c",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 4.28,
+   "palavras": [
+    0,
+    13
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 4.56,
+   "fim": 11.2,
+   "palavras": [
+    13,
+    32
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 11.44,
+   "fim": 17.84,
+   "palavras": [
+    32,
+    52
+   ]
+  },
+  {
+   "id": "l3",
+   "inicio": 17.92,
+   "fim": 23.68,
+   "palavras": [
+    52,
+    68
+   ]
+  },
+  {
+   "id": "l4",
+   "inicio": 23.76,
+   "fim": 28.4,
+   "palavras": [
+    68,
+    81
+   ]
+  },
+  {
+   "id": "l5",
+   "inicio": 28.48,
+   "fim": 32.64,
+   "palavras": [
+    81,
+    92
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 33.093,
+   "fim": 37.04,
+   "palavras": [
+    92,
+    101
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 37.12,
+   "fim": 39.92,
+   "palavras": [
+    101,
+    108
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "A",
+   "inicio": 0.0,
+   "fim": 0.08
+  },
+  {
+   "t": "turmalina",
+   "inicio": 0.2,
+   "fim": 0.72
+  },
+  {
+   "t": "é",
+   "inicio": 0.76,
+   "fim": 0.8
+  },
+  {
+   "t": "escura,",
+   "inicio": 0.88,
+   "fim": 1.68
+  },
+  {
+   "t": "e",
+   "inicio": 1.72,
+   "fim": 1.76
+  },
+  {
+   "t": "o",
+   "inicio": 1.8,
+   "fim": 1.84
+  },
+  {
+   "t": "que",
+   "inicio": 1.88,
+   "fim": 1.92
+  },
+  {
+   "t": "aqui",
+   "inicio": 1.96,
+   "fim": 2.16
+  },
+  {
+   "t": "se",
+   "inicio": 2.24,
+   "fim": 2.32
+  },
+  {
+   "t": "conta",
+   "inicio": 2.48,
+   "fim": 2.72
+  },
+  {
+   "t": "é",
+   "inicio": 2.88,
+   "fim": 3.12
+  },
+  {
+   "t": "muito",
+   "inicio": 3.2,
+   "fim": 3.52
+  },
+  {
+   "t": "escuro.",
+   "inicio": 3.6,
+   "fim": 4.28
+  },
+  {
+   "t": "Passou-se",
+   "inicio": 4.56,
+   "fim": 4.96
+  },
+  {
+   "t": "em",
+   "inicio": 5.0,
+   "fim": 5.04
+  },
+  {
+   "t": "tempos",
+   "inicio": 5.12,
+   "fim": 5.36
+  },
+  {
+   "t": "passados,",
+   "inicio": 5.44,
+   "fim": 6.24
+  },
+  {
+   "t": "assim",
+   "inicio": 6.36,
+   "fim": 6.56
+  },
+  {
+   "t": "como",
+   "inicio": 6.64,
+   "fim": 6.72
+  },
+  {
+   "t": "se",
+   "inicio": 6.8,
+   "fim": 6.88
+  },
+  {
+   "t": "passou,",
+   "inicio": 7.0,
+   "fim": 7.44
+  },
+  {
+   "t": "em",
+   "inicio": 7.52,
+   "fim": 7.6
+  },
+  {
+   "t": "tempos",
+   "inicio": 7.68,
+   "fim": 7.92
+  },
+  {
+   "t": "passados,",
+   "inicio": 8.08,
+   "fim": 8.64
+  },
+  {
+   "t": "o",
+   "inicio": 8.68,
+   "fim": 8.72
+  },
+  {
+   "t": "que",
+   "inicio": 8.8,
+   "fim": 8.88
+  },
+  {
+   "t": "foi",
+   "inicio": 8.92,
+   "fim": 9.0
+  },
+  {
+   "t": "contado",
+   "inicio": 9.04,
+   "fim": 9.52
+  },
+  {
+   "t": "nas",
+   "inicio": 9.64,
+   "fim": 9.76
+  },
+  {
+   "t": "duas",
+   "inicio": 9.8,
+   "fim": 10.0
+  },
+  {
+   "t": "primeiras",
+   "inicio": 10.08,
+   "fim": 10.4
+  },
+  {
+   "t": "peças.",
+   "inicio": 10.48,
+   "fim": 11.2
+  },
+  {
+   "t": "Depreende-se",
+   "inicio": 11.44,
+   "fim": 12.08
+  },
+  {
+   "t": "disso,",
+   "inicio": 12.24,
+   "fim": 12.64
+  },
+  {
+   "t": "como",
+   "inicio": 12.72,
+   "fim": 12.8
+  },
+  {
+   "t": "de",
+   "inicio": 12.84,
+   "fim": 12.88
+  },
+  {
+   "t": "uma",
+   "inicio": 12.96,
+   "fim": 13.04
+  },
+  {
+   "t": "carta",
+   "inicio": 13.16,
+   "fim": 13.36
+  },
+  {
+   "t": "triste,",
+   "inicio": 13.44,
+   "fim": 14.08
+  },
+  {
+   "t": "até",
+   "inicio": 14.2,
+   "fim": 14.36
+  },
+  {
+   "t": "onde",
+   "inicio": 14.4,
+   "fim": 14.56
+  },
+  {
+   "t": "o",
+   "inicio": 14.6,
+   "fim": 14.64
+  },
+  {
+   "t": "homem",
+   "inicio": 14.72,
+   "fim": 14.96
+  },
+  {
+   "t": "pode",
+   "inicio": 15.04,
+   "fim": 15.2
+  },
+  {
+   "t": "chegar",
+   "inicio": 15.28,
+   "fim": 15.68
+  },
+  {
+   "t": "quando",
+   "inicio": 15.76,
+   "fim": 16.08
+  },
+  {
+   "t": "turva",
+   "inicio": 16.2,
+   "fim": 16.48
+  },
+  {
+   "t": "a",
+   "inicio": 16.533,
+   "fim": 16.587
+  },
+  {
+   "t": "luz",
+   "inicio": 16.64,
+   "fim": 16.8
+  },
+  {
+   "t": "de",
+   "inicio": 16.88,
+   "fim": 16.96
+  },
+  {
+   "t": "sua",
+   "inicio": 17.013,
+   "fim": 17.12
+  },
+  {
+   "t": "razão,",
+   "inicio": 17.24,
+   "fim": 17.84
+  },
+  {
+   "t": "deixa",
+   "inicio": 17.92,
+   "fim": 18.16
+  },
+  {
+   "t": "de",
+   "inicio": 18.24,
+   "fim": 18.28
+  },
+  {
+   "t": "entender",
+   "inicio": 18.32,
+   "fim": 18.64
+  },
+  {
+   "t": "as",
+   "inicio": 18.72,
+   "fim": 18.8
+  },
+  {
+   "t": "coisas,",
+   "inicio": 18.88,
+   "fim": 19.52
+  },
+  {
+   "t": "se",
+   "inicio": 19.6,
+   "fim": 19.68
+  },
+  {
+   "t": "afasta",
+   "inicio": 19.8,
+   "fim": 20.16
+  },
+  {
+   "t": "da",
+   "inicio": 20.24,
+   "fim": 20.32
+  },
+  {
+   "t": "lei",
+   "inicio": 20.4,
+   "fim": 20.48
+  },
+  {
+   "t": "interior",
+   "inicio": 20.64,
+   "fim": 21.04
+  },
+  {
+   "t": "que",
+   "inicio": 21.12,
+   "fim": 21.28
+  },
+  {
+   "t": "inevitavelmente",
+   "inicio": 21.4,
+   "fim": 22.16
+  },
+  {
+   "t": "o",
+   "inicio": 22.2,
+   "fim": 22.24
+  },
+  {
+   "t": "conduziria",
+   "inicio": 22.32,
+   "fim": 22.72
+  },
+  {
+   "t": "ao",
+   "inicio": 22.8,
+   "fim": 22.88
+  },
+  {
+   "t": "correto,",
+   "inicio": 22.96,
+   "fim": 23.68
+  },
+  {
+   "t": "entrega-se",
+   "inicio": 23.76,
+   "fim": 24.48
+  },
+  {
+   "t": "sem",
+   "inicio": 24.6,
+   "fim": 24.72
+  },
+  {
+   "t": "reservas",
+   "inicio": 24.84,
+   "fim": 25.28
+  },
+  {
+   "t": "ao",
+   "inicio": 25.36,
+   "fim": 25.44
+  },
+  {
+   "t": "ardor",
+   "inicio": 25.56,
+   "fim": 25.76
+  },
+  {
+   "t": "íntimo",
+   "inicio": 25.84,
+   "fim": 26.16
+  },
+  {
+   "t": "de",
+   "inicio": 26.24,
+   "fim": 26.32
+  },
+  {
+   "t": "suas",
+   "inicio": 26.36,
+   "fim": 26.56
+  },
+  {
+   "t": "alegrias",
+   "inicio": 26.64,
+   "fim": 27.12
+  },
+  {
+   "t": "e",
+   "inicio": 27.2,
+   "fim": 27.24
+  },
+  {
+   "t": "de",
+   "inicio": 27.28,
+   "fim": 27.36
+  },
+  {
+   "t": "suas",
+   "inicio": 27.44,
+   "fim": 27.68
+  },
+  {
+   "t": "dores,",
+   "inicio": 27.76,
+   "fim": 28.4
+  },
+  {
+   "t": "perde",
+   "inicio": 28.48,
+   "fim": 28.72
+  },
+  {
+   "t": "o",
+   "inicio": 28.8,
+   "fim": 28.907
+  },
+  {
+   "t": "apoio",
+   "inicio": 29.013,
+   "fim": 29.28
+  },
+  {
+   "t": "e",
+   "inicio": 29.52,
+   "fim": 29.68
+  },
+  {
+   "t": "cai",
+   "inicio": 29.8,
+   "fim": 29.92
+  },
+  {
+   "t": "em",
+   "inicio": 30.0,
+   "fim": 30.08
+  },
+  {
+   "t": "estados",
+   "inicio": 30.2,
+   "fim": 30.64
+  },
+  {
+   "t": "que",
+   "inicio": 30.72,
+   "fim": 30.8
+  },
+  {
+   "t": "mal",
+   "inicio": 30.88,
+   "fim": 31.12
+  },
+  {
+   "t": "conseguimos",
+   "inicio": 31.2,
+   "fim": 31.76
+  },
+  {
+   "t": "decifrar.",
+   "inicio": 31.84,
+   "fim": 32.64
+  },
+  {
+   "t": "Turmalin,",
+   "inicio": 33.093,
+   "fim": 33.68
+  },
+  {
+   "t": "de",
+   "inicio": 33.84,
+   "fim": 33.92
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 34.0,
+   "fim": 34.4
+  },
+  {
+   "t": "Stifter,",
+   "inicio": 34.48,
+   "fim": 35.04
+  },
+  {
+   "t": "na",
+   "inicio": 35.12,
+   "fim": 35.16
+  },
+  {
+   "t": "tradução",
+   "inicio": 35.2,
+   "fim": 35.68
+  },
+  {
+   "t": "de",
+   "inicio": 35.76,
+   "fim": 35.84
+  },
+  {
+   "t": "Teodoro",
+   "inicio": 35.92,
+   "fim": 36.32
+  },
+  {
+   "t": "Schmidt.",
+   "inicio": 36.4,
+   "fim": 37.04
+  },
+  {
+   "t": "Comente",
+   "inicio": 37.12,
+   "fim": 37.44
+  },
+  {
+   "t": "turmalina,",
+   "inicio": 37.52,
+   "fim": 38.24
+  },
+  {
+   "t": "e",
+   "inicio": 38.28,
+   "fim": 38.32
+  },
+  {
+   "t": "receba",
+   "inicio": 38.4,
+   "fim": 38.8
+  },
+  {
+   "t": "a",
+   "inicio": 38.86,
+   "fim": 38.92
+  },
+  {
+   "t": "amostra",
+   "inicio": 38.98,
+   "fim": 39.2
+  },
+  {
+   "t": "grátis.",
+   "inicio": 39.28,
+   "fim": 39.92
+  }
+ ]
+}

@@ -68,3 +68,14 @@ Verificado em 29/11/2026 (salvo indicação).
 | Dostoiévski nasce em Moscou, 1821; O Duplo em 1846, aos 24; Noites Brancas em 1848; preso em 1849, oito meses na Fortaleza de Pedro e Paulo; 22/12/1849, leitura da sentença de morte na Praça Semiónovski | seção Dostoiévski acima |
 | Leskov 1831 (Gorokhovo, Oriol) – 1895 (Petersburgo); viagem ao Ládoga em 1872; O Peregrino Encantado em 1873, Russkii Mir; travessia Konevets → Valaam, escala em Korela | seção Leskov |
 | Stifter 1805 (Oberplan, hoje Horní Planá) – 1868 (Linz); também pintor, primeiras pinturas importantes em 1839; Bunte Steine 1853, seis narrativas; "lei suave" do prefácio (tradução nossa) | seção Stifter |
+
+## Textos da tradução (Bunte Steine) e escolhas do tradutor
+
+- Começos dos contos, primeiro parágrafo do prefácio, nota do tradutor e notas da edição: `docs/textos_traducao_stifter.md` (tradução de Teodoro Schmidt, edição final). Turmalin conferido pelo Mestre em 30/11/2026.
+- **Joch**: Duden, https://www.duden.de/rechtschreibung/Joch — acepção 1: "auf der Stirn bzw. dem Nacken aufliegender Teil des Geschirrs (bei als Zugtieren eingespannten Ochsen oder Kühen)" (a canga dos bois); acepção geográfica: "Einsattelung im Kamm eines Gebirges; Pass". Nota da edição: "Colo designa aqui uma passagem ou depressão entre elevações da montanha."
+- **Zeitlose**: nota da edição — "O nome alemão contém Zeit, 'tempo', associação verbal que não se reproduz no nome português."
+
+## Charles Dickens, Um Conto de Natal (verificado em 30/11/2026)
+
+- *A Christmas Carol*, publicado em Londres pela Chapman & Hall em 19 de dezembro de 1843, ilustrado por John Leech: https://en.wikipedia.org/wiki/A_Christmas_Carol — "first published in London by Chapman & Hall in 1843"; infobox "Published 19 December 1843"; "the first edition sold out by Christmas Eve".
+- Ponte com Bergkristall: primeira versão "Der heilige Abend" em 1845 (seção Stifter acima) → dois anos depois de Dickens.

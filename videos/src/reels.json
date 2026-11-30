@@ -162,6 +162,194 @@
           "palavra": "DUPLO"
         }
       ]
+    },
+    {
+      "id": "comeco-turmalin",
+      "livro": "05",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": "audio/musica/noturno.mp3",
+      "comeco": true,
+      "roteiro": [
+        {
+          "id": "l0",
+          "tipo": "leitura",
+          "fala": "A turmalina é escura, e o que aqui se conta é muito escuro.",
+          "gravura": "Turmalin_T01_portao"
+        },
+        {
+          "id": "l1",
+          "tipo": "leitura",
+          "fala": "Passou-se em tempos passados, assim como se passou, em tempos passados, o que foi contado nas duas primeiras peças.",
+          "gravura": "Turmalin_T08_aposento_subterraneo"
+        },
+        {
+          "id": "l2",
+          "tipo": "leitura",
+          "fala": "Depreende-se disso, como de uma carta triste, até onde o homem pode chegar quando turva a luz de sua razão,",
+          "gravura": "Turmalin_T02_retratos_escada"
+        },
+        {
+          "id": "l3",
+          "tipo": "leitura",
+          "fala": "deixa de entender as coisas, se afasta da lei interior que inevitavelmente o conduziria ao correto,",
+          "gravura": "Turmalin_T03_piano_partitura"
+        },
+        {
+          "id": "l4",
+          "tipo": "leitura",
+          "fala": "entrega-se sem reservas ao ardor íntimo de suas alegrias e de suas dores,",
+          "gravura": "Turmalin_T09_escritos"
+        },
+        {
+          "id": "l5",
+          "tipo": "leitura",
+          "fala": "perde o apoio e cai em estados que mal conseguimos decifrar.",
+          "gravura": "Turmalin_T04_cavalete_pintura"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "Turmalin, de Adalbert Stifter, na tradução de Teodoro Schmidt."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente turmalina, e receba a amostra grátis.",
+          "palavra": "TURMALINA"
+        }
+      ]
+    },
+    {
+      "id": "comeco-bergkristall",
+      "livro": "06",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": "audio/musica/pastoral.mp3",
+      "comeco": true,
+      "roteiro": [
+        {
+          "id": "l0",
+          "tipo": "leitura",
+          "fala": "Nossa Igreja celebra diversas festas que tocam o coração.",
+          "gravura": "Bergkristall_B01_montanha"
+        },
+        {
+          "id": "l1",
+          "tipo": "leitura",
+          "fala": "Dificilmente se pode imaginar algo mais gracioso que o Pentecostes,",
+          "gravura": "Bergkristall_B10_arvore_natal"
+        },
+        {
+          "id": "l2",
+          "tipo": "leitura",
+          "fala": "e dificilmente algo mais sério e mais sagrado que a Páscoa.",
+          "gravura": "Bergkristall_B05_marco_neve"
+        },
+        {
+          "id": "l3",
+          "tipo": "leitura",
+          "fala": "A tristeza e a melancolia da Semana Santa, e depois a solenidade do domingo, nos acompanham pela vida.",
+          "gravura": "Bergkristall_B07_gelo"
+        },
+        {
+          "id": "l4",
+          "tipo": "leitura",
+          "fala": "Uma das mais belas festas a Igreja celebra quase no meio do inverno,",
+          "gravura": "Bergkristall_B03_irmaos_caminho"
+        },
+        {
+          "id": "l5",
+          "tipo": "leitura",
+          "fala": "quando as noites são quase as mais longas e os dias os mais curtos,",
+          "gravura": "Bergkristall_B01_montanha"
+        },
+        {
+          "id": "l6",
+          "tipo": "leitura",
+          "fala": "quando o sol incide mais obliquamente sobre nossas paragens e a neve cobre todos os campos: a festa do Natal.",
+          "gravura": "Bergkristall_B10_arvore_natal"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "Bergkristall, de Adalbert Stifter, na tradução de Teodoro Schmidt."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente cristal, e receba a amostra grátis.",
+          "palavra": "CRISTAL"
+        }
+      ]
+    },
+    {
+      "id": "dickens-bergkristall",
+      "livro": "06",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": "audio/musica/pastoral.mp3",
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "abre",
+          "fala": "Se você ama Um Conto de Natal, de Charles Dickens…",
+          "titulo": "Um Conto de Natal",
+          "sub": "Charles Dickens · Londres, 1843",
+          "semRetrato": true
+        },
+        {
+          "id": "ano",
+          "tipo": "numero",
+          "fala": "Dois anos depois, Adalbert Stifter publicou, em alemão, a sua própria história de Natal.",
+          "de": 1843,
+          "para": 1845,
+          "texto": "a história de Natal de Stifter"
+        },
+        {
+          "id": "criancas",
+          "tipo": "gravura",
+          "fala": "Sem fantasmas: duas crianças, uma montanha e a véspera de Natal.",
+          "gravura": "Bergkristall_B03_irmaos_caminho",
+          "texto": "Sem fantasmas.\nDuas crianças.\n*Uma montanha.*"
+        },
+        {
+          "id": "neve",
+          "tipo": "gravura",
+          "tag": "serious",
+          "fala": "A noite, a neve e o gelo mudam o caminho.",
+          "gravura": "Bergkristall_B05_marco_neve",
+          "texto": "A noite.\nA neve.\n*O gelo.*"
+        },
+        {
+          "id": "reescreve",
+          "tipo": "numero",
+          "fala": "Em 1853, ele reescreveu o conto e o chamou de Bergkristall.",
+          "de": 1845,
+          "para": 1853,
+          "texto": "de “Der heilige Abend” a Bergkristall"
+        },
+        {
+          "id": "livro",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "O Cristal de Rocha. Tradução direta do alemão."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente cristal, e receba a amostra grátis.",
+          "palavra": "CRISTAL"
+        }
+      ]
     }
   ]
 }
