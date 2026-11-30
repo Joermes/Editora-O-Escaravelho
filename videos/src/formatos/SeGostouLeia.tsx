@@ -623,7 +623,7 @@ const CENAS: Record<string, React.FC<CenaProps>> = {
 };
 
 // ---------------------------------------------------------------- composição
-export const SeGostouLeia: React.FC<SeGostouLeiaProps> = ({ ponte, chamada = "Leia a amostra grátis", rodape = "no link da bio", trilha = "audio/musica/noturno.mp3" }) => {
+export const SeGostouLeia: React.FC<SeGostouLeiaProps> = ({ ponte, chamada = "Leia a amostra grátis", rodape = "no link da bio", trilha = "audio/musica/chopin-noturno-op27-1.mp3" }) => {
   const p = pontePorId(ponte);
   const livro = livroPorNumero(p.para);
   const { nar, cenas, fimDaVoz, total } = planoSeGostou(p);

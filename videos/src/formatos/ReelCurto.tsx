@@ -303,7 +303,7 @@ export const ReelCurto: React.FC<{ reel: string }> = ({ reel }) => {
       <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / total) * 100}%`, background: COR.dourado }} />
       <Legenda narracao={nar} ate={fim} ocultar={cenas.filter((c) => c.b.tipo === "leitura").map((c) => [c.inicio, c.inicio + c.dur] as [number, number])} />
       <Pelicula grao={0.1} vinheta={0.5} />
-      <Trilha arquivo={r.trilha ?? "audio/musica/noturno.mp3"} falas={[{ inicio: 0, fim: Math.round(nar.duracao * FPS) }]} volume={0.55} sobVoz={0.3} />
+      <Trilha arquivo={r.trilha ?? "audio/musica/goldberg-aria.mp3"} falas={[{ inicio: 0, fim: Math.round(nar.duracao * FPS) }]} volume={0.55} sobVoz={0.3} />
       <Som arquivo={nar.arquivo} em={0} />
       {cenas.slice(1).map((c) => (
         <Som key={c.b.id} arquivo={SFX.sopro} em={c.inicio - 3} volume={0.16} />

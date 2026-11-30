@@ -8,7 +8,7 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/noturno.mp3",
+   "trilha": "audio/musica/chopin-noturno-op72-1.mp3",
    "roteiro": [
     {
      "id": "abre",
@@ -64,7 +64,7 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/pastoral.mp3",
+   "trilha": "audio/musica/chopin-noturno-op9-2.mp3",
    "roteiro": [
     {
      "id": "abre",
@@ -118,7 +118,7 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/noturno.mp3",
+   "trilha": "audio/musica/chopin-noturno-op55-1.mp3",
    "roteiro": [
     {
      "id": "abre",
@@ -170,7 +170,7 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/noturno.mp3",
+   "trilha": "audio/musica/chopin-noturno-b108.mp3",
    "comeco": true,
    "roteiro": [
     {
@@ -230,7 +230,7 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/pastoral.mp3",
+   "trilha": "audio/musica/chopin-noturno-op32-1.mp3",
    "comeco": true,
    "roteiro": [
     {
@@ -296,7 +296,7 @@
     "id": "09A6pRiVqoyvb0aGCjup",
     "modelo": "eleven_v4"
    },
-   "trilha": "audio/musica/pastoral.mp3",
+   "trilha": "audio/musica/goldberg-var25.mp3",
    "roteiro": [
     {
      "id": "abre",
@@ -396,7 +396,8 @@
      "fala": "Comente granito, e receba a amostra grátis.",
      "palavra": "GRANITO"
     }
-   ]
+   ],
+   "trilha": "audio/musica/chopin-noturno-op15-1.mp3"
   },
   {
    "id": "comeco-kalkstein",
@@ -443,7 +444,8 @@
      "fala": "Comente calcária, e receba a amostra grátis.",
      "palavra": "CALCÁRIA"
     }
-   ]
+   ],
+   "trilha": "audio/musica/chopin-preludio-op28-15.mp3"
   },
   {
    "id": "medico-duplo",
@@ -486,7 +488,8 @@
      "fala": "Comente duplo, e receba a amostra grátis.",
      "palavra": "DUPLO"
     }
-   ]
+   ],
+   "trilha": "audio/musica/chopin-noturno-b49.mp3"
   },
   {
    "id": "bergkristall-73",
@@ -534,7 +537,8 @@
      "fala": "Comente cristal, e receba a amostra grátis.",
      "palavra": "CRISTAL"
     }
-   ]
+   ],
+   "trilha": "audio/musica/goldberg-aria.mp3"
   },
   {
    "id": "odisseia-peregrino",
@@ -577,7 +581,8 @@
      "fala": "Comente peregrino, e receba a amostra grátis.",
      "palavra": "PEREGRINO"
     }
-   ]
+   ],
+   "trilha": "audio/musica/chopin-mazurca-op17-4.mp3"
   }
  ]
 }
