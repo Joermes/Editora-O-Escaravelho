@@ -203,7 +203,7 @@ const CenaRitual: React.FC<PropsCena> = ({ dur, q }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#FFF3DA", opacity: parte > 0 ? flash : 0, mixBlendMode: "screen" }} />
       <Som arquivo={SOM.vento} em={0} volume={0.3} />
-      <Som arquivo={SOM.espada} em={tEsp + 9} volume={0.8} />
+      <Som arquivo={SOM.espada} em={tEsp + 9} volume={0.45} />
       <Som arquivo={SFX.sopro} em={tEsp - 3} volume={0.25} />
       <Som arquivo="audio/sfx/papel/cloth2.ogg" em={tCam + 2} volume={0.6} />
       <Som arquivo={SFX.sopro} em={tCam - 3} volume={0.2} />
@@ -291,11 +291,11 @@ const CenaMira: React.FC<PropsCena> = ({ dur }) => {
         </Svg>
       </Plano>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%)" }} />
-      <Som arquivo={SOM.cao} em={4} volume={0.9} />
-      <Som arquivo={SOM.cao2} em={11} volume={0.8} />
-      <Som arquivo={SOM.cao} em={17} volume={0.7} />
-      <Som arquivo={SOM.coracao} em={2} volume={0.8} />
-      <Som arquivo={SOM.coracao} em={30} volume={0.85} />
+      <Som arquivo={SOM.cao} em={2} volume={0.45} />
+      <Som arquivo={SOM.cao2} em={11} volume={0.4} />
+      <Som arquivo={SOM.cao} em={17} volume={0.35} />
+      <Som arquivo={SOM.coracao} em={2} volume={0.45} />
+      <Som arquivo={SOM.coracao} em={30} volume={0.6} />
     </Palco>
   );
 };
@@ -422,7 +422,7 @@ const CenaTambor: React.FC<PropsCena> = ({ dur, q }) => {
           <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 64, letterSpacing: "0.4em", color: COR.douradoClaro, textShadow: sombraTexto }}>RETIRADA</div>
         </Entra>
       </AbsoluteFill>
-      <Som arquivo={SOM.tambor} em={tT} volume={0.8} />
+      <Som arquivo={SOM.tambor} em={tT} volume={0.55} />
     </AbsoluteFill>
   );
 };
@@ -560,7 +560,7 @@ const CenaLoucura: React.FC<PropsCena> = ({ dur }) => {
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, color: COR.papel, textShadow: sombraTexto }}>Nikolai Grigóriev</div>
         </Entra>
       </AbsoluteFill>
-      <Som arquivo={SFX.soproLongo} em={0} volume={0.3} />
+      <Som arquivo={SFX.soproLongo} em={0} volume={0.12} />
     </AbsoluteFill>
   );
 };
