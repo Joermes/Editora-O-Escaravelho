@@ -563,3 +563,262 @@ export const paginaLeitura = (cabeca: string, semente: string) => {
   };
   return { tex, desenhar };
 };
+
+/** Página do livro com uma gravura impressa (só o traço, a tinta) e o número da página. */
+export const paginaGravura = (traco: HTMLImageElement, folio: string, semente: string) => {
+  const W = 1024;
+  const H = 1536;
+  const [c, x] = tela(W, H);
+  x.fillStyle = PAPEL;
+  x.fillRect(0, 0, W, H);
+  grao(x, W, H, semente);
+  const a = traco.naturalWidth / traco.naturalHeight;
+  const lw = Math.min(W - 150, (H - 420) * a);
+  const lh = lw / a;
+  x.drawImage(tingir(traco, TINTA, Math.round(lw), Math.round(lh)), (W - lw) / 2, (H - lh) / 2 - 30);
+  x.textAlign = "center";
+  x.fillStyle = "#3A3226";
+  x.font = "34px 'EB Garamond'";
+  x.fillText(folio, W / 2, H - 80);
+  return textura(c);
+};
+
+// ---------------------------------------------------------------- teatrinho do mar (O Peregrino Encantado)
+
+/** Uma fileira de ondas de papel recortado, com espuma e hachura. */
+export const ondaPapel = (semente: string, cor: string) => {
+  const W = 1800;
+  const H = 240;
+  const [c, x] = tela(W, H);
+  const topo = (px: number) => 70 + Math.sin(px / 62 + random(`${semente}a`) * 6) * 26 + Math.sin(px / 23 + random(`${semente}b`) * 6) * 9;
+  const caminho = () => {
+    x.beginPath();
+    x.moveTo(0, H);
+    for (let px = 0; px <= W; px += 6) {
+      x.lineTo(px, topo(px));
+    }
+    x.lineTo(W, H);
+    x.closePath();
+  };
+  caminho();
+  x.fillStyle = cor;
+  x.fill();
+  x.save();
+  caminho();
+  x.clip();
+  x.strokeStyle = "rgba(245,248,252,0.9)";
+  x.lineWidth = 16;
+  x.beginPath();
+  for (let px = 0; px <= W; px += 6) {
+    x.lineTo(px, topo(px) + 6);
+  }
+  x.stroke();
+  x.strokeStyle = "rgba(10,20,40,0.35)";
+  x.lineWidth = 2;
+  for (let i = 0; i < 160; i++) {
+    const hx = random(`${semente}h${i}`) * W;
+    const hy = 110 + random(`${semente}v${i}`) * 110;
+    x.beginPath();
+    x.moveTo(hx, hy);
+    x.quadraticCurveTo(hx + 22, hy - 10, hx + 44, hy);
+    x.stroke();
+  }
+  x.restore();
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Barco a vela de papel, com lanterna na popa. */
+export const barcoPapel = () => {
+  const W = 700;
+  const H = 640;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 5;
+  // mastros
+  x.fillStyle = "#3A2A1C";
+  x.fillRect(338, 60, 12, 440);
+  x.fillRect(180, 170, 9, 330);
+  // velas
+  const vela = (p: [number, number][]) => {
+    x.beginPath();
+    p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b)));
+    x.closePath();
+    x.fillStyle = PAPEL;
+    x.fill();
+    x.stroke();
+  };
+  vela([[356, 80], [560, 430], [356, 440]]);
+  vela([[332, 110], [332, 440], [210, 440]]);
+  vela([[176, 190], [176, 440], [70, 440]]);
+  // bandeirola
+  x.fillStyle = "#9C2B1F";
+  x.beginPath();
+  x.moveTo(350, 60);
+  x.lineTo(420, 78);
+  x.lineTo(350, 96);
+  x.closePath();
+  x.fill();
+  // casco
+  x.beginPath();
+  x.moveTo(30, 470);
+  x.lineTo(670, 470);
+  x.quadraticCurveTo(630, 610, 520, 620);
+  x.lineTo(150, 620);
+  x.quadraticCurveTo(60, 600, 30, 470);
+  x.closePath();
+  x.fillStyle = "#2A1C12";
+  x.fill();
+  x.stroke();
+  x.strokeStyle = "rgba(242,234,216,0.6)";
+  x.lineWidth = 3;
+  x.beginPath();
+  x.moveTo(60, 520);
+  x.lineTo(646, 520);
+  x.stroke();
+  // lanterna
+  x.fillStyle = "#FFC56E";
+  x.beginPath();
+  x.arc(600, 440, 16, 0, 7);
+  x.fill();
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Ilha de papel: rochedo com pinheiros e, se pedido, as cúpulas de um mosteiro. */
+export const ilhaPapel = (semente: string, mosteiro: boolean) => {
+  const W = 900;
+  const H = 520;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.fillStyle = "#3D4C63";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(0, H);
+  for (let i = 0; i <= 30; i++) {
+    const t = i / 30;
+    x.lineTo(t * W, H - Math.sin(t * Math.PI) * (210 + random(`${semente}${i}`) * 50));
+  }
+  x.lineTo(W, H);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  for (let i = 0; i < 9; i++) {
+    const px = 90 + i * 90 + random(`${semente}p${i}`) * 30;
+    if (mosteiro && px > 330 && px < 600) {
+      continue;
+    }
+    const base = H - Math.sin((px / W) * Math.PI) * 215;
+    x.fillStyle = "#22303F";
+    x.beginPath();
+    x.moveTo(px, base - 110);
+    x.lineTo(px + 26, base + 10);
+    x.lineTo(px - 26, base + 10);
+    x.closePath();
+    x.fill();
+  }
+  if (mosteiro) {
+    x.fillStyle = PAPEL;
+    x.fillRect(360, 170, 200, 130);
+    x.strokeRect(360, 170, 200, 130);
+    [400, 460, 520].forEach((px, i) => {
+      const y = i === 1 ? 90 : 130;
+      x.fillStyle = PAPEL;
+      x.fillRect(px - 16, y + 30, 32, 170 - y - 30 + 6);
+      x.strokeRect(px - 16, y + 30, 32, 170 - y - 30 + 6);
+      x.fillStyle = "#C9A24F";
+      x.beginPath();
+      x.moveTo(px, y - 34);
+      x.bezierCurveTo(px + 44, y - 4, px + 30, y + 30, px, y + 34);
+      x.bezierCurveTo(px - 30, y + 30, px - 44, y - 4, px, y - 34);
+      x.fill();
+      x.stroke();
+      x.fillRect(px - 2, y - 60, 4, 28);
+      x.fillRect(px - 10, y - 52, 20, 4);
+    });
+  }
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** O gigante de hábito de monge e bigode de hussardo, em papel preto. */
+export const mongePapel = () => {
+  const W = 420;
+  const H = 900;
+  const [c, x] = tela(W, H);
+  x.fillStyle = "#14161B";
+  // gorro alto de monge e véu
+  x.fillRect(150, 30, 120, 130);
+  x.beginPath();
+  x.moveTo(140, 150);
+  x.lineTo(280, 150);
+  x.lineTo(320, 330);
+  x.lineTo(100, 330);
+  x.closePath();
+  x.fill();
+  // rosto
+  x.fillStyle = "#E9DFC8";
+  x.beginPath();
+  x.ellipse(210, 215, 52, 60, 0, 0, 7);
+  x.fill();
+  // hábito: ombros largos, até o chão
+  x.fillStyle = "#14161B";
+  x.beginPath();
+  x.moveTo(60, 330);
+  x.quadraticCurveTo(210, 270, 360, 330);
+  x.lineTo(400, 880);
+  x.lineTo(20, 880);
+  x.closePath();
+  x.fill();
+  // bigode de hussardo, sobrancelhas, olhos
+  x.strokeStyle = "#14161B";
+  x.lineCap = "round";
+  x.lineWidth = 12;
+  x.beginPath();
+  x.moveTo(210, 238);
+  x.quadraticCurveTo(170, 232, 138, 262);
+  x.moveTo(210, 238);
+  x.quadraticCurveTo(250, 232, 282, 262);
+  x.stroke();
+  x.lineWidth = 6;
+  x.beginPath();
+  x.moveTo(178, 196);
+  x.lineTo(200, 200);
+  x.moveTo(220, 200);
+  x.lineTo(242, 196);
+  x.stroke();
+  // cinto e dobras do hábito
+  x.strokeStyle = "rgba(233,223,200,0.55)";
+  x.lineWidth = 4;
+  x.beginPath();
+  x.moveTo(84, 520);
+  x.lineTo(336, 520);
+  x.moveTo(170, 540);
+  x.lineTo(150, 870);
+  x.moveTo(250, 540);
+  x.lineTo(270, 870);
+  x.stroke();
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Faixa de papel com um título (o primeiro nome do livro). */
+export const faixaPapel = (linha1: string, linha2: string) => {
+  const W = 1100;
+  const H = 420;
+  const [c, x] = tela(W, H);
+  x.fillStyle = PAPEL;
+  x.fillRect(0, 0, W, H);
+  grao(x, W, H, "faixa");
+  x.strokeStyle = TINTA;
+  x.lineWidth = 6;
+  x.strokeRect(14, 14, W - 28, H - 28);
+  x.lineWidth = 2;
+  x.strokeRect(30, 30, W - 60, H - 60);
+  x.textAlign = "center";
+  x.fillStyle = TINTA;
+  x.font = "italic 700 150px 'Cormorant Garamond'";
+  x.fillText(linha1, W / 2, 190);
+  x.font = "600 86px 'Cormorant Garamond'";
+  x.fillStyle = "#7A4E1C";
+  x.fillText(linha2, W / 2, 330);
+  return { tex: textura(c), aspecto: W / H };
+};
