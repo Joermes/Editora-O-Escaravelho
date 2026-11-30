@@ -7,8 +7,8 @@ import { Som } from "./som";
 import { COR, TEXTO, TITULO, capaLocal, clamp } from "../doc/tema";
 import { Palavras, TituloFenda } from "../doc/tipografia";
 import type { PropsCena } from "./Documentario";
-import { Entra, Relogio, RetratoD, Rico, SOM, sombraTexto } from "./cenasPelotao";
-import { CeuGeada, ChaoNeve, Carimbo, Escrita, Fibra, Figura, Folha, Neve, PAPEL, Palco, Plano, Poste, prog, suave, tremida } from "./papel";
+import { Entra, Relogio, SOM, sombraTexto } from "./cenasPelotao";
+import { CeuGeada, ChaoNeve, Carimbo, Vapor, Escrita, Fibra, Figura, Folha, Neve, PAPEL, Palco, Plano, prog, suave, tremida } from "./papel";
 
 // Cenas da praça em diante: sentença, ritual, postes, pelotão, perdão, a carta e o fecho.
 
@@ -56,6 +56,7 @@ const CenaFrio: React.FC<PropsCena> = ({ dur, q }) => {
           {[0, 1, 2].map((i) => (
             <g key={i}>
               <Figura x={560 + i * 170} y={1560} h={420} pose="pe" cor="#33413A" semente={`frio${i}`} balanco={1} />
+              <Vapor x={560 + i * 170 + 22} y={1560 - 375} h={420} semente={`vf${i}`} />
               {/* o casaco cai */}
               <g transform={`translate(${560 + i * 170},${1560 + cai * 160}) scale(${420 / 100}) rotate(${cai * (i % 2 ? 14 : -10)})`} opacity={1 - cai * 0.9}>
                 <path d="M-11,-80 C-14,-60 -15,-36 -16,-14 L16,-14 C15,-36 14,-60 11,-80 Z" fill={PAPEL.recorte} />
@@ -211,142 +212,6 @@ const CenaRitual: React.FC<PropsCena> = ({ dur, q }) => {
   );
 };
 
-// ================================================================ praça montada (postes, pelotão)
-const XPOSTE = [200, 340, 480];
-const Pelotao: React.FC<{ mira: number; y?: number; h?: number; x0?: number; cor?: string }> = ({ mira, y = 1640, h = 400, x0 = 640, cor = PAPEL.recorte }) => (
-  <>
-    {[0, 1, 2, 3, 4].map((i) => (
-      <Figura key={i} x={x0 + i * 110} y={y + (i % 2) * 14} h={h} pose="soldado" sentido={-1} mira={interpolate(mira, [i * 0.08, 0.6 + i * 0.08], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) })} cor={cor} semente={`s${i}`} />
-    ))}
-  </>
-);
-
-const CenaPostes: React.FC<PropsCena> = ({ dur, q }) => {
-  const f = useCurrentFrame();
-  const tVenda = q("vendados");
-  const venda = prog(f, tVenda - 2, tVenda + 14);
-  const amarra = prog(f, q("amarrados") - 4, q("amarrados") + 14);
-  const tPrim = q("primeiros");
-  const cam = f < tPrim
-    ? { x: interpolate(f, [0, tPrim], [120, 40]), y: interpolate(f, [0, tPrim], [60, 30]), zoom: interpolate(f, [0, tPrim], [0.95, 1.08]) }
-    : { x: interpolate(f, [tPrim, dur], [-200, -260]), y: interpolate(f, [tPrim, dur], [180, 140]), zoom: interpolate(f, [tPrim, dur], [1.6, 1.85], { ...clamp, easing: suave }) };
-  return (
-    <Palco camera={cam}>
-      <FundoPraca />
-      <Plano z={1.4} sombra={8}>
-        <Svg>
-          <path d="M-200,1380 C300,1360 700,1400 1300,1370 L1300,2100 L-200,2100 Z" fill="#E3DFD1" />
-          {XPOSTE.map((x, i) => (
-            <g key={i}>
-              <Poste x={x} y={1390} h={420} />
-              <g opacity={0.25 + 0.75 * amarra}>
-                <Figura x={x} y={1392} h={300} pose={amarra > 0.5 ? "amarrado" : "camisa"} venda={venda} cor="#2A3631" semente={`p${i}`} />
-              </g>
-            </g>
-          ))}
-          {/* os outros esperam ao fundo, de três em três */}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <Figura key={i} x={620 + i * 66 + Math.floor(i / 3) * 40} y={1300} h={190} pose="camisa" cor="#55635C" semente={`e${i}`} balanco={1} />
-          ))}
-        </Svg>
-        <AbsoluteFill>
-          {XPOSTE.map((x, i) => (
-            <div key={i} style={{ position: "absolute", left: x - 30, top: 900, width: 60, textAlign: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 52, color: PAPEL.vermelho, opacity: prog(f, 4 + i * 6, 16 + i * 6) }}>
-              {i + 1}
-            </div>
-          ))}
-        </AbsoluteFill>
-      </Plano>
-      <Neve n={110} semente="postes" vento={0.9} />
-      <Som arquivo={SOM.vento} em={0} volume={0.35} />
-      <Som arquivo="audio/sfx/passos/footstep_snow_001.ogg" em={6} volume={0.3} />
-      <Som arquivo="audio/sfx/passos/footstep_snow_002.ogg" em={16} volume={0.3} />
-      <Som arquivo="audio/sfx/papel/cloth1.ogg" em={tVenda} volume={0.5} />
-    </Palco>
-  );
-};
-
-// ================================================================ 12. mira
-const CenaMira: React.FC<PropsCena> = ({ dur }) => {
-  const f = useCurrentFrame();
-  const mira = prog(f, 0, Math.min(dur - 4, 40), Easing.inOut(Easing.cubic));
-  const cam = { x: interpolate(f, [0, dur], [120, 40]), y: 120, zoom: interpolate(f, [0, dur], [1.5, 1.62]) };
-  return (
-    <Palco camera={cam}>
-      <FundoPraca escuro={0.62} />
-      <Plano z={1.3}>
-        <Svg>
-          <path d="M-200,1390 C300,1370 700,1410 1300,1380 L1300,2100 L-200,2100 Z" fill="#C9C6B8" />
-          {XPOSTE.map((x, i) => (
-            <g key={i}>
-              <Poste x={x} y={1390} h={420} />
-              <Figura x={x} y={1392} h={300} pose="amarrado" venda={1} cor="#2A3631" semente={`p${i}`} />
-            </g>
-          ))}
-        </Svg>
-      </Plano>
-      <Plano z={0.9} sombra={14}>
-        <Svg>
-          <Pelotao mira={mira} y={1660} h={460} x0={600} />
-        </Svg>
-      </Plano>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%)" }} />
-      <Som arquivo={SOM.cao} em={2} volume={0.45} />
-      <Som arquivo={SOM.cao2} em={11} volume={0.4} />
-      <Som arquivo={SOM.cao} em={17} volume={0.35} />
-      <Som arquivo={SOM.coracao} em={2} volume={0.45} />
-      <Som arquivo={SOM.coracao} em={30} volume={0.6} />
-    </Palco>
-  );
-};
-
-// ================================================================ 13. o sexto
-const CenaSexto: React.FC<PropsCena> = ({ b, dur, q }) => {
-  const f = useCurrentFrame();
-  const tCit = q("restava");
-  const foco = prog(f, 0, 50, suave);
-  const cam = { x: interpolate(foco, [0, 1], [-260, 300]), y: 0, zoom: interpolate(f, [0, dur], [1.0, 1.25], { ...clamp, easing: suave }) };
-  const destaque = prog(f, q("sexto") - 2, q("sexto") + 10);
-  return (
-    <AbsoluteFill>
-      <Palco camera={cam} fundo="#0A1511">
-        <Plano z={2}>
-          <AbsoluteFill style={{ background: "linear-gradient(180deg, #2B3A34 0%, #4E5D55 60%, #8E9A90 100%)" }} />
-        </Plano>
-        <Plano z={1} sombra={10}>
-          <Svg>
-            <path d="M-600,1500 C0,1480 700,1520 1700,1490 L1700,2200 L-600,2200 Z" fill="#CFCBBD" />
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => {
-              const x = -340 + i * 190 + (n > 3 ? 40 : 0) + (n > 6 ? 40 : 0);
-              const ele = n === 6;
-              return (
-                <g key={n}>
-                  <Figura x={x} y={1500} h={360} pose={n <= 3 ? "amarrado" : "camisa"} venda={n <= 3 ? 1 : 0} cor={ele ? "#1A2420" : "#3B4943"} corCamisa={ele ? "#FFF6E2" : "#D9D3C3"} semente={`n${n}`} balanco={1} />
-                  <text x={x} y={1040} textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontWeight={700} fontSize={ele ? 80 : 54} fill={ele ? COR.dourado : "#8E9A90"} opacity={ele ? 0.4 + 0.6 * destaque : 0.8}>
-                    {n}
-                  </text>
-                </g>
-              );
-            })}
-          </Svg>
-          {/* luz sobre o sexto */}
-          <AbsoluteFill style={{ background: `radial-gradient(ellipse 160px 420px at ${-340 + 5 * 190 + 40}px 1330px, rgba(255,226,170,${0.4 * destaque}), rgba(0,0,0,0) 100%)`, mixBlendMode: "screen" }} />
-        </Plano>
-        <Neve n={70} semente="sexto" vento={0.6} forca={0.7} />
-      </Palco>
-      <AbsoluteFill style={{ justifyContent: "flex-start", padding: "330px 80px 0" }}>
-        <Entra em={tCit - 4} dur={18}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 88, lineHeight: 1.05, color: COR.papel, textShadow: sombraTexto, textAlign: "center" }}>
-            <Rico t={String(b.citacao ?? "")} />
-          </div>
-        </Entra>
-      </AbsoluteFill>
-      <Som arquivo={SOM.relogio} em={tCit - 6} volume={0.5} />
-      {[0, 26, 50, 72, 92, 110, 128, 146].map((t, k) => (t < dur ? <Som key={k} arquivo={SOM.coracao} em={t} volume={0.75} /> : null))}
-    </AbsoluteFill>
-  );
-};
-
 // ================================================================ 14. abraço (com a pausa antes do tambor)
 const CenaAbraco: React.FC<PropsCena> = ({ dur }) => {
   const f = useCurrentFrame();
@@ -361,9 +226,10 @@ const CenaAbraco: React.FC<PropsCena> = ({ dur }) => {
         <Plano z={1} sombra={12}>
           <Svg>
             <path d="M-300,1560 C200,1540 800,1580 1400,1550 L1400,2200 L-300,2200 Z" fill="#CFCBBD" />
-            <Figura x={300 + junta * 70} y={1560} h={520} pose="camisa" cor="#3B4943" inclina={junta * 9} semente="a1" />
-            <Figura x={540} y={1560} h={520} pose="camisa" cor="#1A2420" corCamisa="#FFF6E2" semente="a2" />
-            <Figura x={780 - junta * 70} y={1560} h={520} pose="camisa" cor="#3B4943" inclina={-junta * 9} semente="a3" />
+            <Figura x={300 + junta * 80} y={1560} h={520} pose="camisa" cor="#3B4943" inclina={junta * 11} cabeca={junta * 8} semente="a1" />
+            <Figura x={540} y={1560} h={520} pose="camisa" cor="#1A2420" corCamisa="#FFF6E2" semente="a2" balanco={1} />
+            <text x={540} y={960} textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontWeight={700} fontSize={90} fill={COR.dourado} opacity={0.5 + 0.5 * prog(f, 0, 12)}>6</text>
+            <Figura x={780 - junta * 80} y={1560} h={520} pose="camisa" cor="#3B4943" inclina={-junta * 11} cabeca={-junta * 8} semente="a3" />
           </Svg>
         </Plano>
         <Neve n={60} semente="abraco" vento={0.4} forca={0.6} />
@@ -457,78 +323,6 @@ const CenaCzar: React.FC<PropsCena> = ({ dur, q }) => {
         </Plano>
       </Palco>
       <Som arquivo={SFX.pagina} em={6} volume={0.5} />
-    </AbsoluteFill>
-  );
-};
-
-// ================================================================ 17. farsa: o palco de papel se revela
-const CenaFarsa: React.FC<PropsCena> = ({ dur, q }) => {
-  const f = useCurrentFrame();
-  const tEnc = q("encenação");
-  const tSo = q("só");
-  const recua = prog(f, 0, tEnc + 6, Easing.inOut(Easing.cubic));
-  const escala = interpolate(recua, [0, 1], [1.35, 0.62]);
-  const so = prog(f, tSo - 2, tSo + 12);
-  const cortina = interpolate(f, [dur - 26, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
-  return (
-    <AbsoluteFill style={{ background: "#120B07" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 45% at 50% 45%, #3A2614, #0B0604 80%)" }} />
-      <AbsoluteFill style={{ transform: `scale(${escala}) translateY(${(1 - recua) * -60}px)`, transformOrigin: "50% 48%" }}>
-        {/* o "palco": a praça inteira dentro de uma caixa de papel */}
-        <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden" }}>
-          <Palco camera={{ x: 0, y: 0, zoom: 1 }}>
-            <FundoPraca />
-            <Plano z={1.3} sombra={8}>
-              <Svg>
-                <path d="M-200,1390 C300,1370 700,1410 1300,1380 L1300,2100 L-200,2100 Z" fill="#E3DFD1" />
-                {XPOSTE.map((x, i) => (
-                  <g key={i} opacity={1 - so * 0.6}>
-                    <Poste x={x} y={1390} h={420} />
-                    <Figura x={x} y={1392} h={300} pose="amarrado" venda={1} cor="#2A3631" semente={`p${i}`} />
-                  </g>
-                ))}
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <g key={i} opacity={i === 4 ? 1 : 1 - so * 0.65}>
-                    <Figura x={620 + i * 66 + Math.floor(i / 3) * 40} y={1300} h={190} pose="camisa" cor={i === 4 ? "#1A2420" : "#55635C"} corCamisa={i === 4 ? "#FFF6E2" : "#D9D3C3"} semente={`e${i}`} />
-                  </g>
-                ))}
-              </Svg>
-              <AbsoluteFill style={{ background: `radial-gradient(ellipse 70px 160px at ${620 + 4 * 66 + 40}px 1220px, rgba(255,226,170,${0.6 * so}), rgba(0,0,0,0) 100%)`, mixBlendMode: "screen" }} />
-            </Plano>
-            <Plano z={0.95} sombra={12}>
-              <Svg>
-                <Pelotao mira={1} y={1660} h={420} x0={620} cor={`rgba(3,16,11,${1 - so * 0.5})`} />
-              </Svg>
-            </Plano>
-          </Palco>
-        </div>
-        {/* proscênio de papel: arco, cortinas e ribalta */}
-        <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-          <path d={`M-700,-700 L1780,-700 L1780,2620 L-700,2620 Z M0,0 L0,${H} L${W},${H} L${W},0 Z`} fill="#5C1E14" fillRule="evenodd" />
-          <path d={`M-40,-40 Q540,140 1120,-40 L1120,90 Q540,260 -40,90 Z`} fill="#7A2A1C" />
-          <path d={`M-40,-40 Q540,140 1120,-40`} fill="none" stroke={COR.dourado} strokeWidth={10} />
-          {[0, 1].map((lado) => (
-            <g key={lado} transform={lado ? `translate(${W},0) scale(-1,1)` : undefined}>
-              <path d={`M-60,-40 C${120 + cortina * 420},300 ${60 + cortina * 440},1200 ${100 + cortina * 450},${H + 40} L-60,${H + 40} Z`} fill="#8E2B1E" />
-              {[0, 1, 2, 3].map((k) => (
-                <path key={k} d={`M${-20 + k * 30},-40 C${110 + k * 20 + cortina * 400},300 ${50 + k * 18 + cortina * 420},1200 ${80 + k * 16 + cortina * 440},${H + 40}`} fill="none" stroke="#5C1E14" strokeWidth={6} opacity={0.6} />
-              ))}
-            </g>
-          ))}
-          <rect x={-60} y={H - 30} width={W + 120} height={70} fill="#2A160C" />
-          {Array.from({ length: 9 }, (_, i) => (
-            <ellipse key={i} cx={60 + i * 120} cy={H - 30} rx={30} ry={10} fill="#FFE2A8" opacity={0.85} />
-          ))}
-        </svg>
-      </AbsoluteFill>
-      <Carimbo texto="ENCENAÇÃO" em={tEnc + 2} x={540} y={760} giro={-6} tamanho={84} cor="#F1D7A6" />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 560 }}>
-        <Entra em={tSo}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 52, color: COR.douradoClaro, textShadow: sombraTexto }}>só um deles sabia</div>
-        </Entra>
-      </AbsoluteFill>
-      <Som arquivo={SOM.carimbo} em={tEnc + 2} volume={0.8} />
-      <Som arquivo="audio/sfx/papel/cloth1.ogg" em={dur - 26} volume={0.5} />
     </AbsoluteFill>
   );
 };
@@ -670,44 +464,11 @@ const CenaIdiota: React.FC<PropsCena> = ({ dur, q }) => {
   );
 };
 
-// ================================================================ 22. partir-se em dois
-const CenaPartido: React.FC<PropsCena> = ({ b, dur, q }) => {
-  const f = useCurrentFrame();
-  const tDois = q("partir");
-  const abre = prog(f, tDois, tDois + 26, Easing.out(Easing.cubic));
-  const corte = "50% 0%, 46% 8%, 53% 17%, 47% 28%, 54% 39%, 46% 50%, 52% 61%, 45% 72%, 53% 83%, 48% 92%, 51% 100%";
-  const esq = `polygon(0% 0%, ${corte}, 0% 100%)`;
-  const dir = `polygon(100% 0%, ${corte}, 100% 100%)`;
-  const caixa: React.CSSProperties = { left: 240, top: 380, width: 600, height: 800 };
-  return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${COR.verdeMedio}, ${COR.verdeFundo} 75%)`, transform: `scale(${interpolate(f, [0, dur], [1.12, 0.96])})` }}>
-      <Poeira n={60} semente="partido" />
-      {[esq, dir].map((clip, k) => (
-        <div key={k} style={{ position: "absolute", inset: 0, clipPath: undefined, transform: `translateX(${(k ? 1 : -1) * abre * 70}px) rotate(${(k ? 1 : -1) * abre * 3}deg)`, filter: "drop-shadow(0 20px 30px rgba(0,0,0,0.6))" }}>
-          <div style={{ position: "absolute", ...caixa, clipPath: clip, background: PAPEL.claro, padding: 24, boxSizing: "border-box" }}>
-            <RetratoD style={{ inset: 24 }} duotom={false} />
-          </div>
-        </div>
-      ))}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1210, textAlign: "center", fontFamily: TEXTO, fontStyle: "italic", fontSize: 30, color: "#BFB49B" }}>Dostoiévski em 1847, desenho de K. Trutóvski</div>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 200 }}>
-        <Entra em={tDois - 6}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 92, color: COR.papel, textShadow: sombraTexto }}>
-            <Rico t={String(b.citacao ?? "")} />
-          </div>
-        </Entra>
-      </AbsoluteFill>
-      <Som arquivo={SFX.pagina} em={tDois} volume={0.7} />
-      <Som arquivo="audio/sfx/papel/bookFlip3.ogg" em={tDois + 3} volume={0.5} />
-    </AbsoluteFill>
-  );
-};
-
 // ================================================================ 23. O Duplo: dois homens iguais
 const CenaDuplo: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const t24 = q("vinte");
-  const tHomem = q("homem");
+  const tHomem = q("Duplo");
   const separa = prog(f, tHomem - 4, tHomem + 24, Easing.inOut(Easing.cubic));
   const cam = f < tHomem - 4
     ? { x: interpolate(f, [0, tHomem], [150, 110]), y: interpolate(f, [0, tHomem], [-40, -90]), zoom: interpolate(f, [0, tHomem], [1.35, 1.6]) }
@@ -788,4 +549,4 @@ const CenaChamada: React.FC<PropsCena> = ({ b, livro }) => {
   );
 };
 
-export { CenaAbraco, CenaChamada, CenaCitacao, CenaCzar, CenaDuplo, CenaFarsa, CenaFrio, CenaIdiota, CenaLivro, CenaLoucura, CenaMira, CenaPartido, CenaPostes, CenaRitual, CenaSentenca, CenaSexto, CenaSiberia, CenaTambor };
+export { CenaAbraco, CenaChamada, CenaCitacao, CenaCzar, CenaDuplo, CenaFrio, CenaIdiota, CenaLivro, CenaLoucura, CenaRitual, CenaSentenca, CenaSiberia, CenaTambor, ChaoNevePath, FundoPraca, Svg };

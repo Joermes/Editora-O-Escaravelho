@@ -1,12 +1,15 @@
 import type React from "react";
 import type { PropsCena } from "./Documentario";
-import { CenaCarta, CenaCela, CenaMapa, CenaMultidao, CenaPreso, CenaRebobina, CenaRelogio } from "./cenasPelotao";
-import { CenaAbraco, CenaChamada, CenaCitacao, CenaCzar, CenaDuplo, CenaFarsa, CenaFrio, CenaIdiota, CenaLivro, CenaLoucura, CenaMira, CenaPartido, CenaPostes, CenaRitual, CenaSentenca, CenaSexto, CenaSiberia, CenaTambor } from "./cenasPelotao2";
+import { CenaCela, CenaMapa, CenaMultidao, CenaPreso, CenaRebobina } from "./cenasPelotao";
+import { CenaAbraco, CenaChamada, CenaCitacao, CenaCzar, CenaDuplo, CenaFrio, CenaIdiota, CenaLivro, CenaLoucura, CenaRitual, CenaSentenca, CenaSiberia, CenaTambor } from "./cenasPelotao2";
+import { CenaAbertura, CenaConta, CenaFarsa, CenaNome, CenaPostes, CenaSegredo } from "./cenasPraca";
 
 // Cenas do piloto (doc-pelotao), pelo `tipo` de cada batida em documentarios.json.
 export const CENAS_PELOTAO: Record<string, React.FC<PropsCena>> = {
-  relogio: CenaRelogio,
-  carta: CenaCarta,
+  abertura: CenaAbertura,
+  conta: CenaConta,
+  nome: CenaNome,
+  segredo: CenaSegredo,
   rebobina: CenaRebobina,
   preso: CenaPreso,
   cela: CenaCela,
@@ -16,8 +19,6 @@ export const CENAS_PELOTAO: Record<string, React.FC<PropsCena>> = {
   sentenca: CenaSentenca,
   ritual: CenaRitual,
   postes: CenaPostes,
-  mira: CenaMira,
-  sexto: CenaSexto,
   abraco: CenaAbraco,
   tambor: CenaTambor,
   czar: CenaCzar,
@@ -26,7 +27,6 @@ export const CENAS_PELOTAO: Record<string, React.FC<PropsCena>> = {
   siberia: CenaSiberia,
   citacao: CenaCitacao,
   idiota: CenaIdiota,
-  partido: CenaPartido,
   duplo: CenaDuplo,
   livro: CenaLivro,
   chamada: CenaChamada,

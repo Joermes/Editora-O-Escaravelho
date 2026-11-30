@@ -88,7 +88,7 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
   const f = useCurrentFrame();
   const CENAS = CENAS_PELOTAO;
   const czar = cenas.find((c) => c.b.id === "czar")?.inicio ?? fim;
-  const mira = cenas.find((c) => c.b.id === "mira")?.inicio ?? fim;
+  const mira = cenas.find((c) => c.b.id === "abraco")?.inicio ?? fim; // a abertura da Patética some quando os soldados apontam
   // trechos com fala (palavras a menos de 0,4 s viram um trecho só), para a trilha abaixar sob a voz
   const falas = React.useMemo(() => {
     const t: [number, number][] = [];

@@ -134,11 +134,23 @@ export const Neve: React.FC<{ n?: number; semente?: string; vento?: number; forc
 // ---------------------------------------------------------------- figuras
 export type Pose = "pe" | "casaco" | "camisa" | "amarrado" | "soldado" | "padre";
 
+/** Lado claro de um recorte: a cor da figura um pouco mais clara (luz de recorte nas bordas). */
+const clarear = (hex: string, k = 0.18) => {
+  const m = hex.match(/^#([0-9a-f]{6})$/i);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * k));
+  return `rgb(${c.join(",")})`;
+};
+
 /**
- * Figura humana em silhueta de recorte (pés em x,y; altura h).
- * - camisa: o longo camisão branco dos condenados (cor clara própria)
- * - amarrado: braços para trás, venda nos olhos (venda = 0..1)
- * - soldado: barretina e fuzil; mira 0 = ao ombro, 1 = apontado à direita (sentido = -1 aponta à esquerda)
+ * Figura humana em silhueta de recorte (pés em x,y; altura h). Desenho em unidades de 100.
+ * - camisa: o camisão branco comprido dos condenados
+ * - amarrado: camisão, braços para trás, cordas, venda nos olhos (venda = 0..1)
+ * - soldado: barretina com penacho, cinturões cruzados, fuzil com baioneta;
+ *   mira 0 = arma ao ombro, 1 = apontada (sentido -1 aponta para a esquerda)
+ * - padre: batina, barba, cruz erguida (cruz = 0..1)
+ * balanco: respiração (o tronco sobe e desce, a cabeça acompanha).
  */
 export const Figura: React.FC<{
   x: number;
@@ -154,100 +166,190 @@ export const Figura: React.FC<{
   cruz?: number;
   balanco?: number;
   semente?: string;
-}> = ({ x, y, h, pose = "pe", cor = PAPEL.recorte, corCamisa = "#ECE6D6", venda = 0, mira = 0, sentido = 1, inclina = 0, cruz = 0, balanco = 0, semente = "f" }) => {
+  cabeca?: number;
+}> = ({ x, y, h, pose = "pe", cor = PAPEL.recorte, corCamisa = "#ECE6D6", venda = 0, mira = 0, sentido = 1, inclina = 0, cruz = 0, balanco = 0, semente = "f", cabeca = 0 }) => {
   const f = useCurrentFrame();
-  const s = h / 100; // desenho em unidades de 100 de altura
-  const resp = Math.sin(f / 22 + random(semente) * 6) * 0.6 * balanco;
-  const cabeca = <circle cx={0} cy={-88} r={6.6} fill={cor} />;
-  const pescoco = <rect x={-2.2} y={-83} width={4.4} height={5} fill={cor} />;
+  const s = h / 100;
+  const fase = random(semente) * 6;
+  const resp = Math.sin(f / 26 + fase) * balanco; // −1..1
+  const sobe = resp * 0.5; // unidades
+  const borda = clarear(cor, 0.12);
+  const dobra = "rgba(60,50,35,0.28)";
+
+  const pernas = (
+    <g>
+      <path d="M-7,-30 L-6.4,-3 L-8.6,0 L-1.4,0 L-1.6,-30 Z" fill={cor} />
+      <path d="M1.6,-30 L1.4,0 L8.6,0 L6.4,-3 L7,-30 Z" fill={cor} />
+    </g>
+  );
+  const cabecaG = (
+    <g transform={`translate(0,${sobe * 1.2}) rotate(${cabeca})`}>
+      <rect x={-2.4} y={-84.5} width={4.8} height={6} fill={cor} />
+      <ellipse cx={0} cy={-90} rx={6} ry={7.2} fill={cor} />
+      {/* cabelo e orelha: um recorte por cima, de leve */}
+      <path d="M-6.2,-91 C-6.6,-97.5 -1,-99.6 3.5,-98.2 C6.6,-97 7,-93 6.1,-90.4 C4.5,-94 -1.5,-95.2 -6.2,-91 Z" fill={borda} opacity={0.55} />
+      {venda > 0 ? (
+        <g>
+          <rect x={-6.6} y={-92.6} width={13.2 * Math.min(1, venda)} height={3.4} fill="#EEE8DA" />
+          {venda > 0.9 ? <path d="M6.2,-91.5 L9.5,-89 L8.6,-87.4 L6,-90 Z" fill="#EEE8DA" /> : null}
+        </g>
+      ) : null}
+    </g>
+  );
+
   let corpo: React.ReactNode;
   if (pose === "camisa" || pose === "amarrado") {
-    const c = pose === "amarrado" ? corCamisa : corCamisa;
+    const amarrado = pose === "amarrado";
     corpo = (
       <g>
-        {/* camisão longo, quase até os pés */}
-        <path d="M-9,-79 C-13,-70 -14,-40 -15,-8 L15,-8 C14,-40 13,-70 9,-79 Z" fill={c} />
-        <path d="M-9,-79 C-13,-70 -14,-40 -15,-8 L15,-8 C14,-40 13,-70 9,-79 Z" fill="none" stroke="rgba(0,0,0,0.25)" strokeWidth={0.8} />
-        {pose === "camisa" ? (
-          <>
-            <path d="M-9,-77 C-14,-62 -16,-50 -15,-38" stroke={c} strokeWidth={5} fill="none" strokeLinecap="round" />
-            <path d="M9,-77 C14,-62 16,-50 15,-38" stroke={c} strokeWidth={5} fill="none" strokeLinecap="round" />
-          </>
-        ) : null}
-        <rect x={-6} y={-8} width={4.5} height={8} fill={cor} />
-        <rect x={1.5} y={-8} width={4.5} height={8} fill={cor} />
-        {pose === "amarrado" ? (
-          <>
-            {/* cordas na cintura e no peito */}
-            <rect x={-15} y={-58} width={30} height={2.2} fill="#5A4A33" />
-            <rect x={-15} y={-34} width={30} height={2.2} fill="#5A4A33" />
-            {/* venda */}
-            <rect x={-7.4} y={-91.5} width={14.8 * venda} height={3.6} fill="#ECE6D6" opacity={venda > 0 ? 1 : 0} />
-          </>
-        ) : null}
+        {pernas}
+        <g transform={`translate(0,${sobe})`}>
+          {/* camisão: ombros arredondados, desce até abaixo do joelho */}
+          <path d="M-5,-80.5 C-9,-80 -11.5,-78 -12,-74 C-12.6,-60 -14.2,-40 -15.4,-24 C-8,-21.5 8,-21.5 15.4,-24 C14.2,-40 12.6,-60 12,-74 C11.5,-78 9,-80 5,-80.5 Z" fill={corCamisa} />
+          {/* dobras */}
+          <path d="M-4,-66 C-5,-52 -6,-40 -7.5,-26" stroke={dobra} strokeWidth={0.9} fill="none" />
+          <path d="M3.5,-62 C4.8,-50 5.2,-38 6.8,-26" stroke={dobra} strokeWidth={0.9} fill="none" />
+          <path d="M-0.5,-72 C0,-58 -0.5,-44 0.5,-27" stroke={dobra} strokeWidth={0.6} fill="none" />
+          <path d="M-5,-80.5 C-2,-77.5 2,-77.5 5,-80.5" stroke={dobra} strokeWidth={1} fill="none" />
+          {amarrado ? (
+            <>
+              {/* braços para trás: só os ombros aparecem; cordas no peito e nos joelhos */}
+              <path d="M-15,-60 C-6,-58.4 6,-58.4 15,-60" stroke="#5E4B32" strokeWidth={1.8} fill="none" />
+              <path d="M-15.3,-40 C-6,-38.6 6,-38.6 15.3,-40" stroke="#5E4B32" strokeWidth={1.8} fill="none" />
+            </>
+          ) : (
+            <>
+              {/* mangas e mãos */}
+              <path d="M-11.5,-76 C-15.5,-66 -16.5,-56 -16,-45 L-12.6,-44.6 C-12.6,-55 -11.6,-64 -9,-72 Z" fill={corCamisa} />
+              <path d="M11.5,-76 C15.5,-66 16.5,-56 16,-45 L12.6,-44.6 C12.6,-55 11.6,-64 9,-72 Z" fill={corCamisa} />
+              <ellipse cx={-14.4} cy={-42.6} rx={1.9} ry={2.6} fill={cor} />
+              <ellipse cx={14.4} cy={-42.6} rx={1.9} ry={2.6} fill={cor} />
+              <path d="M-16,-45 C-15,-55 -14.5,-62 -11.5,-70" stroke={dobra} strokeWidth={0.7} fill="none" />
+            </>
+          )}
+        </g>
       </g>
     );
   } else if (pose === "soldado") {
-    const ang = interpolate(mira, [0, 1], [-82, -4]);
+    const ang = interpolate(mira, [0, 1], [-84, -3]);
+    // braço de trás acompanha a arma (encosta no ombro quando aponta)
     corpo = (
       <g>
-        {/* barretina */}
-        <path d="M-6,-93 L-5.4,-104 L5.4,-104 L6,-93 Z" fill={cor} />
-        <rect x={-7.5} y={-94} width={15} height={2} fill={cor} />
-        {/* casaca com abas */}
-        <path d="M-9,-80 L-10,-44 L-12,-30 L12,-30 L10,-44 L9,-80 Z" fill={cor} />
-        <path d="M-5,-31 L-6,0 L-1.5,0 L0,-24 L1.5,0 L6,0 L5,-31 Z" fill={cor} />
-        {/* braços e fuzil girando no ombro */}
-        <g transform={`translate(${6 * sentido},-74) scale(${sentido},1) rotate(${ang})`}>
-          <rect x={0} y={-2.2} width={20} height={4.4} rx={2} fill={cor} />
-          <rect x={4} y={-1.3} width={62} height={2.6} fill={cor} />
-          <rect x={63} y={-0.7} width={10} height={1.4} fill={cor} />
-          <path d="M4,-1.3 L-6,-4 L-8,3 L4,1.3 Z" fill={cor} />
+        {/* calças e botas */}
+        <path d="M-6.5,-33 L-6,-6 L-8.8,0 L-1.4,0 L-1.6,-33 Z" fill={cor} />
+        <path d="M1.6,-33 L1.4,0 L8.8,0 L6,-6 L6.5,-33 Z" fill={cor} />
+        <g transform={`translate(0,${sobe * 0.6})`}>
+          {/* casaca com abas */}
+          <path d="M-5,-80.5 C-9.5,-80 -11.5,-78 -11.6,-74 L-11,-46 L-12.5,-31 L-4,-33 L0,-44 L4,-33 L12.5,-31 L11,-46 L11.6,-74 C11.5,-78 9.5,-80 5,-80.5 Z" fill={cor} />
+          {/* cinturões cruzados e cinto */}
+          <path d="M-9.5,-77 L8.5,-46" stroke={borda} strokeWidth={1.6} />
+          <path d="M9.5,-77 L-8.5,-46" stroke={borda} strokeWidth={1.6} />
+          <rect x={-11} y={-47.5} width={22} height={2.2} fill={borda} />
+          {/* barretina com penacho */}
+          <g transform={`translate(0,${sobe * 0.6})`}>
+            <path d="M-5.8,-94 L-5,-106.5 L5,-106.5 L5.8,-94 Z" fill={cor} />
+            <rect x={-7.4} y={-95.2} width={14.8} height={2.2} fill={cor} />
+            <path d="M-1.2,-106.5 C-1.4,-111 -0.4,-114 1.4,-115 C1.6,-112 1.4,-109 1.2,-106.5 Z" fill={cor} />
+            <circle cx={0} cy={-101} r={1.4} fill={borda} />
+          </g>
+          {/* fuzil e braços girando no ombro */}
+          <g transform={`translate(${5 * sentido},-74) scale(${sentido},1) rotate(${ang})`}>
+            <path d="M-2,-3 L20,-2.6 L20,2.6 L-2,3 Z" fill={cor} />
+            <path d="M-6,-3.6 L4,-1.6 L66,-1.3 L66,1.3 L4,1.8 L-7,4.6 Z" fill={cor} />
+            <path d="M66,-0.6 L80,0 L66,0.6 Z" fill={cor} />
+            <ellipse cx={21} cy={0} rx={2.2} ry={2.6} fill={cor} />
+            <path d="M8,1.6 L28,6 L30,3.6 L10,-0.6 Z" fill={cor} opacity={mira > 0.6 ? 1 : 0} />
+          </g>
         </g>
       </g>
     );
   } else if (pose === "padre") {
     corpo = (
-      <g>
-        <path d="M-10,-80 C-15,-60 -18,-30 -19,0 L19,0 C18,-30 15,-60 10,-80 Z" fill={cor} />
-        <rect x={-1} y={-80} width={2} height={20} fill="#3A3324" opacity={0.5} />
-        {/* braço erguendo a cruz */}
-        <g transform={`translate(8,-72) rotate(${interpolate(cruz, [0, 1], [30, -55])})`}>
-          <rect x={0} y={-2.4} width={22} height={4.8} rx={2.4} fill={cor} />
-          <g transform="translate(22,0)">
-            <rect x={-1.2} y={-14} width={2.4} height={20} fill={COR.dourado} />
-            <rect x={-6} y={-9} width={12} height={2.4} fill={COR.dourado} />
+      <g transform={`translate(0,${sobe})`}>
+        <path d="M-5,-80.5 C-10,-80 -12,-78 -12.5,-73 C-14,-55 -17,-28 -19.5,0 L19.5,0 C17,-28 14,-55 12.5,-73 C12,-78 10,-80 5,-80.5 Z" fill={cor} />
+        {/* barba */}
+        <path d="M-5,-86 C-6,-80 -3,-75 0,-74 C3,-75 6,-80 5,-86 C2,-84 -2,-84 -5,-86 Z" fill={cor} />
+        <path d="M-12.5,-73 C-17,-60 -19,-50 -17,-40 L-12,-41 C-12.5,-52 -11.5,-62 -9,-70 Z" fill={cor} />
+        <path d="M-6,-60 C-6.5,-40 -7.5,-20 -8.5,-2" stroke={borda} strokeWidth={0.7} fill="none" />
+        <g transform={`translate(8,-72) rotate(${interpolate(cruz, [0, 1], [35, -58])})`}>
+          <path d="M0,-3 L22,-2.4 L22,2.4 L0,3 Z" fill={cor} />
+          <ellipse cx={23} cy={0} rx={2.4} ry={2.8} fill={cor} />
+          <g transform="translate(24,0)">
+            <rect x={-1.2} y={-16} width={2.4} height={22} fill={COR.dourado} />
+            <rect x={-6.5} y={-10} width={13} height={2.4} fill={COR.dourado} />
+            <circle cx={0} cy={-8.8} r={3.4} fill="none" stroke="#F6DFA6" strokeWidth={0.6} opacity={cruz} />
           </g>
         </g>
       </g>
     );
   } else {
-    // em pé, de casaco comprido (pose "pe" ou "casaco")
     corpo = (
       <g>
-        <path d="M-10,-80 C-13,-60 -14,-36 -15,-14 L15,-14 C14,-36 13,-60 10,-80 Z" fill={cor} />
-        <path d="M-9,-78 C-13,-64 -14,-50 -13,-36" stroke={cor} strokeWidth={5.5} fill="none" strokeLinecap="round" />
-        <path d="M9,-78 C13,-64 14,-50 13,-36" stroke={cor} strokeWidth={5.5} fill="none" strokeLinecap="round" />
-        <rect x={-6.5} y={-15} width={5} height={15} fill={cor} />
-        <rect x={1.5} y={-15} width={5} height={15} fill={cor} />
-        {pose === "casaco" ? <path d="M-8,-95 L-7,-103 L7,-103 L8,-95 L11,-94 L-11,-94 Z" fill={cor} /> : null}
+        {pernas}
+        <g transform={`translate(0,${sobe})`}>
+          {/* sobretudo comprido com gola */}
+          <path d="M-5,-80.5 C-9.5,-80 -11.6,-78 -12,-74 C-12.8,-58 -13.8,-38 -15,-18 L15,-18 C13.8,-38 12.8,-58 12,-74 C11.6,-78 9.5,-80 5,-80.5 Z" fill={cor} />
+          <path d="M-5,-81 L-1,-70 L0,-80 L1,-70 L5,-81" stroke={borda} strokeWidth={0.9} fill="none" />
+          <path d="M0.5,-70 L0.8,-19" stroke={borda} strokeWidth={0.6} fill="none" />
+          <path d="M-11.6,-76 C-15.2,-65 -15.8,-54 -15,-42 L-11.8,-42 C-12,-53 -11.2,-63 -9,-71 Z" fill={cor} />
+          <path d="M11.6,-76 C15.2,-65 15.8,-54 15,-42 L11.8,-42 C12,-53 11.2,-63 9,-71 Z" fill={cor} />
+          <ellipse cx={-13.4} cy={-40} rx={1.9} ry={2.5} fill={cor} />
+          <ellipse cx={13.4} cy={-40} rx={1.9} ry={2.5} fill={cor} />
+          {pose === "casaco" ? (
+            <g transform={`translate(0,${sobe * 0.2})`}>
+              <path d="M-6.4,-95.5 L-5.6,-105 L5.6,-105 L6.4,-95.5 Z" fill={cor} />
+              <path d="M-10.5,-95.6 C-6,-93.8 6,-93.8 10.5,-95.6 L10.5,-94 C6,-92.4 -6,-92.4 -10.5,-94 Z" fill={cor} />
+            </g>
+          ) : null}
+        </g>
       </g>
     );
   }
   return (
-    <g transform={`translate(${x},${y}) scale(${s}) rotate(${inclina + resp})`}>
-      {pescoco}
-      {cabeca}
+    <g transform={`translate(${x},${y}) scale(${s}) rotate(${inclina})`}>
+      {/* a barba do padre fica por cima do rosto; nos outros, a cabeça vem por último */}
+      {pose === "padre" ? cabecaG : null}
       {corpo}
+      {pose !== "padre" ? cabecaG : null}
     </g>
   );
 };
 
-/** Poste de execução (madeira escura, recorte). */
+/** Vapor da respiração no frio: baforadas que saem da boca e se desfazem (x,y = boca; h = altura da figura). */
+export const Vapor: React.FC<{ x: number; y: number; h: number; semente?: string; sentido?: 1 | -1; forca?: number }> = ({ x, y, h, semente = "v", sentido = 1, forca = 1 }) => {
+  const f = useCurrentFrame();
+  const periodo = 70 + random(semente) * 30;
+  const fase = random(`${semente}f`) * periodo;
+  const s = h / 100;
+  return (
+    <g>
+      {[0, 1].map((k) => {
+        const t = ((f + fase + k * periodo * 0.5) % periodo) / periodo; // 0..1 dentro do ciclo
+        if (t > 0.55) return null;
+        const u = t / 0.55;
+        return (
+          <ellipse
+            key={k}
+            cx={x + sentido * (3 + u * 16) * s}
+            cy={y - u * 6 * s}
+            rx={(2 + u * 9) * s}
+            ry={(1.4 + u * 5) * s}
+            fill="#F4F1E8"
+            opacity={0.5 * Math.sin(Math.PI * u) * forca}
+            style={{ filter: `blur(${(1 + u * 4) * s}px)` }}
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+/** Poste de execução (madeira escura, recorte), com veio e corda enrolada. */
 export const Poste: React.FC<{ x: number; y: number; h: number; cor?: string }> = ({ x, y, h, cor = "#1B140C" }) => (
   <g>
-    <rect x={x - h * 0.035} y={y - h} width={h * 0.07} height={h * 1.02} fill={cor} />
-    <rect x={x - h * 0.05} y={y - h} width={h * 0.1} height={h * 0.03} fill={cor} />
+    <path d={`M${x - h * 0.036},${y + h * 0.02} L${x - h * 0.032},${y - h} L${x + h * 0.034},${y - h} L${x + h * 0.038},${y + h * 0.02} Z`} fill={cor} />
+    <path d={`M${x - h * 0.01},${y - h * 0.95} L${x - h * 0.006},${y - h * 0.1}`} stroke="rgba(255,240,210,0.08)" strokeWidth={h * 0.006} />
+    <rect x={x - h * 0.05} y={y - h * 1.01} width={h * 0.1} height={h * 0.028} fill={cor} />
   </g>
 );
 

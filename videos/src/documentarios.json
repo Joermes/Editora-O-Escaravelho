@@ -12,136 +12,126 @@
    "trilha": "audio/musica/tchaikovsky-patetica-1.mp3",
    "roteiro": [
     {
-     "id": "gancho",
-     "tipo": "relogio",
-     "fala": "Vinte e dois de dezembro de mil oitocentos e quarenta e nove. Fiódor Dostoiévski tem vinte e oito anos… e um minuto de vida."
+     "id": "abertura",
+     "tipo": "abertura",
+     "fala": "Três homens amarrados a postes, de olhos vendados. Na frente, um pelotão. Atrás, esperando a vez, mais três."
     },
     {
-     "id": "carta",
-     "tipo": "carta",
-     "fala": "Quem conta é ele mesmo, numa carta daquele dia.",
-     "data": "22 de dezembro"
+     "id": "conta",
+     "tipo": "conta",
+     "fala": "Um deles fez a conta: chamavam de três em três, e ele era o sexto. Restava um minuto."
+    },
+    {
+     "id": "nome",
+     "tipo": "nome",
+     "fala": "O nome dele: Fiódor Dostoiévski. Vinte e oito anos."
+    },
+    {
+     "id": "segredo",
+     "tipo": "segredo",
+     "fala": "E naquela praça, alguém já sabia como a história ia terminar."
     },
     {
      "id": "volta",
      "tipo": "rebobina",
-     "fala": "Mas como ele foi parar ali?",
-     "pausa": 0.25
+     "fala": "Mas vamos voltar oito meses.",
+     "pausa": 0.3
     },
     {
      "id": "preso",
      "tipo": "preso",
-     "fala": "Em abril, foi preso com um grupo que discutia ideias proibidas."
+     "fala": "Em abril, ele foi preso com um grupo que discutia ideias proibidas."
     },
     {
      "id": "cela",
      "tipo": "cela",
-     "fala": "Oito meses sozinho, numa cela da Fortaleza de Pedro e Paulo."
+     "fala": "Oito meses sozinho numa cela. Ninguém lhe conta a sentença."
     },
     {
      "id": "caminho",
      "tipo": "mapa",
-     "fala": "No dia vinte e dois, foram levados de carruagem até a praça Semiónovski."
+     "fala": "No dia vinte e dois de dezembro, levam todos de carruagem até uma praça."
     },
     {
      "id": "multidao",
      "tipo": "multidao",
-     "fala": "Pela janela, uma multidão. Três mil pessoas, segundo a polícia. Em silêncio."
+     "fala": "Três mil pessoas esperando. Em silêncio."
     },
     {
      "id": "frio",
      "tipo": "frio",
-     "fala": "Vinte e um graus negativos. Mandaram tirar os casacos."
+     "fala": "Vinte e um graus negativos, e mandam tirar os casacos."
     },
     {
      "id": "sentenca",
      "tipo": "sentenca",
-     "fala": "E leram a sentença: morte por fuzilamento."
+     "fala": "Leem a sentença: morte por fuzilamento."
     },
     {
      "id": "ritual",
      "tipo": "ritual",
-     "fala": "Um padre com a cruz. Espadas quebradas sobre a cabeça deles. Camisas brancas de condenado."
+     "fala": "Uma cruz. Espadas quebradas sobre a cabeça deles. Camisas brancas de condenado."
     },
     {
      "id": "postes",
      "tipo": "postes",
-     "fala": "De três em três. Os primeiros foram amarrados aos postes, de olhos vendados."
-    },
-    {
-     "id": "mira",
-     "tipo": "mira",
-     "tag": "whispers",
-     "fala": "Os soldados apontaram.",
-     "pausa": 0.45
-    },
-    {
-     "id": "sexto",
-     "tipo": "sexto",
-     "tag": "serious",
-     "fala": "Dostoiévski era o sexto. Nas palavras dele: restava não mais que um minuto de vida.",
-     "citacao": "“Restava-me não mais que *um minuto de vida.*”"
+     "fala": "Os três primeiros vão para os postes. Os soldados apontam."
     },
     {
      "id": "abraco",
      "tipo": "abraco",
-     "fala": "Abraçou os amigos ao lado e se despediu."
+     "fala": "E Dostoiévski, o sexto da fila, ainda tem tempo de abraçar os dois amigos ao lado."
     },
     {
      "id": "tambor",
      "tipo": "tambor",
-     "fala": "Então… os tambores tocaram a retirada.",
+     "fala": "Então, os tambores tocam a retirada.",
      "pausa": 1.1
     },
     {
      "id": "czar",
      "tipo": "czar",
-     "fala": "E leram outro papel: o czar lhes concedia a vida."
+     "fala": "E leem outro papel: o czar lhes concede a vida."
     },
     {
      "id": "farsa",
      "tipo": "farsa",
-     "fala": "O perdão já existia. Era tudo encenação, e só um deles sabia."
+     "fala": "Lembra de quem já sabia o final? O perdão já estava decidido. Era tudo encenação, e só um dos presos sabia: um chefe de polícia tinha cochichado para ele.",
+     "pausa": 0.4
     },
     {
      "id": "loucura",
      "tipo": "loucura",
-     "fala": "Outro perdeu a razão ali mesmo."
+     "fala": "Os outros viveram aquele minuto de verdade. Um deles enlouqueceu."
     },
     {
      "id": "siberia",
      "tipo": "siberia",
-     "fala": "Dostoiévski pegou quatro anos de trabalhos forçados na Sibéria."
+     "fala": "Dostoiévski foi para a Sibéria: quatro anos de trabalhos forçados."
     },
     {
      "id": "seculo",
      "tipo": "citacao",
+     "fala": "Naquele dia, escreveu ao irmão: cada minuto podia ser um século de felicidade.",
      "tag": "softly",
-     "fala": "De volta à cela, escreveu ao irmão: cada minuto podia ser um século de felicidade.",
      "citacao": "“Cada minuto podia ser\num *século de felicidade.*”"
     },
     {
      "id": "idiota",
      "tipo": "idiota",
-     "fala": "Ele voltou a escrever. E anos depois pôs aquele minuto num romance: O Idiota."
-    },
-    {
-     "id": "partido",
-     "tipo": "partido",
-     "fala": "Na mesma carta, ele escreve: dói partir-se em dois.",
-     "citacao": "“Dói *partir-se em dois.*”"
+     "fala": "Anos depois, aquele minuto virou uma cena de O Idiota."
     },
     {
      "id": "duplo",
      "tipo": "duplo",
-     "tag": "warmly",
-     "fala": "Aos vinte e quatro anos, ele já tinha contado a história de um homem partido em dois."
+     "fala": "E o Dostoiévski de antes da praça, aos vinte e quatro anos, está em O Duplo.",
+     "tag": "warmly"
     },
     {
      "id": "livro",
      "tipo": "livro",
-     "fala": "O Duplo. Nova tradução, direto do russo.",
-     "pausa": 0.5
+     "fala": "Nova tradução, direto do russo.",
+     "pausa": 0.3
     },
     {
      "id": "chamada",

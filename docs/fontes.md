@@ -131,3 +131,6 @@ As citações da carta nos vídeos são tradução nossa do russo; o original n�
 | anos depois, pôs aquele minuto em O Idiota | nota 9: «Переживания Достоевского в ожидании смертной казни <...> нашли отражение в романе „Идиот", в рассказе князя Мышкина» |
 | aos 24 anos tinha publicado O Duplo, um homem que encontra outro igual a ele | seção O Duplo (fev. 1846) e sinopse do nº 01 |
 | na tela, trecho de O Idiota: "esses cinco minutos lhe pareciam um prazo infinito, uma riqueza imensa" | Идиот, parte I, cap. 5 (relato do príncipe Míchkin): «эти пять минут казались ему бесконечным сроком, огромным богатством» — https://www.livelib.ru/work/1016113021/quotes-idiot-fjodor-dostoevskij/~4 ; texto integral em https://ilibrary.ru/text/94/index.html. Tradução nossa. |
+| "ele fez a conta: chamavam de três em três, e ele era o sexto" (roteiro v2) | carta: «Я стоял шестым, вызывали по трое, след<овательно>, я был во второй очереди» |
+| "ninguém lhe conta a sentença" | Петрашевцы: «До отправки на плац петрашевцам ничего не сообщалось ни о смертном приговоре (дореформенный суд был заочным), ни об их реальной судьбе» |
+| "um chefe de polícia tinha cochichado para ele" | Петрашевцы: «Кашкин, которому стоявший возле него обер-полицеймейстер Галахов успел шепнуть, что все будут помилованы» (обер-полицеймейстер = chefe da polícia da capital) |

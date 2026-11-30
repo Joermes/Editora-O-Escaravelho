@@ -5,9 +5,8 @@ import { Petersburgo } from "../doc/Petersburgo";
 import { SFX } from "../doc/som";
 import { Som } from "./som";
 import { COR, TEXTO, TITULO, clamp } from "../doc/tema";
-import { TituloFenda } from "../doc/tipografia";
 import type { PropsCena } from "./Documentario";
-import { CeuGeada, Carimbo, Escrita, Fibra, Figura, Folha, Multidao, Neve, PAPEL, Palco, Plano, mola, prog, suave, tremida } from "./papel";
+import { CeuGeada, Carimbo, Escrita, Fibra, Figura, Folha, Multidao, Neve, PAPEL, Palco, Plano, prog, suave, tremida } from "./papel";
 
 // Cenas do piloto "Um minuto de vida" (22/12/1849). Mundo de papel recortado:
 // silhuetas em camadas, documentos e retratos de época como papéis dentro dele.
@@ -57,7 +56,7 @@ const RetratoD: React.FC<{ style?: React.CSSProperties; duotom?: boolean }> = ({
   </div>
 );
 
-// ================================================================ 1. relógio
+// ================================================================ relógio de bolso (motivo do minuto)
 const ROMANOS = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 const Relogio: React.FC<{ seg: number; arco: number; r?: number }> = ({ seg, arco, r = 330 }) => {
   const a = (seg / 60) * 360;
@@ -117,82 +116,6 @@ const Relogio: React.FC<{ seg: number; arco: number; r?: number }> = ({ seg, arc
       </g>
       <circle cx={0} cy={0} r={5} fill="#F6DFA6" />
     </svg>
-  );
-};
-
-const CenaRelogio: React.FC<PropsCena> = ({ dur, q }) => {
-  const f = useCurrentFrame();
-  const tMin = q("minuto");
-  // ponteiro de segundos: um passo por segundo (tique), com recuo de mola
-  const passo = Math.floor(f / 30);
-  const fr = (f % 30) / 30;
-  const seg = passo + interpolate(fr, [0, 0.12, 0.2], [0, 1.08, 1], clamp);
-  const arco = interpolate(f, [tMin - 6, tMin + 16], [0, 1], { ...clamp, easing: mola }) * (1 - (f - tMin) / 1800);
-  const tNome = q("Fiódor");
-  // até o nome: o relógio inteiro, girando; no nome, corte para o mostrador de perto
-  const perto = f >= tNome;
-  const cam = perto
-    ? { x: interpolate(f, [tNome, dur], [-40, 30]), y: interpolate(f, [tNome, dur], [-180, -240]), zoom: interpolate(f, [tNome, dur], [1.55, 1.85], { ...clamp, easing: suave }) }
-    : { x: interpolate(f, [0, tNome], [60, -30]), y: interpolate(f, [0, tNome], [60, -40]), zoom: interpolate(f, [0, tNome], [0.82, 1.08], { ...clamp, easing: suave }) };
-  return (
-    <Palco camera={cam} fundo={COR.verdeFundo}>
-      <Plano z={3}>
-        <RetratoD style={{ left: 140, right: 140, top: 160, bottom: 560, opacity: 0.32, borderRadius: "50%" }} />
-      </Plano>
-      <Plano z={2}>
-        <Poeira n={50} semente="relogio" />
-      </Plano>
-      <Plano z={1} sombra={22}>
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingTop: 0 }}>
-          <div style={{ transform: `scale(0.9) rotate(${interpolate(f, [0, dur], [-14, 8])}deg)` }}>
-            <Relogio seg={seg} arco={arco} />
-          </div>
-        </AbsoluteFill>
-      </Plano>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 210 }}>
-        <Entra em={0} dur={10}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.32em", color: COR.douradoClaro, textShadow: sombraTexto }}>22 DE DEZEMBRO</div>
-        </Entra>
-        <TituloFenda texto="1849" inicio={q("mil") - 4} tamanho={200} cor={COR.dourado} passo={3} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
-        <Entra em={tNome}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 52, color: COR.papel, textShadow: sombraTexto, background: "rgba(4,21,15,0.7)", padding: "4px 26px 10px", borderRadius: 14 }}>Fiódor Dostoiévski, 28 anos</div>
-        </Entra>
-      </AbsoluteFill>
-      <Som arquivo={SOM.relogio} em={0} volume={0.55} />
-      <Som arquivo={SFX.sino} em={tMin} volume={0.18} />
-    </Palco>
-  );
-};
-
-// ================================================================ 2. carta
-const CenaCarta: React.FC<PropsCena> = ({ dur }) => {
-  const f = useCurrentFrame();
-  const cam = { x: interpolate(f, [0, dur], [-60, 50]), y: interpolate(f, [0, dur], [40, -30]), zoom: interpolate(f, [0, dur], [0.98, 1.16]), giro: interpolate(f, [0, dur], [-3, 1]) };
-  return (
-    <Palco camera={cam} fundo="#2A1E10">
-      <Plano z={1.6}>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 70% 30%, #6B4A22, #1E150B 75%)" }} />
-      </Plano>
-      <Plano z={1} sombra={26}>
-        <Folha style={{ left: 70, right: 70, top: 220, bottom: 560, transform: "rotate(-2deg)" }}>
-          <div style={{ position: "absolute", left: 80, right: 70, top: 90, fontFamily: TEXTO, fontStyle: "italic" }}>
-            <Escrita linhas={["Fortaleza de Pedro e Paulo,", "22 de dezembro."]} inicio={0} fim={30} style={{ fontSize: 46, lineHeight: 1.35, textAlign: "right" }} />
-            <div style={{ height: 70 }} />
-            <Escrita linhas={["Irmão, meu querido", "amigo! Tudo está", "decidido!"]} inicio={26} fim={Math.max(60, dur - 10)} style={{ fontSize: 92, lineHeight: 1.18 }} />
-          </div>
-          <div style={{ position: "absolute", left: 80, right: 70, bottom: 70, fontFamily: TITULO, fontWeight: 600, fontSize: 28, letterSpacing: "0.24em", textTransform: "uppercase", color: "#7A6440" }}>
-            carta ao irmão Mikhail · tradução nossa
-          </div>
-        </Folha>
-      </Plano>
-      <Plano z={0.7}>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 35% at 75% 25%, rgba(255,214,150,0.35), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} />
-      </Plano>
-      <Som arquivo={SOM.pena} em={0} volume={0.5} />
-      <Som arquivo={SFX.pagina} em={0} volume={0.35} />
-    </Palco>
   );
 };
 
@@ -320,6 +243,9 @@ const CenaCela: React.FC<PropsCena> = ({ dur, q }) => {
         </Entra>
         <Entra em={q("sozinho")}>
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 54, color: COR.papel, textShadow: sombraTexto, marginTop: 10 }}>na solitária</div>
+        </Entra>
+        <Entra em={q("sentença")}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.3em", color: COR.douradoClaro, textShadow: sombraTexto, marginTop: 40 }}>E A SENTENÇA?</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo={SOM.porta} em={0} volume={0.7} />
@@ -455,5 +381,5 @@ const CenaMultidao: React.FC<PropsCena> = ({ dur, q }) => {
   );
 };
 
-export { CenaCarta, CenaCela, CenaMapa, CenaMultidao, CenaPreso, CenaRebobina, CenaRelogio, Relogio, Rico, RetratoD, SOM, Entra, sombraTexto };
+export { CenaCela, CenaMapa, CenaMultidao, CenaPreso, CenaRebobina, Relogio, Rico, RetratoD, SOM, Entra, sombraTexto };
 
