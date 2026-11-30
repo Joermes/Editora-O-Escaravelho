@@ -2,3 +2,4 @@
 .env.*
 *.key
 videos/out/
+videos/arte_bruta/
