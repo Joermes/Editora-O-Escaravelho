@@ -85,6 +85,11 @@ const RetratoDickens: React.FC<{ style?: React.CSSProperties }> = ({ style }) =>
   </div>
 );
 
+const mascara = (nome: string): React.CSSProperties => {
+  const url = `url(${staticFile(`ilustracoes/mascaras/${nome}.webp`)})`;
+  return { WebkitMaskImage: url, maskImage: url, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" };
+};
+
 // ---------------------------------------------------------------- Londres à noite (silhueta)
 const fileira = (y: number, semente: string, alt: number, passo = 90) => {
   let d = `M-300,${y}`;
@@ -184,6 +189,12 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
         </Plano>
         <Vela x="50%" y="35%" />
       </Palco>
+      {f < tDiv + 2 ? <Rotulo em={0} texto="LONDRES · OUTUBRO DE 1843" /> : null}
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1110, opacity: f < tDiv + 2 ? 1 : 0 }}>
+        <Entra em={q("Charles")}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 84, color: COR.papel, textShadow: sombraTexto }}>Charles Dickens</div>
+        </Entra>
+      </AbsoluteFill>
       {f >= tDiv + 2 ? (
         <AbsoluteFill style={{ background: "#EFE4C8", transform: `scale(${interpolate(f, [tDiv, dur], [1.05, 1.18])}) rotate(${interpolate(f, [tDiv, dur], [-3, 1])}deg)` }}>
           <Folha style={{ inset: -40 }} cor="#EFE4C8" />
@@ -195,12 +206,6 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
           <Carimbo texto="EM ATRASO" em={tDiv + 8} x={560} y={1060} giro={-8} tamanho={90} />
         </AbsoluteFill>
       ) : null}
-      <Rotulo em={0} texto="LONDRES · OUTUBRO DE 1843" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1110 }}>
-        <Entra em={q("Charles")}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 84, color: COR.papel, textShadow: sombraTexto }}>Charles Dickens</div>
-        </Entra>
-      </AbsoluteFill>
       {Array.from({ length: 4 }, (_, i) => (
         <Som key={i} arquivo={SFX.pagina} em={tDiv + i * 4} volume={0.5} />
       ))}
@@ -247,22 +252,22 @@ const CenaLaco: React.FC<PropsCena> = ({ dur, q }) => {
   const tNatal = q("Natal");
   const perto = f >= tNatal - 2;
   const giro = perto ? interpolate(f, [tNatal, dur], [4, -6]) : interpolate(f, [0, tNatal], [-24, 6]);
-  const zoomLivro = perto ? interpolate(f, [tNatal, dur], [1.9, 2.15]) : interpolate(f, [0, tNatal], [0.9, 1.05]);
+  const zoomLivro = perto ? interpolate(f, [tNatal, dur], [1.32, 1.42]) : interpolate(f, [0, tNatal], [0.9, 1.05]);
   return (
     <AbsoluteFill>
       <Mesa />
       <Feixes forca={0.18} angulo={14} x={55} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 260, perspective: 1600 }}>
-        <div style={{ width: 520, height: 822, transform: `translateY(${perto ? 120 : 0}px) rotateY(${giro}deg) rotateX(6deg) scale(${zoomLivro})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.6)", borderRadius: 6, overflow: "hidden" }}>
+        <div style={{ width: 520, height: 822, transform: `translateY(${perto ? -40 : 0}px) rotateY(${giro}deg) rotateX(6deg) scale(${zoomLivro})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.6)", borderRadius: 6, overflow: "hidden" }}>
           <Img src={staticFile("historia/carol/capa-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 50%" }} />
           <AbsoluteFill style={{ background: `linear-gradient(105deg, rgba(255,240,210,0) ${interpolate(f, [0, dur], [-30, 120])}%, rgba(255,240,210,0.4) ${interpolate(f, [0, dur], [-20, 130])}%, rgba(255,240,210,0) ${interpolate(f, [0, dur], [-10, 140])}%)` }} />
         </div>
       </AbsoluteFill>
       <Vela x="50%" y="38%" forca={0.8} />
       <Poeira n={45} semente="laco" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1180 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
         <Entra em={tNada - 4}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 54, color: COR.douradoClaro, textShadow: sombraTexto, textAlign: "center" }}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 50, color: COR.douradoClaro, textShadow: sombraTexto, textAlign: "center", background: "rgba(20,10,4,0.72)", padding: "8px 30px 14px", borderRadius: 14 }}>
             e quase não vai ganhar <i>nada</i> com isso
           </div>
         </Entra>
@@ -285,9 +290,9 @@ const CenaLembranca: React.FC<PropsCena> = ({ dur, q }) => {
         <GravuraViva id="fezziwig" camera={cam} largura={1000} y0={-80} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 55% 45% at 50% 45%, rgba(0,0,0,0) ${60 - some * 30}%, #E9DEC4 100%)` }} />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1230 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
         <Entra em={q("declínio")}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 64, color: SEPIA, textAlign: "center" }}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 58, lineHeight: 1.05, color: SEPIA, textAlign: "center", background: "rgba(239,230,210,0.9)", padding: "14px 44px 20px", boxShadow: "0 10px 30px rgba(60,40,15,0.25)" }}>
             o Natal inglês
             <br />
             <i style={{ color: PAPEL.vermelho }}>em declínio</i>
@@ -307,7 +312,7 @@ const CenaRelatorio: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#16110A" }}>
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.0, 1.1])})` }}>
-        <Folha style={{ left: 110, right: 110, top: 220, height: 640, transform: "rotate(-1.5deg)" }} cor="#EDE3C9">
+        <Folha style={{ left: 110, right: 110, top: interpolate(sobe, [0, 1], [560, 230]), height: 640, transform: "rotate(-1.5deg)" }} cor="#EDE3C9">
           <div style={{ position: "absolute", inset: "60px 60px", textAlign: "center", color: PAPEL.tinta, fontFamily: TITULO }}>
             <div style={{ fontSize: 30, letterSpacing: "0.3em" }}>PARLAMENTO · 1843</div>
             <div style={{ height: 2, background: PAPEL.tinta, margin: "18px 80px 34px" }} />
@@ -337,7 +342,7 @@ const CenaMarreta: React.FC<PropsCena> = ({ dur, q }) => {
     <Mao dur={dur}>
     <AbsoluteFill style={{ background: "#EDE3C9", transform: `translate(${tr.x}px,${tr.y}px)` }}>
       <Folha style={{ inset: -40 }} cor="#EDE3C9" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 420 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 560 }}>
         <div style={{ position: "relative", fontFamily: TITULO, fontWeight: 700, fontSize: 120, letterSpacing: "0.08em", color: PAPEL.tinta, opacity: prog(f, 0, 10) }}>
           PANFLETO
           <div style={{ position: "absolute", left: -20, top: "52%", height: 12, width: `${risca * 110}%`, background: PAPEL.vermelho, transform: "rotate(-4deg)" }} />
@@ -442,7 +447,7 @@ const CenaLancamento: React.FC<PropsCena> = ({ dur, q }) => {
           })}
         </svg>
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 360 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.3em", color: SEPIA, opacity: prog(f, 0, 10) }}>19 DE DEZEMBRO DE 1843</div>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 210, lineHeight: 1.05, color: PAPEL.tinta, fontVariantNumeric: "lining-nums tabular-nums", opacity: prog(f, tSeis - 4, tSeis + 4) }}>{n.toLocaleString("pt-BR")}</div>
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, color: SEPIA, opacity: prog(f, tSeis + 8, tSeis + 18) }}>exemplares</div>
@@ -504,7 +509,7 @@ const CenaEspiritos: React.FC<PropsCena> = ({ dur, q }) => {
       {parte === 3 ? <GravuraViva id="ultimo-espirito" camera={{ x: interpolate(l, [0, L], [-20, 30]), y: interpolate(l, [0, L], [0, 80]), zoom: interpolate(l, [0, L], [1.15, 1.45], { ...clamp, easing: suave }) }} largura={1000} y0={-80} brilho={0.9} /> : null}
       {parte > 0 ? <Vela x="50%" y="40%" forca={0.5} /> : null}
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
-        <div key={parte} style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.3em", color: parte === 0 ? SEPIA : COR.douradoClaro, textShadow: parte === 0 ? undefined : sombraTexto, opacity: prog(l, 2, 12) }}>
+        <div key={parte} style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 38, letterSpacing: "0.3em", color: parte === 0 ? SEPIA : COR.douradoClaro, background: parte === 0 ? undefined : "rgba(18,12,6,0.78)", padding: "10px 30px 12px", opacity: prog(l, 2, 12) }}>
           {rotulos[parte]}
         </div>
       </AbsoluteFill>
@@ -525,7 +530,7 @@ const CenaCartao: React.FC<PropsCena> = ({ dur, q }) => {
   const pilha = prog(f, tMil - 4, tMil + 20);
   const perto = f >= tPrim - 2;
   return (
-    <AbsoluteFill style={{ background: "#1B2A22", transform: perto ? `scale(${interpolate(f, [tPrim, dur], [1.25, 1.35])}) translateY(${interpolate(f, [tPrim, dur], [120, 100])}px)` : `scale(${interpolate(f, [0, tPrim], [0.95, 1.08])})`, transformOrigin: "50% 30%" }}>
+    <AbsoluteFill style={{ background: "#1B2A22", transform: perto ? `scale(${interpolate(f, [tPrim, dur], [1.12, 1.18])}) translateY(${interpolate(f, [tPrim, dur], [60, 50])}px)` : `scale(${interpolate(f, [0, tPrim], [0.95, 1.08])})`, transformOrigin: "50% 30%" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 40%, #2E4A3C, #0E1712 80%)" }} />
       {/* pilha de cartões ao fundo */}
       {Array.from({ length: 12 }, (_, i) => (
@@ -556,7 +561,7 @@ const CenaCartao: React.FC<PropsCena> = ({ dur, q }) => {
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 64, color: COR.papel, textShadow: sombraTexto }}>1.000 cartões</div>
         </Entra>
         <Entra em={tPrim}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 32, letterSpacing: "0.26em", color: COR.dourado, textShadow: sombraTexto, marginTop: 12 }}>O PRIMEIRO CARTÃO DE NATAL À VENDA</div>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 28, letterSpacing: "0.16em", color: COR.dourado, textShadow: sombraTexto, marginTop: 12 }}>O PRIMEIRO CARTÃO DE NATAL À VENDA</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo="audio/sfx/papel/bookOpen.ogg" em={2} volume={0.5} />
@@ -577,7 +582,7 @@ const CenaContas: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill>
       <Mesa />
-      <Folha style={{ left: 110, right: 110, top: 300, bottom: 560, transform: f < tGan - 2 ? `rotate(-1deg) scale(${interpolate(f, [0, tGan], [0.92, 1.05])})` : `rotate(1deg) scale(${interpolate(f, [tGan, dur], [1.2, 1.3])}) translate(-40px, ${interpolate(f, [tGan, dur], [-60, -80])}px)`, transformOrigin: "50% 50%" }} cor="#EFE4C8">
+      <Folha style={{ left: 110, right: 110, top: 300, bottom: 560, transform: `rotate(${f < tGan - 2 ? -1 : 0.6}deg) scale(${interpolate(f, [0, dur], [0.94, 1.04])})`, transformOrigin: "50% 50%" }} cor="#EFE4C8">
         {/* linhas de livro-caixa */}
         <svg width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
           {Array.from({ length: 16 }, (_, i) => (
@@ -600,6 +605,7 @@ const CenaContas: React.FC<PropsCena> = ({ dur, q }) => {
         <div style={{ position: "absolute", left: 60, right: 60, bottom: 50, fontFamily: TEXTO, fontStyle: "italic", fontSize: 30, color: "#7A6440", opacity: prog(f, tGan + 20, tGan + 32) }}>carta de Dickens a John Forster, fevereiro de 1844</div>
       </Folha>
       <Vela x="50%" y="40%" forca={0.6} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 30% at 70% 45%, rgba(190,40,25,0.35), rgba(0,0,0,0) 70%)", opacity: interpolate(f, [tGan, tGan + 6, tGan + 30], [0, 1, 0.4], clamp), mixBlendMode: "screen" }} />
       <Som arquivo={S.pena} em={tGan - 6} volume={0.4} />
       <Som arquivo={SFX.sino} em={tGan} volume={0.2} />
     </AbsoluteFill>
@@ -658,8 +664,18 @@ const CenaLeituras: React.FC<PropsCena> = ({ dur, q }) => {
   if (f < tLeu - 2) {
     return (
       <AbsoluteFill style={{ background: "#1C1108" }}>
-        <div style={{ position: "absolute", left: 250, top: 380, width: 580, height: 916, transform: `rotate(${interpolate(f, [0, tLeu], [-6, 2])}deg) scale(${interpolate(f, [0, tLeu], [1.0, 1.12])})`, boxShadow: "0 30px 70px rgba(0,0,0,0.6)", overflow: "hidden", borderRadius: 6 }}>
-          <Img src={staticFile("historia/carol/capa-1843.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 50%" }} />
+        <div style={{ position: "absolute", left: 170, top: 300, width: 740, height: 1060, transform: `rotate(${interpolate(f, [0, tLeu], [-4, 1.5])}deg) scale(${interpolate(f, [0, tLeu], [1.0, 1.1])})`, boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
+          <Folha style={{ inset: 0 }} cor="#EFE4C8">
+            <div style={{ position: "absolute", inset: 30, border: `4px double ${PAPEL.tinta}` }} />
+            <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", color: PAPEL.tinta, fontFamily: TITULO }}>
+              <div style={{ fontSize: 40, letterSpacing: "0.3em" }}>LEITURA PÚBLICA</div>
+              <div style={{ width: 300, height: 3, background: PAPEL.tinta, margin: "26px 0" }} />
+              <div style={{ fontSize: 50, fontStyle: "italic" }}>o sr. Charles Dickens lê</div>
+              <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.0, margin: "18px 0", color: PAPEL.vermelho }}>Um Conto<br />de Natal</div>
+              <div style={{ width: 300, height: 3, background: PAPEL.tinta, margin: "26px 0" }} />
+              <div style={{ fontSize: 34, letterSpacing: "0.2em" }}>ENTRADA PAGA</div>
+            </div>
+          </Folha>
         </div>
         <Vela x="50%" y="40%" forca={0.6} />
         <Poeira n={40} semente="leituras-capa" />
@@ -706,60 +722,57 @@ const CenaLeituras: React.FC<PropsCena> = ({ dur, q }) => {
   );
 };
 
-// ================================================================ 16. Stifter: do outro lado da Europa, 1845
+// ================================================================ 16. Stifter: dois anos depois, outra véspera de Natal
 const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const u = prog(f, 6, Math.min(dur - 20, 70), Easing.inOut(Easing.cubic));
-  const L = { x: 300, y: 820 };
-  const V = { x: 760, y: 1120 };
   const tVes = q("véspera");
-  return (
-    <Mao dur={dur}>
-    <AbsoluteFill style={{ background: PAPEL.claro }}>
-      <AbsoluteFill style={{ transform: `scale(${interpolate(u, [0, 1], [1.6, 1.15])}) translate(${interpolate(u, [0, 1], [220, -150])}px, ${interpolate(u, [0, 1], [120, -120])}px)` }}>
-        <Folha style={{ inset: -300 }} cor="#ECE2C8" borda={0.25} />
-        <Svg>
-          {/* Europa estilizada: costa e Alpes (não é cartografia exata) */}
-          <path d="M120,700 C200,640 260,700 320,760 C360,700 420,660 520,700 C640,640 780,700 900,680 L980,1300 C820,1360 640,1320 520,1360 C400,1380 260,1300 180,1250 C120,1100 100,880 120,700 Z" fill="#DCCFAE" stroke="#8A7A58" strokeWidth={3} />
-          <path d="M240,760 C250,700 300,690 330,720 C320,790 280,820 240,760 Z" fill="#ECE2C8" stroke="#8A7A58" strokeWidth={2} />
-          {Array.from({ length: 9 }, (_, i) => (
-            <path key={i} d={`M${560 + i * 40},1220 L${580 + i * 40},1170 L${600 + i * 40},1220`} fill="#F4F1E8" stroke="#8A7A58" strokeWidth={2} />
-          ))}
-          <path d={`M${L.x},${L.y} C450,860 620,980 ${V.x},${V.y}`} fill="none" stroke={PAPEL.vermelho} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - u} />
-          <circle cx={L.x} cy={L.y} r={12} fill={PAPEL.tinta} />
-          <text x={L.x} y={L.y - 26} textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontWeight={700} fontSize={36} fill={PAPEL.tinta}>Londres · 1843</text>
-          <g opacity={prog(f, 50, 66)}>
-            <circle cx={V.x} cy={V.y} r={14} fill={PAPEL.vermelho} />
-            <text x={V.x} y={V.y - 30} textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontWeight={700} fontSize={40} fill={PAPEL.vermelho}>Alpes · 1845</text>
-          </g>
-        </Svg>
-      </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 320 }}>
-        <Entra em={q("Adalbert")}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 88, color: PAPEL.tinta }}>Adalbert Stifter</div>
-        </Entra>
-        <Entra em={tVes}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, color: "#4A4030" }}>uma história de véspera de Natal</div>
-        </Entra>
-      </AbsoluteFill>
-      <Neve n={70} semente="stifter" vento={0.8} cor="#FFFFFF" forca={0.6} />
-      {f >= tVes - 4 ? (
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, #0A1420 0%, #1E3546 60%, #49606E 100%)", transform: `scale(${interpolate(f, [tVes, dur], [1.0, 1.12])})` }}>
-          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-            <path d="M-100,1300 L180,820 L330,1010 L540,640 L760,980 L900,800 L1180,1300 Z" fill="#DCE6EB" />
-            <path d="M540,640 L600,740 L560,720 L520,760 L490,730 Z M180,820 L220,890 L170,870 Z M900,800 L940,860 L890,850 Z" fill="#FFFFFF" />
-            <path d="M-100,1500 L1180,1500 L1180,1300 L-100,1300 Z" fill="#9FB3BF" />
-            <path d="M-100,2000 L-100,1420 C300,1380 700,1460 1180,1400 L1180,2000 Z" fill="#E9EFF2" />
-          </svg>
-          <Neve n={160} semente="stifter-montanha" vento={1.2} />
-          <AbsoluteFill style={{ alignItems: "center", paddingTop: 320 }}>
-            <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.2em", color: COR.papel, textShadow: sombraTexto, opacity: prog(f, tVes, tVes + 12) }}>VÉSPERA DE NATAL, NOS ALPES</div>
-          </AbsoluteFill>
+  const linha = prog(f, 6, 40, Easing.inOut(Easing.cubic));
+  const direita = prog(f, 30, 50);
+  if (f >= tVes - 4) {
+    const l = f - (tVes - 4);
+    const revela = interpolate(l, [0, 24], [0, 100], { ...clamp, easing: Easing.out(Easing.cubic) });
+    return (
+      <AbsoluteFill style={{ background: "#0B1822" }}>
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 55% at 50% 42%, #1E3546, #0A141C 80%)" }} />
+        <Img src={staticFile("ilustracoes/mascaras/Bergkristall_B01_montanha.webp")} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+        <div style={{ position: "absolute", left: 40, right: 40, top: 360, height: 1000, background: "#DCE8EE", ...mascara("Bergkristall_B01_montanha"), clipPath: `inset(${100 - revela}% 0 0 0)`, transform: `scale(${interpolate(l, [0, dur - tVes + 4], [1.05, 1.18])})`, filter: "drop-shadow(0 0 18px rgba(220,232,238,0.25))" }} />
+        <Neve n={150} semente="stifter-montanha" vento={1.1} />
+        <AbsoluteFill style={{ alignItems: "center", paddingTop: 280 }}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 34, letterSpacing: "0.24em", color: COR.papel, textShadow: sombraTexto, opacity: prog(l, 4, 16) }}>VÉSPERA DE NATAL, NOS ALPES</div>
         </AbsoluteFill>
-      ) : null}
-      <Som arquivo={S.carruagem} em={0} volume={0.25} />
+        <Som arquivo={S.vento} em={tVes - 4} volume={0.4} />
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill style={{ background: "#E9DEC4" }}>
+      <Folha style={{ inset: -40 }} cor="#E9DEC4" />
+      <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, tVes], [1.0, 1.08])})` }}>
+        {/* à esquerda, Londres 1843 (Leech); à direita, 1845 (a montanha da nossa edição); entre eles, a linha do tempo */}
+        <div style={{ position: "absolute", left: 70, top: 640, width: 400, height: 560, background: "#EFE6D2", padding: 12, boxSizing: "border-box", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: "rotate(-3deg)" }}>
+          <Img src={staticFile("historia/carol/leech-scrooge-e-bob.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+        <div style={{ position: "absolute", left: 610, top: 640, width: 400, height: 560, background: "#16242E", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 10, background: "#DCE8EE", ...mascara("Bergkristall_B01_montanha") }} />
+        </div>
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+          <line x1={270} y1={1290} x2={270 + 540 * linha} y2={1290} stroke={PAPEL.vermelho} strokeWidth={6} strokeLinecap="round" />
+          <circle cx={270} cy={1290} r={14} fill={PAPEL.tinta} />
+          <circle cx={810} cy={1290} r={14} fill={PAPEL.vermelho} opacity={direita} />
+        </svg>
+        <div style={{ position: "absolute", left: 120, width: 300, top: 1320, textAlign: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 52, color: PAPEL.tinta }}>1843</div>
+        <div style={{ position: "absolute", left: 660, width: 300, top: 1320, textAlign: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 52, color: PAPEL.vermelho, opacity: direita }}>1845</div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
+        <Entra em={q("Adalbert")}>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 92, color: PAPEL.tinta }}>Adalbert Stifter</div>
+        </Entra>
+        <Entra em={q("Adalbert") + 10}>
+          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 44, color: "#4A4030" }}>do outro lado da Europa</div>
+        </Entra>
+      </AbsoluteFill>
+      <Som arquivo={SFX.pagina} em={30} volume={0.4} />
     </AbsoluteFill>
-    </Mao>
   );
 };
 
@@ -784,10 +797,6 @@ const CenaLivroB: React.FC<PropsCena> = ({ livro, q }) => {
 };
 
 // ================================================================ 18. a premissa: duas crianças na neve
-const mascara = (nome: string): React.CSSProperties => {
-  const url = `url(${staticFile(`ilustracoes/mascaras/${nome}.webp`)})`;
-  return { WebkitMaskImage: url, maskImage: url, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" };
-};
 const CenaPremissa: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tNeve = q("neve");
@@ -800,7 +809,7 @@ const CenaPremissa: React.FC<PropsCena> = ({ dur, q }) => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 55% at 50% 40%, #1E3546, #0A141C 80%)" }} />
       <Img src={staticFile("ilustracoes/mascaras/Bergkristall_B03_irmaos_caminho.webp")} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
       <Img src={staticFile("ilustracoes/mascaras/Bergkristall_B06_irmaos_neve.webp")} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
-      <div style={{ position: "absolute", left: 80, right: 80, top: 330, height: 900, background: COR.douradoClaro, ...mascara(nome), clipPath: `inset(${100 - revela}% 0 0 0)`, transform: `scale(${interpolate(l, [0, dur], [1.0, 1.1])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
+      <div style={{ position: "absolute", left: segunda ? -60 : 80, right: segunda ? -60 : 80, top: segunda ? 260 : 330, height: segunda ? 1100 : 900, background: COR.douradoClaro, ...mascara(nome), clipPath: `inset(${100 - revela}% 0 0 0)`, transform: `scale(${interpolate(l, [0, dur], [1.0, 1.1])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
       <Neve n={150} semente="premissa" vento={1.2} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
         <Entra em={2}>

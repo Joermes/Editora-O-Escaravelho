@@ -183,8 +183,7 @@
     {
      "id": "laco",
      "tipo": "laco",
-     "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso.",
-     "transicao": "clarao"
+     "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso."
     },
     {
      "id": "declinio",
@@ -205,8 +204,7 @@
     {
      "id": "semanas",
      "tipo": "semanas",
-     "fala": "Em seis semanas, terminou: Um Conto de Natal.",
-     "transicao": "tinta"
+     "fala": "Em seis semanas, terminou: Um Conto de Natal."
     },
     {
      "id": "aposta",
@@ -216,8 +214,7 @@
     {
      "id": "lancamento",
      "tipo": "lancamento",
-     "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal.",
-     "transicao": "pagina"
+     "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal."
     },
     {
      "id": "scrooge",
@@ -233,15 +230,13 @@
     {
      "id": "cartao",
      "tipo": "cartao",
-     "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda.",
-     "transicao": "tinta"
+     "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda."
     },
     {
      "id": "dinheiro",
      "tipo": "contas",
      "fala": "E o dinheiro? Dickens esperava mil libras. Ganhou duzentas e trinta.",
-     "pausa": 0.4,
-     "transicao": "pagina"
+     "pausa": 0.4
     },
     {
      "id": "piratas",
@@ -251,8 +246,7 @@
     {
      "id": "leituras",
      "tipo": "leituras",
-     "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte.",
-     "transicao": "clarao"
+     "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte."
     },
     {
      "id": "stifter",
