@@ -741,11 +741,11 @@ export const ilhaPapel = (semente: string, mosteiro: boolean) => {
 };
 
 /** O gigante de hábito de monge e bigode de hussardo, em papel preto. */
-export const mongePapel = () => {
+export const mongePapel = (cor = "#14161B", risco = "rgba(233,223,200,0.9)") => {
   const W = 420;
   const H = 900;
   const [c, x] = tela(W, H);
-  x.fillStyle = "#14161B";
+  x.fillStyle = cor;
   // gorro alto de monge e véu
   x.fillRect(150, 30, 120, 130);
   x.beginPath();
@@ -756,7 +756,7 @@ export const mongePapel = () => {
   x.closePath();
   x.fill();
   // hábito: ombros largos, até o chão
-  x.fillStyle = "#14161B";
+  x.fillStyle = cor;
   x.beginPath();
   x.moveTo(60, 330);
   x.quadraticCurveTo(210, 270, 360, 330);
@@ -765,7 +765,7 @@ export const mongePapel = () => {
   x.closePath();
   x.fill();
   // bigode de hussardo, sobrancelhas, olhos
-  x.strokeStyle = "rgba(233,223,200,0.9)";
+  x.strokeStyle = risco;
   x.lineCap = "round";
   x.lineWidth = 12;
   x.beginPath();
@@ -782,7 +782,7 @@ export const mongePapel = () => {
   x.lineTo(242, 196);
   x.stroke();
   // cinto e dobras do hábito
-  x.strokeStyle = "rgba(233,223,200,0.55)";
+  x.strokeStyle = risco;
   x.lineWidth = 4;
   x.beginPath();
   x.moveTo(84, 520);
@@ -1149,5 +1149,121 @@ export const cavaloPapel = (cor = "#6B4A2E") => {
   x.beginPath();
   x.arc(466, 92, 5, 0, 7);
   x.fill();
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** Um menino dormindo num monte de palha (só a cabeça e o ombro de fora). */
+export const meninoNaPalhaPapel = () => {
+  const W = 900;
+  const H = 420;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.strokeStyle = TINTA;
+  x.lineWidth = 6;
+  x.fillStyle = "#C9A24F";
+  x.beginPath();
+  x.moveTo(20, H);
+  x.quadraticCurveTo(120, 150, 430, 120);
+  x.quadraticCurveTo(760, 140, 880, H);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.strokeStyle = "rgba(60,40,10,0.5)";
+  x.lineWidth = 3;
+  for (let i = 0; i < 70; i++) {
+    const px = 80 + random(`pl${i}`) * 740;
+    const py = 190 + random(`pm${i}`) * 200;
+    x.beginPath();
+    x.moveTo(px, py);
+    x.lineTo(px + (random(`pn${i}`) - 0.5) * 70, py - 34);
+    x.stroke();
+  }
+  // o menino: cabeça de lado, cabelo, ombro sob a manta
+  x.strokeStyle = TINTA;
+  x.lineWidth = 6;
+  x.fillStyle = "#6F6455";
+  x.beginPath();
+  x.moveTo(330, 250);
+  x.quadraticCurveTo(470, 150, 640, 250);
+  x.quadraticCurveTo(660, 300, 640, 330);
+  x.lineTo(330, 330);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.fillStyle = "#F1E2C8";
+  x.beginPath();
+  x.ellipse(290, 250, 58, 50, -0.2, 0, 7);
+  x.fill();
+  x.stroke();
+  x.fillStyle = "#3A2A1C";
+  x.beginPath();
+  x.moveTo(236, 236);
+  x.quadraticCurveTo(270, 180, 340, 214);
+  x.quadraticCurveTo(290, 214, 262, 250);
+  x.closePath();
+  x.fill();
+  x.lineWidth = 4;
+  x.beginPath();
+  x.moveTo(282, 256);
+  x.quadraticCurveTo(294, 262, 306, 256);
+  x.stroke();
+  return { tex: textura(c), aspecto: W / H };
+};
+
+/** O monge morto, em visão: um vulto pálido de capuz, sem rosto, com a barra do hábito se desfazendo. */
+export const vultoMongePapel = () => {
+  const W = 460;
+  const H = 900;
+  const [c, x] = tela(W, H);
+  x.lineJoin = "round";
+  x.lineCap = "round";
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#EEF3FA");
+  g.addColorStop(0.7, "#C9D6E8");
+  g.addColorStop(1, "#9FB2CE");
+  x.fillStyle = g;
+  x.strokeStyle = "rgba(40,60,100,0.8)";
+  x.lineWidth = 6;
+  // capuz pontudo, ombros caídos, hábito que abre até o chão e termina em farrapos
+  x.beginPath();
+  x.moveTo(236, 24);
+  x.bezierCurveTo(150, 60, 130, 190, 128, 270);
+  x.bezierCurveTo(70, 300, 60, 420, 40, 800);
+  for (let i = 0; i < 6; i++) {
+    const x0 = 40 + i * 64;
+    x.quadraticCurveTo(x0 + 16, 900, x0 + 32, 820 + (i % 2) * 30);
+    x.quadraticCurveTo(x0 + 48, 780, x0 + 64, 800);
+  }
+  x.bezierCurveTo(400, 420, 392, 300, 334, 270);
+  x.bezierCurveTo(332, 180, 310, 70, 236, 24);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  // a abertura do capuz: escura, vazia
+  x.fillStyle = "#1B2740";
+  x.beginPath();
+  x.ellipse(230, 190, 56, 78, 0, 0, 7);
+  x.fill();
+  x.stroke();
+  // mangas cruzadas e o cordão
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(110, 360);
+  x.quadraticCurveTo(170, 520, 280, 500);
+  x.moveTo(350, 360);
+  x.quadraticCurveTo(300, 520, 180, 500);
+  x.moveTo(96, 560);
+  x.quadraticCurveTo(230, 590, 372, 560);
+  x.moveTo(250, 578);
+  x.lineTo(262, 700);
+  x.stroke();
+  x.strokeStyle = "rgba(40,60,100,0.35)";
+  x.lineWidth = 3;
+  [150, 230, 310].forEach((px) => {
+    x.beginPath();
+    x.moveTo(px, 610);
+    x.quadraticCurveTo(px - 14, 720, px - 6, 800);
+    x.stroke();
+  });
   return { tex: textura(c), aspecto: W / H };
 };

@@ -662,6 +662,101 @@
      "palavra": "PEREGRINO"
     }
    ]
+  },
+  {
+   "id": "trecho-duplo",
+   "livro": "01",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "trilha": "audio/musica/chopin-noturno-op48-1.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "leitura",
+     "fala": "O desconhecido estava sentado diante dele, também de capote e de chapéu, na cama dele mesmo, sorrindo de leve e, apertando um pouco os olhos, acenava-lhe com a cabeça amigavelmente."
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "O senhor Goliádkin quis gritar, mas não pôde — protestar de algum modo, mas as forças não chegaram."
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "tag": "serious",
+     "fala": "O senhor Goliádkin reconheceu completamente o seu amigo noturno."
+    },
+    {
+     "id": "l3",
+     "tipo": "leitura",
+     "fala": "O amigo noturno dele não era outro senão ele mesmo — o próprio senhor Goliádkin, um outro senhor Goliádkin, mas completamente igual a ele mesmo —"
+    },
+    {
+     "id": "l4",
+     "tipo": "leitura",
+     "fala": "numa palavra, o que se chama o duplo dele em todos os aspectos."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "tag": "warmly",
+     "fala": "O Duplo, de Fiódor Dostoiévski, na tradução de Otávio Serra."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente duplo, e receba a amostra grátis.",
+     "palavra": "DUPLO"
+    }
+   ]
+  },
+  {
+   "id": "trecho-peregrino",
+   "livro": "02",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "trilha": "audio/musica/chopin-noturno-op48-2.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "leitura",
+     "fala": "Naquela mesma noite veio até mim, em visão, esse monge que eu tinha açoitado até a morte."
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "Digo: “O que você quer de mim? Vá embora!” E ele responde: “Você”, diz, “decidiu minha vida sem penitência.”"
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "tag": "serious",
+     "fala": "“Pois aqui”, diz, “está o sinal para você: você vai perecer muitas vezes e nunca vai perecer, até que chegue a sua real perdição.”"
+    },
+    {
+     "id": "l3",
+     "tipo": "leitura",
+     "fala": "Ele desapareceu, e eu acordei e esqueci tudo aquilo, e nem imaginava que todas essas perdições fossem, logo em seguida, começar de fato uma atrás da outra."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "tag": "warmly",
+     "fala": "O Peregrino Encantado, de Nikolai Leskov, na tradução de Otávio Serra."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente peregrino, e receba a amostra grátis.",
+     "palavra": "PEREGRINO"
+    }
+   ]
   }
  ]
 }

@@ -45,7 +45,7 @@ type Batida = {
 type Reel = { id: string; livro: string; roteiro: Batida[] };
 const REELS =
   (reels as { reels?: Reel[] }).reels ?? (reels as unknown as Reel[]);
-export const IDS_COMECO_VIVO = ["comeco-granit", "comeco-kalkstein", "comeco-duplo", "comeco-peregrino"];
+export const IDS_COMECO_VIVO = ["comeco-granit", "comeco-kalkstein", "comeco-duplo", "comeco-peregrino", "trecho-duplo", "trecho-peregrino"];
 
 const plano = (id: string) => {
   const reel = REELS.find((x) => x.id === id) as Reel;
@@ -85,7 +85,10 @@ const Cena: React.FC<{
       capa: texturaCapa(
         imgs[`capas/${(livro.capa as string).split("/").pop()}`],
       ),
-      leitura: paginaLeitura(`Começo do livro · ${livro.titulo}`, `${id}-l`),
+      leitura: paginaLeitura(
+        CENARIOS[id]?.cabeca ?? `Começo do livro · ${livro.titulo}`,
+        `${id}-l`,
+      ),
       baixo: paginaTexto({
         cabeca: livro.titulo,
         texto: leituras.map((b) => b.fala).join(" "),
