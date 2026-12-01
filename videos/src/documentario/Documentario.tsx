@@ -75,7 +75,7 @@ export const planoDoc = (d: Doc) => {
   const nar: Narracao = { ...bruta, palavras, batidas, duracao };
   const ini = batidas.map((b) => Math.round(b.inicio * FPS));
   ini[0] = 0;
-  const fim = Math.round(duracao * FPS) + 20;
+  const fim = Math.round(duracao * FPS) + 36; // respiro para ler a chamada antes da vinheta
   const cenas = d.roteiro.map((b, i) => ({ b, inicio: ini[i], dur: (ini[i + 1] ?? fim) - ini[i], i }));
   return { nar, cenas, trechos, fim, total: fim + VINHETA };
 };

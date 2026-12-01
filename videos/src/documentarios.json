@@ -326,7 +326,7 @@
      "id": "robota",
      "tipo": "robota",
      "fala": "Em tcheco, robota era o trabalho forçado que os camponeses deviam ao senhor, abolido em mil oitocentos e quarenta e oito.",
-     "transicao": "pagina"
+     "pausa": 0.7
     },
     {
      "id": "capa",

@@ -14,7 +14,7 @@ DUR={"tinta":14,"fenda":12,"clarao":12,"pagina":14}
 FPS=30; acc=0; ini=[]
 for b,bt in zip(doc["roteiro"],nar["batidas"]):
     acc+=b.get("pausa",0); ini.append(round((bt["inicio"]+acc)*FPS))
-ini[0]=0; ini.append(round((nar["duracao"]+acc)*FPS)+20)
+ini[0]=0; ini.append(round((nar["duracao"]+acc)*FPS)+36)
 alvos=[]
 for i,b in enumerate(doc["roteiro"]):
     if b.get("transicao") and i>0: alvos.append((f"→{b['id']} ({b['transicao']})", ini[i]-DUR[b['transicao']]//2))

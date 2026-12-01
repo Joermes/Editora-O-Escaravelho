@@ -102,17 +102,17 @@ const Cavalete: React.FC<{ x: number; y: number; s?: number; pintura?: number }>
 
 const Atelie: React.FC<{ children?: React.ReactNode; luz?: number }> = ({ children, luz = 1 }) => (
   <AbsoluteFill style={{ background: "#241814" }}>
-    <AbsoluteFill style={{ background: `linear-gradient(180deg, #3A2820 0%, #2A1C18 60%, #1B1210 100%)` }} />
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgb(${58 + 50 * luz},${40 + 34 * luz},${32 + 28 * luz}) 0%, rgb(${42 + 40 * luz},${28 + 26 * luz},${24 + 20 * luz}) 62%, #1B1210 100%)` }} />
     <Svg>
       {/* janelão de ateliê, luz fria da manhã */}
-      <rect x={120} y={330} width={420} height={560} fill={`rgba(188,206,210,${0.75 * luz})`} />
+      <rect x={110} y={450} width={400} height={520} fill={`rgba(206,222,226,${0.4 + 0.5 * luz})`} />
       {[1, 2].map((k) => (
-        <rect key={k} x={120 + k * 140 - 5} y={330} width={10} height={560} fill="#1B1210" />
+        <rect key={k} x={110 + k * 133 - 5} y={450} width={10} height={520} fill="#1B1210" />
       ))}
       {[1, 2, 3].map((k) => (
-        <rect key={k} x={120} y={330 + k * 140 - 5} width={420} height={10} fill="#1B1210" />
+        <rect key={k} x={110} y={450 + k * 130 - 5} width={400} height={10} fill="#1B1210" />
       ))}
-      <rect x={110} y={320} width={440} height={580} fill="none" stroke="#1B1210" strokeWidth={14} />
+      <rect x={100} y={440} width={420} height={540} fill="none" stroke="#1B1210" strokeWidth={14} />
       {/* assoalho */}
       <path d={`M-200,1330 L1300,1330 L1300,${H} L-200,${H} Z`} fill="#15100D" />
       {Array.from({ length: 9 }, (_, i) => (
@@ -120,7 +120,7 @@ const Atelie: React.FC<{ children?: React.ReactNode; luz?: number }> = ({ childr
       ))}
       {children}
     </Svg>
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 55% 45% at 30% 36%, rgba(200,215,220,${0.22 * luz}), rgba(0,0,0,0) 70%)`, mixBlendMode: "screen" }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 50% at 30% 40%, rgba(210,225,230,${0.3 * luz}), rgba(0,0,0,0) 72%)`, mixBlendMode: "screen" }} />
     <Poeira n={45} semente="atelie" cor="#D9E2E4" forca={0.6 * luz} />
   </AbsoluteFill>
 );
@@ -132,9 +132,9 @@ const CenaAtelie: React.FC<PropsCena> = ({ dur, q }) => {
   const passo = entra > 0 && entra < 1 ? Math.abs(Math.sin(f / 3.4)) * 6 : 0;
   return (
     <AbsoluteFill>
-      <Cam dur={dur} de={1.0} ate={1.12} dx={-40}>
+      <Cam dur={dur} de={1.0} ate={1.16} dx={-70}>
         <Atelie>
-          <Cavalete x={600} y={690} pintura={0.45 + 0.1 * (f / dur)} />
+          <Cavalete x={610} y={760} pintura={0.45 + 0.1 * (f / dur)} />
           {/* o pintor, diante da tela */}
           <Figura x={520} y={1332} h={470} pose="pe" cor="#0B0706" semente="josef" balanco={0.8} />
           {/* o escritor entra pela direita */}
@@ -158,8 +158,8 @@ const CenaIdeia: React.FC<PropsCena> = ({ dur, q }) => {
   const tIlha = q("ilha");
   return (
     <AbsoluteFill style={{ background: C.cafe }}>
-      <Cam dur={dur} de={1.02} ate={1.14} dy={-30}>
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, #2A1C18 0%, #3A2620 55%, #1B1210 100%)` }} />
+      <Cam dur={dur} de={1.0} ate={1.16} dy={-40}>
+        <AbsoluteFill style={{ background: `linear-gradient(180deg, #4A3028 0%, #B98474 58%, #D8A99A 68%, #1B1210 68.2%, #1B1210 100%)` }} />
         <Svg>
           {/* a ilha e a fábrica, ao fundo */}
           <g opacity={prog(f, tIlha - 14, tIlha + 6)}>
@@ -168,7 +168,7 @@ const CenaIdeia: React.FC<PropsCena> = ({ dur, q }) => {
             <path d="M430,560 l55,-50 l0,50 l55,-50 l0,50 l55,-50 l0,50 l55,-50 l0,50 Z" fill="#120C0A" />
             <rect x={680} y={470} width={36} height={240} fill="#120C0A" />
             {Array.from({ length: 10 }, (_, i) => (
-              <path key={i} d={`M-100,${850 + i * 22} C200,${840 + i * 22 + Math.sin(f / 20 + i) * 6} 700,${858 + i * 22} 1200,${846 + i * 22}`} stroke={C.rosa} strokeWidth={2} fill="none" opacity={0.25 - i * 0.02} />
+              <path key={i} d={`M-100,${850 + i * 22} C200,${840 + i * 22 + Math.sin(f / 20 + i) * 6} 700,${858 + i * 22} 1200,${846 + i * 22}`} stroke="#4A3028" strokeWidth={2} fill="none" opacity={0.5 - i * 0.04} />
             ))}
           </g>
           {/* a esteira: operários idênticos passando */}
@@ -180,7 +180,7 @@ const CenaIdeia: React.FC<PropsCena> = ({ dur, q }) => {
         </Svg>
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 30% at 50% 62%, rgba(216,169,154,0.18), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} />
       </Cam>
-      <Rotulo texto="OPERÁRIOS ARTIFICIAIS" em={q("operários") - 4} />
+      <Rotulo texto="OPERÁRIOS ARTIFICIAIS" em={q("operários") - 4} cor={C.creme} />
       <Som arquivo={S.rangido} em={0} volume={0.3} />
     </AbsoluteFill>
   );
@@ -199,7 +199,7 @@ const CenaLaco: React.FC<PropsCena> = ({ dur, q }) => {
             {[0, 1, 2, 3].map((k) => {
               const u = prog(f, 4 + k * 5, 20 + k * 5, Easing.out(Easing.cubic));
               return (
-                <div key={k} style={{ width: 190, height: 250, background: k % 2 ? C.rosa : C.creme, transform: `translateY(${(1 - u) * -900}px) rotate(${(k - 1.5) * 3 * u}deg)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 200, color: C.cafe, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
+                <div key={k} style={{ width: 190, height: 250, background: k % 2 ? C.rosa : C.creme, transform: `translateY(${(1 - u) * -900 + Math.sin(f / 16 + k * 1.3) * 10 * u}px) rotate(${(k - 1.5) * 3 * u + Math.sin(f / 21 + k) * 2 * u}deg)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 200, color: C.cafe, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
                   ?
                 </div>
               );
@@ -258,12 +258,12 @@ const CenaPincel: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#241814" }}>
       <Cam dur={dur} de={1.04} ate={1.16} dx={30}>
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, #3A2820, #1B1210)" }} />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, #6B4A3E, #3A2820 70%, #1B1210)" }} />
         <Svg>
           {/* a tela, de perto */}
-          <Cavalete x={600} y={380} s={1.5} pintura={pintura} />
+          <Cavalete x={600} y={500} s={1.45} pintura={pintura} />
           {/* o pintor de perfil: cabeça, ombro, braço que pinta, pincel atravessado na boca */}
-          <g transform="translate(300,760)">
+          <g transform="translate(300,800)">
             <path d="M-170,620 C-170,360 -110,250 0,230 C110,250 170,360 170,620 Z" fill="#0B0706" />
             <ellipse cx={10} cy={90} rx={118} ry={140} fill="#0B0706" />
             <path d="M118,70 L156,100 L120,124 Z" fill="#0B0706" />
@@ -304,7 +304,7 @@ const CenaPincel: React.FC<PropsCena> = ({ dur, q }) => {
 const LETRAS = ["R", "O", "B", "O", "T", "I"];
 const CenaPalavra: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const t0 = q("robôs") - 10;
+  const t0 = 3;
   return (
     <AbsoluteFill style={{ background: C.cafe }}>
       <FundoCafe forca={0.1} />
@@ -349,8 +349,9 @@ const CenaRobota: React.FC<PropsCena> = ({ dur, q }) => {
             <path key={i} d={`M-100,${1010 + i * 42} C300,${990 + i * 42} 700,${1030 + i * 42} 1200,${1000 + i * 42}`} stroke="#8A7A58" strokeWidth={3} fill="none" opacity={0.5} />
           ))}
           {[220, 480, 760].map((x, i) => (
-            <g key={i} transform={`translate(${x},${1090 + i * 30}) rotate(${-34 + Math.sin(f / 14 + i * 2) * 5})`}>
-              <Figura x={0} y={0} h={330 - i * 20} pose="pe" cor={PAPEL.tinta} semente={`servo${i}`} />
+            <g key={i}>
+              <Figura x={x} y={1100 + i * 30} h={330 - i * 20} pose="pe" cor={PAPEL.tinta} semente={`servo${i}`} inclina={26 + Math.sin(f / 12 + i * 2) * 5} />
+              <line x1={x + 60} y1={1100 + i * 30 - 150} x2={x + 190} y2={1100 + i * 30 + 6 + Math.sin(f / 12 + i * 2) * 12} stroke={PAPEL.tinta} strokeWidth={7} strokeLinecap="round" />
             </g>
           ))}
           {/* a casa do senhor, no alto */}
@@ -404,7 +405,7 @@ const CenaEstreia: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#120A07" }}>
       <Cam dur={dur} de={1.0} ate={1.12}>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 40% at 50% 46%, #4A2E20, #120A07 78%)" }} />
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 62% 42% at 50% 46%, #D8A99A, #6B4A3E 45%, #120A07 80%)" }} />
         <Svg>
           <rect x={-100} y={1180} width={1300} height={30} fill="#0B0706" />
           {/* os robôs em cena, de uniforme igual */}
@@ -501,7 +502,7 @@ const CenaRevolta: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ transform: `translate(${tr.x}px, ${tr.y}px) scale(${interpolate(f, [0, dur], [1.0, 1.16], { ...clamp, easing: suave })})`, transformOrigin: "50% 52%" }}>
-        <Img src={staticFile("historia/rur/ny1922-ato3.jpg")} style={{ position: "absolute", left: -60, top: 130, width: 1200, height: 1659, filter: `sepia(0.3) contrast(1.1) brightness(${interpolate(f, [0, tRev, tRev + 10], [0.6, 0.75, 1.05], clamp)})` }} />
+        <Img src={staticFile("historia/rur/ny1922-ato3.jpg")} style={{ position: "absolute", left: -160, top: -10, width: 1400, height: 1935, filter: `sepia(0.3) contrast(1.1) brightness(${interpolate(f, [0, tRev, tRev + 10], [0.6, 0.75, 1.05], clamp)})` }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 100%)" }} />
       <Som arquivo={S.vento} em={0} volume={0.3} />
@@ -565,21 +566,19 @@ const CenaAsimov: React.FC<PropsCena> = ({ dur, q }) => {
 
 // ================================================================ 14. Karel devolve o crédito (1933)
 const CenaCredito: React.FC<PropsCena> = ({ dur, q }) => {
-  const f = useCurrentFrame();
-  const tJ = q("jornal");
-  const tIrmao = q("irmão");
+    const tIrmao = q("irmão");
   return (
     <AbsoluteFill style={{ background: "#2A1C18" }}>
       <Cam dur={dur} de={0.98} ate={1.1} dy={-30}>
         <Folha style={{ left: 90, right: 90, top: 300, height: 1040, transform: "rotate(-1deg)" }} cor="#E9E2D0">
           <div style={{ position: "absolute", inset: "50px 56px", color: C.tinta, fontFamily: TITULO }}>
-            <div style={{ fontSize: 72, fontWeight: 700, textAlign: "center", letterSpacing: "0.04em", opacity: prog(f, tJ - 10, tJ + 2) }}>LIDOVÉ NOVINY</div>
+            <div style={{ fontSize: 72, fontWeight: 700, textAlign: "center", letterSpacing: "0.04em", }}>LIDOVÉ NOVINY</div>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, letterSpacing: "0.2em", borderTop: `4px double ${C.tinta}`, borderBottom: `2px solid ${C.tinta}`, padding: "8px 0", marginTop: 8 }}>
               <span>PRAGA</span>
               <span>1933</span>
             </div>
             <div style={{ fontSize: 84, fontWeight: 700, fontStyle: "italic", marginTop: 44 }}>
-              <Escrita linhas={["O slově robot"]} inicio={tJ} fim={tJ + 16} />
+              <Escrita linhas={["O slově robot"]} inicio={8} fim={30} />
             </div>
             <div style={{ fontFamily: TEXTO, fontSize: 30, color: "#5E5340", marginTop: 6 }}>“Sobre a palavra robô”, por Karel Čapek</div>
             <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 56, lineHeight: 1.3, marginTop: 60 }}>
@@ -601,7 +600,7 @@ const CenaFim: React.FC<PropsCena> = ({ dur, q }) => {
     <AbsoluteFill>
       <Cam dur={dur} de={1.12} ate={1.0} dx={30}>
         <Atelie luz={0.45}>
-          <Cavalete x={600} y={690} pintura={1} />
+          <Cavalete x={610} y={760} pintura={1} />
           {/* o banco vazio e o pincel pousado */}
           <rect x={420} y={1210} width={150} height={16} fill="#0B0706" />
           <path d="M440,1226 L420,1332 M550,1226 L570,1332" stroke="#0B0706" strokeWidth={12} />
@@ -633,7 +632,7 @@ const CenaLivroK: React.FC<PropsCena> = ({ livro, q }) => {
         <Livro3D livro={livro as Livro} src={capaLocal(livro as Livro)} largura={520} inicio={0} angulo={32} />
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
-        <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 34, letterSpacing: "0.26em", color: COR.dourado, opacity: prog(f, q("traduzindo") - 4, q("traduzindo") + 10), textAlign: "center" }}>EM BREVE · TRADUÇÃO DIRETA DO TCHECO</div>
+        <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.16em", color: COR.dourado, opacity: prog(f, q("traduzindo") - 4, q("traduzindo") + 10), textAlign: "center" }}>EM BREVE · TRADUÇÃO DIRETA DO TCHECO</div>
       </AbsoluteFill>
       <Som arquivo={SFX.livro} em={20} volume={0.5} />
     </AbsoluteFill>
@@ -676,12 +675,13 @@ const CenaPremissaK: React.FC<PropsCena> = ({ dur, q }) => {
 };
 
 // ================================================================ 18. chamada (livro em breve)
-const CenaChamadaK: React.FC<PropsCena> = ({ livro }) => {
+const CenaChamadaK: React.FC<PropsCena> = ({ livro, dur }) => {
   const f = useCurrentFrame();
+  const sai = 1 - prog(f, dur - 16, dur - 8);
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 55% at 50% 38%, ${COR.verdeMedio}, ${COR.verdeFundo} 72%)` }}>
       <Poeira n={45} semente="chamada-robo" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 600, transform: `scale(${1 + f * 0.0008})` }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 600, transform: `scale(${1 + f * 0.0008})`, opacity: sai }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 44, letterSpacing: "0.3em", color: COR.papel, opacity: prog(f, 0, 10) }}>SIGA</div>
         <div style={{ marginTop: 26, padding: "16px 40px 22px", border: `4px solid ${COR.dourado}`, fontFamily: TITULO, fontWeight: 700, fontSize: 62, letterSpacing: "0.02em", color: COR.dourado, opacity: prog(f, 2, 12) }}>@editoraoescaravelho</div>
         <div style={{ fontFamily: TEXTO, fontSize: 44, color: "#DDD3BC", marginTop: 34, opacity: prog(f, 8, 18) }}>para saber quando Krakatit chegar</div>
