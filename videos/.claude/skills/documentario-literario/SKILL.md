@@ -86,6 +86,20 @@ Os dois primeiros templates (29/11) mediram 2–4 quebras/min e 42–57% parado:
 5. `python3 scripts/folha_de_quadros.py out/<nome>.mp4`, `python3 scripts/medir_ritmo.py out/<nome>.mp4` e `python3 scripts/detectar_flicker.py out/<nome>.mp4`.
 6. Mandar os MP4 e a folha no chat; commit pequeno.
 
+## 7b. Acabamento (o Mestre, 30/11 e 01/12: "não me entregue a peça antes de lixar e envernizar")
+Depois da régua e do flicker, e ANTES de mandar qualquer prévia:
+1. `python3 scripts/saltos.py out/<video>.mp4 out/saltos.jpg <id>`: olhar o antes/depois de todo salto marcado "MEIO DA CENA". Só pode sobrar corte de propósito.
+2. `python3 scripts/revisao_quadros.py out/<video>.mp4 out/rev.jpg <id>`: enquadramento de cada cena e o meio de cada transição.
+O que já passou e não pode passar de novo:
+- **Inserto claro curto** (menos de 1 s) entre cenas escuras, ou logo antes de uma transição: lê como flicada.
+- **Recorte de imagem com proporção diferente do quadro** (a capa cortada): recortar na proporção do quadro, com o assunto inteiro. Etiqueta ou carimbo de biblioteca se cobre com a própria textura, não cortando a imagem.
+- **Máscara de revelação em texto centralizado** corta letras ao meio: revelar letra a letra (`Escrita` em `documentario/papel.tsx`).
+- **Luz ou clarão com interpolação presa no valor inicial** antes do evento (texto "apagado"): todo clarão começa em 0 um quadro antes.
+- **Mudança de ângulo, escala ou posição num quadro só sobre a mesma imagem** (a folha torta que endireita): só movimento contínuo; corte de escala só entre imagens diferentes.
+- **Curva "mola" em entradas** percorre ~25% no 1º quadro e parece um pulo: usar a curva `saida` (padrão do `prog`).
+- Objeto que nasce no meio do quadro (deve entrar de fora), texto sobre texto, papel encostado na faixa de cima, gravura que não cobre o pé do quadro.
+Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só nas trocas de mundo; o resto é corte seco.
+
 ## 8. Checklist antes de entregar
 - [ ] 1º quadro com movimento e conteúdo; gancho escrito em ≤ 2 s?
 - [ ] Laço aberto e fechado? Fim emenda no começo?
