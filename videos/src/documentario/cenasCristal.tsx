@@ -119,6 +119,16 @@ const Foto: React.FC<{ foto: keyof typeof FOTO; dur: number; largura?: number; c
   );
 };
 
+/** A caverna azul: a gravura do gelo impressa como se o papel inteiro fosse azul, com luz atravessando. */
+const GeloAzul: React.FC<{ dur: number; largura?: number; de?: number; ate?: number; forca?: number; luz?: number }> = ({ dur, largura = 860, de = 1.0, ate = 1.14, forca = 1, luz = 0.6 }) => (
+  <AbsoluteFill>
+    <NoPapel il="gelo" dur={dur} largura={largura} cy={820} de={de} ate={ate} />
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, #2B7FCB, #13508F)`, mixBlendMode: "multiply", opacity: 0.85 + 0.15 * forca }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 55% 45% at 50% 40%, rgba(185,228,255,0.75), rgba(0,0,0,0) 70%)", mixBlendMode: "screen", opacity: luz * forca }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 45%, ${A.noite} 100%)` }} />
+  </AbsoluteFill>
+);
+
 const Ceu: React.FC<{ semente: string; n?: number }> = ({ semente, n = 70 }) => {
   const f = useCurrentFrame();
   return (
@@ -231,7 +241,7 @@ const CenaInverno: React.FC<PropsCena> = ({ dur, q }) => {
     <AbsoluteFill>
       <Foto foto="ponta" dur={dur} largura={1150} cy={830} dy={-260} de={1.04} ate={1.14} />
       <Rotulo texto="KARLS-EISFELD · DACHSTEIN" em={2} />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 330 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 345 }}>
         <Entra em={tDez - 2}>
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.2em", color: A.gelo, textShadow: sombra }}>8 DE DEZEMBRO DE 1842</div>
         </Entra>
@@ -323,7 +333,9 @@ const CenaPergunta: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 60% at 50% 48%, ${A.azulFundo}, ${A.noite} 78%)` }}>
-      <Traco il="gelo" dur={dur} largura={560} cy={900} cor={A.gelo} de={0.96} ate={1.1} brilho={14} opacidade={0.25 + 0.55 * prog(f, 0, 20)} />
+      <AbsoluteFill style={{ opacity: 0.35 + 0.35 * prog(f, 0, 20) }}>
+        <GeloAzul dur={dur} largura={700} de={0.98} ate={1.08} forca={0.6} />
+      </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <Entra em={0} dur={10}>
           <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 104, color: A.papel, textShadow: sombra }}>E a caverna azul?</div>
@@ -404,9 +416,8 @@ const CenaCaverna: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 60% at 50% 45%, #1C5C92, ${A.azulFundo} 55%, ${A.noite} 90%)` }}>
-      <Feixes cor="rgba(160,215,255,0.5)" forca={0.35} angulo={8} x={50} />
-      <Traco il="gelo" dur={dur} largura={700} cy={820} cor={A.gelo} de={1.0} ate={1.16} brilho={22} />
-      <AbsoluteFill style={{ background: A.azul, mixBlendMode: "color", opacity: 0.25 + 0.2 * prog(f, 0, dur) }} />
+      <GeloAzul dur={dur} largura={900} de={1.0} ate={1.16} forca={0.8 + 0.2 * prog(f, 0, dur)} />
+      <Feixes cor="rgba(160,215,255,0.5)" forca={0.3} angulo={8} x={50} />
       <Poeira n={50} semente="caverna" cor={A.gelo} forca={0.6} />
       <Citacao em={q("tão") - 4} texto="“tão azul como nada no mundo”" cor={A.gelo} y={1170} />
       <Som arquivo={S.ventoBaixo} em={0} volume={0.25} />
@@ -423,9 +434,8 @@ const CenaMedo: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: A.noite }}>
       <Trecho de={0} ate={t1}>
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 60% at 50% 45%, #1C5C92, ${A.azulFundo} 55%, ${A.noite} 90%)` }} />
-        <Traco il="gelo" dur={t1} largura={760} cy={820} cor={A.gelo} de={1.16} ate={1.32} brilho={22 + 30 * demais} />
-        <AbsoluteFill style={{ background: "#1E7FE0", mixBlendMode: "color", opacity: 0.35 + 0.45 * demais }} />
+        <GeloAzul dur={t1} largura={1044} de={1.0} ate={1.12} forca={1} luz={0.6 + 0.4 * demais} />
+        <AbsoluteFill style={{ background: "#1E7FE0", mixBlendMode: "color", opacity: 0.2 + 0.5 * demais }} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 40% at 50% 45%, rgba(120,190,255,0.5), rgba(0,0,0,0) 70%)", mixBlendMode: "screen", opacity: demais }} />
       </Trecho>
       <Trecho de={t1} ate={t2}>
@@ -447,7 +457,8 @@ const CenaMedo: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 13. o abrigo debaixo das pedras
 const CenaAbrigo: React.FC<PropsCena> = ({ dur, q }) => (
   <AbsoluteFill>
-    <NoPapel il="abrigo" dur={dur} largura={1400} cy={800} de={1.0} ate={1.12} noite={0.55} />
+    <NoPapel il="abrigo" dur={dur} largura={1400} cy={800} de={1.0} ate={1.12} noite={0.8} />
+    <AbsoluteFill style={{ background: "#1A3A66", mixBlendMode: "color", opacity: 0.65 }} />
     <Neve n={60} semente="abrigo" forca={0.5} />
     <Citacao em={q("na") - 2} texto="“na montanha, no frio, não se pode dormir”" cor={A.papel} y={1170} tamanho={52} />
     <Som arquivo={S.ventoBaixo} em={0} volume={0.4} />
