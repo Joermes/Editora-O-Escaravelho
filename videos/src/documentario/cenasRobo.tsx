@@ -128,26 +128,58 @@ const Atelie: React.FC<{ children?: React.ReactNode; luz?: number }> = ({ childr
 // ================================================================ 1. o escritor entra no ateliê do irmão
 const CenaAtelie: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const entra = interpolate(f, [8, q("problema") - 4], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const tEsc = q("escritor");
+  const tAt = q("ateliê");
+  // 1) o pintor trabalhando (plano geral)  2) o escritor à porta (outro plano)  3) os dois no ateliê
+  if (f >= tEsc - 2 && f < tAt - 2) {
+    const l = f - (tEsc - 2);
+    const L = tAt - tEsc;
+    return (
+      <AbsoluteFill style={{ background: "#120C0A" }}>
+        <Cam dur={L} de={1.04} ate={1.16} dx={40}>
+          <Svg>
+            {/* a porta aberta: um retângulo de luz, e o escritor na contraluz */}
+            <path d={`M330,330 L750,330 L750,1380 L330,1380 Z`} fill="#D9C7A8" />
+            <path d={`M330,330 L750,330 L750,1380 L330,1380 Z`} fill="url(#luzPorta)" />
+            <defs>
+              <linearGradient id="luzPorta" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#F4E6C8" stopOpacity="0.9" />
+                <stop offset="1" stopColor="#B98474" stopOpacity="0.6" />
+              </linearGradient>
+            </defs>
+            <path d="M330,1380 L750,1380 L1000,1920 L80,1920 Z" fill="#D9C7A8" opacity={0.18} />
+            <g transform={`translate(0,${-Math.abs(Math.sin(l / 3.4)) * 6})`}>
+              <Figura x={interpolate(l, [0, L], [600, 540])} y={1384} h={760} pose="casaco" cor="#0B0706" semente="karel" />
+            </g>
+          </Svg>
+        </Cam>
+        <Rotulo texto="PRAGA · 1920" />
+        <Som arquivo={S.porta} em={tEsc - 2} volume={0.5} />
+        <Som arquivo={S.passo(0)} em={tEsc + 8} volume={0.4} />
+        <Som arquivo={S.passo(1)} em={tEsc + 20} volume={0.4} />
+      </AbsoluteFill>
+    );
+  }
+  const junto = f >= tAt - 2;
+  const l = junto ? f - (tAt - 2) : f;
+  const L = junto ? dur - (tAt - 2) : tEsc - 2;
+  const entra = junto ? interpolate(l, [0, L - 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
   const passo = entra > 0 && entra < 1 ? Math.abs(Math.sin(f / 3.4)) * 6 : 0;
   return (
     <AbsoluteFill>
-      <Cam dur={dur} de={1.0} ate={1.16} dx={-70}>
+      <Cam dur={L} de={junto ? 1.18 : 1.0} ate={junto ? 1.3 : 1.1} dx={junto ? -60 : 40}>
         <Atelie>
           <Cavalete x={610} y={760} pintura={0.45 + 0.1 * (f / dur)} />
-          {/* o pintor, diante da tela */}
           <Figura x={520} y={1332} h={470} pose="pe" cor="#0B0706" semente="josef" balanco={0.8} />
-          {/* o escritor entra pela direita */}
-          <g transform={`translate(0,${-passo})`}>
-            <Figura x={interpolate(entra, [0, 1], [1240, 900])} y={1336} h={480} pose="casaco" cor="#0B0706" semente="karel" />
-          </g>
+          {junto ? (
+            <g transform={`translate(0,${-passo})`}>
+              <Figura x={interpolate(entra, [0, 1], [1160, 900])} y={1336} h={480} pose="casaco" cor="#0B0706" semente="karel" />
+            </g>
+          ) : null}
         </Atelie>
       </Cam>
       <Rotulo texto="PRAGA · 1920" />
-      <Som arquivo={S.porta} em={4} volume={0.5} />
-      {[14, 26, 38, 50].map((t, k) => (
-        <Som key={k} arquivo={S.passo(k)} em={t} volume={0.4} />
-      ))}
+      {junto ? <Som arquivo={S.passo(2)} em={tAt + 6} volume={0.4} /> : null}
     </AbsoluteFill>
   );
 };
@@ -155,67 +187,107 @@ const CenaAtelie: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 2. a ideia: operários artificiais, numa ilha
 const CenaIdeia: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const tIlha = q("ilha");
+  const tFab = q("fabricados");
+  if (f < tFab - 2) {
+    // a esteira, de perto: operários idênticos passando
+    return (
+      <AbsoluteFill style={{ background: C.cafe }}>
+        <Cam dur={tFab} de={1.0} ate={1.12} dy={-30}>
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, #4A3028 0%, #B98474 62%, #D8A99A 72%, #1B1210 72.2%, #1B1210 100%)" }} />
+          <Svg>
+            <rect x={-100} y={1380} width={1300} height={26} fill="#0B0706" />
+            {Array.from({ length: 7 }, (_, i) => {
+              const x = ((i * 250 + f * 4.2) % 1750) - 280;
+              return <Figura key={i} x={x} y={1382} h={560} pose="pe" cor="#0B0706" semente="igual" />;
+            })}
+          </Svg>
+        </Cam>
+        <Rotulo texto="OPERÁRIOS ARTIFICIAIS" em={q("operários") - 4} cor={C.creme} />
+        <Som arquivo={S.rangido} em={0} volume={0.3} />
+      </AbsoluteFill>
+    );
+  }
+  // a ilha da fábrica, ao longe: as chaminés soltam fumaça, a fila sai pelo cais
+  const l = f - (tFab - 2);
+  const L = dur - (tFab - 2);
   return (
-    <AbsoluteFill style={{ background: C.cafe }}>
-      <Cam dur={dur} de={1.0} ate={1.16} dy={-40}>
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, #4A3028 0%, #B98474 58%, #D8A99A 68%, #1B1210 68.2%, #1B1210 100%)` }} />
+    <AbsoluteFill style={{ background: "#D8A99A" }}>
+      <Cam dur={L} de={1.14} ate={1.0} dx={-40}>
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, #EBCDC2 0%, #D8A99A 55%, #6B4A3E 55.2%, #3A2620 100%)" }} />
         <Svg>
-          {/* a ilha e a fábrica, ao fundo */}
-          <g opacity={prog(f, tIlha - 14, tIlha + 6)}>
-            <path d="M120,820 C260,700 420,650 560,690 C720,640 860,720 960,820 Z" fill="#120C0A" />
-            <rect x={430} y={560} width={220} height={150} fill="#120C0A" />
-            <path d="M430,560 l55,-50 l0,50 l55,-50 l0,50 l55,-50 l0,50 l55,-50 l0,50 Z" fill="#120C0A" />
-            <rect x={680} y={470} width={36} height={240} fill="#120C0A" />
-            {Array.from({ length: 10 }, (_, i) => (
-              <path key={i} d={`M-100,${850 + i * 22} C200,${840 + i * 22 + Math.sin(f / 20 + i) * 6} 700,${858 + i * 22} 1200,${846 + i * 22}`} stroke="#4A3028" strokeWidth={2} fill="none" opacity={0.5 - i * 0.04} />
-            ))}
-          </g>
-          {/* a esteira: operários idênticos passando */}
-          <rect x={-100} y={1310} width={1300} height={26} fill="#0B0706" />
-          {Array.from({ length: 8 }, (_, i) => {
-            const x = ((i * 190 + f * 3.2) % 1520) - 220;
-            return <Figura key={i} x={x} y={1312} h={330} pose="pe" cor="#0B0706" semente="igual" />;
-          })}
+          {[0, 1, 2].map((k) => (
+            <circle key={k} cx={700 + k * 26 + l * 0.5} cy={520 - k * 70 - l * 0.9} r={34 + k * 16 + l * 0.12} fill="#6B4A3E" opacity={0.5 - k * 0.12} />
+          ))}
+          <path d="M100,1060 C240,930 420,880 560,920 C720,870 880,950 990,1060 Z" fill="#120C0A" />
+          <rect x={410} y={770} width={260} height={170} fill="#120C0A" />
+          <path d="M410,770 l65,-56 l0,56 l65,-56 l0,56 l65,-56 l0,56 l65,-56 l0,56 Z" fill="#120C0A" />
+          <rect x={684} y={600} width={40} height={340} fill="#120C0A" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect key={i} x={((i * 46 + l * 1.6) % 552) + 250} y={1022} width={14} height={34} fill="#120C0A" />
+          ))}
+          {Array.from({ length: 9 }, (_, i) => (
+            <path key={i} d={`M-100,${1090 + i * 34} C200,${1080 + i * 34 + Math.sin(l / 18 + i) * 8} 700,${1100 + i * 34} 1200,${1086 + i * 34}`} stroke="#D8A99A" strokeWidth={2.5} fill="none" opacity={0.4 - i * 0.035} />
+          ))}
         </Svg>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 30% at 50% 62%, rgba(216,169,154,0.18), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} />
       </Cam>
-      <Rotulo texto="OPERÁRIOS ARTIFICIAIS" em={q("operários") - 4} cor={C.creme} />
-      <Som arquivo={S.rangido} em={0} volume={0.3} />
+      <Rotulo texto="NUMA ILHA" cor={C.cafe} />
+      <Som arquivo={S.vento} em={tFab - 2} volume={0.3} />
     </AbsoluteFill>
   );
 };
 
 // ================================================================ 3. o laço: falta o nome
+// só alfabetos que as fontes locais cobrem (latino e cirílico): inglês, russo, português, alemão, finlandês, lituano
+const LINGUAS = ["ROBOT", "РОБОТ", "ROBÔ", "ROBOTER", "ROBOTTI", "ROBOTAS", "ROBOT", "РОБОТ", "ROBÔ", "ROBOTER", "ROBOTTI", "ROBOTAS"];
 const CenaLaco: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
+  const tConv = q("dessa");
   const tSem = q("sem");
+  if (f < tConv - 2) {
+    return (
+      <AbsoluteFill>
+        <FundoCafe />
+        <Cam dur={tConv} de={0.96} ate={1.08}>
+          <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 260 }}>
+            <div style={{ display: "flex", gap: 22 }}>
+              {[0, 1, 2, 3].map((k) => {
+                const u = prog(f, 2 + k * 4, 16 + k * 4, Easing.out(Easing.cubic));
+                return (
+                  <div key={k} style={{ width: 190, height: 250, background: k % 2 ? C.rosa : C.creme, transform: `translateY(${(1 - u) * -900 + Math.sin(f / 16 + k * 1.3) * 10 * u}px) rotate(${(k - 1.5) * 3 * u + Math.sin(f / 21 + k) * 2 * u}deg)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 200, color: C.cafe, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
+                    ?
+                  </div>
+                );
+              })}
+            </div>
+          </AbsoluteFill>
+        </Cam>
+        <Rotulo texto="FALTA O NOME" em={2} />
+        {[0, 1, 2, 3].map((k) => (
+          <Som key={k} arquivo={SFX.livro} em={12 + k * 4} volume={0.35} />
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  // a palavra no mundo inteiro: colunas que sobem e descem, sem parar
+  const l = f - (tConv - 2);
   return (
-    <AbsoluteFill>
-      <FundoCafe />
-      <Cam dur={dur} de={0.96} ate={1.1}>
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 260 }}>
-          <div style={{ display: "flex", gap: 22 }}>
-            {[0, 1, 2, 3].map((k) => {
-              const u = prog(f, 4 + k * 5, 20 + k * 5, Easing.out(Easing.cubic));
-              return (
-                <div key={k} style={{ width: 190, height: 250, background: k % 2 ? C.rosa : C.creme, transform: `translateY(${(1 - u) * -900 + Math.sin(f / 16 + k * 1.3) * 10 * u}px) rotate(${(k - 1.5) * 3 * u + Math.sin(f / 21 + k) * 2 * u}deg)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 200, color: C.cafe, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
-                  ?
-                </div>
-              );
-            })}
-          </div>
-        </AbsoluteFill>
-      </Cam>
-      <Rotulo texto="FALTA O NOME" em={2} />
+    <AbsoluteFill style={{ background: C.cafe, overflow: "hidden" }}>
+      {[0, 1, 2].map((c) => (
+        <div key={c} style={{ position: "absolute", left: 60 + c * 330, top: 0, width: 300, transform: `translateY(${c % 2 ? -600 + l * 3.2 : -200 - l * 3.2}px)` }}>
+          {LINGUAS.map((w, k) => (
+            <div key={k} style={{ height: 170, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: w.length > 6 ? 54 : 72, color: (k + c) % 3 === 0 ? C.rosa : C.creme, opacity: (k + c) % 3 === 0 ? 0.95 : 0.4, letterSpacing: "0.04em" }}>
+              {w}
+            </div>
+          ))}
+        </div>
+      ))}
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.cafe} 10%, rgba(27,18,16,0) 26%, rgba(27,18,16,0) 62%, ${C.cafe} 78%)` }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1180 }}>
         <Entra em={tSem - 2}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 58, color: C.rosaClaro, textShadow: sombra }}>quem inventou?</div>
+          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: C.rosaClaro, textShadow: sombra }}>quem inventou?</div>
         </Entra>
       </AbsoluteFill>
-      {[0, 1, 2, 3].map((k) => (
-        <Som key={k} arquivo={SFX.livro} em={16 + k * 5} volume={0.35} />
-      ))}
+      <Som arquivo={SFX.soproLongo} em={tConv - 2} volume={0.25} />
     </AbsoluteFill>
   );
 };
@@ -375,15 +447,30 @@ const CenaRobota: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 8. a capa de Josef (1920)
 const CenaCapa: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
-  const giro = interpolate(f, [0, dur], [-16, 8], { ...clamp, easing: suave });
-  const z = interpolate(f, [0, dur], [0.94, 1.1], { ...clamp, easing: suave });
+  const tRur = q("R.");
+  if (f >= tRur - 2) {
+    // a folha de rosto da mesma edição: o emblema RUR
+    const l = f - (tRur - 2);
+    const L = dur - (tRur - 2);
+    return (
+      <AbsoluteFill style={{ background: "#EFE6CF" }}>
+        <div style={{ position: "absolute", left: -60, top: 60, width: 1200, height: 1878, transform: `scale(${interpolate(l, [0, L], [1.0, 1.14], { ...clamp, easing: suave })}) rotate(${interpolate(l, [0, L], [-1.5, 0.5])}deg)`, transformOrigin: "50% 32%" }}>
+          <Img src={staticFile("historia/rur/folha-de-rosto-1920.jpg")} style={{ width: "100%", height: "100%" }} />
+        </div>
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 40%, rgba(0,0,0,0) 55%, rgba(60,40,15,0.4) 100%)" }} />
+        <Som arquivo={SFX.pagina} em={tRur - 2} volume={0.5} />
+      </AbsoluteFill>
+    );
+  }
+  const giro = interpolate(f, [0, tRur], [-18, 6], { ...clamp, easing: suave });
+  const z = interpolate(f, [0, tRur], [0.94, 1.1], { ...clamp, easing: suave });
   return (
     <AbsoluteFill>
       <FundoCafe forca={0.06} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 330, perspective: 1700 }}>
         <div style={{ width: 540, height: 815, transform: `rotateY(${giro}deg) rotateX(4deg) scale(${z})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.65)" }}>
           <Img src={staticFile("historia/rur/capa-josef-capek-1920.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          <AbsoluteFill style={{ background: `linear-gradient(105deg, rgba(255,240,225,0) ${interpolate(f, [10, dur], [-30, 130])}%, rgba(255,240,225,0.22) ${interpolate(f, [10, dur], [-18, 142])}%, rgba(255,240,225,0) ${interpolate(f, [10, dur], [-6, 154])}%)` }} />
+          <AbsoluteFill style={{ background: `linear-gradient(105deg, rgba(255,240,225,0) ${interpolate(f, [10, tRur], [-30, 130])}%, rgba(255,240,225,0.22) ${interpolate(f, [10, tRur], [-18, 142])}%, rgba(255,240,225,0) ${interpolate(f, [10, tRur], [-6, 154])}%)` }} />
         </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1335 }}>
