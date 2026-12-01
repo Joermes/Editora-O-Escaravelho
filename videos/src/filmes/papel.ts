@@ -532,7 +532,7 @@ export const paginaLeitura = (cabeca: string, semente: string) => {
   xf.font = "600 28px 'Cormorant Garamond'";
   xf.fillText(cabeca.toUpperCase().split("").join("  "), W / 2, 136);
   const tex = textura(c);
-  const desenhar = (palavras: PalavraLida[], alfa: number) => {
+  const desenhar = (palavras: PalavraLida[], alfa: number, grande = false) => {
     x.globalAlpha = 1;
     x.drawImage(fundo, 0, 0);
     if (!palavras.length || alfa <= 0) {
@@ -540,7 +540,8 @@ export const paginaLeitura = (cabeca: string, semente: string) => {
       return;
     }
     const n = palavras.length;
-    const tam = n <= 9 ? 120 : n <= 14 ? 104 : n <= 21 ? 88 : n <= 25 ? 76 : 66;
+    // `grande`: a frase do gancho, que também é a capa do vídeo
+    const tam = grande ? (n <= 10 ? 132 : n <= 17 ? 104 : n <= 22 ? 98 : 88) : n <= 9 ? 120 : n <= 14 ? 104 : n <= 21 ? 88 : n <= 25 ? 76 : 66;
     x.font = `500 ${tam}px 'EB Garamond'`;
     x.textAlign = "left";
     const larg = W - 210;

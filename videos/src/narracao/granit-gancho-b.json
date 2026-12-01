@@ -1,0 +1,341 @@
+{
+ "arquivo": "audio/voz/granit-gancho-b.mp3",
+ "duracao": 18.207,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "ded2cfa92ef5",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 5.2,
+   "palavras": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 5.28,
+   "fim": 7.6,
+   "palavras": [
+    17,
+    24
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 7.64,
+   "fim": 11.2,
+   "palavras": [
+    24,
+    38
+   ]
+  },
+  {
+   "id": "l3",
+   "inicio": 11.24,
+   "fim": 14.04,
+   "palavras": [
+    38,
+    49
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 14.32,
+   "fim": 16.4,
+   "palavras": [
+    49,
+    53
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 16.8,
+   "fim": 18.24,
+   "palavras": [
+    53,
+    55
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Durante",
+   "inicio": 0.0,
+   "fim": 0.32
+  },
+  {
+   "t": "a",
+   "inicio": 0.36,
+   "fim": 0.4
+  },
+  {
+   "t": "peste,",
+   "inicio": 0.48,
+   "fim": 1.04
+  },
+  {
+   "t": "uma",
+   "inicio": 1.12,
+   "fim": 1.2
+  },
+  {
+   "t": "família",
+   "inicio": 1.28,
+   "fim": 1.6
+  },
+  {
+   "t": "fugiu",
+   "inicio": 1.68,
+   "fim": 2.08
+  },
+  {
+   "t": "para",
+   "inicio": 2.16,
+   "fim": 2.24
+  },
+  {
+   "t": "o",
+   "inicio": 2.28,
+   "fim": 2.32
+  },
+  {
+   "t": "mato.",
+   "inicio": 2.36,
+   "fim": 2.92
+  },
+  {
+   "t": "O",
+   "inicio": 3.12,
+   "fim": 3.2
+  },
+  {
+   "t": "avô",
+   "inicio": 3.28,
+   "fim": 3.52
+  },
+  {
+   "t": "sabe",
+   "inicio": 3.6,
+   "fim": 3.84
+  },
+  {
+   "t": "o",
+   "inicio": 3.88,
+   "fim": 3.92
+  },
+  {
+   "t": "que",
+   "inicio": 3.96,
+   "fim": 4.0
+  },
+  {
+   "t": "aconteceu",
+   "inicio": 4.08,
+   "fim": 4.48
+  },
+  {
+   "t": "com",
+   "inicio": 4.56,
+   "fim": 4.64
+  },
+  {
+   "t": "ela.",
+   "inicio": 4.76,
+   "fim": 5.2
+  },
+  {
+   "t": "E",
+   "inicio": 5.28,
+   "fim": 5.36
+  },
+  {
+   "t": "conta",
+   "inicio": 5.48,
+   "fim": 5.68
+  },
+  {
+   "t": "tudo",
+   "inicio": 5.76,
+   "fim": 6.0
+  },
+  {
+   "t": "ao",
+   "inicio": 6.04,
+   "fim": 6.08
+  },
+  {
+   "t": "neto,",
+   "inicio": 6.16,
+   "fim": 6.64
+  },
+  {
+   "t": "numa",
+   "inicio": 6.72,
+   "fim": 6.84
+  },
+  {
+   "t": "caminhada,",
+   "inicio": 6.88,
+   "fim": 7.6
+  },
+  {
+   "t": "no",
+   "inicio": 7.64,
+   "fim": 7.68
+  },
+  {
+   "t": "dia",
+   "inicio": 7.76,
+   "fim": 7.84
+  },
+  {
+   "t": "seguinte",
+   "inicio": 7.92,
+   "fim": 8.32
+  },
+  {
+   "t": "ao",
+   "inicio": 8.36,
+   "fim": 8.4
+  },
+  {
+   "t": "menino",
+   "inicio": 8.48,
+   "fim": 8.72
+  },
+  {
+   "t": "entrar",
+   "inicio": 8.8,
+   "fim": 8.96
+  },
+  {
+   "t": "em",
+   "inicio": 9.04,
+   "fim": 9.12
+  },
+  {
+   "t": "casa",
+   "inicio": 9.16,
+   "fim": 9.44
+  },
+  {
+   "t": "com",
+   "inicio": 9.52,
+   "fim": 9.6
+  },
+  {
+   "t": "os",
+   "inicio": 9.68,
+   "fim": 9.76
+  },
+  {
+   "t": "pés",
+   "inicio": 9.8,
+   "fim": 10.08
+  },
+  {
+   "t": "cheios",
+   "inicio": 10.16,
+   "fim": 10.48
+  },
+  {
+   "t": "de",
+   "inicio": 10.52,
+   "fim": 10.56
+  },
+  {
+   "t": "graxa,",
+   "inicio": 10.64,
+   "fim": 11.2
+  },
+  {
+   "t": "e",
+   "inicio": 11.24,
+   "fim": 11.28
+  },
+  {
+   "t": "sujar",
+   "inicio": 11.36,
+   "fim": 11.68
+  },
+  {
+   "t": "o",
+   "inicio": 11.76,
+   "fim": 11.84
+  },
+  {
+   "t": "chão",
+   "inicio": 11.92,
+   "fim": 12.08
+  },
+  {
+   "t": "que",
+   "inicio": 12.16,
+   "fim": 12.2
+  },
+  {
+   "t": "a",
+   "inicio": 12.24,
+   "fim": 12.28
+  },
+  {
+   "t": "mãe",
+   "inicio": 12.32,
+   "fim": 12.48
+  },
+  {
+   "t": "tinha",
+   "inicio": 12.533,
+   "fim": 12.64
+  },
+  {
+   "t": "acabado",
+   "inicio": 12.72,
+   "fim": 13.2
+  },
+  {
+   "t": "de",
+   "inicio": 13.28,
+   "fim": 13.32
+  },
+  {
+   "t": "lavar.",
+   "inicio": 13.36,
+   "fim": 14.04
+  },
+  {
+   "t": "Granit,",
+   "inicio": 14.32,
+   "fim": 15.12
+  },
+  {
+   "t": "de",
+   "inicio": 15.2,
+   "fim": 15.28
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 15.36,
+   "fim": 15.84
+  },
+  {
+   "t": "Stifter.",
+   "inicio": 15.92,
+   "fim": 16.4
+  },
+  {
+   "t": "Comente",
+   "inicio": 16.8,
+   "fim": 17.2
+  },
+  {
+   "t": "granito.",
+   "inicio": 17.36,
+   "fim": 18.24
+  }
+ ]
+}

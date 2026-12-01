@@ -94,7 +94,7 @@ const folha = (q: number, verso: boolean) => {
   return g;
 };
 
-const Folha: React.FC<{ q: number; frente: THREE.Texture; verso: THREE.Texture }> = ({ q, frente, verso }) => {
+export const Folha: React.FC<{ q: number; frente: THREE.Texture; verso: THREE.Texture }> = ({ q, frente, verso }) => {
   const gf = React.useMemo(() => folha(q, false), [q]);
   const gv = React.useMemo(() => folha(q, true), [q]);
   return (

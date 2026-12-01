@@ -179,4 +179,34 @@ const PEREGRINO_TRECHO: Cenario = {
   },
 };
 
-export const CENARIOS: Record<string, Cenario> = { "comeco-duplo": DUPLO, "comeco-peregrino": PEREGRINO, "trecho-duplo": DUPLO_TRECHO, "trecho-peregrino": PEREGRINO_TRECHO };
+// ---------------------------------------------------------------- O Peregrino, o sinal (regras do gancho): tudo já em cena no quadro 0
+const PEREGRINO_SINAL: Cenario = {
+  corCapa: "#2B2620",
+  cabeca: "O Peregrino Encantado · capítulo II",
+  texturas: () => ({ menino: meninoNaPalhaPapel(), monge: vultoMongePapel(), o0: ondaPapel("t0", "#1B2338"), o1: ondaPapel("t1", "#262F4A"), o2: ondaPapel("t2", "#323D5E") }),
+  noite: ({ t, nar }) => {
+    const tVira = Math.max(2.2, Math.min(3.6, dita(nar, "naquela") || dita(nar, "você")));
+    return interpolate(t, [tVira, tVira + 0.5, ini(nar, "l2"), ini(nar, "l2") + 2.5], [0.1, 0.7, 0.7, 0.15], clamp);
+  },
+  pecas: ({ t, nar, tFecha }, tx) => {
+    const some = 1 - rampa(t, tFecha - 0.25, tFecha + 0.3);
+    const tSome = ini(nar, "l2");
+    const tPerdicoes = dita(nar, "perdições");
+    const uMonge = (1 - rampa(t, tSome, tSome + 0.9)) * some;
+    // "naquela noite" (A) ou "você vai perecer" (B): o vulto cresce e chega perto
+    const tVira = Math.max(2.2, Math.min(3.6, dita(nar, "naquela") || dita(nar, "você")));
+    const perto = rampa(t, tVira, tVira + 0.45, salto);
+    return (
+      <>
+        {/* o vulto já está de pé no quadro 0; avança um passo quando dá o sinal */}
+        <PopUp rec={tx.monge} x={0.1 - perto * 0.03} z={0.18 + perto * 0.08} h={0.25 + perto * 0.045} u={uMonge} giro={-0.25 + perto * 0.12} y={0.012 + Math.sin(t * 1.1) * 0.005} />
+        <PopUp rec={tx.menino} x={-0.05} z={0.38} h={0.095} u={some} />
+        {(["o0", "o1", "o2"] as const).map((k, i) => (
+          <PopUp key={k} rec={tx[k]} x={Math.sin(t * 0.8 + i * 2) * 0.02} z={0.12 + i * 0.07} h={0.2 - i * 0.045} u={rampa(t, tPerdicoes + i * 0.5, tPerdicoes + i * 0.5 + 0.7, salto) * some} />
+        ))}
+      </>
+    );
+  },
+};
+
+export const CENARIOS: Record<string, Cenario> = { "comeco-duplo": DUPLO, "comeco-peregrino": PEREGRINO, "trecho-duplo": DUPLO_TRECHO, "trecho-peregrino": PEREGRINO_TRECHO, "peregrino-sinal-a": PEREGRINO_SINAL, "peregrino-sinal-b": PEREGRINO_SINAL };
