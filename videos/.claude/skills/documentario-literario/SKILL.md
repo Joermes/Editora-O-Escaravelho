@@ -86,6 +86,10 @@ Os dois primeiros templates (29/11) mediram 2–4 quebras/min e 42–57% parado:
 5. `python3 scripts/folha_de_quadros.py out/<nome>.mp4`, `python3 scripts/medir_ritmo.py out/<nome>.mp4` e `python3 scripts/detectar_flicker.py out/<nome>.mp4`.
 6. Mandar os MP4 e a folha no chat; commit pequeno.
 
+## 2b. Documentários: o assunto é o livro que se vende (o Mestre, 01/12)
+- **Não falar de um livro o vídeo inteiro para vender outro no fim.** O livro do fecho é o próprio assunto: como ele nasceu, o que há dentro dele, a vida do autor ligada a ele. (Os episódios 2 e 3, Dickens → Bergkristall e R.U.R. → Krakatit, foram aprovados antes desta regra; não repetir o modelo.)
+- Estrutura que funcionou: abertura no meio da ação a partir de um fato concreto; um laço aberto cedo e pago perto do fim; fecho honesto na voz do selo ("aqui no Escaravelho, traduzimos…") e a premissa do livro. Nada de metáfora que finja ligação; tag de voz só onde a cena pede.
+
 ## 7b. Acabamento (o Mestre, 30/11 e 01/12: "não me entregue a peça antes de lixar e envernizar")
 Depois da régua e do flicker, e ANTES de mandar qualquer prévia:
 1. `python3 scripts/saltos.py out/<video>.mp4 out/saltos.jpg <id>`: olhar o antes/depois de todo salto marcado "MEIO DA CENA". Só pode sobrar corte de propósito.
