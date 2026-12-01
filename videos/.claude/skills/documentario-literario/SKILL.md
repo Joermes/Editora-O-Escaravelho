@@ -27,11 +27,18 @@ Leia também: `docs/PLANO_INSTAGRAM.md` (formatos e regras de conteúdo), `docs/
 9. **Ritmo:** calmo, mas nunca parado (metas na seção 4).
 
 ## 2. Roteiro e gancho
-- **O 1º quadro já tem movimento e conteúdo**: nada de preto, logo parado ou fade longo. O título e o gancho aparecem no 1º segundo.
-- **Gancho verbal/escrito em até 2 s**: uma promessa ou estranheza concreta ("Um homem acorda e encontra outro igual a ele, até no nome").
+### 2a. O começo (regras do Mestre, 01/12/2026: "o vídeo morre no primeiro segundo")
+Dados do perfil em 01/12: os primeiros Reels tiveram 124 e 92 visualizações, os seguintes 14, 13, 8, 4, e o documentário de Dickens ficou em 0. O público de teste do Instagram, que não conhece a conta, passa no primeiro segundo. Duração longa só funciona se o começo segurar. Valem para todo documentário:
+1. **O quadro 0 já é o melhor quadro.** Nada de tela escura, fade de entrada, vinheta ou título antes do conteúdo. Texto grande e legível no quadro 0, porque ele vira a capa.
+2. **Em até 1,5 s, a frase mais forte do episódio**, concreta e estranha: de preferência a revelação ou o paradoxo ("Dostoiévski esperava a vez de ser fuzilado: faltava um minuto. E um dos presos sabia que ninguém ia morrer."). Nunca contexto (data, cidade, nome) no começo: o contexto vem depois.
+3. **Voz desde o segundo 0**, sem introdução musical.
+4. **Nos primeiros 6 s, uma mudança visual a cada 2 a 3 s.**
+5. **Por volta de 1/3 e de 2/3 do vídeo, um gancho novo** (pergunta aberta ou "mas o que ninguém sabia...") para segurar quem já está vendo.
+6. **Duas aberturas por episódio**, com a recomendada marcada.
+
+Como fazer no código: `documentarios.json › aberturas` (lista com `id`, `fala`, `recomendada`, `texto` "topo" ou "base" e `planos`, que são trechos de cenas do próprio episódio vistos a partir de um `quadro`, cada um entrando numa `palavra`). Cada gancho é gravado à parte com `python3 scripts/gerar_voz.py <id> --abertura <a>`, e a narração principal fica intacta. A composição `Doc-<id>` usa a recomendada; `Doc-<id>-abertura-<a>` renderiza cada uma. A frase inteira fica na tela desde o quadro 0, com a palavra dita acesa em dourado; a legenda de baixo some durante o gancho. Escolher `texto` pelo lado da imagem que tem céu ou chão vazio. Os volumes (`volume`) igualam a altura do gancho à da narração (medir com `ffmpeg -af ebur128`).
 - **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: o ano que corre para trás na linha do tempo; "o que acontece com as crianças na neve?").
 - **Duração: sempre abaixo de 3 minutos** (decisão do Mestre, 01/12/2026). O Instagram só recomenda a não seguidores Reels de até 3 min; de 3 a 20 min o vídeo só chega a quem já segue. Planejar no máximo ~2 min 50 s. Mais longo só se cada trecho a mais abrir e pagar um laço próprio; a retenção até o fim vale mais que a duração.
-- **Duas aberturas** quando der: mesmo corpo, 3 primeiros segundos diferentes, para testar qual segura mais.
 - **Sem spoiler do final** (formato "Em 30 segundos").
 - **Fecho que emenda no começo** quando der (a mesma imagem/cena do 1º quadro antes da chamada), para o replay.
 - **CTA concreto**: "leia a amostra grátis · nº XX no link da bio". Nunca Kindle Unlimited; nunca "inédito"/"primeira tradução" (ver CLAUDE.md).
@@ -105,7 +112,10 @@ O que já passou e não pode passar de novo:
 Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só nas trocas de mundo; o resto é corte seco.
 
 ## 8. Checklist antes de entregar
-- [ ] 1º quadro com movimento e conteúdo; gancho escrito em ≤ 2 s?
+- [ ] Quadro 0 é o melhor quadro, com a frase legível (sem preto, fade, vinheta ou título antes)?
+- [ ] A frase mais forte (revelação ou paradoxo, não contexto) começa no segundo 0 e é dita até 1,5 s?
+- [ ] Mudança visual a cada 2–3 s nos primeiros 6 s? Gancho novo perto de 1/3 e de 2/3?
+- [ ] Duas aberturas feitas, com a recomendada marcada?
 - [ ] Laço aberto e fechado? Fim emenda no começo?
 - [ ] Régua de ritmo nas metas da seção 4?
 - [ ] Toda cena com parallax/movimento de câmera com motivo?
