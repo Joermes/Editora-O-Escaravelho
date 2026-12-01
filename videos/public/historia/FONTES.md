@@ -25,7 +25,7 @@ As oito ilustrações de John Leech (1817–1864) da 1ª edição de *A Christma
 | `carol/leech-ignorancia-e-miseria.jpg` | Ignorância e Miséria (xilogravura) | n136 |
 | `carol/leech-ultimo-espirito.jpg` | "The Last of the Spirits" (colorida à mão) | n168 |
 | `carol/leech-scrooge-e-bob.jpg` | Scrooge e Bob Cratchit (xilogravura) | n183 |
-| `carol/capa-1843.jpg` | capa da 1ª edição (tecido vermelho com ouro) | n0 |
+| `carol/capa-1843.jpg` | capa da 1ª edição (tecido vermelho com ouro); a etiqueta de código de barras da biblioteca foi coberta com o próprio tecido da capa, e o recorte foi centrado na guirlanda | n0 |
 | `carol/folha-de-rosto-1843.jpg` | folha de rosto da 1ª edição | n8 |
 
 | Arquivo | Obra | Autor | Ano | Origem | Situação |
