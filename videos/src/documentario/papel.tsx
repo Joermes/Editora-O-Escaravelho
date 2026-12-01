@@ -376,6 +376,8 @@ export const Multidao: React.FC<{ y: number; escala: number; cor: string; sement
 // ---------------------------------------------------------------- tipografia de documento
 /** Texto que vai sendo escrito à pena (revela da esquerda para a direita, linha a linha). */
 export const Escrita: React.FC<{ linhas: string[]; inicio: number; fim: number; style?: React.CSSProperties; corTinta?: string }> = ({ linhas, inicio, fim, style, corTinta = PAPEL.tinta }) => {
+  // letra a letra: cada letra já ocupa o seu lugar (o texto não pula) e só a tinta aparece,
+  // com 2 letras de esmaecimento na ponta da pena; nada de máscara cortando letra ao meio
   const f = useCurrentFrame();
   const total = linhas.reduce((a, l) => a + l.length, 0);
   const u = interpolate(f, [inicio, fim], [0, total], clamp);
@@ -383,12 +385,15 @@ export const Escrita: React.FC<{ linhas: string[]; inicio: number; fim: number; 
   return (
     <div style={{ color: corTinta, ...style }}>
       {linhas.map((l, k) => {
-        const vis = Math.max(0, Math.min(l.length, u - acc));
+        const base = acc;
         acc += l.length;
-        const frac = l.length ? vis / l.length : 0;
         return (
-          <div key={k} style={{ position: "relative", whiteSpace: "pre", WebkitMaskImage: `linear-gradient(90deg, #000 ${frac * 100}%, rgba(0,0,0,0) ${frac * 100 + 2}%)`, maskImage: `linear-gradient(90deg, #000 ${frac * 100}%, rgba(0,0,0,0) ${frac * 100 + 2}%)` }}>
-            {l}
+          <div key={k} style={{ whiteSpace: "pre" }}>
+            {Array.from(l).map((c, n) => (
+              <span key={n} style={{ opacity: Math.max(0, Math.min(1, (u - (base + n)) / 2)) }}>
+                {c}
+              </span>
+            ))}
           </div>
         );
       })}
