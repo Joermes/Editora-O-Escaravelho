@@ -136,28 +136,29 @@ const Estampa: React.FC<{ arquivo: string; prop: number; dur: number; de?: numbe
 };
 
 /** Cavalo em recorte (pés em x,y; h = altura até o dorso). `passo` anima as patas. */
-const Cavalo: React.FC<{ x: number; y: number; h: number; cor?: string; fase?: number; sentido?: 1 | -1 }> = ({ x, y, h, cor = L.tinta, fase = 0, sentido = 1 }) => {
+const Cavalo: React.FC<{ x: number; y: number; h: number; cor?: string; fase?: number; sentido?: 1 | -1; parado?: boolean }> = ({ x, y, h, cor = L.tinta, fase = 0, sentido = 1, parado = false }) => {
   const f = useCurrentFrame();
   const s = h / 100;
-  const t = f / 3.2 + fase;
+  const t = parado ? fase : f / 3.2 + fase;
   const perna = (px: number, k: number) => {
-    const a = Math.sin(t + k * 1.7) * 26;
+    const a = parado ? (k % 2 ? 5 : -4) : Math.sin(t + k * 1.7) * 26;
     return (
-      <g transform={`translate(${px},-52) rotate(${a})`}>
-        <rect x={-5} y={0} width={10} height={30} rx={5} fill={cor} />
-        <g transform={`translate(0,28) rotate(${Math.max(0, -a) * 0.9})`}>
-          <rect x={-4} y={0} width={8} height={26} rx={4} fill={cor} />
+      <g transform={`translate(${px},-64) rotate(${a})`}>
+        <rect x={-5} y={0} width={10} height={36} rx={5} fill={cor} />
+        <g transform={`translate(0,30) rotate(${Math.max(0, -a) * 0.9})`}>
+          <rect x={-3.5} y={0} width={7} height={34} rx={3.5} fill={cor} />
+          <rect x={-5} y={28} width={10} height={6} rx={2} fill={cor} />
         </g>
       </g>
     );
   };
   return (
-    <g transform={`translate(${x},${y - Math.abs(Math.sin(t)) * 6 * s}) scale(${s * sentido},${s})`}>
+    <g transform={`translate(${x},${y - (parado ? 0 : Math.abs(Math.sin(t)) * 6 * s)}) scale(${s * sentido},${s})`}>
       {perna(-38, 0)}
       {perna(-26, 2)}
       {perna(34, 1)}
       {perna(46, 3)}
-      <ellipse cx={4} cy={-70} rx={58} ry={25} fill={cor} />
+      <ellipse cx={4} cy={-78} rx={58} ry={21} fill={cor} />
       <path d="M40,-86 L84,-132 L104,-122 L66,-62 Z" fill={cor} />
       <path d="M82,-134 C98,-142 122,-132 132,-112 C134,-104 126,-100 118,-106 C108,-112 96,-112 88,-116 Z" fill={cor} />
       <path d="M92,-138 L98,-152 L104,-136 Z" fill={cor} />
@@ -167,19 +168,25 @@ const Cavalo: React.FC<{ x: number; y: number; h: number; cor?: string; fase?: n
   );
 };
 
-/** O gigante de hábito e capuz alto (pés em x,y; h = altura). */
+/** O gigante de hábito, com o capuz alto dos monges e o véu caindo nos ombros (pés em x,y; h = altura). */
 const Gigante: React.FC<{ x: number; y: number; h: number; cor?: string; contorno?: string; desenho?: number }> = ({ x, y, h, cor = L.tinta, contorno, desenho = 1 }) => {
   const s = h / 100;
-  const p = contorno ? { fill: "none", stroke: contorno, strokeWidth: 1.6, pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: 1 - desenho } : { fill: cor };
+  const corpo = "M-9,-108 L9,-108 L9.5,-96 C15,-90 19,-80 20,-70 C24,-48 26,-22 27,0 L-27,0 C-26,-22 -24,-48 -20,-70 C-19,-80 -15,-90 -9.5,-96 Z";
+  if (contorno) {
+    return (
+      <g transform={`translate(${x},${y}) scale(${s})`} fill="none" stroke={contorno} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round">
+        <path d={corpo} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - desenho} />
+        <path d="M-6,-94 C-7,-84 -4,-76 0,-72 C4,-76 7,-84 6,-94 M-20,-46 L20,-46" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - desenho} />
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
-      <path d="M-13,-78 C-19,-60 -22,-30 -24,0 L24,0 C22,-30 19,-60 13,-78 Z" {...p} />
-      <path d="M-13,-76 C-20,-62 -22,-50 -20,-38 M13,-76 C20,-62 22,-50 20,-38" {...p} fill="none" stroke={contorno ?? cor} strokeWidth={contorno ? 1.6 : 6} strokeLinecap="round" />
-      <circle cx={0} cy={-88} r={7.5} {...p} />
-      {/* o capuz alto com o véu */}
-      <path d="M-7.5,-93 L-6.5,-108 L6.5,-108 L7.5,-93 Z" {...p} />
-      <path d="M-7.5,-96 C-13,-88 -14,-78 -13,-70 M7.5,-96 C13,-88 14,-78 13,-70" fill="none" stroke={contorno ?? cor} strokeWidth={contorno ? 1.6 : 3} />
-      <rect x={-22} y={-46} width={44} height={3} fill={contorno ? "none" : "#5E4B32"} stroke={contorno} strokeWidth={contorno ? 1 : 0} />
+      <path d={corpo} fill={cor} />
+      {/* o rosto e a barba, só uma nota de luz */}
+      <path d="M-5.5,-95 L5.5,-95 L5.5,-88 C5.5,-84 -5.5,-84 -5.5,-88 Z" fill="#B9A988" opacity={0.85} />
+      <path d="M-5.5,-88 C-6,-78 -3,-72 0,-69 C3,-72 6,-78 5.5,-88 C3,-86 -3,-86 -5.5,-88 Z" fill="#8E8876" opacity={0.9} />
+      <rect x={-22} y={-47} width={44} height={2.6} fill="#6B5836" />
     </g>
   );
 };
@@ -358,10 +365,8 @@ const CenaCavalos: React.FC<PropsCena> = ({ dur, q }) => {
       <Cam dur={Lq} de={1.0} ate={1.14}>
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 50% at 50% 46%, #3E5C66, ${L.fundo} 78%)` }} />
         <Svg>
-          <Cavalo x={520} y={1260} h={340} cor="#0B1418" fase={0.4} />
-          <g transform="translate(540,890)">
-            <Gigante x={0} y={0} h={420} contorno={COR.douradoClaro} desenho={des} />
-          </g>
+          <Gigante x={530} y={1040} h={520} contorno={COR.douradoClaro} desenho={des} />
+          <Cavalo x={520} y={1260} h={340} cor="#0B1418" fase={0.4} parado />
           <path d="M-100,1264 L1200,1264" stroke="#DCE6E6" strokeWidth={3} opacity={0.4} />
         </Svg>
       </Cam>
@@ -426,7 +431,7 @@ const CenaEscreve: React.FC<PropsCena> = ({ dur, q }) => {
 const CenaTitulo: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tManda = q("manda");
-  const vai = prog(f, tManda, dur, Easing.in(Easing.cubic));
+  const vai = prog(f, Math.max(tManda, dur - 16), dur + 6, Easing.in(Easing.cubic));
   return (
     <AbsoluteFill style={{ background: "#20140C" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 42%, #5A3B1E, #1C1108 80%)" }} />
@@ -661,7 +666,7 @@ const CenaHeroi: React.FC<PropsCena> = ({ dur, q }) => {
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 72, color: "#F1EDE0", textShadow: sombra }}>Iván Severiánitch</div>
         </Entra>
         <Entra em={q("servo") - 2}>
-          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.3em", color: COR.dourado, textShadow: sombra }}>NASCEU SERVO</div>
+          <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 30, letterSpacing: "0.3em", color: COR.douradoClaro, background: "rgba(20,36,43,0.82)", padding: "6px 22px 8px", marginTop: 8 }}>NASCEU SERVO</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo={S.ventoBaixo} em={0} volume={0.35} />
@@ -694,7 +699,7 @@ const CenaHoje: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill>
       <Estampa arquivo="historia/ladoga/valaam-1889-sul.jpg" prop={1436 / 882} dur={dur} de={0.75} ate={0.3} zoom={[1.0, 1.08]} />
-      <div style={{ position: "absolute", left: 110, right: 110, top: 940, height: 330, transform: `translateY(${(1 - sobe) * 1100}px) rotate(-1deg)`, boxShadow: "0 24px 50px rgba(0,0,0,0.55)" }}>
+      <div style={{ position: "absolute", left: 110, right: 110, top: 940, height: 330, transform: `translateX(${(1 - sobe) * 1200}px) rotate(-1deg)`, boxShadow: "0 24px 50px rgba(0,0,0,0.55)" }}>
         <Folha style={{ inset: 0 }} cor="#EFE6D2">
           <div style={{ position: "absolute", inset: "30px 44px", display: "flex", flexDirection: "column", justifyContent: "center", color: PAPEL.tinta }}>
             <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, lineHeight: 1.24 }}>“Aqui a sua arte de narrar chega ao ponto mais alto.”</div>
