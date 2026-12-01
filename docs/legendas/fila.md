@@ -33,20 +33,20 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 25 | `25-kalkstein-decimo` | imagem | 1 imagem |  |
 | 26 | `26-reels-dickens-bergkristall` | reels | MP4, 32 s |  |
 | 27 | `27-bastidor-zeitlose` | imagem | 1 imagem |  |
-| 28 | `28-reels-comeco-granit` | reels | MP4, 36 s |  |
+| 28 | `28-reels-comeco-granit` | reels | MP4, 21 s | abertura A recomendada (reels.mp4); B em reels_b.mp4 |
 | 29 | `29-reels-comeco-kalkstein` | reels | MP4, 25 s |  |
 | 30 | `30-palavras-que-ficaram` | carrossel | 6 imagemns |  |
 | 31 | `31-bastidor-fadensommer` | imagem | 1 imagem |  |
 | 32 | `32-reels-medico-duplo` | reels | MP4, 23 s |  |
 | 33 | `33-quiz-comecos` | imagem | 1 imagem |  |
 | 34 | `34-bergkristall-seis-cenas` | carrossel | 8 imagemns |  |
-| 35 | `35-reels-bergkristall-73` | reels | MP4, 24 s |  |
+| 35 | `35-reels-bergkristall-73` | reels | MP4, 18 s | abertura A recomendada (reels.mp4); B em reels_b.mp4 |
 | 36 | `36-menino-das-pedras` | imagem | 1 imagem |  |
 | 37 | `37-reels-odisseia-peregrino` | reels | MP4, 27 s |  |
 | 38 | `38-quarto-dos-retratos` | imagem | 1 imagem |  |
 | 39 | `39-mande-para-quem-le` | imagem | 1 imagem |  |
 | 40 | `40-reels-trecho-duplo` | reels | MP4, 46 s |  |
-| 41 | `41-reels-trecho-peregrino` | reels | MP4, 44 s |  |
+| 41 | `41-reels-trecho-peregrino` | reels | MP4, 29 s | abertura A recomendada (reels.mp4); B em reels_b.mp4 |
 
 ## Legendas
 
@@ -237,10 +237,17 @@ Katzensilber, A Mica Prateada, nº 07 do selo, chega em breve.
 
 ### 28 · reels-comeco-granit
 
-"Diante da casa onde nasci, a casa paterna, bem junto à porta de entrada, há uma pedra grande e octogonal." Granit começa numa pedra tão antiga que ninguém se lembra de quando foi colocada ali.
-O começo do livro, na tradução direta do alemão de Teodoro Schmidt, com as gravuras da edição.
+Granit, de Adalbert Stifter: literatura alemã, clássico curto. O menino entra em casa com os pés cheios de graxa e suja o chão que a mãe tinha acabado de lavar. No dia seguinte, o avô o leva para caminhar e conta como foi a peste naquela região, e o que aconteceu com uma família que fugiu para o mato.
+E na sua casa, quem contava as histórias antigas?
 Comente GRANITO e eu te mando o link da amostra grátis no direct. Ou nº 03 no link da bio.
-#stifter #começodolivro #literaturaalemã #livroscurtos #clássicos
+#stifter #literaturaalemã #clássicos #livroscurtos #dicadeleitura
+
+Legenda alternativa (abertura B):
+
+Granit, de Adalbert Stifter: literatura alemã, clássico curto. Durante a peste, uma família fugiu para o mato. O avô sabe o que aconteceu com ela, e conta tudo ao neto numa caminhada.
+Mande para quem cresceu ouvindo história de avô.
+Amostra grátis: nº 03 no link da bio.
+#stifter #literaturaalemã #clássicos #livroscurtos #dicadeleitura
 
 ### 29 · reels-comeco-kalkstein
 
@@ -285,9 +292,16 @@ Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no 
 
 ### 35 · reels-bergkristall-73
 
-Um conto de Natal em 73 páginas. Véspera de Natal: duas crianças saem para voltar da casa dos avós. A noite, a neve e o gelo mudam o caminho, e o que acontece com elas entra para a história do lugar.
-Dá para ler numa tarde. Bergkristall, de Adalbert Stifter, em tradução direta do alemão.
+Bergkristall, de Adalbert Stifter: conto de Natal, literatura alemã, clássico curto. Duas crianças saem para atravessar a montanha na véspera de Natal, e começa a nevar. A noite, a neve e o gelo mudam o caminho. São 73 páginas: dá para ler numa tarde.
+Qual foi o último livro que você leu de uma vez só?
 Comente CRISTAL e eu te mando o link da amostra grátis no direct. Ou nº 06 no link da bio.
+#natal #contodenatal #livroscurtos #stifter #clássicos
+
+Legenda alternativa (abertura B):
+
+Bergkristall, de Adalbert Stifter: conto de Natal, literatura alemã, clássico curto. Este conto de Natal tem 73 páginas e dá para ler numa tarde. Véspera de Natal: duas crianças saem para atravessar a montanha, e a noite, a neve e o gelo mudam o caminho.
+Mande para quem quer um livro curto para dezembro.
+Amostra grátis: nº 06 no link da bio.
 #natal #contodenatal #livroscurtos #stifter #clássicos
 
 ### 36 · menino-das-pedras
@@ -326,8 +340,15 @@ O que você faria no lugar dele? Comente DUPLO e eu te mando o link da amostra g
 
 ### 41 · reels-trecho-peregrino
 
-"Você vai perecer muitas vezes e nunca vai perecer." Aos onze anos, Iván matou um monge sem querer. Naquela mesma noite o morto veio até ele, em visão, e deixou esse sinal. Ele acordou, esqueceu tudo, e as perdições começaram uma atrás da outra.
-Um trecho do capítulo II de O Peregrino Encantado, de Nikolai Leskov, em tradução direta do russo, de Otávio Serra.
+O Peregrino Encantado, de Nikolai Leskov: literatura russa, clássico. Aos onze anos, Iván matou um monge sem querer. Naquela noite, o morto voltou e deixou um sinal: "você vai perecer muitas vezes e nunca vai perecer". Ele acordou, esqueceu tudo, e as perdições começaram uma atrás da outra.
+Você acreditaria num aviso desses?
 Comente PEREGRINO e eu te mando o link da amostra grátis no direct. Ou nº 02 no link da bio.
-#leskov #operegrinoencantado #literaturarussa #trechodolivro #clássicos
+#leskov #literaturarussa #operegrinoencantado #clássicos #dicadeleitura
+
+Legenda alternativa (abertura B):
+
+O Peregrino Encantado, de Nikolai Leskov: literatura russa, clássico. Um morto voltou em sonho para avisar: "você vai perecer muitas vezes e nunca vai perecer". Iván tinha onze anos e tinha matado um monge sem querer.
+Mande para quem gosta de literatura russa.
+Amostra grátis: nº 02 no link da bio.
+#leskov #literaturarussa #operegrinoencantado #clássicos #dicadeleitura
 

@@ -1,0 +1,367 @@
+{
+ "arquivo": "audio/voz/peregrino-sinal-b.mp3",
+ "duracao": 25.626,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "749432283c14",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 6.12,
+   "palavras": [
+    0,
+    16
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 6.4,
+   "fim": 10.0,
+   "palavras": [
+    16,
+    27
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 10.24,
+   "fim": 20.6,
+   "palavras": [
+    27,
+    54
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 20.88,
+   "fim": 23.84,
+   "palavras": [
+    54,
+    60
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 24.08,
+   "fim": 25.68,
+   "palavras": [
+    60,
+    62
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Um",
+   "inicio": 0.0,
+   "fim": 0.16
+  },
+  {
+   "t": "morto",
+   "inicio": 0.28,
+   "fim": 0.48
+  },
+  {
+   "t": "voltou",
+   "inicio": 0.6,
+   "fim": 0.8
+  },
+  {
+   "t": "em",
+   "inicio": 0.92,
+   "fim": 1.04
+  },
+  {
+   "t": "sonho",
+   "inicio": 1.16,
+   "fim": 1.36
+  },
+  {
+   "t": "para",
+   "inicio": 1.44,
+   "fim": 1.52
+  },
+  {
+   "t": "avisar:",
+   "inicio": 1.68,
+   "fim": 2.32
+  },
+  {
+   "t": "você",
+   "inicio": 2.56,
+   "fim": 2.8
+  },
+  {
+   "t": "vai",
+   "inicio": 2.853,
+   "fim": 2.96
+  },
+  {
+   "t": "perecer",
+   "inicio": 3.013,
+   "fim": 3.44
+  },
+  {
+   "t": "muitas",
+   "inicio": 3.52,
+   "fim": 3.92
+  },
+  {
+   "t": "vezes,",
+   "inicio": 4.0,
+   "fim": 4.52
+  },
+  {
+   "t": "e",
+   "inicio": 4.64,
+   "fim": 4.8
+  },
+  {
+   "t": "nunca",
+   "inicio": 4.88,
+   "fim": 5.2
+  },
+  {
+   "t": "vai",
+   "inicio": 5.24,
+   "fim": 5.32
+  },
+  {
+   "t": "perecer.",
+   "inicio": 5.36,
+   "fim": 6.12
+  },
+  {
+   "t": "Ele",
+   "inicio": 6.4,
+   "fim": 6.56
+  },
+  {
+   "t": "tinha",
+   "inicio": 6.64,
+   "fim": 6.88
+  },
+  {
+   "t": "onze",
+   "inicio": 6.96,
+   "fim": 7.12
+  },
+  {
+   "t": "anos,",
+   "inicio": 7.28,
+   "fim": 7.68
+  },
+  {
+   "t": "e",
+   "inicio": 7.76,
+   "fim": 7.84
+  },
+  {
+   "t": "tinha",
+   "inicio": 7.92,
+   "fim": 8.08
+  },
+  {
+   "t": "matado",
+   "inicio": 8.16,
+   "fim": 8.56
+  },
+  {
+   "t": "um",
+   "inicio": 8.64,
+   "fim": 8.72
+  },
+  {
+   "t": "monge",
+   "inicio": 8.88,
+   "fim": 9.12
+  },
+  {
+   "t": "sem",
+   "inicio": 9.2,
+   "fim": 9.36
+  },
+  {
+   "t": "querer.",
+   "inicio": 9.44,
+   "fim": 10.0
+  },
+  {
+   "t": "Ele",
+   "inicio": 10.24,
+   "fim": 10.4
+  },
+  {
+   "t": "desapareceu,",
+   "inicio": 10.48,
+   "fim": 11.36
+  },
+  {
+   "t": "e",
+   "inicio": 11.52,
+   "fim": 11.573
+  },
+  {
+   "t": "eu",
+   "inicio": 11.627,
+   "fim": 11.68
+  },
+  {
+   "t": "acordei",
+   "inicio": 11.76,
+   "fim": 12.24
+  },
+  {
+   "t": "e",
+   "inicio": 12.4,
+   "fim": 12.44
+  },
+  {
+   "t": "esqueci",
+   "inicio": 12.48,
+   "fim": 12.88
+  },
+  {
+   "t": "tudo",
+   "inicio": 13.04,
+   "fim": 13.2
+  },
+  {
+   "t": "aquilo,",
+   "inicio": 13.28,
+   "fim": 13.8
+  },
+  {
+   "t": "e",
+   "inicio": 13.92,
+   "fim": 14.0
+  },
+  {
+   "t": "nem",
+   "inicio": 14.08,
+   "fim": 14.24
+  },
+  {
+   "t": "imaginava",
+   "inicio": 14.44,
+   "fim": 14.88
+  },
+  {
+   "t": "que",
+   "inicio": 15.0,
+   "fim": 15.12
+  },
+  {
+   "t": "todas",
+   "inicio": 15.24,
+   "fim": 15.44
+  },
+  {
+   "t": "essas",
+   "inicio": 15.52,
+   "fim": 15.76
+  },
+  {
+   "t": "perdições",
+   "inicio": 15.84,
+   "fim": 16.32
+  },
+  {
+   "t": "fossem,",
+   "inicio": 16.4,
+   "fim": 16.96
+  },
+  {
+   "t": "logo",
+   "inicio": 17.08,
+   "fim": 17.2
+  },
+  {
+   "t": "em",
+   "inicio": 17.24,
+   "fim": 17.28
+  },
+  {
+   "t": "seguida,",
+   "inicio": 17.36,
+   "fim": 17.92
+  },
+  {
+   "t": "começar",
+   "inicio": 18.04,
+   "fim": 18.4
+  },
+  {
+   "t": "de",
+   "inicio": 18.52,
+   "fim": 18.64
+  },
+  {
+   "t": "fato",
+   "inicio": 18.72,
+   "fim": 19.12
+  },
+  {
+   "t": "uma",
+   "inicio": 19.2,
+   "fim": 19.44
+  },
+  {
+   "t": "atrás",
+   "inicio": 19.56,
+   "fim": 19.76
+  },
+  {
+   "t": "da",
+   "inicio": 19.84,
+   "fim": 19.92
+  },
+  {
+   "t": "outra.",
+   "inicio": 20.0,
+   "fim": 20.6
+  },
+  {
+   "t": "O",
+   "inicio": 20.88,
+   "fim": 20.96
+  },
+  {
+   "t": "Peregrino",
+   "inicio": 21.04,
+   "fim": 21.52
+  },
+  {
+   "t": "Encantado,",
+   "inicio": 21.6,
+   "fim": 22.4
+  },
+  {
+   "t": "de",
+   "inicio": 22.48,
+   "fim": 22.56
+  },
+  {
+   "t": "Nikolai",
+   "inicio": 22.6,
+   "fim": 23.04
+  },
+  {
+   "t": "Leskov.",
+   "inicio": 23.16,
+   "fim": 23.84
+  },
+  {
+   "t": "Comente",
+   "inicio": 24.08,
+   "fim": 24.56
+  },
+  {
+   "t": "peregrino.",
+   "inicio": 24.8,
+   "fim": 25.68
+  }
+ ]
+}
