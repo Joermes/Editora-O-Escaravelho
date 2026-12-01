@@ -1,6 +1,6 @@
 ---
 name: documentario-literario
-description: Guia de produção dos Reels do selo O Escaravelho (Remotion, 9:16, 20–45 s, estilo documentário literário sério). Use SEMPRE antes de criar, roteirizar, montar, sonorizar ou renderizar um vídeo novo ou um template em videos/. Reúne identidade visual, gramática de câmera e montagem, som, checagem de fatos e o checklist antes do render.
+description: Guia de produção dos Reels do selo O Escaravelho (Remotion, 9:16, até 2 min 50 s, estilo documentário literário sério). Use SEMPRE antes de criar, roteirizar, montar, sonorizar ou renderizar um vídeo novo ou um template em videos/. Reúne identidade visual, gramática de câmera e montagem, som, checagem de fatos e o checklist antes do render.
 ---
 
 # Documentário literário: produção dos Reels do selo
@@ -30,7 +30,7 @@ Leia também: `docs/PLANO_INSTAGRAM.md` (formatos e regras de conteúdo), `docs/
 - **O 1º quadro já tem movimento e conteúdo**: nada de preto, logo parado ou fade longo. O título e o gancho aparecem no 1º segundo.
 - **Gancho verbal/escrito em até 2 s**: uma promessa ou estranheza concreta ("Um homem acorda e encontra outro igual a ele, até no nome").
 - **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: o ano que corre para trás na linha do tempo; "o que acontece com as crianças na neve?").
-- **Duração de descoberta: 15 a 30 s** (pesquisa de 30/11). Acima de 30 s só se a retenção justificar; entregar também a versão curta.
+- **Duração: sempre abaixo de 3 minutos** (decisão do Mestre, 01/12/2026). O Instagram só recomenda a não seguidores Reels de até 3 min; de 3 a 20 min o vídeo só chega a quem já segue. Planejar no máximo ~2 min 50 s. Mais longo só se cada trecho a mais abrir e pagar um laço próprio; a retenção até o fim vale mais que a duração.
 - **Duas aberturas** quando der: mesmo corpo, 3 primeiros segundos diferentes, para testar qual segura mais.
 - **Sem spoiler do final** (formato "Em 30 segundos").
 - **Fecho que emenda no começo** quando der (a mesma imagem/cena do 1º quadro antes da chamada), para o replay.
@@ -113,7 +113,7 @@ Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só 
 - [ ] Todo fato com fonte em `docs/fontes.md`? Nada de "inédito"/"primeira"?
 - [ ] Som em cada ação, ambiência contínua, silêncio antes da revelação?
 - [ ] Fecho com "nº XX no link da bio" e vinheta curta?
-- [ ] Duração entre 15 e 30 s (ou versão curta entregue junto)?
+- [ ] Duração abaixo de 3 min (de preferência até 2 min 50 s), e cada trecho segurando até o fim?
 - [ ] Alguém mandaria este vídeo a um amigo? Se não, o gancho ainda está fraco.
 - [ ] Arquivo limpo, sem marca d'água ou material de terceiros?
 - [ ] Folha de quadros do MP4 final conferida?
