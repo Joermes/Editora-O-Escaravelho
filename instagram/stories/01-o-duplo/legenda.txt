@@ -1,0 +1,4 @@
+Story do livro nº 01: O Duplo, de Fiódor Dostoiévski.
+Figurinha de LINK (colar na faixa livre do terço de baixo): https://www.amazon.com.br/dp/B0H12KHW51
+Texto sugerido para a figurinha: AMOSTRA GRÁTIS
+Frase no story (livros.json › chamada): Um dia ele chega à repartição e encontra outro igual a ele. Até no nome.

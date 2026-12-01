@@ -1,0 +1,9 @@
+Capas de destaque (1080×1920; o símbolo cabe no círculo central de 600 px). Não levam figurinha de link.
+
+01-o-duplo.png  →  destaque "O Duplo" (link do livro: https://www.amazon.com.br/dp/B0H12KHW51)
+02-o-peregrino-encantado.png  →  destaque "O Peregrino Encantado" (link do livro: https://www.amazon.com.br/dp/B0HGCKYY1N)
+03-granit.png  →  destaque "Granit" (link do livro: https://www.amazon.com.br/dp/B0HMG5C4GX)
+04-kalkstein.png  →  destaque "Kalkstein" (link do livro: https://www.amazon.com.br/dp/B0HMJ5S7DT)
+05-turmalin.png  →  destaque "Turmalin" (link do livro: https://www.amazon.com.br/dp/B0HNK9N7V8)
+06-bergkristall.png  →  destaque "Bergkristall" (link do livro: https://www.amazon.com.br/dp/B0HNK71GCL)
+catalogo.png  →  destaque "Catálogo" (link: https://editoraoescaravelho.github.io/)

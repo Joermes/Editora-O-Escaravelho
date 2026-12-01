@@ -1,0 +1,4 @@
+Story do livro nº 03: Granit, de Adalbert Stifter.
+Figurinha de LINK (colar na faixa livre do terço de baixo): https://www.amazon.com.br/dp/B0HMG5C4GX
+Texto sugerido para a figurinha: AMOSTRA GRÁTIS
+Frase no story (livros.json › chamada): O avô leva o neto para caminhar e conta como foi a peste naquela região.

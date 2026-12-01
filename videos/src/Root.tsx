@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition, Still } from "remotion";
+import { StoriesStills } from "./stories/Stories";
 import { Vinheta } from "./Vinheta";
 import { VINHETA_ANIMADA_DURACAO_S, VinhetaAnimada } from "./VinhetaAnimada";
 import { ComecoDoLivro, metadataComeco } from "./formatos/ComecoDoLivro";
@@ -82,6 +83,8 @@ export const RemotionRoot: React.FC = () => {
       {POSTS.map((p) => (
         <Still key={p.id} id={`Post-${p.id}`} component={p.componente} width={p.largura * p.slides} height={p.altura} />
       ))}
+      {/* Stories e capas de destaque (PNG 1080×1920): scripts/gerar_stories.py */}
+      <StoriesStills />
       {/* Filmes em 3D (src/filmes): o livro pop-up. Renderizar com --gl=swangle */}
       <Composition id="Filme-cristal" component={LivroVivo} durationInFrames={LIVRO_VIVO_QUADROS} fps={30} width={1080} height={1920} />
       <Composition id="Filme-bergkristall-73" component={FolheiaVivo} durationInFrames={FOLHEIA_QUADROS} fps={30} width={1080} height={1920} />
