@@ -86,16 +86,21 @@ const NoPapel: React.FC<{ il: Il; dur: number; largura?: number; cy?: number; de
   );
 };
 
-/** Só o traço da ilustração (máscara), aceso numa cor sobre o escuro: o livro à noite. */
-const Traco: React.FC<{ il: Il; dur: number; cor?: string; largura?: number; cy?: number; de?: number; ate?: number; dx?: number; brilho?: number; opacidade?: number }> = ({ il, dur, cor = A.gelo, largura = 980, cy = 810, de = 1.0, ate = 1.12, dx = 0, brilho = 18, opacidade = 1 }) => {
+/** Só o traço da ilustração, aceso numa cor sobre o escuro: o livro à noite.
+ * Usa a máscara como <Img> (o Remotion espera ela carregar; com mask-image em CSS o 1º quadro de
+ * cada aba saía sem o desenho, um quadro escuro) e pinta o traço por filtro. */
+const TINTA_TRACO: Record<string, string> = {
+  gelo: "brightness(0) invert(1) sepia(0.35) hue-rotate(175deg) saturate(2.2)",
+  ouro: "brightness(0) invert(1) sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(0.92)",
+};
+const Traco: React.FC<{ il: Il; dur: number; tinta?: keyof typeof TINTA_TRACO; cor?: string; largura?: number; cy?: number; de?: number; ate?: number; dx?: number; brilho?: number; opacidade?: number }> = ({ il, dur, tinta = "gelo", cor = A.gelo, largura = 980, cy = 810, de = 1.0, ate = 1.12, dx = 0, brilho = 18, opacidade = 1 }) => {
   const f = useCurrentFrame();
   const [arq, w, h] = IL[il];
   const alt = (largura * h) / w;
   const u = anda(f, dur);
-  const m = `url(${staticFile(`ilustracoes/mascaras/Bergkristall_${arq}.webp`)})`;
   return (
     <div style={{ position: "absolute", left: (W - largura) / 2 + dx * (u - 0.5), top: cy - alt / 2, width: largura, height: alt, transform: `scale(${de + (ate - de) * u})`, transformOrigin: "50% 50%", filter: `drop-shadow(0 0 ${brilho}px ${cor})`, opacity: opacidade }}>
-      <div style={{ position: "absolute", inset: 0, background: cor, WebkitMaskImage: m, maskImage: m, WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }} />
+      <Img src={staticFile(`ilustracoes/mascaras/Bergkristall_${arq}.webp`)} style={{ width: "100%", height: "100%", filter: TINTA_TRACO[tinta] }} />
     </div>
   );
 };
@@ -474,7 +479,7 @@ const CenaVidrinho: React.FC<PropsCena> = ({ dur, q }) => {
   const acende = prog(f, q("vidrinho") - 8, q("vidrinho") + 10);
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 45% at 45% 45%, #2A1C0C, ${A.noite} 80%)` }}>
-      <Traco il="cafe" dur={dur} largura={1300} cy={820} cor={COR.douradoClaro} de={1.0} ate={1.22} dx={120} brilho={8 + 22 * acende} opacidade={0.45 + 0.55 * acende} />
+      <Traco il="cafe" dur={dur} largura={1300} cy={820} tinta="ouro" cor={COR.douradoClaro} de={1.0} ate={1.22} dx={120} brilho={8 + 22 * acende} opacidade={0.45 + 0.55 * acende} />
       <Som arquivo={S.pano} em={q("abre") - 2} volume={0.35} />
     </AbsoluteFill>
   );

@@ -46,8 +46,14 @@ export const blocosDeLegenda = (n: Narracao, max = 3): { palavras: Palavra[]; in
   return blocos.map((b, i) => ({
     palavras: b,
     inicio: b[0].inicio,
-    // fica na tela até a próxima legenda entrar (ou 0,35 s depois da última palavra)
-    fim: Math.min(blocos[i + 1]?.[0].inicio ?? b[b.length - 1].fim + 0.5, b[b.length - 1].fim + 0.35),
+    // fica na tela até a próxima legenda entrar (ou 0,35 s depois da última palavra);
+    // se a próxima entra logo depois (menos de 0,9 s), emenda: a legenda não some por 2 ou 3 quadros
+    fim: (() => {
+      const prox = blocos[i + 1]?.[0].inicio;
+      const ultima = b[b.length - 1].fim;
+      if (prox !== undefined && prox - ultima < 0.9) return prox - 0.04;
+      return Math.min(prox ?? ultima + 0.5, ultima + 0.35);
+    })(),
   }));
 };
 
