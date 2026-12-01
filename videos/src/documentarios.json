@@ -589,6 +589,52 @@
      "fala": "Comente peregrino, e eu te mando o link da amostra grátis.",
      "palavra": "PEREGRINO"
     }
+   ],
+   "aberturas": [
+    {
+     "id": "a",
+     "recomendada": true,
+     "fala": "Uma revista recusou este livro como material cru. Para um historiador, é o ponto mais alto de Leskov.",
+     "texto": "base",
+     "planos": [
+      {
+       "batida": "laco",
+       "quadro": 80,
+       "congelar": true
+      },
+      {
+       "batida": "hoje",
+       "quadro": 40,
+       "congelar": true,
+       "palavra": "historiador"
+      }
+     ],
+     "volume": 0.87
+    },
+    {
+     "id": "b",
+     "fala": "A revista recusou o livro, e Leskov não tinha um tostão. Ele saiu em pedaços, num jornal.",
+     "texto": "base",
+     "planos": [
+      {
+       "batida": "laco",
+       "quadro": 80,
+       "congelar": true
+      },
+      {
+       "batida": "pobre",
+       "quadro": 30,
+       "palavra": "Leskov"
+      },
+      {
+       "batida": "jornal",
+       "quadro": 125,
+       "congelar": true,
+       "palavra": "saiu"
+      }
+     ],
+     "volume": 0.99
+    }
    ]
   }
  ]

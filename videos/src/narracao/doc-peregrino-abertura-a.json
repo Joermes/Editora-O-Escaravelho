@@ -1,0 +1,111 @@
+{
+ "arquivo": "audio/voz/doc-peregrino-abertura-a.mp3",
+ "duracao": 6.687,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "763ab8121b33",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "gancho",
+   "inicio": 0.0,
+   "fim": 6.64,
+   "palavras": [
+    0,
+    18
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Uma",
+   "inicio": 0.0,
+   "fim": 0.16
+  },
+  {
+   "t": "revista",
+   "inicio": 0.24,
+   "fim": 0.72
+  },
+  {
+   "t": "recusou",
+   "inicio": 0.8,
+   "fim": 1.28
+  },
+  {
+   "t": "este",
+   "inicio": 1.4,
+   "fim": 1.52
+  },
+  {
+   "t": "livro",
+   "inicio": 1.6,
+   "fim": 1.92
+  },
+  {
+   "t": "como",
+   "inicio": 2.0,
+   "fim": 2.08
+  },
+  {
+   "t": "material",
+   "inicio": 2.16,
+   "fim": 2.64
+  },
+  {
+   "t": "cru.",
+   "inicio": 2.72,
+   "fim": 3.28
+  },
+  {
+   "t": "Para",
+   "inicio": 3.52,
+   "fim": 3.6
+  },
+  {
+   "t": "um",
+   "inicio": 3.68,
+   "fim": 3.787
+  },
+  {
+   "t": "historiador,",
+   "inicio": 3.893,
+   "fim": 4.56
+  },
+  {
+   "t": "é",
+   "inicio": 4.6,
+   "fim": 4.64
+  },
+  {
+   "t": "o",
+   "inicio": 4.68,
+   "fim": 4.72
+  },
+  {
+   "t": "ponto",
+   "inicio": 4.8,
+   "fim": 5.04
+  },
+  {
+   "t": "mais",
+   "inicio": 5.2,
+   "fim": 5.52
+  },
+  {
+   "t": "alto",
+   "inicio": 5.6,
+   "fim": 5.84
+  },
+  {
+   "t": "de",
+   "inicio": 5.88,
+   "fim": 5.92
+  },
+  {
+   "t": "Leskov.",
+   "inicio": 6.0,
+   "fim": 6.64
+  }
+ ]
+}
