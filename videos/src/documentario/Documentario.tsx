@@ -88,6 +88,11 @@ const Empurrao: React.FC<{ dur: number; i: number; children: React.ReactNode }> 
   return <AbsoluteFill style={{ transform: `scale(${z}) translateX(${x}px)`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };
 
+const EntraSuave: React.FC<{ quadros: number; children: React.ReactNode }> = ({ quadros, children }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: interpolate(f, [0, quadros], [0, 1], clamp) }}>{children}</AbsoluteFill>;
+};
+
 const Transicao: React.FC<{ tipo: TipoTransicao; children: React.ReactNode }> = ({ tipo, children }) => {
   const f = useCurrentFrame();
   return <Entrada tipo={tipo} u={(f + 1) / DURACAO_TRANSICAO[tipo]}>{children}</Entrada>;
@@ -158,8 +163,10 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
           </React.Fragment>
         );
       })}
-      <Sequence from={fim - 6} durationInFrames={VINHETA + 6}>
-        <VinhetaCurta />
+      <Sequence from={fim - 10} durationInFrames={VINHETA + 10}>
+        <EntraSuave quadros={10}>
+          <VinhetaCurta />
+        </EntraSuave>
       </Sequence>
       <div style={{ position: "absolute", left: 60, top: 96, fontFamily: TITULO, fontWeight: 600, fontSize: 24, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.dourado, opacity: f < fim - 6 ? 0.8 : 0, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>
         O Escaravelho · documentário

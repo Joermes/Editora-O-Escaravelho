@@ -13,7 +13,9 @@ export const mola = Easing.bezier(0.16, 1, 0.3, 1);
 export const suave = Easing.inOut(Easing.sin);
 
 /** Progresso 0→1 do quadro a até b (com easing). */
-export const prog = (f: number, a: number, b: number, e: (t: number) => number = mola) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
+/** Saída suave: começa sem tranco (a curva "mola" percorre ~25% no 1º quadro e parece um pulo). */
+export const saida = Easing.bezier(0.33, 0, 0.2, 1);
+export const prog = (f: number, a: number, b: number, e: (t: number) => number = saida) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
 
 // ---------------------------------------------------------------- câmera e planos
 export type Camera = { x: number; y: number; zoom: number; giro?: number };

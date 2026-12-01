@@ -360,12 +360,12 @@ const CenaSemanas: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tConto = q("Conto");
   const sem = Math.min(6, Math.floor(interpolate(f, [2, tConto - 6], [1, 6.99], clamp)));
-  const rosto = prog(f, tConto - 6, tConto + 10);
+  const rosto = prog(f, tConto - 6, tConto + 14);
   return (
     <Mao dur={dur}>
     <AbsoluteFill>
       <Mesa />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 480, opacity: 1 - rosto }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 480, opacity: 1 - prog(f, tConto - 16, tConto - 6), transform: `scale(${1 + 0.15 * prog(f, tConto - 16, tConto - 6)})`, filter: `blur(${8 * prog(f, tConto - 16, tConto - 6)}px)` }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 300, lineHeight: 1, color: COR.dourado, textShadow: sombraTexto }}>{sem}</div>
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: COR.papel, textShadow: sombraTexto }}>{sem === 1 ? "semana" : "semanas"}</div>
       </AbsoluteFill>
@@ -519,7 +519,7 @@ const CenaCartao: React.FC<PropsCena> = ({ dur, q }) => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 40%, #2E4A3C, #0E1712 80%)" }} />
       {/* pilha de cartões ao fundo */}
       {Array.from({ length: 12 }, (_, i) => (
-        <div key={i} style={{ position: "absolute", left: 200 + random(`k${i}`) * 500, top: 1110 + random(`ky${i}`) * 140, width: 180, height: 122, background: "#F2E9D3", transform: `rotate(${(random(`kr${i}`) - 0.5) * 50}deg) translateY(${(1 - prog(pilha, i / 14, i / 14 + 0.3)) * 700}px)`, boxShadow: "0 8px 20px rgba(0,0,0,0.5)", border: `3px solid ${COR.dourado}` }} />
+        <div key={i} style={{ position: "absolute", left: 200 + random(`k${i}`) * 500, top: 1110 + random(`ky${i}`) * 140, width: 180, height: 122, background: "#F2E9D3", transform: `rotate(${(random(`kr${i}`) - 0.5) * 50}deg) translateY(${(1 - prog(pilha, i / 14, i / 14 + 0.3)) * 1100}px)`, boxShadow: "0 8px 20px rgba(0,0,0,0.5)", border: `3px solid ${COR.dourado}` }} />
       ))}
       <div style={{ position: "absolute", left: 140, right: 140, top: 300, height: 600, transform: `perspective(1600px) rotateX(${(1 - abre) * 70}deg) scale(${interpolate(f, [0, dur], [0.96, 1.06])})`, transformOrigin: "50% 100%", boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
         <Folha style={{ inset: 0 }} cor="#F4ECD8">
@@ -784,16 +784,15 @@ const CenaLivroB: React.FC<PropsCena> = ({ livro, q }) => {
 const CenaPremissa: React.FC<PropsCena> = ({ dur, q }) => {
   const f = useCurrentFrame();
   const tNeve = q("neve");
-  const segunda = f >= tNeve - 4;
-  const nome = segunda ? "Bergkristall_B06_irmaos_neve" : "Bergkristall_B03_irmaos_caminho";
-  const l = segunda ? f - (tNeve - 4) : f;
-  const revela = interpolate(l, [0, 22], [0, 100], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const troca = prog(f, tNeve - 8, tNeve + 10);
+  const revela = interpolate(f, [0, 22], [0, 100], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <AbsoluteFill style={{ background: "#0B1822" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 55% at 50% 40%, #1E3546, #0A141C 80%)" }} />
       <Img src={staticFile("ilustracoes/mascaras/Bergkristall_B03_irmaos_caminho.webp")} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
       <Img src={staticFile("ilustracoes/mascaras/Bergkristall_B06_irmaos_neve.webp")} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
-      <div style={{ position: "absolute", left: segunda ? -60 : 80, right: segunda ? -60 : 80, top: segunda ? 260 : 330, height: segunda ? 1100 : 900, background: COR.douradoClaro, ...mascara(nome), clipPath: `inset(${100 - revela}% 0 0 0)`, transform: `scale(${interpolate(l, [0, dur], [1.0, 1.1])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
+      <div style={{ position: "absolute", left: 80, right: 80, top: 330, height: 900, background: COR.douradoClaro, ...mascara("Bergkristall_B03_irmaos_caminho"), clipPath: `inset(${100 - revela}% 0 0 0)`, opacity: 1 - troca, transform: `scale(${interpolate(f, [0, dur], [1.0, 1.1])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
+      <div style={{ position: "absolute", left: -60, right: -60, top: 260, height: 1100, background: COR.douradoClaro, ...mascara("Bergkristall_B06_irmaos_neve"), opacity: troca, transform: `scale(${interpolate(f, [0, dur], [1.04, 1.12])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
       <Neve n={150} semente="premissa" vento={1.2} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
         <Entra em={2}>
@@ -821,7 +820,6 @@ const CenaChamadaB: React.FC<PropsCena> = ({ b, livro }) => {
         <div style={{ fontFamily: TEXTO, fontSize: 44, color: "#DDD3BC", marginTop: 34 }}>e receba o link da amostra grátis no direct</div>
         {livro ? <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 36, letterSpacing: "0.2em", textTransform: "uppercase", color: COR.dourado, marginTop: 50 }}>ou nº {livro.numero} no link da bio</div> : null}
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #FFE9C4, rgba(215,165,91,0.4) 50%, rgba(0,0,0,0) 85%)", opacity: interpolate(f, [0, 12], [0.8, 0], clamp), mixBlendMode: "screen" }} />
       <Som arquivo={SFX.sino} em={0} volume={0.2} />
     </AbsoluteFill>
   );

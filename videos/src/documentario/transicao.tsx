@@ -45,10 +45,10 @@ export const Entrada: React.FC<{ tipo: TipoTransicao; u: number; children: React
         <AbsoluteFill style={{ WebkitMaskImage: m, maskImage: m, transform: `scale(${1.06 - 0.06 * e})` }}>{children}</AbsoluteFill>
         <AbsoluteFill
           style={{
-            background: `linear-gradient(160deg, rgba(0,0,0,0) ${pos - 3}%, rgba(255,226,170,0.55) ${pos - 0.6}%, rgba(255,246,225,0.85) ${pos}%, rgba(215,165,91,0.35) ${pos + 0.8}%, rgba(0,0,0,0) ${pos + 3.5}%)`,
+            background: `linear-gradient(160deg, rgba(0,0,0,0) ${pos - 4}%, rgba(255,226,170,0.3) ${pos - 1}%, rgba(255,246,225,0.45) ${pos}%, rgba(215,165,91,0.2) ${pos + 1}%, rgba(0,0,0,0) ${pos + 4}%)`,
             mixBlendMode: "screen",
-            filter: "blur(4px)",
-            opacity: Math.sin(Math.PI * e),
+            filter: "blur(10px)",
+            opacity: Math.sin(Math.PI * e) ** 1.5,
           }}
         />
       </>
