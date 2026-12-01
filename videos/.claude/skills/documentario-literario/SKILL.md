@@ -33,7 +33,8 @@ Regras de 01/12/2026, depois que os Reels caíram de 124 e 92 visualizações pa
 - **Voz ou som desde o segundo 0**, sem introdução musical: a primeira palavra da narração começa no quadro 0.
 - **Movimento ou mudança visual a cada 2 a 3 s nos primeiros 6 s** (troca de gravura, virada de página, corte, câmera).
 - **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: "o que acontece com as crianças na neve?").
-- **Reels de livro: 15 a 30 s.** Acima disso, só documentário.
+- **Duração a serviço do vídeo.** O que não se negocia é o gancho; a duração é a que o vídeo precisa para dar vontade de ler ("não é sobre duração, é sobre gancho", Mestre, 01/12). Reels de livro costumam caber em 15 a 30 s e podem passar disso quando o tempo a mais constrói desejo; teto geral de 3 minutos.
+- **Formato aprovado, com variação**: manter a base (livro já aberto, frase na página, gravura em cena) e variar um pouco a cada vídeo: enquadramento, o que sobe da página, fecho, trilha.
 - **Fim que convida a rever**: loop (a última imagem conversa com a primeira) ou a pergunta da legenda. Nos Reels de livro a vinheta do besouro sai do fim; o logo entra pequeno no quadro da chamada.
 - **Duas aberturas por Reels**: mesmo corpo, primeira frase e primeiro quadro diferentes (`reels.mp4` e `reels_b.mp4`), dizendo qual é a recomendada.
 - **Sem spoiler do final.**
@@ -114,7 +115,7 @@ Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só 
 - [ ] Todo fato com fonte em `docs/fontes.md`? Nada de "inédito"/"primeira"?
 - [ ] Som em cada ação, ambiência contínua, silêncio antes da revelação?
 - [ ] Fecho curto com a chamada, em loop ou com a pergunta da legenda (sem vinheta no fim dos Reels de livro)?
-- [ ] Reels de livro entre 15 e 30 s? Duas aberturas entregues, com a recomendada marcada?
+- [ ] Duração justificada (cada trecho constrói vontade de ler)? Duas aberturas entregues, com a recomendada marcada?
 - [ ] Alguém mandaria este vídeo a um amigo? Se não, o gancho ainda está fraco.
 - [ ] Arquivo limpo, sem marca d'água ou material de terceiros?
 - [ ] Folha de quadros do MP4 final conferida?
