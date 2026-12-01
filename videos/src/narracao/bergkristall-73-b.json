@@ -1,0 +1,257 @@
+{
+ "arquivo": "audio/voz/bergkristall-73-b.mp3",
+ "duracao": 16.274,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "0924b42c34a8",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "l0",
+   "inicio": 0.0,
+   "fim": 4.56,
+   "palavras": [
+    0,
+    14
+   ]
+  },
+  {
+   "id": "l1",
+   "inicio": 4.88,
+   "fim": 8.56,
+   "palavras": [
+    14,
+    24
+   ]
+  },
+  {
+   "id": "l2",
+   "inicio": 8.88,
+   "fim": 11.76,
+   "palavras": [
+    24,
+    34
+   ]
+  },
+  {
+   "id": "livro",
+   "inicio": 12.32,
+   "fim": 14.84,
+   "palavras": [
+    34,
+    38
+   ]
+  },
+  {
+   "id": "chamada",
+   "inicio": 15.04,
+   "fim": 16.32,
+   "palavras": [
+    38,
+    40
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Este",
+   "inicio": 0.0,
+   "fim": 0.24
+  },
+  {
+   "t": "conto",
+   "inicio": 0.32,
+   "fim": 0.56
+  },
+  {
+   "t": "de",
+   "inicio": 0.6,
+   "fim": 0.64
+  },
+  {
+   "t": "Natal",
+   "inicio": 0.68,
+   "fim": 1.12
+  },
+  {
+   "t": "tem",
+   "inicio": 1.24,
+   "fim": 1.36
+  },
+  {
+   "t": "setenta",
+   "inicio": 1.52,
+   "fim": 1.84
+  },
+  {
+   "t": "e",
+   "inicio": 1.92,
+   "fim": 2.0
+  },
+  {
+   "t": "três",
+   "inicio": 2.04,
+   "fim": 2.16
+  },
+  {
+   "t": "páginas.",
+   "inicio": 2.32,
+   "fim": 3.0
+  },
+  {
+   "t": "Dá",
+   "inicio": 3.12,
+   "fim": 3.24
+  },
+  {
+   "t": "para",
+   "inicio": 3.28,
+   "fim": 3.44
+  },
+  {
+   "t": "ler",
+   "inicio": 3.52,
+   "fim": 3.6
+  },
+  {
+   "t": "numa",
+   "inicio": 3.68,
+   "fim": 3.8
+  },
+  {
+   "t": "tarde.",
+   "inicio": 3.84,
+   "fim": 4.56
+  },
+  {
+   "t": "Véspera",
+   "inicio": 4.88,
+   "fim": 5.28
+  },
+  {
+   "t": "de",
+   "inicio": 5.36,
+   "fim": 5.4
+  },
+  {
+   "t": "Natal:",
+   "inicio": 5.44,
+   "fim": 6.16
+  },
+  {
+   "t": "duas",
+   "inicio": 6.24,
+   "fim": 6.4
+  },
+  {
+   "t": "crianças",
+   "inicio": 6.48,
+   "fim": 6.96
+  },
+  {
+   "t": "saem",
+   "inicio": 7.04,
+   "fim": 7.2
+  },
+  {
+   "t": "para",
+   "inicio": 7.28,
+   "fim": 7.36
+  },
+  {
+   "t": "atravessar",
+   "inicio": 7.44,
+   "fim": 7.92
+  },
+  {
+   "t": "a",
+   "inicio": 7.947,
+   "fim": 7.973
+  },
+  {
+   "t": "montanha.",
+   "inicio": 8.0,
+   "fim": 8.56
+  },
+  {
+   "t": "A",
+   "inicio": 8.88,
+   "fim": 8.96
+  },
+  {
+   "t": "noite,",
+   "inicio": 9.04,
+   "fim": 9.6
+  },
+  {
+   "t": "a",
+   "inicio": 9.68,
+   "fim": 9.76
+  },
+  {
+   "t": "neve",
+   "inicio": 9.84,
+   "fim": 10.16
+  },
+  {
+   "t": "e",
+   "inicio": 10.2,
+   "fim": 10.24
+  },
+  {
+   "t": "o",
+   "inicio": 10.28,
+   "fim": 10.32
+  },
+  {
+   "t": "gelo",
+   "inicio": 10.4,
+   "fim": 10.72
+  },
+  {
+   "t": "mudam",
+   "inicio": 10.88,
+   "fim": 11.2
+  },
+  {
+   "t": "o",
+   "inicio": 11.227,
+   "fim": 11.253
+  },
+  {
+   "t": "caminho.",
+   "inicio": 11.28,
+   "fim": 11.76
+  },
+  {
+   "t": "Bergkristall,",
+   "inicio": 12.32,
+   "fim": 13.36
+  },
+  {
+   "t": "de",
+   "inicio": 13.44,
+   "fim": 13.52
+  },
+  {
+   "t": "Adalbert",
+   "inicio": 13.6,
+   "fim": 14.08
+  },
+  {
+   "t": "Stifter.",
+   "inicio": 14.16,
+   "fim": 14.84
+  },
+  {
+   "t": "Comente",
+   "inicio": 15.04,
+   "fim": 15.44
+  },
+  {
+   "t": "cristal.",
+   "inicio": 15.52,
+   "fim": 16.32
+  }
+ ]
+}

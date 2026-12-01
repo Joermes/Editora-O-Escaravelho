@@ -757,6 +757,258 @@
      "palavra": "PEREGRINO"
     }
    ]
+  },
+  {
+   "id": "granit-gancho-a",
+   "livro": "03",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "direto": true,
+   "trilha": "audio/musica/chopin-noturno-op15-1.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "gancho",
+     "fala": "O menino entrou em casa com os pés cheios de graxa, e sujou o chão que a mãe tinha acabado de lavar.",
+     "gravura": "Granit_G02_carrinho",
+     "gravura2": "Granit_G03_roupa_piche"
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "No dia seguinte, o avô o levou para uma caminhada.",
+     "gravura": "Granit_G04_avo_menino"
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "fala": "E contou como foi a peste naquela região,",
+     "gravura": "Granit_G07_fumaca"
+    },
+    {
+     "id": "l3",
+     "tipo": "leitura",
+     "fala": "e o que aconteceu com uma família que fugiu para o mato.",
+     "gravura": "Granit_G08_criancas_floresta"
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "Granit, de Adalbert Stifter."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente granito.",
+     "palavra": "GRANITO"
+    }
+   ]
+  },
+  {
+   "id": "granit-gancho-b",
+   "livro": "03",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "direto": true,
+   "trilha": "audio/musica/chopin-noturno-op15-1.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "gancho",
+     "fala": "Durante a peste, uma família fugiu para o mato. O avô sabe o que aconteceu com ela.",
+     "gravura": "Granit_G08_criancas_floresta",
+     "gravura2": "Granit_G04_avo_menino"
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "E conta tudo ao neto, numa caminhada,",
+     "gravura": "Granit_G06_pinheiro_triplo"
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "fala": "no dia seguinte ao menino entrar em casa com os pés cheios de graxa,",
+     "gravura": "Granit_G02_carrinho"
+    },
+    {
+     "id": "l3",
+     "tipo": "leitura",
+     "fala": "e sujar o chão que a mãe tinha acabado de lavar.",
+     "gravura": "Granit_G03_roupa_piche"
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "Granit, de Adalbert Stifter."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente granito.",
+     "palavra": "GRANITO"
+    }
+   ]
+  },
+  {
+   "id": "peregrino-sinal-a",
+   "livro": "02",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "direto": true,
+   "trilha": "audio/musica/chopin-noturno-op48-2.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "gancho",
+     "fala": "Aos onze anos, ele matou um monge sem querer. Naquela noite, o morto voltou."
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "“Pois aqui”, diz, “está o sinal para você: você vai perecer muitas vezes e nunca vai perecer.”"
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "fala": "Ele desapareceu, e eu acordei e esqueci tudo aquilo, e nem imaginava que todas essas perdições fossem, logo em seguida, começar de fato uma atrás da outra."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "O Peregrino Encantado, de Nikolai Leskov."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente peregrino.",
+     "palavra": "PEREGRINO"
+    }
+   ]
+  },
+  {
+   "id": "peregrino-sinal-b",
+   "livro": "02",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "comeco": true,
+   "direto": true,
+   "trilha": "audio/musica/chopin-noturno-op48-2.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "gancho",
+     "fala": "Um morto voltou em sonho para avisar: você vai perecer muitas vezes, e nunca vai perecer."
+    },
+    {
+     "id": "l1",
+     "tipo": "leitura",
+     "fala": "Ele tinha onze anos, e tinha matado um monge sem querer."
+    },
+    {
+     "id": "l2",
+     "tipo": "leitura",
+     "fala": "Ele desapareceu, e eu acordei e esqueci tudo aquilo, e nem imaginava que todas essas perdições fossem, logo em seguida, começar de fato uma atrás da outra."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "O Peregrino Encantado, de Nikolai Leskov."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente peregrino.",
+     "palavra": "PEREGRINO"
+    }
+   ]
+  },
+  {
+   "id": "bergkristall-73-a",
+   "livro": "06",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "direto": true,
+   "trilha": "audio/musica/goldberg-aria.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "gancho",
+     "fala": "Duas crianças saem para atravessar a montanha na véspera de Natal. E começa a nevar."
+    },
+    {
+     "id": "l1",
+     "tipo": "texto",
+     "fala": "A noite, a neve e o gelo mudam o caminho."
+    },
+    {
+     "id": "l2",
+     "tipo": "texto",
+     "fala": "São setenta e três páginas. Dá para ler numa tarde."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "Bergkristall, de Adalbert Stifter."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente cristal.",
+     "palavra": "CRISTAL"
+    }
+   ]
+  },
+  {
+   "id": "bergkristall-73-b",
+   "livro": "06",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "direto": true,
+   "trilha": "audio/musica/goldberg-aria.mp3",
+   "roteiro": [
+    {
+     "id": "l0",
+     "tipo": "gancho",
+     "fala": "Este conto de Natal tem setenta e três páginas. Dá para ler numa tarde."
+    },
+    {
+     "id": "l1",
+     "tipo": "texto",
+     "fala": "Véspera de Natal: duas crianças saem para atravessar a montanha."
+    },
+    {
+     "id": "l2",
+     "tipo": "texto",
+     "fala": "A noite, a neve e o gelo mudam o caminho."
+    },
+    {
+     "id": "livro",
+     "tipo": "livro",
+     "fala": "Bergkristall, de Adalbert Stifter."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente cristal.",
+     "palavra": "CRISTAL"
+    }
+   ]
   }
  ]
 }

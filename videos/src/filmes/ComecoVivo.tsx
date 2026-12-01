@@ -40,27 +40,40 @@ type Batida = {
   tipo: string;
   fala: string;
   gravura?: string;
+  /** segunda gravura da mesma batida: troca no meio da fala (mudança visual a cada 2 a 3 s) */
+  gravura2?: string;
   palavra?: string;
 };
-type Reel = { id: string; livro: string; roteiro: Batida[] };
+type Reel = {
+  id: string;
+  livro: string;
+  roteiro: Batida[];
+  /** regras do gancho (01/12/2026): livro já aberto e claro no quadro 0, frase inteira na página, sem selo nem vinheta */
+  direto?: boolean;
+};
 const REELS =
   (reels as { reels?: Reel[] }).reels ?? (reels as unknown as Reel[]);
-export const IDS_COMECO_VIVO = ["comeco-granit", "comeco-kalkstein", "comeco-duplo", "comeco-peregrino", "trecho-duplo", "trecho-peregrino"];
+export const IDS_COMECO_VIVO = ["comeco-granit", "comeco-kalkstein", "comeco-duplo", "comeco-peregrino", "trecho-duplo", "trecho-peregrino", "granit-gancho-a", "granit-gancho-b", "peregrino-sinal-a", "peregrino-sinal-b"];
 
 const plano = (id: string) => {
   const reel = REELS.find((x) => x.id === id) as Reel;
   const nar = NARRACOES[id] as Narracao;
-  const fim = Math.round(nar.duracao * FPS) + 16;
+  const direto = !!reel.direto;
+  // no modo direto o quadro da chamada fica mais um segundo na tela e o vídeo acaba ali (sem vinheta)
+  const fim = Math.round(nar.duracao * FPS) + (direto ? 40 : 16);
   const ini = (bid: string) =>
     (nar.batidas.find((b) => b.id === bid) as { inicio: number }).inicio;
   return {
     reel,
     nar,
     fim,
-    total: fim + Math.round(VINHETA_CURTA_S * FPS),
+    direto,
+    total: direto ? fim : fim + Math.round(VINHETA_CURTA_S * FPS),
     tLivro: ini("livro"),
     tChamada: ini("chamada"),
-    leituras: reel.roteiro.filter((b) => b.tipo === "leitura"),
+    leituras: reel.roteiro.filter(
+      (b) => b.tipo === "leitura" || b.tipo === "gancho",
+    ),
   };
 };
 export const quadrosComecoVivo = (id: string) => plano(id).total;
@@ -77,7 +90,7 @@ const Cena: React.FC<{
   imgs: Record<string, HTMLImageElement>;
 }> = ({ t, id, imgs }) => {
   const { camera } = useThree();
-  const { reel, nar, tLivro, leituras } = plano(id);
+  const { reel, nar, tLivro, leituras, direto } = plano(id);
   const livro = livroPorNumero(reel.livro);
   const tx = React.useMemo(
     () => ({
@@ -86,7 +99,10 @@ const Cena: React.FC<{
         imgs[`capas/${(livro.capa as string).split("/").pop()}`],
       ),
       leitura: paginaLeitura(
-        CENARIOS[id]?.cabeca ?? `Começo do livro · ${livro.titulo}`,
+        CENARIOS[id]?.cabeca ??
+          (direto
+            ? `${livro.titulo} · ${livro.autor}`
+            : `Começo do livro · ${livro.titulo}`),
         `${id}-l`,
       ),
       baixo: paginaTexto({
@@ -103,6 +119,14 @@ const Cena: React.FC<{
             )
           : null,
       ),
+      gravuras2: leituras.map((b) =>
+        b.gravura2
+          ? recorteGravura(
+              imgs[arq(b.gravura2)[0]],
+              imgs[arq(b.gravura2)[1]],
+            )
+          : null,
+      ),
       cenario: CENARIOS[id]?.texturas() ?? {},
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,6 +139,8 @@ const Cena: React.FC<{
     nar.batidas.findIndex((b, i) => t < (nar.batidas[i + 1]?.inicio ?? 1e9)),
   );
   const b = nar.batidas[k];
+  // no gancho a frase inteira já está impressa no quadro 0 (é a capa do vídeo); a palavra dita só muda de cor
+  const gancho = reel.roteiro[k]?.tipo === "gancho";
   if (b && b.id.startsWith("l")) {
     const palavras: PalavraLida[] = nar.palavras
       .slice(b.palavras[0], b.palavras[1])
@@ -125,15 +151,18 @@ const Cena: React.FC<{
             ? "lida"
             : t >= w.inicio - 0.03
               ? "agora"
-              : "depois",
+              : gancho
+                ? "lida"
+                : "depois",
       }));
     const prox = nar.batidas[k + 1]?.inicio ?? b.fim;
     tx.leitura.desenhar(
       palavras,
       Math.min(
-        rampa(t, b.inicio - 0.05, b.inicio + 0.25),
+        direto && k === 0 ? 1 : rampa(t, b.inicio - 0.05, b.inicio + 0.25),
         1 - rampa(t, prox - 0.22, prox - 0.04),
       ),
+      gancho,
     );
   } else {
     tx.leitura.desenhar([], 0);
@@ -141,10 +170,19 @@ const Cena: React.FC<{
 
   const tFecha = tLivro - 0.5;
   const CAM: Chave[] = [
-    { t: 0, pos: [0.3, 0.95, 1.75], alvo: [0, 0.2, 0.2] },
-    { t: 2.2, pos: [0.05, 0.56, 1.5], alvo: [0, 0.33, 0.1] },
-    { t: tFecha * 0.55, pos: [-0.07, 0.5, 1.4], alvo: [0, 0.33, 0.1] },
-    { t: tFecha, pos: [0.06, 0.52, 1.5], alvo: [0, 0.32, 0.1] },
+    ...(direto
+      ? ([
+          // já no palco, perto da página, e avançando desde o quadro 0
+          { t: 0, pos: [0.1, 0.5, 1.24], alvo: [0, 0.37, 0.1] },
+          { t: tFecha * 0.5, pos: [-0.07, 0.46, 1.14], alvo: [0, 0.36, 0.1] },
+          { t: tFecha, pos: [0.05, 0.5, 1.36], alvo: [0, 0.33, 0.1] },
+        ] as Chave[])
+      : ([
+          { t: 0, pos: [0.3, 0.95, 1.75], alvo: [0, 0.2, 0.2] },
+          { t: 2.2, pos: [0.05, 0.56, 1.5], alvo: [0, 0.33, 0.1] },
+          { t: tFecha * 0.55, pos: [-0.07, 0.5, 1.4], alvo: [0, 0.33, 0.1] },
+          { t: tFecha, pos: [0.06, 0.52, 1.5], alvo: [0, 0.32, 0.1] },
+        ] as Chave[])),
     { t: tFecha + 2.0, pos: [0, 0.6, 1.95], alvo: [0, 0.5, 0.5] },
     { t: tFecha + 12, pos: [0, 0.58, 1.92], alvo: [0, 0.5, 0.5] },
   ];
@@ -159,7 +197,8 @@ const Cena: React.FC<{
 
   const fecha = rampa(t, tFecha, tFecha + 1.0);
   const tampa =
-    interpolate(rampa(t, 0.1, 1.9, suave), [0, 1], [-90, -8]) + fecha * 98;
+    (direto ? -8 : interpolate(rampa(t, 0.1, 1.9, suave), [0, 1], [-90, -8])) +
+    fecha * 98;
   const dePe = rampa(
     t,
     tFecha + 1.0,
@@ -191,8 +230,8 @@ const Cena: React.FC<{
           const u =
             rampa(
               t,
-              Math.max(1.0, ini + 0.15),
-              Math.max(1.0, ini + 0.15) + 1.0,
+              direto ? (i ? ini - 0.05 : -2) : Math.max(1.0, ini + 0.15),
+              direto ? (i ? ini + 0.4 : -1) : Math.max(1.0, ini + 0.15) + 1.0,
               Easing.out(Easing.back(1.4)),
             ) *
             (1 - rampa(t, prox - 0.25, prox + 0.3));
@@ -201,7 +240,29 @@ const Cena: React.FC<{
             return null;
           }
           const h = Math.min(0.3, 0.36 / rec.aspecto);
-          return <PopUp key={bt.id} rec={rec} x={0} z={0.27} h={h} u={u} />;
+          const rec2 = tx.gravuras2[i];
+          if (!rec2) {
+            return <PopUp key={bt.id} rec={rec} x={0} z={0.27} h={h} u={u} />;
+          }
+          // duas gravuras na mesma fala: a primeira desce e a segunda sobe no meio
+          const meio = ini + (prox - ini) * 0.5;
+          const troca = rampa(t, meio - 0.2, meio + 0.25);
+          const h2 = Math.min(0.3, 0.36 / rec2.aspecto);
+          return (
+            <React.Fragment key={bt.id}>
+              <PopUp rec={rec} x={0} z={0.27} h={h} u={u * (1 - troca)} />
+              <PopUp
+                rec={rec2}
+                x={0}
+                z={0.29}
+                h={h2}
+                u={
+                  rampa(t, meio - 0.05, meio + 0.4, Easing.out(Easing.back(1.4))) *
+                  (1 - rampa(t, prox - 0.25, prox + 0.3))
+                }
+              />
+            </React.Fragment>
+          );
         })}
       </Livro>
     </>
@@ -212,10 +273,14 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const { width, height } = useVideoConfig();
-  const { reel, nar, fim, total, tLivro, tChamada, leituras } = plano(id);
+  const { reel, nar, fim, total, tLivro, tChamada, leituras, direto } =
+    plano(id);
   const livro = livroPorNumero(reel.livro);
   const imgs = useImagens([
-    ...leituras.flatMap((b) => (b.gravura ? arq(b.gravura) : [])),
+    ...leituras.flatMap((b) => [
+      ...(b.gravura ? arq(b.gravura) : []),
+      ...(b.gravura2 ? arq(b.gravura2) : []),
+    ]),
     `capas/${(livro.capa as string).split("/").pop()}`,
   ]);
   const palavra = reel.roteiro.find((b) => b.tipo === "chamada")?.palavra ?? "";
@@ -236,7 +301,7 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
           gl={{
             antialias: true,
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.32,
+            toneMappingExposure: direto ? 1.75 : 1.32,
           }}
         >
           <Cena t={t} id={id} imgs={imgs} />
@@ -351,7 +416,7 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
         </div>
       </div>
 
-      {f >= fim - 6 || t > tChamada - 0.3 ? null : (
+      {direto || f >= fim - 6 || t > tChamada - 0.3 ? null : (
         <>
           <div
             style={{
@@ -371,7 +436,7 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
           </div>
         </>
       )}
-      {f >= fim - 6 ? null : (
+      {direto || f >= fim - 6 ? null : (
         <div
           style={{
             position: "absolute",
@@ -391,9 +456,11 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
         }}
       />
       <Grao intensidade={0.06} />
-      <Sequence from={fim - 6}>
-        <VinhetaCurta />
-      </Sequence>
+      {direto ? null : (
+        <Sequence from={fim - 6}>
+          <VinhetaCurta />
+        </Sequence>
+      )}
 
       <Trilha
         arquivo={(reel as { trilha?: string }).trilha ?? "audio/musica/goldberg-aria.mp3"}
@@ -402,7 +469,9 @@ export const ComecoVivo: React.FC<{ reel: string }> = ({ reel: id }) => {
         sobVoz={0.28}
       />
       <Som arquivo={nar.arquivo} em={0} />
-      <Som arquivo="audio/sfx/papel/bookOpen.ogg" em={2} volume={0.45} />
+      {direto ? null : (
+        <Som arquivo="audio/sfx/papel/bookOpen.ogg" em={2} volume={0.45} />
+      )}
       {leituras.slice(1).map((b, i) => (
         <Som
           key={b.id}

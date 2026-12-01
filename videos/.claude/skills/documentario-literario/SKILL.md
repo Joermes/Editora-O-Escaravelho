@@ -27,14 +27,18 @@ Leia também: `docs/PLANO_INSTAGRAM.md` (formatos e regras de conteúdo), `docs/
 9. **Ritmo:** calmo, mas nunca parado (metas na seção 4).
 
 ## 2. Roteiro e gancho
-- **O 1º quadro já tem movimento e conteúdo**: nada de preto, logo parado ou fade longo. O título e o gancho aparecem no 1º segundo.
-- **Gancho verbal/escrito em até 2 s**: uma promessa ou estranheza concreta ("Um homem acorda e encontra outro igual a ele, até no nome").
-- **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: o ano que corre para trás na linha do tempo; "o que acontece com as crianças na neve?").
-- **Duração de descoberta: 15 a 30 s** (pesquisa de 30/11). Acima de 30 s só se a retenção justificar; entregar também a versão curta.
-- **Duas aberturas** quando der: mesmo corpo, 3 primeiros segundos diferentes, para testar qual segura mais.
-- **Sem spoiler do final** (formato "Em 30 segundos").
-- **Fecho que emenda no começo** quando der (a mesma imagem/cena do 1º quadro antes da chamada), para o replay.
-- **CTA concreto**: "leia a amostra grátis · nº XX no link da bio". Nunca Kindle Unlimited; nunca "inédito"/"primeira tradução" (ver CLAUDE.md).
+Regras de 01/12/2026, depois que os Reels caíram de 124 e 92 visualizações para 14, 13, 8, 4 e 0: abríamos devagar (fundo escuro, fade, uma palavra só como "Londres," ou "Em 1872") e o público de teste, que não nos conhece, passava no primeiro segundo. Diagnóstico completo em `docs/PLANO_INSTAGRAM.md`.
+- **O quadro 1 já é o melhor quadro**: nada de tela escura, fade de entrada, logo ou título do selo antes do conteúdo. Texto grande e legível no quadro 0 (ele vira a capa no feed), com a cena já montada e a câmera já em movimento.
+- **Conflito ou promessa em até 1,5 s**, numa frase concreta e estranha ("Ele chegou ao trabalho e encontrou outro homem igual a ele, sentado na mesa dele."). Contexto (data, cidade, autor) só depois.
+- **Voz ou som desde o segundo 0**, sem introdução musical: a primeira palavra da narração começa no quadro 0.
+- **Movimento ou mudança visual a cada 2 a 3 s nos primeiros 6 s** (troca de gravura, virada de página, corte, câmera).
+- **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: "o que acontece com as crianças na neve?").
+- **Reels de livro: 15 a 30 s.** Acima disso, só documentário.
+- **Fim que convida a rever**: loop (a última imagem conversa com a primeira) ou a pergunta da legenda. Nos Reels de livro a vinheta do besouro sai do fim; o logo entra pequeno no quadro da chamada.
+- **Duas aberturas por Reels**: mesmo corpo, primeira frase e primeiro quadro diferentes (`reels.mp4` e `reels_b.mp4`), dizendo qual é a recomendada.
+- **Sem spoiler do final.**
+- **CTA concreto e curto**: "Comente X" ou "nº XX no link da bio". Nunca Kindle Unlimited; nunca "inédito"/"primeira tradução" (ver CLAUDE.md).
+- Revisão do gancho: `scripts/folha_gancho.py` (quadro 0 e quadro de 1,5 s de cada Reels, lado a lado).
 
 ## 3. Câmera, composição, montagem
 - **Nenhum plano parado; todo movimento com motivo**: push-in (aproximar) para tensão e revelação, pull-out para contexto e fecho, pan lateral para acompanhar a leitura, tilt para descer do céu à água (o reflexo, o "duplo").
@@ -101,15 +105,16 @@ O que já passou e não pode passar de novo:
 Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só nas trocas de mundo; o resto é corte seco.
 
 ## 8. Checklist antes de entregar
-- [ ] 1º quadro com movimento e conteúdo; gancho escrito em ≤ 2 s?
+- [ ] Quadro 0 é o melhor quadro (claro, texto grande, sem fade nem logo)? Conflito ou promessa em ≤ 1,5 s? Voz desde o segundo 0?
+- [ ] Mudança visual a cada 2 a 3 s nos primeiros 6 s?
 - [ ] Laço aberto e fechado? Fim emenda no começo?
 - [ ] Régua de ritmo nas metas da seção 4?
 - [ ] Toda cena com parallax/movimento de câmera com motivo?
 - [ ] Texto fora das faixas de interface, legível, ≤ 16 palavras por tela?
 - [ ] Todo fato com fonte em `docs/fontes.md`? Nada de "inédito"/"primeira"?
 - [ ] Som em cada ação, ambiência contínua, silêncio antes da revelação?
-- [ ] Fecho com "nº XX no link da bio" e vinheta curta?
-- [ ] Duração entre 15 e 30 s (ou versão curta entregue junto)?
+- [ ] Fecho curto com a chamada, em loop ou com a pergunta da legenda (sem vinheta no fim dos Reels de livro)?
+- [ ] Reels de livro entre 15 e 30 s? Duas aberturas entregues, com a recomendada marcada?
 - [ ] Alguém mandaria este vídeo a um amigo? Se não, o gancho ainda está fraco.
 - [ ] Arquivo limpo, sem marca d'água ou material de terceiros?
 - [ ] Folha de quadros do MP4 final conferida?
