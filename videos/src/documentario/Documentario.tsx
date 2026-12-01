@@ -26,7 +26,7 @@ export type BatidaDoc = { id: string; tipo: string; fala: string; pausa?: number
 export type Trilha = { arquivo: string; de?: string; ate?: string; volume?: number };
 /** Gancho de abertura: frase gravada à parte (scripts/gerar_voz.py <id> --abertura <a>), tocada antes da narração.
  * planos = trechos de cenas do próprio episódio, vistos a partir de `quadro`; `palavra` = onde o plano entra. */
-export type Abertura = { id: string; fala: string; recomendada?: boolean; volume?: number; texto?: "topo" | "base"; planos: { batida: string; quadro: number; palavra?: string }[] };
+export type Abertura = { id: string; fala: string; recomendada?: boolean; volume?: number; texto?: "topo" | "base"; planos: { batida: string; quadro: number; palavra?: string; congelar?: boolean }[] };
 export type Doc = { id: string; livro?: string; titulo?: string; trilha?: Trilha[]; roteiro: BatidaDoc[]; aberturas?: Abertura[] };
 const DOCS = dados.documentarios as unknown as Doc[];
 export const docPorId = (id: string) => {
@@ -157,9 +157,16 @@ const Gancho: React.FC<{
           <Sequence key={j} from={de} durationInFrames={ate - de} name={`gancho-${p.batida}`}>
             <SemSom.Provider value={true}>
               <Empurrao dur={ate - de} i={j}>
-                <Sequence from={-p.quadro}>
-                  <C b={c.b} dur={c.dur} q={qDe(c.k)} nar={nar} livro={livro} inicio={c.inicio} />
-                </Sequence>
+                {/* congelar: a cena fica parada naquele quadro (só a câmera anda), para não trazer texto dela por baixo da frase */}
+                {p.congelar ? (
+                  <Freeze frame={p.quadro}>
+                    <C b={c.b} dur={c.dur} q={qDe(c.k)} nar={nar} livro={livro} inicio={c.inicio} />
+                  </Freeze>
+                ) : (
+                  <Sequence from={-p.quadro}>
+                    <C b={c.b} dur={c.dur} q={qDe(c.k)} nar={nar} livro={livro} inicio={c.inicio} />
+                  </Sequence>
+                )}
               </Empurrao>
             </SemSom.Provider>
           </Sequence>

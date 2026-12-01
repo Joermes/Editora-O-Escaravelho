@@ -447,7 +447,8 @@
      "planos": [
       {
        "batida": "palavra",
-       "quadro": 45
+       "quadro": 28,
+       "congelar": true
       },
       {
        "batida": "josef",
