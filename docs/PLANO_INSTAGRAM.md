@@ -47,9 +47,10 @@ Estudo completo (com fontes): https://claude.ai/artifact/Ry2iDL3AtcFSFc3GNJAA1C
 1. **O quadro 1 já é o melhor quadro.** Nada de tela escura, fade de entrada ou título do selo antes do conteúdo. Texto grande e legível no quadro 0, que também vira a capa no feed.
 2. **Em até 1,5 s o espectador sabe o conflito ou a promessa**, numa frase concreta e estranha ("Ele chegou ao trabalho e encontrou outro homem igual a ele, sentado na mesa dele."). Contexto (data, cidade, autor) vem depois.
 3. **Voz ou som desde o segundo 0**, sem introdução musical.
-4. **Reels de livro com 15 a 30 s**, terminando de um jeito que convide a rever (loop) ou com a pergunta da legenda. A vinheta do besouro sai do fim desses Reels: o logo entra pequeno no quadro da chamada.
+4. **A duração serve ao vídeo, não o contrário.** O Mestre, depois de ver os Reels refeitos (01/12): "não é nem sobre duração, é sobre gancho; a gente precisa de duração para construir um vídeo e fazer com que quem veja queira comprar o livro". Um Reels de livro costuma caber em 15 a 30 s, mas pode passar disso quando o tempo a mais constrói vontade de ler (teto geral: 3 minutos). Termina de um jeito que convide a rever (loop) ou com a pergunta da legenda. A vinheta do besouro sai do fim desses Reels: o logo entra pequeno no quadro da chamada.
 5. **Movimento ou mudança visual a cada 2 a 3 s nos primeiros 6 s.**
 6. **Duas aberturas por Reels** (`reels.mp4` e `reels_b.mp4`), marcando qual é a recomendada.
+7. **Manter o formato aprovado, variando um pouco de vídeo para vídeo** (o livro em cena já aberto com a frase na página é a base; mudar o enquadramento, o que sobe da página, o tipo de fecho, a trilha).
 
 Revisão: `videos/scripts/folha_gancho.py` monta a folha com o quadro 0 e o quadro de 1,5 s de cada Reels. Os Reels 28, 35 e 41 foram refeitos por estas regras; os já postados (09, 18, 22, 23, 26, 29, 32, 40, 43) ficam como estão. Os documentários seguem as mesmas regras no chat de documentários.
 
