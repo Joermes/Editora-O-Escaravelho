@@ -1,511 +1,512 @@
 {
- "_leia": "Documentários do selo (1080x1920, estilo documental; referência de linguagem: Tinocando TV). roteiro = batidas com fala e tipo de cena (src/documentario/cenas). Narração: python3 scripts/gerar_voz.py <id>. Números por extenso na fala (a contagem de palavras prende os cortes). Todo fato com fonte em docs/fontes.md. Música diferente em cada vídeo. pausa = segundos de silêncio antes da fala da batida (o áudio é tocado em trechos; o arquivo não muda).",
- "documentarios": [
-  {
-   "id": "doc-pelotao",
-   "livro": "01",
-   "titulo": "Um minuto de vida",
-   "voz": {
-    "id": "09A6pRiVqoyvb0aGCjup",
-    "modelo": "eleven_v4"
-   },
-   "trilha": [
+  "_leia": "Documentários do selo (1080x1920, estilo documental; referência de linguagem: Tinocando TV). roteiro = batidas com fala e tipo de cena (src/documentario/cenas). Narração: python3 scripts/gerar_voz.py <id>. Números por extenso na fala (a contagem de palavras prende os cortes). Todo fato com fonte em docs/fontes.md. Música diferente em cada vídeo. pausa = segundos de silêncio antes da fala da batida (o áudio é tocado em trechos; o arquivo não muda).",
+  "documentarios": [
     {
-     "arquivo": "audio/musica/tchaikovsky-patetica-1-abertura.mp3",
-     "de": "inicio",
-     "ate": "abraco"
+      "id": "doc-pelotao",
+      "livro": "01",
+      "titulo": "Um minuto de vida",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": [
+        {
+          "arquivo": "audio/musica/tchaikovsky-patetica-1-abertura.mp3",
+          "de": "inicio",
+          "ate": "abraco"
+        },
+        {
+          "arquivo": "audio/musica/tchaikovsky-patetica-1-tema.mp3",
+          "de": "czar",
+          "ate": "fim",
+          "volume": 1.15
+        }
+      ],
+      "roteiro": [
+        {
+          "id": "abertura",
+          "tipo": "abertura",
+          "fala": "Três homens amarrados a postes, de olhos vendados. Na frente, um pelotão. Atrás, esperando a vez, mais três."
+        },
+        {
+          "id": "conta",
+          "tipo": "conta",
+          "fala": "Um deles fez a conta: chamavam de três em três, e ele era o sexto. Restava um minuto."
+        },
+        {
+          "id": "nome",
+          "tipo": "nome",
+          "fala": "O nome dele: Fiódor Dostoiévski. Vinte e oito anos."
+        },
+        {
+          "id": "segredo",
+          "tipo": "segredo",
+          "fala": "E naquela praça, alguém já sabia como a história ia terminar."
+        },
+        {
+          "id": "volta",
+          "tipo": "rebobina",
+          "fala": "Mas vamos voltar oito meses.",
+          "pausa": 0.3
+        },
+        {
+          "id": "preso",
+          "tipo": "preso",
+          "fala": "Em abril, ele foi preso com um grupo que discutia ideias proibidas."
+        },
+        {
+          "id": "cela",
+          "tipo": "cela",
+          "fala": "Oito meses sozinho numa cela. Ninguém lhe conta a sentença."
+        },
+        {
+          "id": "caminho",
+          "tipo": "mapa",
+          "fala": "No dia vinte e dois de dezembro, levam todos de carruagem até uma praça."
+        },
+        {
+          "id": "multidao",
+          "tipo": "multidao",
+          "fala": "Três mil pessoas esperando. Em silêncio."
+        },
+        {
+          "id": "frio",
+          "tipo": "frio",
+          "fala": "Vinte e um graus negativos, e mandam tirar os casacos."
+        },
+        {
+          "id": "sentenca",
+          "tipo": "sentenca",
+          "fala": "Leem a sentença: morte por fuzilamento."
+        },
+        {
+          "id": "ritual",
+          "tipo": "ritual",
+          "fala": "Uma cruz. Espadas quebradas sobre a cabeça deles. Camisas brancas de condenado."
+        },
+        {
+          "id": "postes",
+          "tipo": "postes",
+          "fala": "Os três primeiros vão para os postes. Os soldados apontam."
+        },
+        {
+          "id": "abraco",
+          "tipo": "abraco",
+          "fala": "E Dostoiévski, o sexto da fila, ainda tem tempo de abraçar os dois amigos ao lado."
+        },
+        {
+          "id": "tambor",
+          "tipo": "tambor",
+          "fala": "Então, os tambores tocam a retirada.",
+          "pausa": 1.1
+        },
+        {
+          "id": "czar",
+          "tipo": "czar",
+          "fala": "E leem outro papel: o czar lhes concede a vida."
+        },
+        {
+          "id": "farsa",
+          "tipo": "farsa",
+          "fala": "Lembra de quem já sabia o final? O perdão já estava decidido. Era tudo encenação, e só um dos presos sabia: um chefe de polícia tinha cochichado para ele.",
+          "pausa": 0.4
+        },
+        {
+          "id": "loucura",
+          "tipo": "loucura",
+          "fala": "Os outros viveram aquele minuto de verdade. Um deles enlouqueceu."
+        },
+        {
+          "id": "siberia",
+          "tipo": "siberia",
+          "fala": "Dostoiévski foi para a Sibéria: quatro anos de trabalhos forçados."
+        },
+        {
+          "id": "seculo",
+          "tipo": "citacao",
+          "fala": "Naquele dia, escreveu ao irmão: cada minuto podia ser um século de felicidade.",
+          "tag": "softly",
+          "citacao": "“Cada minuto podia ser\num *século de felicidade.*”"
+        },
+        {
+          "id": "idiota",
+          "tipo": "idiota",
+          "fala": "Anos depois, aquele minuto virou uma cena de O Idiota."
+        },
+        {
+          "id": "selo",
+          "tipo": "livro",
+          "tag": "warmly",
+          "fala": "Aqui no Escaravelho, traduzimos do russo um livro que ele escreveu antes de tudo isso: O Duplo.",
+          "pausa": 0.3
+        },
+        {
+          "id": "premissa",
+          "tipo": "duplo",
+          "fala": "Um homem que encontra outro igual a ele, até no nome."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente duplo, e eu te mando o link da amostra grátis.",
+          "palavra": "DUPLO"
+        }
+      ]
     },
     {
-     "arquivo": "audio/musica/tchaikovsky-patetica-1-tema.mp3",
-     "de": "czar",
-     "ate": "fim",
-     "volume": 1.15
+      "id": "doc-dickens",
+      "livro": "06",
+      "titulo": "O livro que mudou o Natal",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": [
+        {
+          "arquivo": "audio/musica/schubert-d664-andante.mp3",
+          "de": "inicio",
+          "ate": "fim"
+        }
+      ],
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "noite",
+          "fala": "Londres, outubro de mil oitocentos e quarenta e três. Charles Dickens é famoso, e está afundado em dívidas."
+        },
+        {
+          "id": "caminha",
+          "tipo": "caminhada",
+          "fala": "À noite, ele anda quilômetros pelas ruas escuras da cidade. Chora, ri, e chora de novo.",
+          "transicao": "tinta"
+        },
+        {
+          "id": "laco",
+          "tipo": "laco",
+          "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso."
+        },
+        {
+          "id": "declinio",
+          "tipo": "lembranca",
+          "fala": "Naquele tempo, o Natal inglês estava em declínio. As grandes festas antigas eram só lembrança.",
+          "transicao": "pagina"
+        },
+        {
+          "id": "relatorio",
+          "tipo": "relatorio",
+          "fala": "Naquele ano, um relatório do Parlamento tinha exposto o trabalho de crianças pobres."
+        },
+        {
+          "id": "marreta",
+          "tipo": "marreta",
+          "fala": "Dickens pensou num panfleto. Mas achou que uma história bateria vinte vezes mais forte. Como uma marreta."
+        },
+        {
+          "id": "semanas",
+          "tipo": "semanas",
+          "fala": "Em seis semanas, terminou: Um Conto de Natal."
+        },
+        {
+          "id": "aposta",
+          "tipo": "aposta",
+          "fala": "E fez uma aposta: pagou a edição do próprio bolso, com quatro gravuras coloridas à mão."
+        },
+        {
+          "id": "lancamento",
+          "tipo": "lancamento",
+          "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal."
+        },
+        {
+          "id": "scrooge",
+          "tipo": "marley",
+          "fala": "Um velho avarento, Scrooge, recebe numa noite o fantasma do antigo sócio…",
+          "transicao": "fenda"
+        },
+        {
+          "id": "espiritos",
+          "tipo": "espiritos",
+          "fala": "e depois três espíritos, que mostram o Natal que ele perdeu, o que ele despreza e o que o espera."
+        },
+        {
+          "id": "cartao",
+          "tipo": "cartao",
+          "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda."
+        },
+        {
+          "id": "dinheiro",
+          "tipo": "contas",
+          "fala": "E o dinheiro? Dickens esperava mil libras. Ganhou duzentas e trinta.",
+          "pausa": 0.4
+        },
+        {
+          "id": "piratas",
+          "tipo": "piratas",
+          "fala": "E ainda pagou do bolso o processo contra os piratas que copiaram o livro."
+        },
+        {
+          "id": "leituras",
+          "tipo": "leituras",
+          "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte."
+        },
+        {
+          "id": "stifter",
+          "tipo": "stifter",
+          "fala": "Dois anos depois, do outro lado da Europa, Adalbert Stifter publicou a sua própria história de véspera de Natal.",
+          "pausa": 0.3,
+          "transicao": "fenda"
+        },
+        {
+          "id": "selo",
+          "tipo": "livro",
+          "fala": "Mais tarde, ele a chamou de Bergkristall. Aqui no Escaravelho, traduzimos do alemão.",
+          "tag": "warmly",
+          "transicao": "clarao"
+        },
+        {
+          "id": "premissa",
+          "tipo": "premissa",
+          "fala": "Sem fantasmas: duas crianças perdidas na neve de uma montanha, na véspera de Natal."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente cristal, e eu te mando o link da amostra grátis.",
+          "palavra": "CRISTAL"
+        }
+      ]
+    },
+    {
+      "id": "doc-robo",
+      "livro": "10",
+      "titulo": "Quem inventou a palavra robô",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": [
+        {
+          "arquivo": "audio/musica/dvorak-americano-lento.mp3",
+          "de": "inicio",
+          "ate": "fim"
+        }
+      ],
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "atelie",
+          "fala": "Praga, mil novecentos e vinte. Um escritor entra no ateliê do irmão, que é pintor, com um problema."
+        },
+        {
+          "id": "ideia",
+          "tipo": "ideia",
+          "fala": "Tem uma peça inteira na cabeça: operários artificiais, fabricados numa ilha para trabalhar no lugar das pessoas."
+        },
+        {
+          "id": "laco",
+          "tipo": "laco",
+          "fala": "Só falta o nome deles. E dessa conversa vai sair uma palavra que o mundo inteiro usa… sem saber quem inventou."
+        },
+        {
+          "id": "labori",
+          "tipo": "labori",
+          "fala": "O escritor, Karel Čapek, tinha pensado em labóri, do latim. Mas achou que soava a papel."
+        },
+        {
+          "id": "josef",
+          "tipo": "pincel",
+          "fala": "O irmão, Josef, nem tira o pincel da boca. Continua pintando, e resmunga:"
+        },
+        {
+          "id": "palavra",
+          "tipo": "palavra",
+          "fala": "Então chama de robôs.",
+          "pausa": 0.6
+        },
+        {
+          "id": "robota",
+          "tipo": "robota",
+          "fala": "Em tcheco, robota era o trabalho forçado que os camponeses deviam ao senhor, abolido em mil oitocentos e quarenta e oito.",
+          "pausa": 0.7
+        },
+        {
+          "id": "capa",
+          "tipo": "capa",
+          "fala": "A peça saiu naquele inverno, com capa do próprio Josef: R. U. R., Robôs Universais de Rossum.",
+          "transicao": "tinta"
+        },
+        {
+          "id": "estreia",
+          "tipo": "estreia",
+          "fala": "Em janeiro de mil novecentos e vinte e um, subiu ao palco do Teatro Nacional de Praga. Os figurinos também eram dele."
+        },
+        {
+          "id": "metal",
+          "tipo": "metal",
+          "fala": "E os primeiros robôs não eram de metal. Eram feitos de uma matéria que imita a vida, e pareciam gente.",
+          "transicao": "fenda"
+        },
+        {
+          "id": "revolta",
+          "tipo": "revolta",
+          "fala": "Fabricados para trabalhar… eles se revoltam."
+        },
+        {
+          "id": "ny",
+          "tipo": "ny",
+          "fala": "No ano seguinte, a peça chegou a Nova York, e a palavra entrou no inglês."
+        },
+        {
+          "id": "asimov",
+          "tipo": "asimov",
+          "fala": "Robótica veio depois: é de Isaac Asimov, em mil novecentos e quarenta e um."
+        },
+        {
+          "id": "credito",
+          "tipo": "credito",
+          "fala": "E quem inventou? Treze anos depois da peça, Karel escreveu no jornal para devolver o crédito: a palavra era do irmão.",
+          "pausa": 0.4,
+          "transicao": "pagina"
+        },
+        {
+          "id": "fim",
+          "tipo": "fim",
+          "fala": "Josef Čapek morreu em abril de mil novecentos e quarenta e cinco, num campo de concentração.",
+          "tag": "softly"
+        },
+        {
+          "id": "selo",
+          "tipo": "livro",
+          "fala": "Aqui no Escaravelho, estamos traduzindo do tcheco outro livro de Karel Čapek: Krakatit.",
+          "tag": "warmly",
+          "pausa": 0.4,
+          "transicao": "dissolve"
+        },
+        {
+          "id": "premissa",
+          "tipo": "premissa",
+          "fala": "Um engenheiro inventa um explosivo de força nunca vista."
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Siga o perfil para saber quando ele chegar."
+        }
+      ]
+    },
+    {
+      "id": "doc-peregrino",
+      "livro": "02",
+      "titulo": "O livro que nasceu num barco",
+      "voz": {
+        "id": "09A6pRiVqoyvb0aGCjup",
+        "modelo": "eleven_v4"
+      },
+      "trilha": [
+        {
+          "arquivo": "audio/musica/borodin-estepes.mp3",
+          "de": "inicio",
+          "ate": "fim"
+        }
+      ],
+      "roteiro": [
+        {
+          "id": "abre",
+          "tipo": "lago",
+          "fala": "Junho de mil oitocentos e setenta e dois. Um vapor cheio de peregrinos atravessa o lago Ládoga, no norte da Rússia."
+        },
+        {
+          "id": "leskov",
+          "tipo": "leskov",
+          "fala": "A bordo vai um escritor de quarenta e um anos, Nikolai Leskov. Ele ainda não sabe, mas está dentro do seu próximo livro."
+        },
+        {
+          "id": "laco",
+          "tipo": "laco",
+          "fala": "Um livro que uma grande revista vai recusar… e chamar de material cru."
+        },
+        {
+          "id": "cavalos",
+          "tipo": "cavalos",
+          "fala": "Numa das ilhas, a dos monges de Konevets, ele vê uma manada de cavalos. E imagina um gigante de capuz negro montado num deles.",
+          "transicao": "tinta"
+        },
+        {
+          "id": "valaam",
+          "tipo": "valaam",
+          "fala": "O vapor segue para Valaam, o mosteiro no meio do lago."
+        },
+        {
+          "id": "escreve",
+          "tipo": "escreve",
+          "fala": "De volta a Petersburgo, ele escreve a história desse gigante: um homem que conta a própria vida num barco, nesse mesmo lago.",
+          "transicao": "pagina"
+        },
+        {
+          "id": "titulo",
+          "tipo": "titulo",
+          "fala": "Dá o nome de Telêmaco da Terra Negra, e manda para a revista O Mensageiro Russo."
+        },
+        {
+          "id": "recusa",
+          "tipo": "recusa",
+          "fala": "Em maio, chega a resposta: publicar seria inconveniente. É material cru, com figuras nebulosas.",
+          "pausa": 0.7
+        },
+        {
+          "id": "pobre",
+          "tipo": "pobre",
+          "fala": "E em casa não havia um tostão."
+        },
+        {
+          "id": "jornal",
+          "tipo": "jornal",
+          "fala": "O livro acabou saindo num jornal, em pedaços, de outubro a novembro. Com outro nome: O Peregrino Encantado."
+        },
+        {
+          "id": "contas",
+          "tipo": "contas",
+          "fala": "Estranharam a forma. Um crítico disse que não havia enredo: eram contas enfiadas num fio."
+        },
+        {
+          "id": "defesa",
+          "tipo": "defesa",
+          "fala": "Leskov defendeu o livro com três nomes: e Dom Quixote? E Telêmaco? E Tchítchikov?"
+        },
+        {
+          "id": "heroi",
+          "tipo": "heroi",
+          "fala": "As contas são a vida de Iván Severiánitch. Nasceu servo, e ouviu de um morto, em sonho:",
+          "transicao": "fenda"
+        },
+        {
+          "id": "profecia",
+          "tipo": "profecia",
+          "fala": "Você vai perecer muitas vezes… e nunca vai perecer.",
+          "tag": "softly",
+          "pausa": 0.4,
+          "transicao": "dissolve"
+        },
+        {
+          "id": "hoje",
+          "tipo": "hoje",
+          "fala": "Hoje, para um historiador da literatura russa, é nesse livro que a arte de Leskov chega ao ponto mais alto.",
+          "tag": "serious"
+        },
+        {
+          "id": "selo",
+          "tipo": "livro",
+          "fala": "Aqui no Escaravelho, nós o traduzimos direto do russo, do texto de mil oitocentos e setenta e três.",
+          "tag": "warmly",
+          "pausa": 0.4,
+          "transicao": "dissolve"
+        },
+        {
+          "id": "chamada",
+          "tipo": "chamada",
+          "fala": "Comente peregrino, e eu te mando o link da amostra grátis.",
+          "palavra": "PEREGRINO"
+        }
+      ]
     }
-   ],
-   "roteiro": [
-    {
-     "id": "abertura",
-     "tipo": "abertura",
-     "fala": "Três homens amarrados a postes, de olhos vendados. Na frente, um pelotão. Atrás, esperando a vez, mais três."
-    },
-    {
-     "id": "conta",
-     "tipo": "conta",
-     "fala": "Um deles fez a conta: chamavam de três em três, e ele era o sexto. Restava um minuto."
-    },
-    {
-     "id": "nome",
-     "tipo": "nome",
-     "fala": "O nome dele: Fiódor Dostoiévski. Vinte e oito anos."
-    },
-    {
-     "id": "segredo",
-     "tipo": "segredo",
-     "fala": "E naquela praça, alguém já sabia como a história ia terminar."
-    },
-    {
-     "id": "volta",
-     "tipo": "rebobina",
-     "fala": "Mas vamos voltar oito meses.",
-     "pausa": 0.3
-    },
-    {
-     "id": "preso",
-     "tipo": "preso",
-     "fala": "Em abril, ele foi preso com um grupo que discutia ideias proibidas."
-    },
-    {
-     "id": "cela",
-     "tipo": "cela",
-     "fala": "Oito meses sozinho numa cela. Ninguém lhe conta a sentença."
-    },
-    {
-     "id": "caminho",
-     "tipo": "mapa",
-     "fala": "No dia vinte e dois de dezembro, levam todos de carruagem até uma praça."
-    },
-    {
-     "id": "multidao",
-     "tipo": "multidao",
-     "fala": "Três mil pessoas esperando. Em silêncio."
-    },
-    {
-     "id": "frio",
-     "tipo": "frio",
-     "fala": "Vinte e um graus negativos, e mandam tirar os casacos."
-    },
-    {
-     "id": "sentenca",
-     "tipo": "sentenca",
-     "fala": "Leem a sentença: morte por fuzilamento."
-    },
-    {
-     "id": "ritual",
-     "tipo": "ritual",
-     "fala": "Uma cruz. Espadas quebradas sobre a cabeça deles. Camisas brancas de condenado."
-    },
-    {
-     "id": "postes",
-     "tipo": "postes",
-     "fala": "Os três primeiros vão para os postes. Os soldados apontam."
-    },
-    {
-     "id": "abraco",
-     "tipo": "abraco",
-     "fala": "E Dostoiévski, o sexto da fila, ainda tem tempo de abraçar os dois amigos ao lado."
-    },
-    {
-     "id": "tambor",
-     "tipo": "tambor",
-     "fala": "Então, os tambores tocam a retirada.",
-     "pausa": 1.1
-    },
-    {
-     "id": "czar",
-     "tipo": "czar",
-     "fala": "E leem outro papel: o czar lhes concede a vida."
-    },
-    {
-     "id": "farsa",
-     "tipo": "farsa",
-     "fala": "Lembra de quem já sabia o final? O perdão já estava decidido. Era tudo encenação, e só um dos presos sabia: um chefe de polícia tinha cochichado para ele.",
-     "pausa": 0.4
-    },
-    {
-     "id": "loucura",
-     "tipo": "loucura",
-     "fala": "Os outros viveram aquele minuto de verdade. Um deles enlouqueceu."
-    },
-    {
-     "id": "siberia",
-     "tipo": "siberia",
-     "fala": "Dostoiévski foi para a Sibéria: quatro anos de trabalhos forçados."
-    },
-    {
-     "id": "seculo",
-     "tipo": "citacao",
-     "fala": "Naquele dia, escreveu ao irmão: cada minuto podia ser um século de felicidade.",
-     "tag": "softly",
-     "citacao": "“Cada minuto podia ser\num *século de felicidade.*”"
-    },
-    {
-     "id": "idiota",
-     "tipo": "idiota",
-     "fala": "Anos depois, aquele minuto virou uma cena de O Idiota."
-    },
-    {
-     "id": "selo",
-     "tipo": "livro",
-     "tag": "warmly",
-     "fala": "Aqui no Escaravelho, traduzimos do russo um livro que ele escreveu antes de tudo isso: O Duplo.",
-     "pausa": 0.3
-    },
-    {
-     "id": "premissa",
-     "tipo": "duplo",
-     "fala": "Um homem que encontra outro igual a ele, até no nome."
-    },
-    {
-     "id": "chamada",
-     "tipo": "chamada",
-     "fala": "Comente duplo, e eu te mando o link da amostra grátis.",
-     "palavra": "DUPLO"
-    }
-   ]
-  },
-  {
-   "id": "doc-dickens",
-   "livro": "06",
-   "titulo": "O livro que mudou o Natal",
-   "voz": {
-    "id": "09A6pRiVqoyvb0aGCjup",
-    "modelo": "eleven_v4"
-   },
-   "trilha": [
-    {
-     "arquivo": "audio/musica/schubert-d664-andante.mp3",
-     "de": "inicio",
-     "ate": "fim"
-    }
-   ],
-   "roteiro": [
-    {
-     "id": "abre",
-     "tipo": "noite",
-     "fala": "Londres, outubro de mil oitocentos e quarenta e três. Charles Dickens é famoso, e está afundado em dívidas."
-    },
-    {
-     "id": "caminha",
-     "tipo": "caminhada",
-     "fala": "À noite, ele anda quilômetros pelas ruas escuras da cidade. Chora, ri, e chora de novo.",
-     "transicao": "tinta"
-    },
-    {
-     "id": "laco",
-     "tipo": "laco",
-     "fala": "Está escrevendo o livro que vai ajudar a mudar o Natal. E quase não vai ganhar nada com isso."
-    },
-    {
-     "id": "declinio",
-     "tipo": "lembranca",
-     "fala": "Naquele tempo, o Natal inglês estava em declínio. As grandes festas antigas eram só lembrança.",
-     "transicao": "pagina"
-    },
-    {
-     "id": "relatorio",
-     "tipo": "relatorio",
-     "fala": "Naquele ano, um relatório do Parlamento tinha exposto o trabalho de crianças pobres."
-    },
-    {
-     "id": "marreta",
-     "tipo": "marreta",
-     "fala": "Dickens pensou num panfleto. Mas achou que uma história bateria vinte vezes mais forte. Como uma marreta."
-    },
-    {
-     "id": "semanas",
-     "tipo": "semanas",
-     "fala": "Em seis semanas, terminou: Um Conto de Natal."
-    },
-    {
-     "id": "aposta",
-     "tipo": "aposta",
-     "fala": "E fez uma aposta: pagou a edição do próprio bolso, com quatro gravuras coloridas à mão."
-    },
-    {
-     "id": "lancamento",
-     "tipo": "lancamento",
-     "fala": "Dezenove de dezembro. Seis mil exemplares. Esgotaram antes do Natal."
-    },
-    {
-     "id": "scrooge",
-     "tipo": "marley",
-     "fala": "Um velho avarento, Scrooge, recebe numa noite o fantasma do antigo sócio…",
-     "transicao": "fenda"
-    },
-    {
-     "id": "espiritos",
-     "tipo": "espiritos",
-     "fala": "e depois três espíritos, que mostram o Natal que ele perdeu, o que ele despreza e o que o espera."
-    },
-    {
-     "id": "cartao",
-     "tipo": "cartao",
-     "fala": "No mesmo mês, em Londres, saíram mil cartões impressos com votos de Feliz Natal. O primeiro cartão de Natal à venda."
-    },
-    {
-     "id": "dinheiro",
-     "tipo": "contas",
-     "fala": "E o dinheiro? Dickens esperava mil libras. Ganhou duzentas e trinta.",
-     "pausa": 0.4
-    },
-    {
-     "id": "piratas",
-     "tipo": "piratas",
-     "fala": "E ainda pagou do bolso o processo contra os piratas que copiaram o livro."
-    },
-    {
-     "id": "leituras",
-     "tipo": "leituras",
-     "fala": "Mesmo assim, nunca largou essa história. Leu em voz alta para plateias até o ano da sua morte."
-    },
-    {
-     "id": "stifter",
-     "tipo": "stifter",
-     "fala": "Dois anos depois, do outro lado da Europa, Adalbert Stifter publicou a sua própria história de véspera de Natal.",
-     "pausa": 0.3,
-     "transicao": "fenda"
-    },
-    {
-     "id": "selo",
-     "tipo": "livro",
-     "fala": "Mais tarde, ele a chamou de Bergkristall. Aqui no Escaravelho, traduzimos do alemão.",
-     "tag": "warmly",
-     "transicao": "clarao"
-    },
-    {
-     "id": "premissa",
-     "tipo": "premissa",
-     "fala": "Sem fantasmas: duas crianças perdidas na neve de uma montanha, na véspera de Natal."
-    },
-    {
-     "id": "chamada",
-     "tipo": "chamada",
-     "fala": "Comente cristal, e eu te mando o link da amostra grátis.",
-     "palavra": "CRISTAL"
-    }
-   ]
-  },
-  {
-   "id": "doc-robo",
-   "livro": "10",
-   "titulo": "Quem inventou a palavra robô",
-   "voz": {
-    "id": "09A6pRiVqoyvb0aGCjup",
-    "modelo": "eleven_v4"
-   },
-   "trilha": [
-    {
-     "arquivo": "audio/musica/dvorak-americano-lento.mp3",
-     "de": "inicio",
-     "ate": "fim"
-    }
-   ],
-   "roteiro": [
-    {
-     "id": "abre",
-     "tipo": "atelie",
-     "fala": "Praga, mil novecentos e vinte. Um escritor entra no ateliê do irmão, que é pintor, com um problema."
-    },
-    {
-     "id": "ideia",
-     "tipo": "ideia",
-     "fala": "Tem uma peça inteira na cabeça: operários artificiais, fabricados numa ilha para trabalhar no lugar das pessoas."
-    },
-    {
-     "id": "laco",
-     "tipo": "laco",
-     "fala": "Só falta o nome deles. E dessa conversa vai sair uma palavra que o mundo inteiro usa… sem saber quem inventou."
-    },
-    {
-     "id": "labori",
-     "tipo": "labori",
-     "fala": "O escritor, Karel Čapek, tinha pensado em labóri, do latim. Mas achou que soava a papel."
-    },
-    {
-     "id": "josef",
-     "tipo": "pincel",
-     "fala": "O irmão, Josef, nem tira o pincel da boca. Continua pintando, e resmunga:"
-    },
-    {
-     "id": "palavra",
-     "tipo": "palavra",
-     "fala": "Então chama de robôs.",
-     "pausa": 0.6
-    },
-    {
-     "id": "robota",
-     "tipo": "robota",
-     "fala": "Em tcheco, robota era o trabalho forçado que os camponeses deviam ao senhor, abolido em mil oitocentos e quarenta e oito.",
-     "pausa": 0.7
-    },
-    {
-     "id": "capa",
-     "tipo": "capa",
-     "fala": "A peça saiu naquele inverno, com capa do próprio Josef: R. U. R., Robôs Universais de Rossum.",
-     "transicao": "tinta"
-    },
-    {
-     "id": "estreia",
-     "tipo": "estreia",
-     "fala": "Em janeiro de mil novecentos e vinte e um, subiu ao palco do Teatro Nacional de Praga. Os figurinos também eram dele."
-    },
-    {
-     "id": "metal",
-     "tipo": "metal",
-     "fala": "E os primeiros robôs não eram de metal. Eram feitos de uma matéria que imita a vida, e pareciam gente.",
-     "transicao": "fenda"
-    },
-    {
-     "id": "revolta",
-     "tipo": "revolta",
-     "fala": "Fabricados para trabalhar… eles se revoltam."
-    },
-    {
-     "id": "ny",
-     "tipo": "ny",
-     "fala": "No ano seguinte, a peça chegou a Nova York, e a palavra entrou no inglês."
-    },
-    {
-     "id": "asimov",
-     "tipo": "asimov",
-     "fala": "Robótica veio depois: é de Isaac Asimov, em mil novecentos e quarenta e um."
-    },
-    {
-     "id": "credito",
-     "tipo": "credito",
-     "fala": "E quem inventou? Treze anos depois da peça, Karel escreveu no jornal para devolver o crédito: a palavra era do irmão.",
-     "pausa": 0.4,
-     "transicao": "pagina"
-    },
-    {
-     "id": "fim",
-     "tipo": "fim",
-     "fala": "Josef Čapek morreu em abril de mil novecentos e quarenta e cinco, num campo de concentração.",
-     "tag": "softly"
-    },
-    {
-     "id": "selo",
-     "tipo": "livro",
-     "fala": "Aqui no Escaravelho, estamos traduzindo do tcheco outro livro de Karel Čapek: Krakatit.",
-     "tag": "warmly",
-     "pausa": 0.4,
-     "transicao": "dissolve"
-    },
-    {
-     "id": "premissa",
-     "tipo": "premissa",
-     "fala": "Um engenheiro inventa um explosivo de força nunca vista."
-    },
-    {
-     "id": "chamada",
-     "tipo": "chamada",
-     "fala": "Siga o perfil para saber quando ele chegar."
-    }
-   ]
-  },
-  {
-   "id": "doc-peregrino",
-   "livro": "02",
-   "titulo": "O livro que nasceu num barco",
-   "voz": {
-    "id": "09A6pRiVqoyvb0aGCjup",
-    "modelo": "eleven_v4"
-   },
-   "trilha": [
-    {
-     "arquivo": "audio/musica/borodin-estepes.mp3",
-     "de": "inicio",
-     "ate": "fim"
-    }
-   ],
-   "roteiro": [
-    {
-     "id": "abre",
-     "tipo": "lago",
-     "fala": "Junho de mil oitocentos e setenta e dois. Um vapor cheio de peregrinos atravessa o lago Ládoga, no norte da Rússia."
-    },
-    {
-     "id": "leskov",
-     "tipo": "leskov",
-     "fala": "A bordo vai um escritor de quarenta e um anos, Nikolai Leskov. Ele ainda não sabe, mas está dentro do seu próximo livro."
-    },
-    {
-     "id": "laco",
-     "tipo": "laco",
-     "fala": "Um livro que uma grande revista vai recusar… e chamar de material cru."
-    },
-    {
-     "id": "cavalos",
-     "tipo": "cavalos",
-     "fala": "Numa das ilhas, a dos monges de Konevets, ele vê uma manada de cavalos. E imagina um gigante de capuz negro montado num deles.",
-     "transicao": "tinta"
-    },
-    {
-     "id": "valaam",
-     "tipo": "valaam",
-     "fala": "O vapor segue para Valaam, o mosteiro no meio do lago."
-    },
-    {
-     "id": "escreve",
-     "tipo": "escreve",
-     "fala": "De volta a Petersburgo, ele escreve a história desse gigante: um homem que conta a própria vida num barco, nesse mesmo lago.",
-     "transicao": "pagina"
-    },
-    {
-     "id": "titulo",
-     "tipo": "titulo",
-     "fala": "Dá o nome de Telêmaco da Terra Negra, e manda para a revista O Mensageiro Russo."
-    },
-    {
-     "id": "recusa",
-     "tipo": "recusa",
-     "fala": "Em maio, chega a resposta: publicar seria inconveniente. É material cru, com figuras nebulosas.",
-     "pausa": 0.7
-    },
-    {
-     "id": "pobre",
-     "tipo": "pobre",
-     "fala": "E em casa não havia um tostão."
-    },
-    {
-     "id": "jornal",
-     "tipo": "jornal",
-     "fala": "O livro acabou saindo num jornal, em pedaços, de outubro a novembro. Com outro nome: O Peregrino Encantado."
-    },
-    {
-     "id": "contas",
-     "tipo": "contas",
-     "fala": "Estranharam a forma. Um crítico disse que não havia enredo: eram contas enfiadas num fio."
-    },
-    {
-     "id": "defesa",
-     "tipo": "defesa",
-     "fala": "Leskov defendeu o livro com três nomes: e Dom Quixote? E Telêmaco? E Tchítchikov?"
-    },
-    {
-     "id": "heroi",
-     "tipo": "heroi",
-     "fala": "As contas são a vida de Iván Severiánitch. Nasceu servo, e ouviu de um morto, em sonho:",
-     "transicao": "fenda"
-    },
-    {
-     "id": "profecia",
-     "tipo": "profecia",
-     "fala": "Você vai perecer muitas vezes… e nunca vai perecer.",
-     "tag": "softly",
-     "pausa": 0.4
-    },
-    {
-     "id": "hoje",
-     "tipo": "hoje",
-     "fala": "Hoje, para um historiador da literatura russa, é nesse livro que a arte de Leskov chega ao ponto mais alto.",
-     "tag": "serious"
-    },
-    {
-     "id": "selo",
-     "tipo": "livro",
-     "fala": "Aqui no Escaravelho, nós o traduzimos direto do russo, do texto de mil oitocentos e setenta e três.",
-     "tag": "warmly",
-     "pausa": 0.4,
-     "transicao": "dissolve"
-    },
-    {
-     "id": "chamada",
-     "tipo": "chamada",
-     "fala": "Comente peregrino, e eu te mando o link da amostra grátis.",
-     "palavra": "PEREGRINO"
-    }
-   ]
-  }
- ]
+  ]
 }

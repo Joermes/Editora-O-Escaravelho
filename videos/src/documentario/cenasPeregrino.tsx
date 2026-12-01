@@ -135,35 +135,17 @@ const Estampa: React.FC<{ arquivo: string; prop: number; dur: number; de?: numbe
   );
 };
 
-/** Cavalo em recorte (pés em x,y; h = altura até o dorso). `passo` anima as patas. */
-const Cavalo: React.FC<{ x: number; y: number; h: number; cor?: string; fase?: number; sentido?: 1 | -1; parado?: boolean }> = ({ x, y, h, cor = L.tinta, fase = 0, sentido = 1, parado = false }) => {
+/** Cavalo em silhueta, de perfil (cascos em x,y; h = altura até a cernelha). Parado: só a cauda e um respiro. */
+const CAVALO = {"longe_tras": "M150,140 C152,166 156,186 154,202 C152,214 148,222 146,230 L146,272 C148,280 152,288 152,300 L132,300 C132,290 134,282 134,272 L128,232 C124,216 124,204 126,192 C124,172 120,156 118,140 Z", "longe_frente": "M262,140 L258,196 C259,206 256,214 255,224 L254,270 C256,278 260,286 260,300 L240,300 C240,290 242,282 244,272 L242,226 C239,214 238,204 238,194 L234,150 Z", "cauda": "M100,60 C76,70 66,110 64,160 C62,190 54,212 58,224 C70,216 80,182 84,150 C86,120 90,96 102,80 Z", "corpo": "M318,-42 L323,-64 L333,-44 C346,-30 360,-4 374,18 C378,26 374,35 366,35 C356,35 348,28 340,18 C334,10 328,5 320,3 C316,30 306,60 292,86 C293,104 288,120 282,134 L278,196 C279,206 276,214 275,224 L274,270 C276,278 280,286 280,300 L260,300 C260,290 262,282 264,272 L262,226 C259,214 258,204 258,194 L252,156 C232,166 180,168 150,152 C144,164 140,184 136,200 C132,212 128,220 126,228 L126,270 C128,280 132,288 132,300 L112,300 C112,290 114,282 114,272 L106,234 C100,222 100,206 102,192 C100,170 92,150 88,128 C84,108 86,82 98,64 C112,48 170,58 200,56 C220,56 236,48 246,38 C264,10 288,-24 318,-42 Z"} as const;
+const Cavalo: React.FC<{ x: number; y: number; h: number; cor?: string; fase?: number; sentido?: 1 | -1 }> = ({ x, y, h, cor = L.tinta, fase = 0, sentido = 1 }) => {
   const f = useCurrentFrame();
-  const s = h / 100;
-  const t = parado ? fase : f / 3.2 + fase;
-  const perna = (px: number, k: number) => {
-    const a = parado ? (k % 2 ? 5 : -4) : Math.sin(t + k * 1.7) * 26;
-    return (
-      <g transform={`translate(${px},-64) rotate(${a})`}>
-        <rect x={-5} y={0} width={10} height={36} rx={5} fill={cor} />
-        <g transform={`translate(0,30) rotate(${Math.max(0, -a) * 0.9})`}>
-          <rect x={-3.5} y={0} width={7} height={34} rx={3.5} fill={cor} />
-          <rect x={-5} y={28} width={10} height={6} rx={2} fill={cor} />
-        </g>
-      </g>
-    );
-  };
+  const s = h / 260;
   return (
-    <g transform={`translate(${x},${y - (parado ? 0 : Math.abs(Math.sin(t)) * 6 * s)}) scale(${s * sentido},${s})`}>
-      {perna(-38, 0)}
-      {perna(-26, 2)}
-      {perna(34, 1)}
-      {perna(46, 3)}
-      <ellipse cx={4} cy={-78} rx={58} ry={21} fill={cor} />
-      <path d="M40,-86 L84,-132 L104,-122 L66,-62 Z" fill={cor} />
-      <path d="M82,-134 C98,-142 122,-132 132,-112 C134,-104 126,-100 118,-106 C108,-112 96,-112 88,-116 Z" fill={cor} />
-      <path d="M92,-138 L98,-152 L104,-136 Z" fill={cor} />
-      <path d={`M-52,-80 C-78,-78 -86,${-50 + Math.sin(t) * 8} -80,${-20 + Math.sin(t) * 10}`} stroke={cor} strokeWidth={10} fill="none" strokeLinecap="round" />
-      <path d="M48,-92 C56,-112 70,-126 84,-132" stroke={cor} strokeWidth={9} fill="none" strokeLinecap="round" />
+    <g transform={`translate(${x},${y}) scale(${s * sentido},${s}) translate(-190,-300)`} fill={cor}>
+      <path d={CAVALO.longe_tras} transform="translate(18,0)" />
+      <path d={CAVALO.longe_frente} transform="translate(-22,0)" />
+      <path d={CAVALO.cauda} transform={`rotate(${Math.sin(f / 14 + fase) * 7},100,62)`} />
+      <path d={CAVALO.corpo} transform={`translate(0,${Math.sin(f / 26 + fase) * 1.2})`} />
     </g>
   );
 };
@@ -346,8 +328,15 @@ const CenaCavalos: React.FC<PropsCena> = ({ dur, q }) => {
               <path d="M-26,-70 C-26,-104 26,-104 26,-70 Z" fill="#3E5C66" />
               <rect x={-2} y={-124} width={4} height={24} fill="#3E5C66" />
             </g>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Cavalo key={i} x={((i * 300 + f * 9) % 1700) - 300} y={1290 + (i % 2) * 70} h={150 + (i % 3) * 16} fase={i * 1.3} cor="#16242A" />
+            {[
+              { x: 150, y: 1250, h: 150, d: 1 },
+              { x: 420, y: 1230, h: 130, d: -1 },
+              { x: 700, y: 1262, h: 160, d: 1 },
+              { x: 960, y: 1240, h: 136, d: -1 },
+              { x: 300, y: 1372, h: 200, d: 1 },
+              { x: 800, y: 1380, h: 214, d: -1 },
+            ].map((c, i) => (
+              <Cavalo key={i} x={c.x} y={c.y} h={c.h} fase={i * 1.3} sentido={c.d as 1 | -1} cor="#16242A" />
             ))}
           </Svg>
         </Cam>
@@ -365,8 +354,8 @@ const CenaCavalos: React.FC<PropsCena> = ({ dur, q }) => {
       <Cam dur={Lq} de={1.0} ate={1.14}>
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 50% at 50% 46%, #3E5C66, ${L.fundo} 78%)` }} />
         <Svg>
-          <Gigante x={530} y={1040} h={520} contorno={COR.douradoClaro} desenho={des} />
-          <Cavalo x={520} y={1260} h={340} cor="#0B1418" fase={0.4} parado />
+          <Gigante x={508} y={1000} h={500} contorno={COR.douradoClaro} desenho={des} />
+          <Cavalo x={540} y={1262} h={420} cor="#0B1418" fase={0.4} />
           <path d="M-100,1264 L1200,1264" stroke="#DCE6E6" strokeWidth={3} opacity={0.4} />
         </Svg>
       </Cam>
@@ -678,16 +667,23 @@ const CenaHeroi: React.FC<PropsCena> = ({ dur, q }) => {
 // ================================================================ 14. a profecia
 const CenaProfecia: React.FC<PropsCena> = ({ dur }) => {
   const f = useCurrentFrame();
+  const u = interpolate(f, [0, dur], [0, 1], { ...clamp, easing: suave });
   return (
     <AbsoluteFill style={{ background: L.fundo }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 45% at 50% 40%, #2F4A54, ${L.fundo} 78%)` }} />
-      <Svg style={{ transform: `scale(${interpolate(f, [0, dur], [1.0, 1.08])})` }}>
-        <Agua y={1120} linhas={12} passo={36} cor="#9DB3BA" />
-      </Svg>
-      <AbsoluteFill style={{ justifyContent: "center", padding: "0 80px", paddingBottom: 520 }}>
-        <Palavras texto={"“Você vai perecer\nmuitas vezes e\n*nunca vai perecer.*”"} inicio={2} passo={6} tamanho={98} fonte="titulo" cor="#F1EDE0" corDestaque={COR.dourado} alinhamento="center" entrelinha={1.12} />
+      {/* continua do quadro final da cena anterior (escala 1.14) e segue até o morto */}
+      <AbsoluteFill style={{ transform: `translate(${20 - u * 110}px, ${u * 90}px) scale(${1.14 + u * 0.08})`, transformOrigin: "50% 45%" }}>
+        <Conves escuro={0.55 + 0.25 * prog(f, 0, 30)}>
+          <Gigante x={430} y={1296} h={640} cor="#070E11" />
+          <g transform={`translate(${760 + Math.sin(f / 20) * 8},${1200 + Math.cos(f / 17) * 10})`}>
+            <Gigante x={0} y={0} h={420} contorno="#DCE6E6" />
+          </g>
+        </Conves>
       </AbsoluteFill>
-      <Poeira n={40} semente="profecia" cor="#DCE6E6" forca={0.5} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,36,43,0.9) 0%, rgba(20,36,43,0.75) 34%, rgba(20,36,43,0) 52%)", opacity: prog(f, 0, 24) }} />
+      <AbsoluteFill style={{ padding: "290px 70px 0" }}>
+        <Palavras texto={"“Você vai perecer\nmuitas vezes e\n*nunca vai perecer.*”"} inicio={2} passo={6} tamanho={92} fonte="titulo" cor="#F1EDE0" corDestaque={COR.dourado} alinhamento="center" entrelinha={1.12} />
+      </AbsoluteFill>
+      <Som arquivo={S.ventoBaixo} em={0} volume={0.3} />
     </AbsoluteFill>
   );
 };
