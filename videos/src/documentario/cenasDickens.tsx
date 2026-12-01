@@ -173,8 +173,8 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
           {Array.from({ length: 7 }, (_, i) => {
             const t0 = tDiv - 2 + i * 4;
             const u = prog(f, t0, t0 + 16, Easing.out(Easing.cubic));
-            const x = 120 + random(`cx${i}`) * 640;
-            const y = 900 + random(`cy${i}`) * 420;
+            const x = 110 + random(`cx${i}`) * 560;
+            const y = 1130 + random(`cy${i}`) * 200;
             return (
               <div key={i} style={{ position: "absolute", left: x, top: y - (1 - u) * 900, width: 300, height: 190, transform: `rotate(${(random(`cr${i}`) - 0.5) * 40}deg)`, opacity: u > 0 ? 1 : 0 }}>
                 <Folha style={{ inset: 0 }} cor="#EFE4C8">
@@ -188,7 +188,7 @@ const CenaNoite: React.FC<PropsCena> = ({ dur, q }) => {
         <Vela x="50%" y="35%" />
       </Palco>
       <Rotulo em={0} texto="LONDRES · OUTUBRO DE 1843" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1110 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1110, opacity: 1 - prog(f, tDiv - 8, tDiv + 2) }}>
         <Entra em={q("Charles")}>
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 84, color: COR.papel, textShadow: sombraTexto }}>Charles Dickens</div>
         </Entra>
@@ -274,7 +274,7 @@ const CenaLembranca: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#E9DEC4" }}>
       <AbsoluteFill style={{ filter: `sepia(${0.3 + some * 0.6}) saturate(${1 - some * 0.8}) blur(${some * 3}px)`, opacity: 1 - some * 0.45 }}>
-        <GravuraViva id="fezziwig" camera={cam} largura={1000} y0={-80} />
+        <GravuraViva id="fezziwig" camera={cam} largura={1180} y0={-40} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 55% 45% at 50% 45%, rgba(0,0,0,0) ${60 - some * 30}%, #E9DEC4 100%)` }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
@@ -299,7 +299,7 @@ const CenaRelatorio: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#16110A" }}>
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.0, 1.1])})` }}>
-        <Folha style={{ left: 110, right: 110, top: interpolate(sobe, [0, 1], [560, 230]), height: 640, transform: "rotate(-1.5deg)" }} cor="#EDE3C9">
+        <Folha style={{ left: 110, right: 110, top: interpolate(sobe, [0, 1], [560, 300]), height: 600, transform: "rotate(-1.5deg)" }} cor="#EDE3C9">
           <div style={{ position: "absolute", inset: "60px 60px", textAlign: "center", color: PAPEL.tinta, fontFamily: TITULO }}>
             <div style={{ fontSize: 30, letterSpacing: "0.3em" }}>PARLAMENTO · 1843</div>
             <div style={{ height: 2, background: PAPEL.tinta, margin: "18px 80px 34px" }} />
@@ -346,7 +346,7 @@ const CenaMarreta: React.FC<PropsCena> = ({ dur, q }) => {
           <rect x={-90} y={-470} width={180} height={90} rx={10} fill="#2B2B2B" />
         </g>
       </svg>
-      <AbsoluteFill style={{ background: "#FFF6E0", opacity: interpolate(f, [tMar - 1, tMar, tMar + 8], [0, 0.75, 0], clamp), pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: "#FFF6E0", opacity: interpolate(f, [tMar - 1, tMar, tMar + 6], [0, 0.3, 0], clamp), pointerEvents: "none" }} />
       <Som arquivo={S.pena} em={tHist - 8} volume={0.4} />
       <Som arquivo={S.carimbo} em={tMar} volume={1} />
       <Som arquivo={SFX.sino} em={tMar} volume={0.25} />
@@ -390,7 +390,7 @@ const CenaAposta: React.FC<PropsCena> = ({ dur, q }) => {
     <Mao dur={dur}>
     <AbsoluteFill>
       <Mesa />
-      <Folha style={{ left: 120, right: 120, top: 260, height: 420, transform: "rotate(-2deg)" }} cor="#EFE4C8">
+      <Folha style={{ left: 120, right: 120, top: 340, height: 400, transform: "rotate(-2deg)" }} cor="#EFE4C8">
         <div style={{ position: "absolute", inset: "50px 60px", fontFamily: TEXTO, fontStyle: "italic", color: PAPEL.tinta }}>
           <Escrita linhas={["Impressão, papel, gravuras:", "pagos pelo autor."]} inicio={4} fim={Math.max(30, tGrav - 10)} style={{ fontSize: 60, lineHeight: 1.4 }} />
         </div>
@@ -434,7 +434,7 @@ const CenaLancamento: React.FC<PropsCena> = ({ dur, q }) => {
           })}
         </svg>
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 360 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 430 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.3em", color: SEPIA, opacity: prog(f, 0, 10) }}>19 DE DEZEMBRO DE 1843</div>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 210, lineHeight: 1.05, color: PAPEL.tinta, fontVariantNumeric: "lining-nums tabular-nums", opacity: prog(f, tSeis - 4, tSeis + 4) }}>{n.toLocaleString("pt-BR")}</div>
         <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, color: SEPIA, opacity: prog(f, tSeis + 8, tSeis + 18) }}>exemplares</div>
@@ -455,7 +455,7 @@ const CenaMarley: React.FC<PropsCena> = ({ dur, q }) => {
   const cam = { x: interpolate(vira, [0, 1], [-150, 140]), y: interpolate(vira, [0, 1], [-30, -10]), zoom: interpolate(vira, [0, 1], [1.75, 1.6]) + interpolate(f, [0, dur], [0, 0.08]) };
   return (
     <AbsoluteFill style={{ background: "#120C06" }}>
-      <GravuraViva id="marley" camera={cam} largura={1000} y0={-80} brilho={0.95} />
+      <GravuraViva id="marley" camera={cam} largura={1180} y0={-40} brilho={0.95} />
       <Vela x="56%" y="40%" forca={0.7} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <Entra em={q("Scrooge")}>
@@ -490,9 +490,9 @@ const CenaEspiritos: React.FC<PropsCena> = ({ dur, q }) => {
           </div>
         </AbsoluteFill>
       ) : null}
-      {parte === 1 ? <GravuraViva id="fezziwig" camera={{ x: interpolate(l, [0, L], [-60, 40]), y: 0, zoom: interpolate(l, [0, L], [1.2, 1.35]) }} largura={1000} y0={-80} /> : null}
-      {parte === 2 ? <GravuraViva id="natal-presente" camera={{ x: interpolate(l, [0, L], [40, -40]), y: interpolate(l, [0, L], [60, 0]), zoom: interpolate(l, [0, L], [1.25, 1.4]) }} largura={1000} y0={-80} /> : null}
-      {parte === 3 ? <GravuraViva id="ultimo-espirito" camera={{ x: interpolate(l, [0, L], [-20, 30]), y: interpolate(l, [0, L], [0, 80]), zoom: interpolate(l, [0, L], [1.15, 1.45], { ...clamp, easing: suave }) }} largura={1000} y0={-80} brilho={0.9} /> : null}
+      {parte === 1 ? <GravuraViva id="fezziwig" camera={{ x: interpolate(l, [0, L], [-60, 40]), y: 0, zoom: interpolate(l, [0, L], [1.2, 1.35]) }} largura={1180} y0={-40} /> : null}
+      {parte === 2 ? <GravuraViva id="natal-presente" camera={{ x: interpolate(l, [0, L], [40, -40]), y: interpolate(l, [0, L], [60, 0]), zoom: interpolate(l, [0, L], [1.25, 1.4]) }} largura={1180} y0={-40} /> : null}
+      {parte === 3 ? <GravuraViva id="ultimo-espirito" camera={{ x: interpolate(l, [0, L], [-20, 30]), y: interpolate(l, [0, L], [0, 80]), zoom: interpolate(l, [0, L], [1.15, 1.45], { ...clamp, easing: suave }) }} largura={1180} y0={-40} brilho={0.9} /> : null}
       {parte > 0 ? <Vela x="50%" y="40%" forca={0.5} /> : null}
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <div key={parte} style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 38, letterSpacing: "0.3em", color: parte === 0 ? SEPIA : COR.douradoClaro, background: parte === 0 ? undefined : "rgba(18,12,6,0.78)", padding: "10px 30px 12px", opacity: prog(l, 2, 12) }}>
@@ -610,14 +610,14 @@ const CenaPiratas: React.FC<PropsCena> = ({ dur, q }) => {
         {Array.from({ length: 9 }, (_, i) => {
           const u = prog(f, tPir - 8 + i * 2, tPir + 6 + i * 2);
           return (
-            <div key={i} style={{ position: "absolute", left: 120 + (i % 3) * 280, top: 880 + Math.floor(i / 3) * 170 - (1 - u) * 200, width: 250, height: 160, background: "#C9BFA4", transform: `rotate(${(random(`p${i}`) - 0.5) * 30}deg)`, opacity: u, boxShadow: "0 10px 20px rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 26, color: "#4A4030", textAlign: "center" }}>
+            <div key={i} style={{ position: "absolute", left: 120 + (i % 3) * 280, top: 930 + Math.floor(i / 3) * 160 - (1 - u) * 200, width: 250, height: 160, background: "#C9BFA4", transform: `rotate(${(random(`p${i}`) - 0.5) * 30}deg)`, opacity: u, boxShadow: "0 10px 20px rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 26, color: "#4A4030", textAlign: "center" }}>
               CÓPIA
               <br />
               NÃO AUTORIZADA
             </div>
           );
         })}
-        <Folha style={{ left: 150, right: 150, top: 380, height: 440, transform: "rotate(1.5deg)" }} cor="#EDE3C9">
+        <Folha style={{ left: 150, right: 150, top: 450, height: 420, transform: "rotate(1.5deg)" }} cor="#EDE3C9">
           <div style={{ position: "absolute", inset: "50px 50px", textAlign: "center", fontFamily: TITULO, color: PAPEL.tinta }}>
             <div style={{ fontSize: 34, letterSpacing: "0.3em" }}>LONDRES · 1844</div>
             <div style={{ fontSize: 96, fontWeight: 700, marginTop: 30 }}>PROCESSO</div>
@@ -733,10 +733,10 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
       <Folha style={{ inset: -40 }} cor="#E9DEC4" />
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, tVes], [1.0, 1.08])})` }}>
         {/* à esquerda, Londres 1843 (Leech); à direita, 1845 (a montanha da nossa edição); entre eles, a linha do tempo */}
-        <div style={{ position: "absolute", left: 70, top: 640, width: 400, height: 560, background: "#EFE6D2", padding: 12, boxSizing: "border-box", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: "rotate(-3deg)" }}>
+        <div style={{ position: "absolute", left: 120, top: 640, width: 380, height: 540, background: "#EFE6D2", padding: 12, boxSizing: "border-box", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: "rotate(-3deg)" }}>
           <Img src={staticFile("historia/carol/leech-scrooge-e-bob.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
-        <div style={{ position: "absolute", left: 610, top: 640, width: 400, height: 560, background: "#EEF2F3", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 580, top: 640, width: 380, height: 540, background: "#EEF2F3", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 10, background: "#1E3546", ...mascara("Bergkristall_B01_montanha") }} />
         </div>
         <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
@@ -769,13 +769,13 @@ const CenaLivroB: React.FC<PropsCena> = ({ livro, q }) => {
       <Feixes forca={0.22} angulo={14} x={55} cor="#DCE8EE" />
       <Neve n={90} semente="livro-berg" vento={0.5} forca={0.7} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
-        <Livro3D livro={livro as Livro} src={capaLocal(livro as Livro)} largura={520} inicio={q("Bergkristall") - 10} angulo={32} />
+        <Livro3D livro={livro as Livro} src={capaLocal(livro as Livro)} largura={520} inicio={0} angulo={32} />
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1250 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 34, letterSpacing: "0.3em", textTransform: "uppercase", color: COR.dourado, opacity: prog(f, q("Escaravelho"), q("Escaravelho") + 14) }}>Tradução direta do alemão</div>
       </AbsoluteFill>
       <Som arquivo={SFX.sino} em={0} volume={0.22} />
-      <Som arquivo={SFX.livro} em={q("Bergkristall")} volume={0.5} />
+      <Som arquivo={SFX.livro} em={20} volume={0.5} />
     </AbsoluteFill>
   );
 };
@@ -794,7 +794,7 @@ const CenaPremissa: React.FC<PropsCena> = ({ dur, q }) => {
       <div style={{ position: "absolute", left: 80, right: 80, top: 330, height: 900, background: COR.douradoClaro, ...mascara("Bergkristall_B03_irmaos_caminho"), clipPath: `inset(${100 - revela}% 0 0 0)`, opacity: 1 - troca, transform: `scale(${interpolate(f, [0, dur], [1.0, 1.1])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
       <div style={{ position: "absolute", left: -60, right: -60, top: 260, height: 1100, background: COR.douradoClaro, ...mascara("Bergkristall_B06_irmaos_neve"), opacity: troca, transform: `scale(${interpolate(f, [0, dur], [1.04, 1.12])})`, filter: "drop-shadow(0 0 16px rgba(241,215,166,0.3))" }} />
       <Neve n={150} semente="premissa" vento={1.2} />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <Entra em={2}>
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.34em", color: COR.douradoClaro, textShadow: sombraTexto }}>SEM FANTASMAS</div>
         </Entra>
