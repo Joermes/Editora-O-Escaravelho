@@ -15,16 +15,19 @@ for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fo
     if pathlib.Path(f).exists():
         fonte = ImageFont.truetype(f, 24)
         break
-folha = Image.new("RGB", (len(pares) * (2 * L + 3 * M), TOPO + A + M), (24, 24, 24))
+COLUNAS = 2  # Reels por linha (cada um ocupa dois quadros)
+linhas = (len(pares) + COLUNAS - 1) // COLUNAS
+folha = Image.new("RGB", (COLUNAS * (2 * L + 3 * M), linhas * (TOPO + A + M)), (24, 24, 24))
 d = ImageDraw.Draw(folha)
 with tempfile.TemporaryDirectory() as tmp:
     for i, (rotulo, video) in enumerate(pares):
-        x0 = i * (2 * L + 3 * M) + M
-        d.text((x0, 8), rotulo, fill=(240, 230, 200), font=fonte)
+        x0 = (i % COLUNAS) * (2 * L + 3 * M) + M
+        y0 = (i // COLUNAS) * (TOPO + A + M)
+        d.text((x0, y0 + 8), rotulo, fill=(240, 230, 200), font=fonte)
         for k, (t, nome) in enumerate([(0, "quadro 0"), (1.5, "1,5 s")]):
             q = f"{tmp}/{i}-{k}.png"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", video, "-frames:v", "1", q], check=True)
-            folha.paste(Image.open(q).convert("RGB").resize((L, A)), (x0 + k * (L + M), TOPO))
-            d.text((x0 + k * (L + M) + 6, 36), nome, fill=(215, 165, 91), font=fonte)
+            folha.paste(Image.open(q).convert("RGB").resize((L, A)), (x0 + k * (L + M), y0 + TOPO))
+            d.text((x0 + k * (L + M) + 6, y0 + 36), nome, fill=(215, 165, 91), font=fonte)
 folha.save(saida, quality=90)
 print(saida, folha.size)
