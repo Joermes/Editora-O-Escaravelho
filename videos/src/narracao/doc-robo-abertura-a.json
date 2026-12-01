@@ -1,0 +1,91 @@
+{
+ "arquivo": "audio/voz/doc-robo-abertura-a.mp3",
+ "duracao": 4.754,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "eb5483117082",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "gancho",
+   "inicio": 0.0,
+   "fim": 4.72,
+   "palavras": [
+    0,
+    14
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "A",
+   "inicio": 0.0,
+   "fim": 0.08
+  },
+  {
+   "t": "palavra",
+   "inicio": 0.16,
+   "fim": 0.48
+  },
+  {
+   "t": "robô",
+   "inicio": 0.64,
+   "fim": 0.96
+  },
+  {
+   "t": "saiu",
+   "inicio": 1.04,
+   "fim": 1.28
+  },
+  {
+   "t": "de",
+   "inicio": 1.36,
+   "fim": 1.4
+  },
+  {
+   "t": "um",
+   "inicio": 1.44,
+   "fim": 1.48
+  },
+  {
+   "t": "resmungo:",
+   "inicio": 1.52,
+   "fim": 2.48
+  },
+  {
+   "t": "um",
+   "inicio": 2.56,
+   "fim": 2.64
+  },
+  {
+   "t": "pintor,",
+   "inicio": 2.72,
+   "fim": 3.44
+  },
+  {
+   "t": "com",
+   "inicio": 3.52,
+   "fim": 3.6
+  },
+  {
+   "t": "o",
+   "inicio": 3.627,
+   "fim": 3.653
+  },
+  {
+   "t": "pincel",
+   "inicio": 3.68,
+   "fim": 4.0
+  },
+  {
+   "t": "na",
+   "inicio": 4.08,
+   "fim": 4.16
+  },
+  {
+   "t": "boca.",
+   "inicio": 4.24,
+   "fim": 4.72
+  }
+ ]
+}

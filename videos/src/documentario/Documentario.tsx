@@ -24,7 +24,10 @@ const CENAS_POR_DOC: Record<string, Record<string, React.FC<PropsCena>>> = { "do
 
 export type BatidaDoc = { id: string; tipo: string; fala: string; pausa?: number; tag?: string; transicao?: string } & Record<string, unknown>;
 export type Trilha = { arquivo: string; de?: string; ate?: string; volume?: number };
-export type Doc = { id: string; livro?: string; titulo?: string; trilha?: Trilha[]; roteiro: BatidaDoc[] };
+/** Gancho de abertura: frase gravada à parte (scripts/gerar_voz.py <id> --abertura <a>), tocada antes da narração.
+ * planos = trechos de cenas do próprio episódio, vistos a partir de `quadro`; `palavra` = onde o plano entra. */
+export type Abertura = { id: string; fala: string; recomendada?: boolean; volume?: number; texto?: "topo" | "base"; planos: { batida: string; quadro: number; palavra?: string }[] };
+export type Doc = { id: string; livro?: string; titulo?: string; trilha?: Trilha[]; roteiro: BatidaDoc[]; aberturas?: Abertura[] };
 const DOCS = dados.documentarios as unknown as Doc[];
 export const docPorId = (id: string) => {
   const d = DOCS.find((x) => x.id === id);
@@ -32,6 +35,9 @@ export const docPorId = (id: string) => {
   return d;
 };
 export const IDS_DOCS = DOCS.map((d) => d.id);
+/** abertura pedida, ou a recomendada; "nenhuma" = o vídeo como era, sem gancho */
+export const aberturaDe = (d: Doc, id?: string) => (id === "nenhuma" ? undefined : d.aberturas?.find((a) => a.id === id) ?? d.aberturas?.find((a) => a.recomendada));
+const TIPO_GANCHO = "__gancho";
 
 export type PropsCena = {
   b: BatidaDoc;
@@ -47,7 +53,9 @@ const VINHETA = Math.round(VINHETA_CURTA_S * FPS);
 
 const limpa = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 
-export const planoDoc = (d: Doc) => {
+type TrechoVoz = { arquivo: string; de: number; ate: number; em: number; volume: number };
+
+export const planoDoc = (d: Doc, aberturaId?: string) => {
   const bruta = NARRACOES[d.id] as Narracao;
   // deslocamento acumulado de cada batida (pausas inseridas antes dela)
   const desloc: number[] = [];
@@ -57,27 +65,45 @@ export const planoDoc = (d: Doc) => {
     desloc.push(acc);
   });
   // trechos de áudio: corta no meio do silêncio entre a batida anterior e a que tem pausa
-  const trechos: { de: number; ate: number; em: number }[] = [];
+  const trechos: TrechoVoz[] = [];
   let de = 0;
   d.roteiro.forEach((b, i) => {
     if (i > 0 && b.pausa) {
       const corte = (bruta.batidas[i - 1].fim + bruta.batidas[i].inicio) / 2;
-      trechos.push({ de, ate: corte, em: de + desloc[i - 1] });
+      trechos.push({ arquivo: bruta.arquivo, de, ate: corte, em: de + desloc[i - 1], volume: 1 });
       de = corte;
     }
   });
-  trechos.push({ de, ate: bruta.duracao, em: de + desloc[desloc.length - 1] });
+  trechos.push({ arquivo: bruta.arquivo, de, ate: bruta.duracao, em: de + desloc[desloc.length - 1], volume: 1 });
   // narração no tempo do vídeo
   const idxBatida = (k: number) => bruta.batidas.findIndex((b) => k >= b.palavras[0] && k < b.palavras[1]);
-  const palavras: Palavra[] = bruta.palavras.map((w, k) => ({ ...w, t: w.t.normalize("NFC"), inicio: w.inicio + desloc[Math.max(0, idxBatida(k))], fim: w.fim + desloc[Math.max(0, idxBatida(k))] }));
-  const batidas = bruta.batidas.map((b, i) => ({ ...b, inicio: b.inicio + desloc[i], fim: b.fim + desloc[i] }));
-  const duracao = bruta.duracao + acc;
+  let palavras: Palavra[] = bruta.palavras.map((w, k) => ({ ...w, t: w.t.normalize("NFC"), inicio: w.inicio + desloc[Math.max(0, idxBatida(k))], fim: w.fim + desloc[Math.max(0, idxBatida(k))] }));
+  let batidas = bruta.batidas.map((b, i) => ({ ...b, inicio: b.inicio + desloc[i], fim: b.fim + desloc[i] }));
+  let duracao = bruta.duracao + acc;
+  let roteiro: BatidaDoc[] = d.roteiro;
+  // gancho de abertura: a frase forte vem primeiro, e todo o resto anda para frente
+  const ab = aberturaDe(d, aberturaId);
+  let gancho = 0;
+  if (ab) {
+    const g = NARRACOES[`${d.id}-abertura-${ab.id}`] as Narracao;
+    const fimG = g.batidas[0].fim;
+    gancho = Math.ceil((fimG + 0.35) * FPS) / FPS;
+    const n = g.palavras.length;
+    palavras = [...g.palavras.map((w) => ({ ...w, t: w.t.normalize("NFC") })), ...palavras.map((w) => ({ ...w, inicio: w.inicio + gancho, fim: w.fim + gancho }))];
+    batidas = [{ ...g.batidas[0], id: "gancho", palavras: [0, n] }, ...batidas.map((b) => ({ ...b, inicio: b.inicio + gancho, fim: b.fim + gancho, palavras: [b.palavras[0] + n, b.palavras[1] + n] as [number, number] }))];
+    trechos.forEach((t) => (t.em += gancho));
+    trechos.unshift({ arquivo: g.arquivo, de: 0, ate: g.duracao, em: 0, volume: ab.volume ?? 1 });
+    duracao += gancho;
+    roteiro = [{ id: "gancho", tipo: TIPO_GANCHO, fala: ab.fala }, ...d.roteiro];
+  }
   const nar: Narracao = { ...bruta, palavras, batidas, duracao };
   const ini = batidas.map((b) => Math.round(b.inicio * FPS));
   ini[0] = 0;
+  if (ab) ini[1] = Math.round(gancho * FPS);
   const fim = Math.round(duracao * FPS) + 36; // respiro para ler a chamada antes da vinheta
-  const cenas = d.roteiro.map((b, i) => ({ b, inicio: ini[i], dur: (ini[i + 1] ?? fim) - ini[i], i }));
-  return { nar, cenas, trechos, fim, total: fim + VINHETA };
+  // i = índice da batida no roteiro original (a câmera de cada cena continua a mesma com ou sem gancho)
+  const cenas = roteiro.map((b, k) => ({ b, inicio: ini[k], dur: (ini[k + 1] ?? fim) - ini[k], i: ab ? k - 1 : k, k }));
+  return { nar, cenas, trechos, fim, total: fim + VINHETA, ab, gancho: Math.round(gancho * FPS) };
 };
 
 /** Câmera leve por cima de cada cena: aproxima nas cenas pares, afasta nas ímpares (nunca um plano parado). */
@@ -99,10 +125,64 @@ const Transicao: React.FC<{ tipo: TipoTransicao; children: React.ReactNode }> = 
   return <Entrada tipo={tipo} u={(f + 1) / DURACAO_TRANSICAO[tipo]}>{children}</Entrada>;
 };
 
-export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
+type CenaPlano = { b: BatidaDoc; inicio: number; dur: number; i: number; k: number };
+
+/** Gancho de abertura: o quadro 0 já é imagem forte com a frase inteira legível (vira a capa do Reel);
+ * a palavra dita acende em dourado; os planos são trechos de cenas do próprio episódio, sem o som delas. */
+const Gancho: React.FC<{
+  ab: Abertura;
+  dur: number;
+  q: PropsCena["q"];
+  cenas: CenaPlano[];
+  qDe: (k: number) => PropsCena["q"];
+  CENAS: Record<string, React.FC<PropsCena>>;
+  nar: Narracao;
+  livro?: Livro;
+}> = ({ ab, dur, q, cenas, qDe, CENAS, nar, livro }) => {
+  const f = useCurrentFrame();
+  const entradas = ab.planos.map((p, j) => (j === 0 ? 0 : Math.max(1, q(p.palavra ?? "") - 2)));
+  const bat = nar.batidas[0];
+  const ws = nar.palavras.slice(bat.palavras[0], bat.palavras[1]);
+  const topo = ab.texto === "topo";
+  const agora = ws.findIndex((w, j) => f >= Math.round(w.inicio * FPS) - 1 && (j === ws.length - 1 || f < Math.round(ws[j + 1].inicio * FPS) - 1));
+  return (
+    <AbsoluteFill>
+      {ab.planos.map((p, j) => {
+        const de = entradas[j];
+        const ate = entradas[j + 1] ?? dur;
+        const c = cenas.find((x) => x.b.id === p.batida);
+        const C = c ? CENAS[c.b.tipo] : undefined;
+        if (!c || !C) return null;
+        return (
+          <Sequence key={j} from={de} durationInFrames={ate - de} name={`gancho-${p.batida}`}>
+            <SemSom.Provider value={true}>
+              <Empurrao dur={ate - de} i={j}>
+                <Sequence from={-p.quadro}>
+                  <C b={c.b} dur={c.dur} q={qDe(c.k)} nar={nar} livro={livro} inicio={c.inicio} />
+                </Sequence>
+              </Empurrao>
+            </SemSom.Provider>
+          </Sequence>
+        );
+      })}
+      {/* a frase fica onde a imagem tem céu ou chão vazio: no topo ou na base (abertura › texto) */}
+      <AbsoluteFill style={{ background: topo ? "linear-gradient(0deg, rgba(5,12,10,0) 56%, rgba(5,12,10,0.78) 70%, rgba(5,12,10,0.9) 86%, rgba(5,12,10,0.94) 100%)" : "linear-gradient(180deg, rgba(5,12,10,0) 42%, rgba(5,12,10,0.78) 58%, rgba(5,12,10,0.88) 76%, rgba(5,12,10,0.94) 100%)" }} />
+      <div style={{ position: "absolute", left: 64, right: 64, ...(topo ? { top: 250 } : { bottom: 1920 - 1390 }), textAlign: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 86, lineHeight: 1.06, color: COR.papel, textShadow: "0 3px 18px rgba(0,0,0,0.9)" }}>
+        {ws.map((w, j) => (
+          <span key={j} style={{ color: j === agora ? COR.dourado : COR.papel }}>
+            {w.t}
+            {j < ws.length - 1 ? " " : ""}
+          </span>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Documentario: React.FC<{ doc: string; abertura?: string }> = ({ doc, abertura }) => {
   const d = docPorId(doc);
   const livro = d.livro ? livroPorNumero(d.livro) : undefined;
-  const { nar, cenas, trechos, fim, total } = planoDoc(d);
+  const { nar, cenas, trechos, fim, total, ab, gancho } = planoDoc(d, abertura);
   const f = useCurrentFrame();
   const CENAS = CENAS_POR_DOC[d.id] ?? {};
   // trechos de trilha: de/ate = id de batida (ou "inicio"/"fim")
@@ -128,17 +208,26 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
     }
     return 0.07 + 0.11 * v;
   };
+  /** q() da cena k: quadro (relativo à cena) em que a palavra é dita */
+  const qDe = (k: number) => (palavra: string, ordem = 1) => {
+    const bat = nar.batidas[k];
+    const alvo = limpa(palavra);
+    const lista = nar.palavras.slice(bat.palavras[0], bat.palavras[1]).filter((w) => limpa(w.t).startsWith(alvo));
+    const w = lista[ordem - 1] ?? lista[0];
+    return Math.round((w ? w.inicio : bat.inicio) * FPS) - cenas[k].inicio;
+  };
   return (
     <AbsoluteFill style={{ background: COR.verdeFundo, fontVariantNumeric: "lining-nums" }}>
-      {cenas.map(({ b, inicio, dur, i }) => {
+      {cenas.map(({ b, inicio, dur, i, k }) => {
         const C = CENAS[b.tipo];
-        const bat = nar.batidas[i];
-        const q = (palavra: string, ordem = 1) => {
-          const alvo = limpa(palavra);
-          const lista = nar.palavras.slice(bat.palavras[0], bat.palavras[1]).filter((w) => limpa(w.t).startsWith(alvo));
-          const w = lista[ordem - 1] ?? lista[0];
-          return Math.round((w ? w.inicio : bat.inicio) * FPS) - inicio;
-        };
+        const q = qDe(k);
+        if (b.tipo === TIPO_GANCHO && ab) {
+          return (
+            <Sequence key="gancho" from={0} durationInFrames={dur} name="gancho">
+              <Gancho ab={ab} dur={dur} q={q} cenas={cenas} qDe={qDe} CENAS={CENAS} nar={nar} livro={livro} />
+            </Sequence>
+          );
+        }
         return (
           <React.Fragment key={b.id}>
             <Sequence from={inicio} durationInFrames={dur} name={b.id}>
@@ -173,7 +262,7 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
         O Escaravelho · documentário
       </div>
       <div style={{ position: "absolute", left: 0, top: 0, height: 5, width: `${(f / total) * 100}%`, background: COR.dourado }} />
-      <Legenda narracao={nar} ate={fim} y={1440} tarja />
+      <Legenda narracao={nar} ate={fim} y={1440} tarja ocultar={gancho ? [[0, gancho]] : []} />
       <Pelicula grao={0.08} vinheta={0.45} />
       {/* trilha: trechos de música presos a batidas (documentarios.json › trilha) */}
       {trilhas.map((t, k) => (
@@ -191,7 +280,7 @@ export const Documentario: React.FC<{ doc: string }> = ({ doc }) => {
       {/* voz em trechos (as pausas ficam entre eles) */}
       {trechos.map((t, k) => (
         <Sequence key={k} from={Math.round(t.em * FPS)} durationInFrames={Math.round((t.ate - t.de) * FPS) + 1} layout="none">
-          <Audio src={staticFile(nar.arquivo)} trimBefore={Math.round(t.de * FPS)} trimAfter={Math.round(t.ate * FPS)} />
+          <Audio src={staticFile(t.arquivo)} volume={t.volume} trimBefore={Math.round(t.de * FPS)} trimAfter={Math.round(t.ate * FPS)} />
         </Sequence>
       ))}
     </AbsoluteFill>

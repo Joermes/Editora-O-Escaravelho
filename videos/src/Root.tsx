@@ -99,8 +99,14 @@ export const RemotionRoot: React.FC = () => {
       ))}
       {/* Documentários (src/documentarios.json) */}
       {IDS_DOCS.map((id) => (
-        <Composition key={id} id={`Doc-${id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc)).total })} />
+        <Composition key={id} id={`Doc-${id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc), props.abertura).total })} />
       ))}
+      {/* cada abertura do documentário em composição própria (a recomendada também é a Doc-<id>) */}
+      {IDS_DOCS.flatMap((id) =>
+        (docPorId(id).aberturas ?? []).map((a) => (
+          <Composition key={`${id}-${a.id}`} id={`Doc-${id}-abertura-${a.id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id, abertura: a.id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc), props.abertura).total })} />
+        )),
+      )}
     </>
   );
 };

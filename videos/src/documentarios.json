@@ -151,6 +151,53 @@
      "fala": "Comente duplo, e eu te mando o link da amostra grátis.",
      "palavra": "DUPLO"
     }
+   ],
+   "aberturas": [
+    {
+     "id": "a",
+     "recomendada": true,
+     "fala": "Dostoiévski esperava a vez de ser fuzilado: faltava um minuto. E um dos presos sabia que ninguém ia morrer.",
+     "planos": [
+      {
+       "batida": "postes",
+       "quadro": 78
+      },
+      {
+       "batida": "conta",
+       "quadro": 100,
+       "palavra": "faltava"
+      },
+      {
+       "batida": "abraco",
+       "quadro": 20,
+       "palavra": "presos"
+      }
+     ],
+     "volume": 0.88,
+     "texto": "topo"
+    },
+    {
+     "id": "b",
+     "fala": "Dostoiévski tinha um minuto de vida. E usou esse minuto para abraçar os dois amigos ao lado.",
+     "planos": [
+      {
+       "batida": "postes",
+       "quadro": 78
+      },
+      {
+       "batida": "conta",
+       "quadro": 100,
+       "palavra": "usou"
+      },
+      {
+       "batida": "abraco",
+       "quadro": 90,
+       "palavra": "abraçar"
+      }
+     ],
+     "volume": 0.85,
+     "texto": "topo"
+    }
    ]
   },
   {
@@ -390,6 +437,41 @@
      "id": "chamada",
      "tipo": "chamada",
      "fala": "Siga o perfil para saber quando ele chegar."
+    }
+   ],
+   "aberturas": [
+    {
+     "id": "a",
+     "recomendada": true,
+     "fala": "A palavra robô saiu de um resmungo: um pintor, com o pincel na boca.",
+     "planos": [
+      {
+       "batida": "palavra",
+       "quadro": 45
+      },
+      {
+       "batida": "josef",
+       "quadro": 60,
+       "palavra": "pintor"
+      }
+     ],
+     "volume": 1.06
+    },
+    {
+     "id": "b",
+     "fala": "Os primeiros robôs da história não eram de metal. Pareciam gente.",
+     "planos": [
+      {
+       "batida": "metal",
+       "quadro": 50
+      },
+      {
+       "batida": "estreia",
+       "quadro": 150,
+       "palavra": "Pareciam"
+      }
+     ],
+     "volume": 0.86
     }
    ]
   }

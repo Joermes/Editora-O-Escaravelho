@@ -17,6 +17,10 @@ import noitesBrancasODuplo from "./noites-brancas-o-duplo.json";
 import docPelotao from "./doc-pelotao.json";
 import docDickens from "./doc-dickens.json";
 import docRobo from "./doc-robo.json";
+import docPelotaoA from "./doc-pelotao-abertura-a.json";
+import docPelotaoB from "./doc-pelotao-abertura-b.json";
+import docRoboA from "./doc-robo-abertura-a.json";
+import docRoboB from "./doc-robo-abertura-b.json";
 import type { Narracao } from "../doc/narracao";
 
 // Índices de narração gerados por scripts/gerar_voz.py (pontes e Reels curtos).
@@ -24,6 +28,10 @@ export const NARRACOES: Record<string, Narracao> = {
   "doc-pelotao": docPelotao as Narracao,
   "doc-dickens": docDickens as Narracao,
   "doc-robo": docRobo as Narracao,
+  "doc-pelotao-abertura-a": docPelotaoA as Narracao,
+  "doc-pelotao-abertura-b": docPelotaoB as Narracao,
+  "doc-robo-abertura-a": docRoboA as Narracao,
+  "doc-robo-abertura-b": docRoboB as Narracao,
   "bergkristall-73": bergkristall73 as Narracao,
   "odisseia-peregrino": odisseiaPeregrino as Narracao,
   "comeco-duplo": comecoDuplo as Narracao,
