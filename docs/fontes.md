@@ -180,3 +180,24 @@ Fonte primária: Karel Čapek, "O slově robot" (Lidové noviny, 1933), reproduz
 | Josef Čapek, pintor, morreu em abril de 1945 no campo de Bergen-Belsen | Memorial de Buchenwald, https://www.buchenwald.de/en/geschichte/biografien/ltg-ausstellung/josef-capek : «4/1945 (Bergen-Belsen concentration camp)» (dia incerto: só "abril") |
 | Krakatit (1924): um engenheiro inventa um explosivo de força nunca vista | https://cs.wikipedia.org/wiki/Krakatit : «v roce 1924 byl vydán knižně» e «chemik inženýr Prokop, jemuž se podaří vyrobit nevídaně silnou výbušninu» |
 | Não usar: "traduzida para trinta línguas até 1923" (só fontes secundárias que se repetem) | — |
+
+## Documentário 4: como nasceu O Peregrino Encantado (verificado em 01/12/2026)
+
+Fontes: [A] comentário da edição acadêmica (Собр. соч. в 11 т., т. 4, 1957, I. Z. Serman): https://rvb.ru/leskov/02comm/017.htm · [B] Andrei Leskov, "Жизнь Николая Лескова": http://az.lib.ru/l/leskow_a_n/text_1948_zhizn_nikolaya_leskova-1.shtml · [C] texto da novela: https://rvb.ru/leskov/01text/vol_04/017-01.htm (cap. 1) e .../017-02.htm (cap. 2)
+
+| Frase no vídeo | Fonte e trecho |
+| --- | --- |
+| junho de 1872, um vapor de peregrinos no lago Ládoga | https://www.pravenc.ru/text/2463591.html : «В нач. июня 1872 г. писатель на пароходе "Валаам" отправляется в путешествие к островам "Северного Афона"» (o nome do vapor diverge entre fontes: o vídeo não o diz) |
+| Leskov tinha 41 anos | [B]: «Родился 4 февраля 1831 года» (seção Leskov acima) |
+| visitou Korela, Konevets e Valaam; a viagem deu o livro | [B]: «совершил небольшую прогулку по Ладожскому озеру, посетив Карелу, Коневец и Валаам»; [A]: «давшей ему материал для последней части "Очарованного странника"» |
+| em Konevets viu cavalos e imaginou um gigante de capuz negro montado num deles | ensaio de Leskov "Монашеские острова на Ладожском озере" (1873), citado em https://valaam.ru/publishing/news/150-let-nazad-pisatel-n-s-leskov-posetil-valaam/ : «Какой славный конек!... Вот это ему бы и носить на себе богатыря Пересвета, богатыря в черном клобуке» (citação em segunda mão: o texto integral do ensaio não foi localizado on-line) |
+| o livro: um homem enorme, de hábito, conta a própria vida num barco, nesse mesmo lago | [C] cap. 1: «Мы плыли по Ладожскому озеру от острова Коневца к Валааму» e «Это был человек огромного роста […] Он был одет в послушничьем подряснике» |
+| primeiro título "Telêmaco da Terra Negra", enviado à revista O Mensageiro Russo, de Katkov | [A]: «под названием "Черноземный Телемак" рассказ был послан в "Русский вестник"» |
+| maio de 1873, a recusa: publicar seria inconveniente; material cru, figuras nebulosas | carta de N. A. Liubímov, 8/5/1873, em [B]: «Михаил Никифорович прочел "Черноземного Телемака" и после колебаний пришел к заключению, что печатать эту вещь будет неудобно. […] вся вещь кажется ему скорее сырым материалом для выделки фигур, теперь весьма туманных» |
+| em casa não havia um tostão | [B], carta de 25/3/1873: «ни гроша» |
+| saiu num jornal, em partes, de outubro a novembro de 1873, com o nome O Peregrino Encantado | [A]: «"Русский мир", 1873, №№ 272 […] 311 — "Очарованный странник, его жизнь, опыты, мнения и приключения"»; [B]: «с 15 октября по 23 ноября» |
+| estranharam a forma: contas enfiadas num fio | N. Mikhailóvski (1897), citado em [A]: «фабулы в нем, собственно говоря, нет, а есть целый ряд фабул, нанизанных как бусы на нитку» |
+| Leskov respondeu: e Dom Quixote? e Telêmaco? e Tchítchikov? | carta a P. K. Schebálski, 4/1/1874, https://rvb.ru/leskov/01text/vol_10/02letters/160.htm : «почему же лицо самого героя должно непременно стушевываться? Что это за требование? А Дон-Кихот, а Телемак, а Чичиков?» (a carta é de 1874 e a frase de Mikhailóvski é de 1897: o vídeo não diz que uma responde à outra, só que ele defendeu a forma) |
+| Iván Severiánitch nasceu servo; a profecia do morto | sinopse do nº 02; [C] cap. 2: «будешь ты много раз погибать и ни разу не погибнешь» (no vídeo, a frase da nossa tradução) |
+| para um historiador da literatura russa, é onde a arte de narrar de Leskov chega ao ponto mais alto | D. S. Mirsky, *A History of Russian Literature* (archive.org `in.ernet.dli.2015.150042`): «The Enchanted Wanderer […] Here his narrative power reaches the high-water mark» |
+| traduzido direto do russo, do texto de 1873 | nota do tradutor (docs/textos_traducao_russos.md): "Trabalhei direto do original de 1873" |

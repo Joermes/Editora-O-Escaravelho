@@ -392,6 +392,120 @@
      "fala": "Siga o perfil para saber quando ele chegar."
     }
    ]
+  },
+  {
+   "id": "doc-peregrino",
+   "livro": "02",
+   "titulo": "O livro que nasceu num barco",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "trilha": [
+    {
+     "arquivo": "audio/musica/borodin-estepes.mp3",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "roteiro": [
+    {
+     "id": "abre",
+     "tipo": "lago",
+     "fala": "Junho de mil oitocentos e setenta e dois. Um vapor cheio de peregrinos atravessa o lago Ládoga, no norte da Rússia."
+    },
+    {
+     "id": "leskov",
+     "tipo": "leskov",
+     "fala": "A bordo vai um escritor de quarenta e um anos, Nikolai Leskov. Ele ainda não sabe, mas está dentro do seu próximo livro."
+    },
+    {
+     "id": "laco",
+     "tipo": "laco",
+     "fala": "Um livro que uma grande revista vai recusar… e chamar de material cru."
+    },
+    {
+     "id": "cavalos",
+     "tipo": "cavalos",
+     "fala": "Numa das ilhas, a dos monges de Konevets, ele vê uma manada de cavalos. E imagina um gigante de capuz negro montado num deles.",
+     "transicao": "tinta"
+    },
+    {
+     "id": "valaam",
+     "tipo": "valaam",
+     "fala": "O vapor segue para Valaam, o mosteiro no meio do lago."
+    },
+    {
+     "id": "escreve",
+     "tipo": "escreve",
+     "fala": "De volta a Petersburgo, ele escreve a história desse gigante: um homem que conta a própria vida num barco, nesse mesmo lago.",
+     "transicao": "pagina"
+    },
+    {
+     "id": "titulo",
+     "tipo": "titulo",
+     "fala": "Dá o nome de Telêmaco da Terra Negra, e manda para a revista O Mensageiro Russo."
+    },
+    {
+     "id": "recusa",
+     "tipo": "recusa",
+     "fala": "Em maio, chega a resposta: publicar seria inconveniente. É material cru, com figuras nebulosas.",
+     "pausa": 0.7
+    },
+    {
+     "id": "pobre",
+     "tipo": "pobre",
+     "fala": "E em casa não havia um tostão."
+    },
+    {
+     "id": "jornal",
+     "tipo": "jornal",
+     "fala": "O livro acabou saindo num jornal, em pedaços, de outubro a novembro. Com outro nome: O Peregrino Encantado."
+    },
+    {
+     "id": "contas",
+     "tipo": "contas",
+     "fala": "Estranharam a forma. Um crítico disse que não havia enredo: eram contas enfiadas num fio."
+    },
+    {
+     "id": "defesa",
+     "tipo": "defesa",
+     "fala": "Leskov defendeu o livro com três nomes: e Dom Quixote? E Telêmaco? E Tchítchikov?"
+    },
+    {
+     "id": "heroi",
+     "tipo": "heroi",
+     "fala": "As contas são a vida de Iván Severiánitch. Nasceu servo, e ouviu de um morto, em sonho:",
+     "transicao": "fenda"
+    },
+    {
+     "id": "profecia",
+     "tipo": "profecia",
+     "fala": "Você vai perecer muitas vezes… e nunca vai perecer.",
+     "tag": "softly",
+     "pausa": 0.4
+    },
+    {
+     "id": "hoje",
+     "tipo": "hoje",
+     "fala": "Hoje, para um historiador da literatura russa, é nesse livro que a arte de Leskov chega ao ponto mais alto.",
+     "tag": "serious"
+    },
+    {
+     "id": "selo",
+     "tipo": "livro",
+     "fala": "Aqui no Escaravelho, nós o traduzimos direto do russo, do texto de mil oitocentos e setenta e três.",
+     "tag": "warmly",
+     "pausa": 0.4,
+     "transicao": "dissolve"
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente peregrino, e eu te mando o link da amostra grátis.",
+     "palavra": "PEREGRINO"
+    }
+   ]
   }
  ]
 }

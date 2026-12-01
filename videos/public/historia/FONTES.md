@@ -38,3 +38,13 @@ As oito ilustrações de John Leech (1817–1864) da 1ª edição de *A Christma
 | `rur/capa-josef-capek-1920.jpg` | capa da 1ª edição de R.U.R. (Aventinum, Praga) | Josef Čapek (1887–1945) | 1920 | https://archive.org/details/rurrossumsuniver00apekuoft (Robarts, University of Toronto), página n2 | Domínio público (autor morto há mais de 70 anos; publicada em 1920). Página inteira, sem alteração. |
 | `rur/folha-de-rosto-1920.jpg` | folha de rosto da mesma edição, com o emblema RUR | Josef Čapek (projeto gráfico) | 1920 | idem, página n6 | Domínio público. |
 | `rur/ny1922-ato1.jpg`, `rur/ny1922-ato2.jpg`, `rur/ny1922-ato3.jpg` | fotografias da montagem do Theatre Guild (Garrick Theatre, Nova York, 1922), cenário de Lee Simonson | Francis Bruguière (1879–1945) | 1922 (publicadas em 1923) | *R.U.R.*, Doubleday, Page & Co., 1923: https://archive.org/details/capekselverrur (Public Domain Mark 1.0), páginas n19, n82 e n9 | Domínio público (publicadas nos EUA em 1923; fotógrafo morto há mais de 70 anos). Recortadas para tirar a margem e a legenda. |
+
+## Lago Ládoga e Valaam (episódio 4)
+| Arquivo | Obra | Autor | Ano | Origem | Situação |
+| --- | --- | --- | --- | --- | --- |
+| `ladoga/valaam-1864-sul.jpg` | "Mosteiro de Valaam visto do sul" (litografia, com um vapor no cais) | anônimo | 1864 | *Валаамский монастырь*, São Petersburgo, 1864: https://archive.org/details/valaamskijmonastyr91 , página n249 | Domínio público (publicação russa de 1864). Recortada para tirar margem e legenda. |
+| `ladoga/valaam-1864-skit-sao-nicolau.jpg` | "Skit de São Nicolau" (litografia) | anônimo | 1864 | idem, página n285 | Domínio público. |
+| `ladoga/valaam-1889-horizonte.jpg` | "Vista geral de Valaam pelo norte" (xilogravura: o lago e a ilha no horizonte) | anônimo | 1889 | *Валаамский монастырь и его подвижники*, 2ª ed., 1889: https://archive.org/details/valaamskijmonastyriegopodvizhniki4 , página n21 | Domínio público (publicação russa de 1889). |
+| `ladoga/valaam-1889-sul.jpg` | "Vista geral do mosteiro pelo sul" (xilogravura) | anônimo | 1889 | idem, página n197 | Domínio público. |
+
+Também usado: `autores/leskov.jpg` (fotografia de 1875; ver `autores/FONTES.md`).
