@@ -19,6 +19,9 @@ const GRAVURA: Record<string, string> = {
   "06": "Bergkristall_B01_montanha",
 };
 const SIMBOLO: Record<string, string> = {
+  // os dois russos não têm gravuras no miolo: o símbolo vem da arte da capa (scripts/simbolos_das_capas.py)
+  "01": "Capa_01_assinaturas",
+  "02": "Capa_02_cavaleiro",
   "03": "Granit_G01_pedra",
   "04": "Kalkstein_K01_calcario",
   "05": "Turmalin_T03_piano_partitura",
@@ -118,28 +121,8 @@ export const StoryDocDickens: React.FC = () => (
 );
 
 // ---------------------------------------------------------------- 4 · capas de destaque
-/** Busto de cartola: cheio (ele) ou só o contorno (o outro). */
-const Cartola: React.FC<{ x: number; vazado?: boolean }> = ({ x, vazado }) => {
-  const p = vazado ? { fill: COR.verde, stroke: COR.dourado, strokeWidth: 8 } : { fill: COR.dourado, stroke: COR.dourado, strokeWidth: 8 };
-  return (
-    <g transform={`translate(${x},0)`} strokeLinejoin="round">
-      <path d="M-104,230 Q-100,120 0,112 Q100,120 104,230 Z" {...p} />
-      <ellipse cx={0} cy={50} rx={52} ry={62} {...p} />
-      <rect x={-56} y={-150} width={112} height={136} {...p} />
-      <ellipse cx={0} cy={-14} rx={92} ry={14} {...p} />
-    </g>
-  );
-};
-
-const Barco: React.FC = () => (
-  <g fill="none" stroke={COR.dourado} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round">
-    <path d="M-150,70 L150,70 Q130,140 80,146 L-90,146 Q-135,134 -150,70 Z" fill={COR.dourado} />
-    <path d="M0,60 L0,-170" />
-    <path d="M12,-160 L110,40 L12,46 Z" />
-    <path d="M-12,-130 L-12,46 L-96,46 Z" />
-    <path d="M-190,190 Q-140,160 -95,190 T0,190 T95,190 T190,190" />
-  </g>
-);
+// tamanho do símbolo dentro do círculo de 600 px (largura, altura), por livro
+const CAIXA: Record<string, [number, number]> = { "01": [500, 240], "02": [460, 460], "03": [480, 300], "04": [480, 300], "05": [420, 400], "06": [500, 300] };
 
 export const Destaque: React.FC<{ id: string }> = ({ id }) => (
   <Fundo>
@@ -147,21 +130,8 @@ export const Destaque: React.FC<{ id: string }> = ({ id }) => (
     <div style={{ position: "absolute", left: W / 2 - 300, top: H / 2 - 300, width: 600, height: 600, borderRadius: "50%", background: `radial-gradient(circle at 50% 40%, ${COR.verdeMedio}, ${COR.verde} 75%)`, boxShadow: `inset 0 0 0 5px ${COR.dourado}, inset 0 0 0 16px ${COR.verde}, inset 0 0 0 18px rgba(215,165,91,0.55)` }} />
     {id === "catalogo" ? (
       <Img src={staticFile("marca/escaravelho_logo_dourado_transparente.svg")} style={{ position: "absolute", left: W / 2 - 200, top: H / 2 - 150, width: 400 }} />
-    ) : SIMBOLO[id] ? (
-      <Gravura nome={SIMBOLO[id]} cor={COR.dourado} estilo={{ position: "absolute", left: W / 2 - 235, top: H / 2 - 215, width: 470, height: 400 }} />
     ) : (
-      <svg viewBox="-270 -270 540 540" width={540} height={540} style={{ position: "absolute", left: W / 2 - 270, top: H / 2 - 270 }}>
-        {id === "01" ? (
-          <g transform="translate(0,-28) scale(0.82)">
-            <Cartola x={78} vazado />
-            <Cartola x={-78} />
-          </g>
-        ) : (
-          <g transform="translate(0,-6) scale(0.95)">
-            <Barco />
-          </g>
-        )}
-      </svg>
+      <Gravura nome={SIMBOLO[id]} cor={COR.dourado} estilo={{ position: "absolute", left: W / 2 - CAIXA[id][0] / 2, top: H / 2 - 16 - CAIXA[id][1] / 2, width: CAIXA[id][0], height: CAIXA[id][1] }} />
     )}
     <div style={{ position: "absolute", left: 0, right: 0, top: H / 2 + 196, textAlign: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 34, letterSpacing: "0.3em", color: COR.dourado }}>{id === "catalogo" ? "" : `Nº ${id}`}</div>
   </Fundo>
