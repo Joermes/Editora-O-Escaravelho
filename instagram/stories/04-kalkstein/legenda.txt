@@ -1,0 +1,4 @@
+Story do livro nº 04: Kalkstein, de Adalbert Stifter.
+Figurinha de LINK (colar na faixa livre do terço de baixo): https://www.amazon.com.br/dp/B0HMJ5S7DT
+Texto sugerido para a figurinha: AMOSTRA GRÁTIS
+Frase no story (livros.json › chamada): O pároco mais pobre do lugar guarda uma roupa de linho fino. E espera as crianças na beira do riacho.
