@@ -139,8 +139,8 @@ const CenaAtelie: React.FC<PropsCena> = ({ dur, q }) => {
         <Cam dur={L} de={1.04} ate={1.16} dx={40}>
           <Svg>
             {/* a porta aberta: um retângulo de luz, e o escritor na contraluz */}
-            <path d={`M330,330 L750,330 L750,1380 L330,1380 Z`} fill="#D9C7A8" />
-            <path d={`M330,330 L750,330 L750,1380 L330,1380 Z`} fill="url(#luzPorta)" />
+            <path d={`M330,470 L750,470 L750,1380 L330,1380 Z`} fill="#D9C7A8" />
+            <path d={`M330,470 L750,470 L750,1380 L330,1380 Z`} fill="url(#luzPorta)" />
             <defs>
               <linearGradient id="luzPorta" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#F4E6C8" stopOpacity="0.9" />
@@ -149,7 +149,7 @@ const CenaAtelie: React.FC<PropsCena> = ({ dur, q }) => {
             </defs>
             <path d="M330,1380 L750,1380 L1000,1920 L80,1920 Z" fill="#D9C7A8" opacity={0.18} />
             <g transform={`translate(0,${-Math.abs(Math.sin(l / 3.4)) * 6})`}>
-              <Figura x={interpolate(l, [0, L], [600, 540])} y={1384} h={760} pose="casaco" cor="#0B0706" semente="karel" />
+              <Figura x={interpolate(l, [0, L], [600, 540])} y={1384} h={700} pose="casaco" cor="#0B0706" semente="karel" />
             </g>
           </Svg>
         </Cam>
@@ -212,11 +212,11 @@ const CenaIdeia: React.FC<PropsCena> = ({ dur, q }) => {
   const L = dur - (tFab - 2);
   return (
     <AbsoluteFill style={{ background: "#D8A99A" }}>
-      <Cam dur={L} de={1.14} ate={1.0} dx={-40}>
+      <Cam dur={L} de={1.3} ate={1.0} dx={-80} dy={40}>
         <AbsoluteFill style={{ background: "linear-gradient(180deg, #EBCDC2 0%, #D8A99A 55%, #6B4A3E 55.2%, #3A2620 100%)" }} />
         <Svg>
           {[0, 1, 2].map((k) => (
-            <circle key={k} cx={700 + k * 26 + l * 0.5} cy={520 - k * 70 - l * 0.9} r={34 + k * 16 + l * 0.12} fill="#6B4A3E" opacity={0.5 - k * 0.12} />
+            <circle key={k} cx={700 + k * 26 + l * 0.5} cy={520 - k * 70 - l * 1.6} r={34 + k * 16 + l * 0.3} fill="#6B4A3E" opacity={0.5 - k * 0.12} />
           ))}
           <path d="M100,1060 C240,930 420,880 560,920 C720,870 880,950 990,1060 Z" fill="#120C0A" />
           <rect x={410} y={770} width={260} height={170} fill="#120C0A" />
@@ -226,7 +226,7 @@ const CenaIdeia: React.FC<PropsCena> = ({ dur, q }) => {
             <rect key={i} x={((i * 46 + l * 1.6) % 552) + 250} y={1022} width={14} height={34} fill="#120C0A" />
           ))}
           {Array.from({ length: 9 }, (_, i) => (
-            <path key={i} d={`M-100,${1090 + i * 34} C200,${1080 + i * 34 + Math.sin(l / 18 + i) * 8} 700,${1100 + i * 34} 1200,${1086 + i * 34}`} stroke="#D8A99A" strokeWidth={2.5} fill="none" opacity={0.4 - i * 0.035} />
+            <path key={i} d={`M-100,${1090 + i * 34} C200,${1080 + i * 34 + Math.sin(l / 9 + i) * 16} 700,${1100 + i * 34} 1200,${1086 + i * 34}`} stroke="#D8A99A" strokeWidth={2.5} fill="none" opacity={0.4 - i * 0.035} />
           ))}
         </Svg>
       </Cam>
@@ -284,7 +284,7 @@ const CenaLaco: React.FC<PropsCena> = ({ dur, q }) => {
       <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.cafe} 10%, rgba(27,18,16,0) 26%, rgba(27,18,16,0) 62%, ${C.cafe} 78%)` }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1180 }}>
         <Entra em={tSem - 2}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: C.rosaClaro, textShadow: sombra }}>quem inventou?</div>
+          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: C.rosaClaro, background: "rgba(27,18,16,0.92)", padding: "6px 36px 14px", borderRadius: 14, boxShadow: "0 0 40px 30px rgba(27,18,16,0.9)" }}>quem inventou?</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo={SFX.soproLongo} em={tConv - 2} volume={0.25} />
@@ -302,8 +302,8 @@ const CenaLabori: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: C.cafe }}>
       <FundoCafe forca={0.08} />
-      <Cam dur={dur} de={1.0} ate={1.1}>
-        <div style={{ position: "absolute", left: 130, right: 130, top: 470, height: 620, transform: `scale(${1 - 0.72 * amassa}) rotate(${amassa * 160}deg) translateY(${amassa * 900}px)`, borderRadius: `${amassa * 50}%`, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.55)" }}>
+      <Cam dur={dur} de={0.94} ate={1.14} dx={50}>
+        <div style={{ position: "absolute", left: 130, right: 130, top: 470, height: 620, transform: `scale(${1 - 0.72 * amassa}) rotate(${-3 + (f / dur) * 5 + amassa * 160}deg) translateY(${amassa * 900}px)`, borderRadius: `${amassa * 50}%`, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.55)" }}>
           <Folha style={{ inset: 0 }} cor="#EFE6D2">
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: C.tinta }}>
               <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 44, opacity: prog(f, 6, 18) }}>Karel Čapek pensou em</div>
@@ -454,7 +454,7 @@ const CenaCapa: React.FC<PropsCena> = ({ dur, q }) => {
     const L = dur - (tRur - 2);
     return (
       <AbsoluteFill style={{ background: "#EFE6CF" }}>
-        <div style={{ position: "absolute", left: -60, top: 60, width: 1200, height: 1878, transform: `scale(${interpolate(l, [0, L], [1.0, 1.14], { ...clamp, easing: suave })}) rotate(${interpolate(l, [0, L], [-1.5, 0.5])}deg)`, transformOrigin: "50% 32%" }}>
+        <div style={{ position: "absolute", left: 110, top: 240, width: 860, height: 1346, transform: `scale(${interpolate(l, [0, L], [1.0, 1.07], { ...clamp, easing: suave })}) rotate(${interpolate(l, [0, L], [-1.2, 0.4])}deg)`, transformOrigin: "50% 30%" }}>
           <Img src={staticFile("historia/rur/folha-de-rosto-1920.jpg")} style={{ width: "100%", height: "100%" }} />
         </div>
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 40%, rgba(0,0,0,0) 55%, rgba(60,40,15,0.4) 100%)" }} />
@@ -683,10 +683,11 @@ const CenaCredito: React.FC<PropsCena> = ({ dur, q }) => {
 
 // ================================================================ 15. o ateliê vazio
 const CenaFim: React.FC<PropsCena> = ({ dur, q }) => {
+  const f = useCurrentFrame();
   return (
     <AbsoluteFill>
-      <Cam dur={dur} de={1.12} ate={1.0} dx={30}>
-        <Atelie luz={0.45}>
+      <Cam dur={dur} de={1.3} ate={1.0} dx={60}>
+        <Atelie luz={interpolate(f, [0, dur], [0.85, 0.2], clamp)}>
           <Cavalete x={610} y={760} pintura={1} />
           {/* o banco vazio e o pincel pousado */}
           <rect x={420} y={1210} width={150} height={16} fill="#0B0706" />
