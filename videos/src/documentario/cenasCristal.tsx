@@ -69,7 +69,7 @@ const Rotulo: React.FC<{ em?: number; texto: string; cor?: string; y?: number; f
 const anda = (f: number, dur: number) => interpolate(f, [0, dur], [0, 1], { ...clamp, easing: suave });
 
 /** Ilustração da edição impressa no papel (o branco do desenho some no papel), com câmera contínua. */
-const NoPapel: React.FC<{ il: Il; dur: number; largura?: number; cy?: number; de?: number; ate?: number; dx?: number; dy?: number; noite?: number; children?: React.ReactNode }> = ({ il, dur, largura = 980, cy = 810, de = 1.0, ate = 1.1, dx = 0, dy = 0, noite = 0, children }) => {
+const NoPapel: React.FC<{ il: Il; dur: number; largura?: number; cy?: number; de?: number; ate?: number; dx?: number; dy?: number; noite?: number; children?: React.ReactNode }> = ({ il, dur, largura = 980, cy = 810, de = 1.0, ate = 1.16, dx = 0, dy = 0, noite = 0, children }) => {
   const f = useCurrentFrame();
   const [arq, w, h] = IL[il];
   const alt = (largura * h) / w;
@@ -278,15 +278,18 @@ const CenaCarta: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#1E150C" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 42%, #5A3B1E, #1C1108 80%)" }} />
-      <div style={{ position: "absolute", left: 100, right: 100, top: 330, height: 980, transform: `rotate(${-1.2 + 0.6 * anda(f, dur)}deg) scale(${1 + 0.05 * anda(f, dur)})` }}>
+      <div style={{ position: "absolute", left: 100, right: 100, top: 330, height: 980, transform: `rotate(${-1.6 + 1.2 * anda(f, dur)}deg) scale(${0.98 + 0.12 * anda(f, dur)}) translateY(${30 - 60 * anda(f, dur)}px)` }}>
         <Folha style={{ inset: 0 }} cor="#EDE3C9">
           <div style={{ position: "absolute", inset: "60px 64px", color: PAPEL.tinta }}>
-            <div style={{ fontFamily: TITULO, fontSize: 28, letterSpacing: "0.2em" }}>STIFTER A SIMONY, NO DIA SEGUINTE</div>
-            <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 70, lineHeight: 1.3, marginTop: 70 }}>
+            <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 50, textAlign: "right" }}>
+              <Escrita linhas={["19 de agosto de 1871"]} inicio={2} fim={Math.max(30, tA - 30)} />
+            </div>
+            <div style={{ fontFamily: TITULO, fontSize: 28, letterSpacing: "0.2em", marginTop: 40, opacity: prog(f, Math.max(30, tA - 26), Math.max(44, tA - 10)) }}>STIFTER A SIMONY, NO DIA SEGUINTE</div>
+            <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 70, lineHeight: 1.3, marginTop: 50 }}>
               <Escrita linhas={["“Agora eu imaginei", "as crianças de ontem", "dentro dessa cúpula"]} inicio={tA} fim={q("cúpula") + 8} />
               <Escrita linhas={["azul de gelo.”"]} inicio={q("azul") - 2} fim={dur - 10} corTinta="#1F5F9E" />
             </div>
-            <div style={{ position: "absolute", left: 0, bottom: 0, fontFamily: TITULO, fontSize: 22, letterSpacing: "0.18em", color: "#7A6440" }}>CARTA DE SIMONY A EMIL KUH, 1871 · TRADUÇÃO NOSSA</div>
+            <div style={{ position: "absolute", left: 0, bottom: 0, fontFamily: TITULO, fontSize: 22, letterSpacing: "0.18em", color: "#7A6440" }}>SIMONY A EMIL KUH · TRADUÇÃO NOSSA</div>
           </div>
         </Folha>
       </div>
@@ -316,10 +319,10 @@ const CenaRevista: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: "#1E150C" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 50% at 50% 42%, #5A3B1E, #1C1108 80%)" }} />
-      <div style={{ position: "absolute", left: 130, right: 130, top: 380, height: 860, transform: `translateX(${-troca * 1300}px) rotate(${-2 - troca * 8}deg) scale(${1 + 0.04 * u})`, boxShadow: "0 30px 60px rgba(0,0,0,0.55)" }}>
+      <div style={{ position: "absolute", left: 130, right: 130, top: 380, height: 860, transform: `translateX(${-troca * 1300}px) translateY(${20 - 40 * u}px) rotate(${-3 + 2 * u - troca * 8}deg) scale(${0.98 + 0.1 * u})`, boxShadow: "0 30px 60px rgba(0,0,0,0.55)" }}>
         <Cartao topo="DIE GEGENWART" data="DEZEMBRO DE 1845" titulo="Der heilige Abend" traducao="(A Noite Santa)" />
       </div>
-      <div style={{ position: "absolute", left: 130, right: 130, top: 380, height: 860, transform: `translateX(${(1 - troca) * 1300}px) rotate(${1.5 + (1 - troca) * 8}deg) scale(${1 + 0.04 * u})`, boxShadow: "0 30px 60px rgba(0,0,0,0.55)" }}>
+      <div style={{ position: "absolute", left: 130, right: 130, top: 380, height: 860, transform: `translateX(${(1 - troca) * 1300}px) translateY(${20 - 40 * u}px) rotate(${2 - 1.5 * u + (1 - troca) * 8}deg) scale(${0.98 + 0.1 * u})`, boxShadow: "0 30px 60px rgba(0,0,0,0.55)" }}>
         <Cartao topo="BUNTE STEINE" data="1853" titulo="Bergkristall" traducao="(Cristal de Rocha)" cor="#F3ECDA" />
       </div>
       <Som arquivo={SFX.pagina} em={2} volume={0.4} />
@@ -334,7 +337,7 @@ const CenaPergunta: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 60% at 50% 48%, ${A.azulFundo}, ${A.noite} 78%)` }}>
       <AbsoluteFill style={{ opacity: 0.35 + 0.35 * prog(f, 0, 20) }}>
-        <GeloAzul dur={dur} largura={700} de={0.98} ate={1.08} forca={0.6} />
+        <GeloAzul dur={dur} largura={700} de={0.96} ate={1.2} forca={0.6} />
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
         <Entra em={0} dur={10}>
