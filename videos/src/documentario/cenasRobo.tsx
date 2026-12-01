@@ -281,10 +281,10 @@ const CenaLaco: React.FC<PropsCena> = ({ dur, q }) => {
           ))}
         </div>
       ))}
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.cafe} 10%, rgba(27,18,16,0) 26%, rgba(27,18,16,0) 62%, ${C.cafe} 78%)` }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.cafe} 11%, rgba(27,18,16,0) 24%, rgba(27,18,16,0) 46%, ${C.cafe} 57%)` }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1180 }}>
         <Entra em={tSem - 2}>
-          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: C.rosaClaro, background: "rgba(27,18,16,0.92)", padding: "6px 36px 14px", borderRadius: 14, boxShadow: "0 0 40px 30px rgba(27,18,16,0.9)" }}>quem inventou?</div>
+          <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 60, color: C.rosaClaro, textShadow: sombra }}>quem inventou?</div>
         </Entra>
       </AbsoluteFill>
       <Som arquivo={SFX.soproLongo} em={tConv - 2} volume={0.25} />
