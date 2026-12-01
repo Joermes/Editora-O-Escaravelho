@@ -27,14 +27,25 @@ Leia também: `docs/PLANO_INSTAGRAM.md` (formatos e regras de conteúdo), `docs/
 9. **Ritmo:** calmo, mas nunca parado (metas na seção 4).
 
 ## 2. Roteiro e gancho
-- **O 1º quadro já tem movimento e conteúdo**: nada de preto, logo parado ou fade longo. O título e o gancho aparecem no 1º segundo.
-- **Gancho verbal/escrito em até 2 s**: uma promessa ou estranheza concreta ("Um homem acorda e encontra outro igual a ele, até no nome").
-- **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: o ano que corre para trás na linha do tempo; "o que acontece com as crianças na neve?").
-- **Duração: sempre abaixo de 3 minutos** (decisão do Mestre, 01/12/2026). O Instagram só recomenda a não seguidores Reels de até 3 min; de 3 a 20 min o vídeo só chega a quem já segue. Planejar no máximo ~2 min 50 s. Mais longo só se cada trecho a mais abrir e pagar um laço próprio; a retenção até o fim vale mais que a duração.
-- **Duas aberturas** quando der: mesmo corpo, 3 primeiros segundos diferentes, para testar qual segura mais.
-- **Sem spoiler do final** (formato "Em 30 segundos").
-- **Fecho que emenda no começo** quando der (a mesma imagem/cena do 1º quadro antes da chamada), para o replay.
-- **CTA concreto**: "leia a amostra grátis · nº XX no link da bio". Nunca Kindle Unlimited; nunca "inédito"/"primeira tradução" (ver CLAUDE.md).
+Regras de 01/12/2026, depois que os Reels caíram de 124 e 92 visualizações para 14, 13, 8, 4 e 0: abríamos devagar (fundo escuro, fade, uma palavra só como "Londres," ou "Em 1872") e o público de teste, que não nos conhece, passava no primeiro segundo. Diagnóstico completo em `docs/PLANO_INSTAGRAM.md`.
+- **O quadro 1 já é o melhor quadro**: nada de tela escura, fade de entrada, logo ou título do selo antes do conteúdo. Texto grande e legível no quadro 0 (ele vira a capa no feed), com a cena já montada e a câmera já em movimento.
+- **Conflito ou promessa em até 1,5 s**, numa frase concreta e estranha ("Ele chegou ao trabalho e encontrou outro homem igual a ele, sentado na mesa dele."). Contexto (data, cidade, autor) só depois.
+- **Voz ou som desde o segundo 0**, sem introdução musical: a primeira palavra da narração começa no quadro 0.
+- **Movimento ou mudança visual a cada 2 a 3 s nos primeiros 6 s** (troca de gravura, virada de página, corte, câmera).
+- **Laço aberto**: abra uma pergunta cedo e feche perto do fim (ex.: "o que acontece com as crianças na neve?").
+- **Duração a serviço do vídeo.** O que não se negocia é o gancho; a duração é a que o vídeo precisa para dar vontade de ler ("não é sobre duração, é sobre gancho", Mestre, 01/12). Reels de livro costumam caber em 15 a 30 s e podem passar disso quando o tempo a mais constrói desejo; teto geral de 3 minutos.
+- **Formato aprovado, com variação**: manter a base (livro já aberto, frase na página, gravura em cena) e variar um pouco a cada vídeo: enquadramento, o que sobe da página, fecho, trilha.
+- **Fim que convida a rever**: loop (a última imagem conversa com a primeira) ou a pergunta da legenda. Nos Reels de livro a vinheta do besouro sai do fim; o logo entra pequeno no quadro da chamada.
+- **Duas aberturas por Reels**: mesmo corpo, primeira frase e primeiro quadro diferentes (`reels.mp4` e `reels_b.mp4`), dizendo qual é a recomendada.
+- **Sem spoiler do final.**
+- **CTA concreto e curto**: "Comente X" ou "nº XX no link da bio". Nunca Kindle Unlimited; nunca "inédito"/"primeira tradução" (ver CLAUDE.md).
+- Revisão do gancho: `scripts/folha_gancho.py` (quadro 0 e quadro de 1,5 s de cada Reels, lado a lado).
+
+### 2a. Nos documentários (mesmas regras, mais estas; Mestre, 01/12/2026)
+- **A frase mais forte do episódio no segundo 0**, de preferência a revelação ou o paradoxo ("Dostoiévski esperava a vez de ser fuzilado: faltava um minuto. E um dos presos sabia que ninguém ia morrer."), dita até 1,5 s.
+- **Por volta de 1/3 e de 2/3 do vídeo, um gancho novo** (pergunta aberta ou "mas o que ninguém sabia...") para segurar quem já está vendo.
+- **Duração abaixo de 3 minutos** (faixa em que o Instagram recomenda o Reel a quem não segue o perfil); cada trecho a mais precisa abrir e pagar um laço próprio.
+- **Duas aberturas por episódio**, com a recomendada marcada. No código: `documentarios.json › aberturas` (lista com `id`, `fala`, `recomendada`, `texto` "topo" ou "base" e `planos`, que são trechos de cenas do próprio episódio vistos a partir de um `quadro`, cada um entrando numa `palavra`; `congelar` para a cena ficar parada e não trazer texto dela por baixo da frase). Cada gancho é gravado à parte com `python3 scripts/gerar_voz.py <id> --abertura <a>`, e a narração principal fica intacta. `Doc-<id>` usa a recomendada; `Doc-<id>-abertura-<a>` renderiza cada uma. A frase inteira fica na tela desde o quadro 0, com a palavra dita acesa em dourado; a legenda de baixo some durante o gancho. Escolher `texto` pelo lado da imagem com céu ou chão vazio. `volume` iguala a altura do gancho à da narração (medir com `ffmpeg -af ebur128`). Na fila: `reels.mp4` (recomendada) e `reels_abertura_b.mp4`.
 
 ## 3. Câmera, composição, montagem
 - **Nenhum plano parado; todo movimento com motivo**: push-in (aproximar) para tensão e revelação, pull-out para contexto e fecho, pan lateral para acompanhar a leitura, tilt para descer do céu à água (o reflexo, o "duplo").
@@ -105,15 +116,18 @@ O que já passou e não pode passar de novo:
 Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só nas trocas de mundo; o resto é corte seco.
 
 ## 8. Checklist antes de entregar
-- [ ] 1º quadro com movimento e conteúdo; gancho escrito em ≤ 2 s?
+- [ ] Quadro 0 é o melhor quadro (claro, texto grande, sem fade nem logo)? Conflito ou promessa em ≤ 1,5 s? Voz desde o segundo 0?
+- [ ] Mudança visual a cada 2 a 3 s nos primeiros 6 s?
+- [ ] Documentário: a frase mais forte (revelação ou paradoxo) no segundo 0? Gancho novo perto de 1/3 e de 2/3?
 - [ ] Laço aberto e fechado? Fim emenda no começo?
 - [ ] Régua de ritmo nas metas da seção 4?
 - [ ] Toda cena com parallax/movimento de câmera com motivo?
 - [ ] Texto fora das faixas de interface, legível, ≤ 16 palavras por tela?
 - [ ] Todo fato com fonte em `docs/fontes.md`? Nada de "inédito"/"primeira"?
 - [ ] Som em cada ação, ambiência contínua, silêncio antes da revelação?
-- [ ] Fecho com "nº XX no link da bio" e vinheta curta?
-- [ ] Duração abaixo de 3 min (de preferência até 2 min 50 s), e cada trecho segurando até o fim?
+- [ ] Fecho curto com a chamada, em loop ou com a pergunta da legenda (sem vinheta no fim dos Reels de livro)?
+- [ ] Duração justificada (cada trecho constrói vontade de ler)? Duas aberturas entregues, com a recomendada marcada?
+- [ ] Documentário: abaixo de 3 min, com fecho "nº XX no link da bio" e vinheta curta?
 - [ ] Alguém mandaria este vídeo a um amigo? Se não, o gancho ainda está fraco.
 - [ ] Arquivo limpo, sem marca d'água ou material de terceiros?
 - [ ] Folha de quadros do MP4 final conferida?

@@ -7,6 +7,15 @@ Responda sempre em português do Brasil, direto. Trabalhe em `videos/` (Remotion
 ## Missão
 Nova linha de vídeos em estilo documental, com o canal Tinocando TV como **referência de linguagem** (entretenimento educativo, acessível, narrativa forte), não como molde. Objetivo: **crescer o perfil**. O livro entra só num gancho curto no fim ("essa história continua em O Duplo · nº 01 no link da bio"). Temas na órbita dos nossos autores e do mundo deles (Rússia e Europa Central do século 19, vidas de escritores, invenções, episódios históricos), podendo ir além do catálogo: isso também alimenta futuros livros autorais do selo. Duração: a que a história pedir para prender até o fim, sempre abaixo de 3 minutos (limite em que o Instagram recomenda o Reel a quem não segue o perfil; decisão de 01/12/2026).
 
+## O começo decide tudo (regras do Mestre, 01/12/2026)
+O público de teste do Instagram, que não conhece a conta, passa no primeiro segundo: com abertura lenta (tela escura, fade, uma palavra só como "Londres,") os Reels caíram de 124 para 0 visualizações. Postagem passa a ser 1 por dia. Em todo documentário:
+1. O quadro 0 já é o melhor quadro: nada de tela escura, fade de entrada, vinheta ou título antes do conteúdo; texto grande e legível no quadro 0 (vira a capa).
+2. Em até 1,5 s, a frase mais forte do episódio, concreta e estranha, de preferência a revelação ou o paradoxo; não contexto (data, cidade, nome). Contexto vem depois.
+3. Voz desde o segundo 0, sem introdução musical.
+4. Nos primeiros 6 s, uma mudança visual a cada 2 a 3 s.
+5. Por volta de 1/3 e 2/3 do vídeo, um novo gancho (pergunta aberta ou "mas o que ninguém sabia...").
+6. Duas aberturas por episódio; marcar a recomendada (`documentarios.json › aberturas`, detalhes na skill, seção 2a).
+
 ## Padrão de qualidade
 Motion e edição de alto nível, detalhado e cuidadoso: gravuras e fotos de época recortadas em camadas com parallax 2.5D e câmera com motivo; mapas animados; tipografia cinética; película e papel; transições motivadas; legenda palavra a palavra (`src/doc/narracao.tsx`); desenho de som (ambiência, efeito em cada ação, silêncio antes da revelação, trilha que abaixa sob a voz); identidade da marca e vinheta curta no fim. Revisar com `scripts/medir_ritmo.py`, `scripts/folha_de_quadros.py` e o checklist da skill. Mostrar a folha de quadros ao Mestre antes do render final.
 

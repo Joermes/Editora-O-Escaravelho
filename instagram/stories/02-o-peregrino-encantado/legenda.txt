@@ -1,0 +1,4 @@
+Story do livro nº 02: O Peregrino Encantado, de Nikolai Leskov.
+Figurinha de LINK (colar na faixa livre do terço de baixo): https://www.amazon.com.br/dp/B0HGCKYY1N
+Texto sugerido para a figurinha: AMOSTRA GRÁTIS
+Frase no story (livros.json › chamada): “Você vai perecer muitas vezes e nunca vai perecer.”

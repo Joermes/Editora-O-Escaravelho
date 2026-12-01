@@ -1,0 +1,3 @@
+Story do catálogo pelo número (livros 01 a 06).
+Figurinha de LINK (colar na faixa livre do terço de baixo): https://editoraoescaravelho.github.io/
+Texto sugerido para a figurinha: VER O CATÁLOGO

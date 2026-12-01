@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera a narração de uma ponte (src/pontes.json › roteiro) no ElevenLabs, numa tomada só, com os tempos de cada palavra.
 
-Uso (de dentro de videos/):  python3 scripts/gerar_voz.py <id-da-ponte> [--voz <voice_id>] [--refazer]
+Uso (de dentro de videos/):  python3 scripts/gerar_voz.py <id-da-ponte> [--voz <voice_id>] [--refazer] [--abertura <id>]
 Grava public/audio/voz/<id>.mp3 e src/narracao/<id>.json com:
   batidas: início/fim (s) de cada batida do roteiro (os cortes do vídeo ficam presos a esses tempos)
   palavras: cada palavra com início/fim (legenda sincronizada)
@@ -27,6 +27,14 @@ ponte = next(p for p in candidatos if p["id"] == ident)
 voz = args[args.index("--voz") + 1] if "--voz" in args else ponte["voz"]["id"]
 modelo = ponte["voz"].get("modelo", "eleven_v3")
 roteiro = ponte["roteiro"]
+# --abertura <id>: grava só o gancho de abertura (documentarios.json › aberturas), numa tomada curta à parte;
+# a narração principal fica intacta e o vídeo toca o gancho antes dela
+proxima = None
+if "--abertura" in args:
+    ab = next(a for a in ponte["aberturas"] if a["id"] == args[args.index("--abertura") + 1])
+    proxima = roteiro[0]["fala"]
+    roteiro = [{"id": "gancho", "fala": ab["fala"], **({"tag": ab["tag"]} if ab.get("tag") else {})}]
+    ident = f"{ident}-abertura-{ab['id']}"
 # tags de entrega do eleven_v4/v3 (pontes.json › roteiro › tag): valem até a próxima, então só onde a entrega muda
 texto = " ".join((f"[{b['tag']}] " if b.get("tag") else "") + b["fala"] for b in roteiro)
 marca = hashlib.sha1((voz + modelo + texto).encode()).hexdigest()[:12]
@@ -39,6 +47,8 @@ if indice.exists() and mp3.exists() and "--refazer" not in args and json.loads(i
     sys.exit(0)
 
 corpo = {"text": texto, "model_id": modelo, "language_code": "pt"}
+if proxima:
+    corpo["next_text"] = proxima  # entonação de quem continua a frase seguinte, não de quem encerra
 r = subprocess.run(
     ["curl", "-sf", "-X", "POST", f"https://api.elevenlabs.io/v1/text-to-speech/{voz}/with-timestamps?output_format=mp3_44100_128",
      "-H", f"xi-api-key: {os.environ.get('ELEVENLABS_API_KEY', 'proxy')}", "-H", "Content-Type: application/json", "-d", json.dumps(corpo)],

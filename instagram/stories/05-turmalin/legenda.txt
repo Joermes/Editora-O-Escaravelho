@@ -1,0 +1,4 @@
+Story do livro nº 05: Turmalin, de Adalbert Stifter.
+Figurinha de LINK (colar na faixa livre do terço de baixo): https://www.amazon.com.br/dp/B0HNK9N7V8
+Texto sugerido para a figurinha: AMOSTRA GRÁTIS
+Frase no story (livros.json › chamada): A turmalina é escura, e o que aqui se conta é muito escuro.

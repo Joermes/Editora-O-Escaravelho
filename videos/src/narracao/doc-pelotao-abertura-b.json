@@ -1,0 +1,106 @@
+{
+ "arquivo": "audio/voz/doc-pelotao-abertura-b.mp3",
+ "duracao": 6.269,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "5ecff03e1da3",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "gancho",
+   "inicio": 0.0,
+   "fim": 6.24,
+   "palavras": [
+    0,
+    17
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Dostoiévski",
+   "inicio": 0.0,
+   "fim": 0.8
+  },
+  {
+   "t": "tinha",
+   "inicio": 0.88,
+   "fim": 1.2
+  },
+  {
+   "t": "um",
+   "inicio": 1.36,
+   "fim": 1.44
+  },
+  {
+   "t": "minuto",
+   "inicio": 1.52,
+   "fim": 2.0
+  },
+  {
+   "t": "de",
+   "inicio": 2.04,
+   "fim": 2.08
+  },
+  {
+   "t": "vida.",
+   "inicio": 2.16,
+   "fim": 2.72
+  },
+  {
+   "t": "E",
+   "inicio": 2.96,
+   "fim": 3.04
+  },
+  {
+   "t": "usou",
+   "inicio": 3.12,
+   "fim": 3.36
+  },
+  {
+   "t": "esse",
+   "inicio": 3.44,
+   "fim": 3.52
+  },
+  {
+   "t": "minuto",
+   "inicio": 3.6,
+   "fim": 4.0
+  },
+  {
+   "t": "para",
+   "inicio": 4.08,
+   "fim": 4.16
+  },
+  {
+   "t": "abraçar",
+   "inicio": 4.24,
+   "fim": 4.64
+  },
+  {
+   "t": "os",
+   "inicio": 4.72,
+   "fim": 4.88
+  },
+  {
+   "t": "dois",
+   "inicio": 4.96,
+   "fim": 5.12
+  },
+  {
+   "t": "amigos",
+   "inicio": 5.2,
+   "fim": 5.6
+  },
+  {
+   "t": "ao",
+   "inicio": 5.64,
+   "fim": 5.68
+  },
+  {
+   "t": "lado.",
+   "inicio": 5.76,
+   "fim": 6.24
+  }
+ ]
+}

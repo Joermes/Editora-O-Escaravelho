@@ -1,11 +1,13 @@
 import React from "react";
 import { Composition, Still } from "remotion";
+import { StoriesStills } from "./stories/Stories";
 import { Vinheta } from "./Vinheta";
 import { VINHETA_ANIMADA_DURACAO_S, VinhetaAnimada } from "./VinhetaAnimada";
 import { ComecoDoLivro, metadataComeco } from "./formatos/ComecoDoLivro";
 import { POSTS } from "./carrossel/posts";
 import { ComecoVivo, IDS_COMECO_VIVO, quadrosComecoVivo } from "./filmes/ComecoVivo";
 import { DUPLO_VIVO_QUADROS, DuploVivo } from "./filmes/DuploVivo";
+import { FolheiaGancho, IDS_FOLHEIA_GANCHO, quadrosFolheiaGancho } from "./filmes/FolheiaGancho";
 import { FOLHEIA_QUADROS, FolheiaVivo } from "./filmes/FolheiaVivo";
 import { MAR_VIVO_QUADROS, MarVivo } from "./filmes/MarVivo";
 import { LIVRO_VIVO_QUADROS, LivroVivo } from "./filmes/LivroVivo";
@@ -82,8 +84,13 @@ export const RemotionRoot: React.FC = () => {
       {POSTS.map((p) => (
         <Still key={p.id} id={`Post-${p.id}`} component={p.componente} width={p.largura * p.slides} height={p.altura} />
       ))}
+      {/* Stories e capas de destaque (PNG 1080×1920): scripts/gerar_stories.py */}
+      <StoriesStills />
       {/* Filmes em 3D (src/filmes): o livro pop-up. Renderizar com --gl=swangle */}
       <Composition id="Filme-cristal" component={LivroVivo} durationInFrames={LIVRO_VIVO_QUADROS} fps={30} width={1080} height={1920} />
+      {IDS_FOLHEIA_GANCHO.map((id) => (
+        <Composition key={id} id={`Filme-${id}`} component={FolheiaGancho} durationInFrames={600} fps={30} width={1080} height={1920} defaultProps={{ reel: id }} calculateMetadata={({ props }) => ({ durationInFrames: quadrosFolheiaGancho(props.reel) })} />
+      ))}
       <Composition id="Filme-bergkristall-73" component={FolheiaVivo} durationInFrames={FOLHEIA_QUADROS} fps={30} width={1080} height={1920} />
       <Composition id="Filme-odisseia-peregrino" component={MarVivo} durationInFrames={MAR_VIVO_QUADROS} fps={30} width={1080} height={1920} />
       <Composition id="Filme-medico-duplo" component={DuploVivo} durationInFrames={DUPLO_VIVO_QUADROS} fps={30} width={1080} height={1920} />
@@ -96,8 +103,14 @@ export const RemotionRoot: React.FC = () => {
       ))}
       {/* Documentários (src/documentarios.json) */}
       {IDS_DOCS.map((id) => (
-        <Composition key={id} id={`Doc-${id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc)).total })} />
+        <Composition key={id} id={`Doc-${id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc), props.abertura).total })} />
       ))}
+      {/* cada abertura do documentário em composição própria (a recomendada também é a Doc-<id>) */}
+      {IDS_DOCS.flatMap((id) =>
+        (docPorId(id).aberturas ?? []).map((a) => (
+          <Composition key={`${id}-${a.id}`} id={`Doc-${id}-abertura-${a.id}`} component={Documentario} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{ doc: id, abertura: a.id }} calculateMetadata={({ props }) => ({ durationInFrames: planoDoc(docPorId(props.doc), props.abertura).total })} />
+        )),
+      )}
     </>
   );
 };
