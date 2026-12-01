@@ -45,3 +45,15 @@ O livro tem cenas duras. Iván conta que matou um homem num duelo de chicote, qu
 Trabalhei direto do original de 1873, sem passar por versões em francês ou inglês. As notas de rodapé ficaram no mínimo: patentes, medidas, alguns termos da vida na estepe. Onde o próprio texto se explica, não coloquei nada.
 
 O. S.
+
+## Trechos-chave usados nos Reels (posts 40 e 41)
+
+Tirados dos EPUBs que o Mestre enviou em 30/11/2026 (os livros inteiros não ficam no repositório). Os cortes entre frases estão marcados com […].
+
+### O Duplo, fim do capítulo V
+
+O desconhecido estava sentado diante dele, também de capote e de chapéu, na cama dele mesmo, sorrindo de leve e, apertando um pouco os olhos, acenava-lhe com a cabeça amigavelmente. O senhor Goliádkin quis gritar, mas não pôde — protestar de algum modo, mas as forças não chegaram. […] O senhor Goliádkin reconheceu completamente o seu amigo noturno. O amigo noturno dele não era outro senão ele mesmo — o próprio senhor Goliádkin, um outro senhor Goliádkin, mas completamente igual a ele mesmo — numa palavra, o que se chama o duplo dele em todos os aspectos.
+
+### O Peregrino Encantado, capítulo II
+
+[…] naquela mesma noite veio até mim, em visão, esse monge que eu tinha açoitado até a morte […]. Digo: “O que você quer de mim? Vá embora!” E ele responde: “Você”, diz, “decidiu minha vida sem penitência.” […] “Pois aqui”, diz, “está o sinal para você: você vai perecer muitas vezes e nunca vai perecer, até que chegue a sua real perdição […].” […] Ele desapareceu, e eu acordei e esqueci tudo aquilo, e nem imaginava que todas essas perdições fossem, logo em seguida, começar de fato uma atrás da outra.
