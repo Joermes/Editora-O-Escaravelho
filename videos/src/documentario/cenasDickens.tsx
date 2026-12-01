@@ -428,9 +428,9 @@ const CenaLancamento: React.FC<PropsCena> = ({ dur, q }) => {
         <Folha style={{ inset: -40 }} cor="#E9DEC4" />
         {/* pilha de exemplares vermelhos que cresce */}
         <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-          {Array.from({ length: 18 }, (_, i) => {
+          {Array.from({ length: 14 }, (_, i) => {
             const u = prog(f, tSeis - 4 + i * 1.5, tSeis + 4 + i * 1.5);
-            return <rect key={i} x={300 + (i % 2) * 8} y={1300 - i * 34 - (1 - u) * 300} width={480} height={30} rx={3} fill={i % 2 ? "#8E2B1E" : "#A23424"} stroke="#5C1E14" strokeWidth={2} opacity={u} />;
+            return <rect key={i} x={300 + (i % 2) * 8} y={1390 - i * 34 - (1 - u) * 300} width={480} height={30} rx={3} fill={i % 2 ? "#8E2B1E" : "#A23424"} stroke="#5C1E14" strokeWidth={2} opacity={u} />;
           })}
         </svg>
       </AbsoluteFill>
@@ -733,10 +733,10 @@ const CenaStifter: React.FC<PropsCena> = ({ dur, q }) => {
       <Folha style={{ inset: -40 }} cor="#E9DEC4" />
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, tVes], [1.0, 1.08])})` }}>
         {/* à esquerda, Londres 1843 (Leech); à direita, 1845 (a montanha da nossa edição); entre eles, a linha do tempo */}
-        <div style={{ position: "absolute", left: 120, top: 640, width: 380, height: 540, background: "#EFE6D2", padding: 12, boxSizing: "border-box", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: "rotate(-3deg)" }}>
+        <div style={{ position: "absolute", left: 170, top: 660, width: 340, height: 490, background: "#EFE6D2", padding: 12, boxSizing: "border-box", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: "rotate(-3deg)" }}>
           <Img src={staticFile("historia/carol/leech-scrooge-e-bob.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
-        <div style={{ position: "absolute", left: 580, top: 640, width: 380, height: 540, background: "#EEF2F3", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 570, top: 660, width: 340, height: 490, background: "#EEF2F3", boxShadow: "0 20px 40px rgba(60,40,15,0.35)", transform: `rotate(3deg) translateY(${(1 - direita) * 60}px)`, opacity: direita, overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 10, background: "#1E3546", ...mascara("Bergkristall_B01_montanha") }} />
         </div>
         <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
