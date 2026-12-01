@@ -10,7 +10,7 @@ raiz=pathlib.Path(__file__).resolve().parent.parent
 mp4, saida, ID = sys.argv[1], sys.argv[2], sys.argv[3]
 doc=next(x for x in json.load(open(raiz/"src/documentarios.json"))["documentarios"] if x["id"]==ID)
 nar=json.load(open(raiz/"src/narracao"/f"{ID}.json"))
-DUR={"tinta":14,"fenda":12,"clarao":12,"pagina":14}
+DUR={"tinta":14,"fenda":12,"clarao":12,"pagina":14,"dissolve":24}
 FPS=30; acc=0; ini=[]
 for b,bt in zip(doc["roteiro"],nar["batidas"]):
     acc+=b.get("pausa",0); ini.append(round((bt["inicio"]+acc)*FPS))

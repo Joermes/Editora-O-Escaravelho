@@ -379,7 +379,7 @@
      "fala": "Aqui no Escaravelho, estamos traduzindo do tcheco outro livro de Karel Čapek: Krakatit.",
      "tag": "warmly",
      "pausa": 0.4,
-     "transicao": "clarao"
+     "transicao": "dissolve"
     },
     {
      "id": "premissa",

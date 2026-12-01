@@ -105,14 +105,14 @@ const Atelie: React.FC<{ children?: React.ReactNode; luz?: number }> = ({ childr
     <AbsoluteFill style={{ background: `linear-gradient(180deg, rgb(${58 + 50 * luz},${40 + 34 * luz},${32 + 28 * luz}) 0%, rgb(${42 + 40 * luz},${28 + 26 * luz},${24 + 20 * luz}) 62%, #1B1210 100%)` }} />
     <Svg>
       {/* janelão de ateliê, luz fria da manhã */}
-      <rect x={110} y={450} width={400} height={520} fill={`rgba(206,222,226,${0.4 + 0.5 * luz})`} />
+      <rect x={110} y={520} width={400} height={480} fill={`rgba(206,222,226,${0.4 + 0.5 * luz})`} />
       {[1, 2].map((k) => (
-        <rect key={k} x={110 + k * 133 - 5} y={450} width={10} height={520} fill="#1B1210" />
+        <rect key={k} x={110 + k * 133 - 5} y={520} width={10} height={480} fill="#1B1210" />
       ))}
       {[1, 2, 3].map((k) => (
-        <rect key={k} x={110} y={450 + k * 130 - 5} width={400} height={10} fill="#1B1210" />
+        <rect key={k} x={110} y={520 + k * 120 - 5} width={400} height={10} fill="#1B1210" />
       ))}
-      <rect x={100} y={440} width={420} height={540} fill="none" stroke="#1B1210" strokeWidth={14} />
+      <rect x={100} y={510} width={420} height={500} fill="none" stroke="#1B1210" strokeWidth={14} />
       {/* assoalho */}
       <path d={`M-200,1330 L1300,1330 L1300,${H} L-200,${H} Z`} fill="#15100D" />
       {Array.from({ length: 9 }, (_, i) => (
@@ -261,7 +261,7 @@ const CenaPincel: React.FC<PropsCena> = ({ dur, q }) => {
         <AbsoluteFill style={{ background: "linear-gradient(180deg, #6B4A3E, #3A2820 70%, #1B1210)" }} />
         <Svg>
           {/* a tela, de perto */}
-          <Cavalete x={600} y={500} s={1.45} pintura={pintura} />
+          <Cavalete x={610} y={580} s={1.4} pintura={pintura} />
           {/* o pintor de perfil: cabeça, ombro, braço que pinta, pincel atravessado na boca */}
           <g transform="translate(300,800)">
             <path d="M-170,620 C-170,360 -110,250 0,230 C110,250 170,360 170,620 Z" fill="#0B0706" />
@@ -314,7 +314,7 @@ const CenaPalavra: React.FC<PropsCena> = ({ dur, q }) => {
             {LETRAS.map((l, k) => {
               const u = prog(f, t0 + k * 3, t0 + 10 + k * 3, Easing.out(Easing.cubic));
               return (
-                <div key={k} style={{ width: 150, height: 210, background: k % 2 ? C.cafe2 : C.rosa, color: k % 2 ? C.rosa : C.cafe, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 170, clipPath: `inset(0 ${(1 - u) * 100}% 0 0)`, transform: `translateY(${(k % 2 ? 1 : -1) * 34}px)` }}>
+                <div key={k} style={{ width: 124, height: 176, background: k % 2 ? "#3A2620" : C.rosa, color: k % 2 ? C.rosa : C.cafe, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITULO, fontWeight: 700, fontSize: 140, clipPath: `inset(0 ${(1 - u) * 100}% 0 0)`, transform: `translateY(${(k % 2 ? 1 : -1) * 28}px)` }}>
                   {l}
                 </div>
               );
@@ -350,8 +350,8 @@ const CenaRobota: React.FC<PropsCena> = ({ dur, q }) => {
           ))}
           {[220, 480, 760].map((x, i) => (
             <g key={i}>
-              <Figura x={x} y={1100 + i * 30} h={330 - i * 20} pose="pe" cor={PAPEL.tinta} semente={`servo${i}`} inclina={26 + Math.sin(f / 12 + i * 2) * 5} />
-              <line x1={x + 60} y1={1100 + i * 30 - 150} x2={x + 190} y2={1100 + i * 30 + 6 + Math.sin(f / 12 + i * 2) * 12} stroke={PAPEL.tinta} strokeWidth={7} strokeLinecap="round" />
+              <Figura x={x} y={1100 + i * 30} h={330 - i * 20} pose="pe" cor={PAPEL.tinta} semente={`servo${i}`} inclina={15 + Math.sin(f / 12 + i * 2) * 4} />
+              <line x1={x + 44} y1={1100 + i * 30 - 150} x2={x + 170} y2={1100 + i * 30 + 6 + Math.sin(f / 12 + i * 2) * 12} stroke={PAPEL.tinta} strokeWidth={7} strokeLinecap="round" />
             </g>
           ))}
           {/* a casa do senhor, no alto */}
@@ -380,13 +380,13 @@ const CenaCapa: React.FC<PropsCena> = ({ dur, q }) => {
   return (
     <AbsoluteFill>
       <FundoCafe forca={0.06} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 250, perspective: 1700 }}>
-        <div style={{ width: 600, height: 906, transform: `rotateY(${giro}deg) rotateX(4deg) scale(${z})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.65)" }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 330, perspective: 1700 }}>
+        <div style={{ width: 540, height: 815, transform: `rotateY(${giro}deg) rotateX(4deg) scale(${z})`, boxShadow: "30px 40px 80px rgba(0,0,0,0.65)" }}>
           <Img src={staticFile("historia/rur/capa-josef-capek-1920.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           <AbsoluteFill style={{ background: `linear-gradient(105deg, rgba(255,240,225,0) ${interpolate(f, [10, dur], [-30, 130])}%, rgba(255,240,225,0.22) ${interpolate(f, [10, dur], [-18, 142])}%, rgba(255,240,225,0) ${interpolate(f, [10, dur], [-6, 154])}%)` }} />
         </div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1290 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1335 }}>
         <Entra em={q("capa") - 2}>
           <div style={{ fontFamily: TEXTO, fontStyle: "italic", fontSize: 34, color: C.rosaClaro, textShadow: sombra }}>capa de Josef Čapek, 1ª edição, 1920</div>
         </Entra>

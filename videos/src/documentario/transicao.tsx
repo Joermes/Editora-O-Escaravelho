@@ -7,8 +7,8 @@ import { clamp } from "../doc/tema";
 // máscara: tinta que se espalha, fenda de luz diagonal, clarão quente ou página
 // que vira. Só nas trocas de mundo; o padrão continua sendo o corte seco.
 
-export type TipoTransicao = "tinta" | "fenda" | "clarao" | "pagina";
-export const DURACAO_TRANSICAO: Record<TipoTransicao, number> = { tinta: 14, fenda: 12, clarao: 12, pagina: 14 };
+export type TipoTransicao = "tinta" | "fenda" | "clarao" | "pagina" | "dissolve";
+export const DURACAO_TRANSICAO: Record<TipoTransicao, number> = { tinta: 14, fenda: 12, clarao: 12, pagina: 14, dissolve: 24 };
 
 const ruido = (th: number, s: number) => Math.sin(th * 3 + s) * 0.5 + Math.sin(th * 7 + s * 2.3) * 0.28 + Math.sin(th * 13 + s * 0.7) * 0.15 + Math.sin(th * 29 + s * 1.9) * 0.07;
 const mancha = (cx: number, cy: number, r: number, s: number) => {
@@ -26,6 +26,10 @@ const mancha = (cx: number, cy: number, r: number, s: number) => {
 export const Entrada: React.FC<{ tipo: TipoTransicao; u: number; children: React.ReactNode; semente?: number }> = ({ tipo, u, children, semente = 3 }) => {
   const e = Easing.inOut(Easing.cubic)(Math.min(1, Math.max(0, u)));
   const sob = <AbsoluteFill style={{ background: "#000", opacity: 0.35 * Math.sin(Math.PI * Math.min(1, u)) }} />;
+  if (tipo === "dissolve") {
+    // dissolução lenta, para as passagens de tom grave
+    return <AbsoluteFill style={{ opacity: e }}>{children}</AbsoluteFill>;
+  }
   if (tipo === "tinta") {
     const r = e * 1900;
     const clip = r < 1 ? "inset(50% 50% 50% 50%)" : `path('${mancha(540, 900, r, semente)} ${mancha(820, 420, r * 0.6 - 90, semente + 3)} ${mancha(260, 1420, r * 0.55 - 120, semente + 7)}')`;
