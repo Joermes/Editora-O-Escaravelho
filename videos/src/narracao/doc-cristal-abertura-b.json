@@ -1,0 +1,121 @@
+{
+ "arquivo": "audio/voz/doc-cristal-abertura-b.mp3",
+ "duracao": 7.549,
+ "voz": "09A6pRiVqoyvb0aGCjup",
+ "modelo": "eleven_v4",
+ "marca": "d6147d227f1a",
+ "ritmo": 1.0,
+ "batidas": [
+  {
+   "id": "gancho",
+   "inicio": 0.0,
+   "fim": 7.52,
+   "palavras": [
+    0,
+    20
+   ]
+  }
+ ],
+ "palavras": [
+  {
+   "t": "Stifter",
+   "inicio": 0.0,
+   "fim": 0.48
+  },
+  {
+   "t": "imaginou",
+   "inicio": 0.56,
+   "fim": 1.04
+  },
+  {
+   "t": "duas",
+   "inicio": 1.2,
+   "fim": 1.44
+  },
+  {
+   "t": "crianças",
+   "inicio": 1.52,
+   "fim": 2.08
+  },
+  {
+   "t": "dentro",
+   "inicio": 2.2,
+   "fim": 2.4
+  },
+  {
+   "t": "de",
+   "inicio": 2.44,
+   "fim": 2.48
+  },
+  {
+   "t": "uma",
+   "inicio": 2.56,
+   "fim": 2.64
+  },
+  {
+   "t": "caverna",
+   "inicio": 2.68,
+   "fim": 3.16
+  },
+  {
+   "t": "de",
+   "inicio": 3.2,
+   "fim": 3.28
+  },
+  {
+   "t": "gelo",
+   "inicio": 3.44,
+   "fim": 3.6
+  },
+  {
+   "t": "azul.",
+   "inicio": 3.68,
+   "fim": 4.32
+  },
+  {
+   "t": "Quando",
+   "inicio": 4.56,
+   "fim": 4.72
+  },
+  {
+   "t": "escreveu",
+   "inicio": 4.76,
+   "fim": 5.12
+  },
+  {
+   "t": "a",
+   "inicio": 5.16,
+   "fim": 5.2
+  },
+  {
+   "t": "cena,",
+   "inicio": 5.28,
+   "fim": 5.76
+  },
+  {
+   "t": "fez",
+   "inicio": 5.84,
+   "fim": 6.0
+  },
+  {
+   "t": "as",
+   "inicio": 6.08,
+   "fim": 6.16
+  },
+  {
+   "t": "duas",
+   "inicio": 6.24,
+   "fim": 6.48
+  },
+  {
+   "t": "fugirem",
+   "inicio": 6.56,
+   "fim": 7.04
+  },
+  {
+   "t": "dela.",
+   "inicio": 7.08,
+   "fim": 7.52
+  }
+ ]
+}

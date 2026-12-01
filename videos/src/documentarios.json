@@ -636,6 +636,176 @@
      "volume": 0.99
     }
    ]
+  },
+  {
+   "id": "doc-cristal",
+   "livro": "06",
+   "titulo": "A caverna azul",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "trilha": [
+    {
+     "arquivo": "audio/musica/brahms-sinfonia3-poco-allegretto.mp3",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "roteiro": [
+    {
+     "id": "passeio",
+     "tipo": "passeio",
+     "fala": "Nos Alpes da Áustria, perto de Hallstatt, o escritor Adalbert Stifter caminhava com um amigo: Friedrich Simony, que passava a vida estudando as geleiras do Dachstein."
+    },
+    {
+     "id": "criancas",
+     "tipo": "criancas",
+     "fala": "No caminho, os dois encontraram duas crianças que uma tempestade tinha pegado no meio da montanha."
+    },
+    {
+     "id": "inverno",
+     "tipo": "inverno",
+     "fala": "Simony contou então a primeira vez que subiu à geleira no inverno. Em dezembro de mil oitocentos e quarenta e dois, ele entrou por baixo do gelo… e avançou cinquenta e sete metros, quase sempre deitado.",
+     "transicao": "fenda"
+    },
+    {
+     "id": "azul",
+     "tipo": "azul",
+     "fala": "Lá dentro, escreveu ele, o gelo deixava passar uma luz azul magnífica.",
+     "pausa": 0.4
+    },
+    {
+     "id": "carta",
+     "tipo": "carta",
+     "fala": "Anos depois, numa carta, Simony lembrou o que Stifter disse no dia seguinte: agora eu imaginei as crianças de ontem dentro dessa cúpula azul de gelo.",
+     "transicao": "pagina"
+    },
+    {
+     "id": "revista",
+     "tipo": "revista",
+     "fala": "Em dezembro de mil oitocentos e quarenta e cinco, a história saiu numa revista, com o título A Noite Santa. Oito anos depois, reescrita, virou Cristal de Rocha."
+    },
+    {
+     "id": "pergunta",
+     "tipo": "pergunta",
+     "fala": "E a caverna azul? Está no livro. Mas o que as crianças fazem lá dentro não é o que Stifter imaginou naquele passeio.",
+     "pausa": 0.3
+    },
+    {
+     "id": "historia",
+     "tipo": "historia",
+     "fala": "Na véspera de Natal, Konrad e a irmã pequena, Sanna, filhos do sapateiro de Gschaid, atravessam a montanha para visitar a avó.",
+     "transicao": "dissolve"
+    },
+    {
+     "id": "cafe",
+     "tipo": "cafe",
+     "fala": "Na volta, levam um vidrinho de café forte que a avó mandou para a mãe."
+    },
+    {
+     "id": "neve",
+     "tipo": "neve",
+     "fala": "Começa a nevar. A neve apaga o caminho, e eles sobem, achando que descem… até que o chão vira gelo."
+    },
+    {
+     "id": "caverna",
+     "tipo": "caverna",
+     "fala": "Debaixo da geleira, encontram a caverna. Lá dentro, tudo é azul, tão azul como nada no mundo.",
+     "pausa": 0.4
+    },
+    {
+     "id": "medo",
+     "tipo": "medo",
+     "fala": "É quente, não neva. Mas é azul demais. As crianças têm medo… e saem. E a noite de Natal começa no alto da montanha."
+    },
+    {
+     "id": "abrigo",
+     "tipo": "abrigo",
+     "fala": "Konrad acha um abrigo debaixo das pedras. O pai sempre disse: na montanha, no frio, não se pode dormir."
+    },
+    {
+     "id": "vidrinho",
+     "tipo": "vidrinho",
+     "fala": "E Sanna está com sono. Então ele abre o vidrinho da avó."
+    },
+    {
+     "id": "ceu",
+     "tipo": "ceu",
+     "fala": "No escuro, o gelo estala três vezes. E no céu, entre as estrelas, acende uma luz pálida.",
+     "pausa": 0.3
+    },
+    {
+     "id": "aldeias",
+     "tipo": "aldeias",
+     "fala": "Lá embaixo, duas aldeias que se tratavam como estranhas saem juntas pela montanha."
+    },
+    {
+     "id": "selo",
+     "tipo": "livro",
+     "fala": "Aqui no Escaravelho, traduzimos Cristal de Rocha direto do alemão, com as ilustrações que você viu.",
+     "tag": "warmly",
+     "pausa": 0.4,
+     "transicao": "dissolve"
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Comente cristal, e eu te mando o link da amostra grátis.",
+     "palavra": "CRISTAL"
+    }
+   ],
+   "aberturas": [
+    {
+     "id": "a",
+     "recomendada": true,
+     "fala": "Um cientista rastejou cinquenta e sete metros por baixo de uma geleira, em pleno dezembro. O que ele viu lá dentro virou um conto de Natal.",
+     "texto": "topo",
+     "planos": [
+      {
+       "batida": "inverno",
+       "quadro": 230
+      },
+      {
+       "batida": "azul",
+       "quadro": 100,
+       "palavra": "dezembro"
+      },
+      {
+       "batida": "caverna",
+       "quadro": 60,
+       "congelar": true,
+       "palavra": "viu"
+      }
+     ],
+     "volume": 0.94
+    },
+    {
+     "id": "b",
+     "fala": "Stifter imaginou duas crianças dentro de uma caverna de gelo azul. Quando escreveu a cena, fez as duas fugirem dela.",
+     "texto": "base",
+     "planos": [
+      {
+       "batida": "caverna",
+       "quadro": 60,
+       "congelar": true
+      },
+      {
+       "batida": "passeio",
+       "quadro": 97,
+       "congelar": true,
+       "palavra": "Quando"
+      },
+      {
+       "batida": "medo",
+       "quadro": 160,
+       "congelar": true,
+       "palavra": "fugirem"
+      }
+     ],
+     "volume": 0.92
+    }
+   ]
   }
  ]
 }

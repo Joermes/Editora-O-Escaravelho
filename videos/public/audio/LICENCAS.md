@@ -31,6 +31,7 @@ Ficaram de fora: as trilhas chiptune e cyberpunk (não combinam) e o `whip.wav` 
 | `musica/schubert-d664-andante.mp3` | F. Schubert, Sonata para piano em lá maior, D. 664, II. Andante (primeiros 2:05, nivelada e com fade). "Musopen Kickstarter Music (DVD Compilation)" — https://archive.org/details/musopen-dvd | Musopen | Domínio público (mesma origem da Patética acima) | trilha do documentário 2 (Dickens e o Natal) |
 | `musica/dvorak-americano-lento.mp3` | A. Dvořák, Quarteto de cordas nº 12 em fá maior, op. 96 ("Americano"), II. Lento (primeiros 2:10, nivelado e com fade). "Musopen Kickstarter Music (DVD Compilation)" — https://archive.org/details/musopen-dvd | Musopen | Domínio público (mesma origem da Patética acima) | trilha do documentário 3 (Čapek e a palavra "robô") |
 | `musica/borodin-estepes.mp3` | A. Borodin, "Nas Estepes da Ásia Central" (0:03–2:13, nivelada e com fade). "Musopen Kickstarter Music (DVD Compilation)" — https://archive.org/details/musopen-dvd | Musopen | Domínio público (mesma origem da Patética acima) | trilha do documentário 4 (como nasceu O Peregrino Encantado) |
+| `musica/brahms-sinfonia3-poco-allegretto.mp3` | J. Brahms, Sinfonia nº 3 em fá maior, op. 90, III. Poco allegretto (primeiros 2:50, nivelada e com fade). "Musopen Kickstarter Music (DVD Compilation)" — https://archive.org/details/musopen-dvd | Musopen | Domínio público (mesma origem da Patética acima) | trilha do documentário 5 (como nasceu Cristal de Rocha) |
 
 ## CC0 (Freesound, efeitos do documentário piloto) — `sfx/doc/`
 
@@ -41,6 +42,7 @@ Baixados em 30/11/2026 das prévias em alta do Freesound (https://freesound.org)
 | `sfx/doc/tambor.ogg` | "Military Snaredrum" — https://freesound.org/people/aUREa/sounds/475246/ | aUREa | os tambores tocam a retirada |
 | `sfx/doc/vento.ogg` | "Howling winter storm ambient sounds" — https://freesound.org/people/DBlover/sounds/505999/ | DBlover | vento da praça |
 | `sfx/doc/vento-cela.ogg` | "Winter wind whistling through window" — https://freesound.org/people/audible-edge/sounds/69512/ | audible-edge | vento na cela |
+| `sfx/doc/gelo-estala-1.ogg`, `gelo-estala-2.ogg`, `gelo-estala-3.ogg` | "Slow Cracking Ice" — https://freesound.org/people/PhilllChabbb/sounds/268862/ (três estalos: 9,9 s, 19,1 s e 24,4 s da prévia) | PhilllChabbb | o gelo estala três vezes (documentário 5) |
 | `sfx/doc/carruagem.ogg` | "Horse and Carriage" — https://freesound.org/people/chuckeazay22/sounds/653091/ | chuckeazay22 | carruagens até a praça |
 | `sfx/doc/cao-da-arma.ogg`, `cao-da-arma-2.ogg` | "old flintlock primer gun clicking" — https://freesound.org/people/N3pomuk/sounds/656397/ | N3pomuk | os soldados apontam |
 | `sfx/doc/coracao.ogg` | "SLOW HEARTBEAT" — https://freesound.org/people/daandraait/sounds/249716/ | daandraait | batida de coração |
