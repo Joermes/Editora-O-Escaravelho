@@ -31,3 +31,10 @@ As oito ilustrações de John Leech (1817–1864) da 1ª edição de *A Christma
 | Arquivo | Obra | Autor | Ano | Origem | Situação |
 | --- | --- | --- | --- | --- | --- |
 | `dickens-maclise-1839.jpg` | Retrato de Charles Dickens (gravura de Finden sobre a pintura de Daniel Maclise), frontispício da 1ª edição de *Nicholas Nickleby* | Daniel Maclise (1806–1870) / William Finden (1787–1852) | 1839 | https://archive.org/details/venturesoflifead00dickrich (University of California Libraries; NOT_IN_COPYRIGHT), página n7 | Domínio público. Recortado para tirar a margem e a legenda. |
+
+## R.U.R. (episódio 3)
+| Arquivo | Obra | Autor | Ano | Origem | Situação |
+| --- | --- | --- | --- | --- | --- |
+| `rur/capa-josef-capek-1920.jpg` | capa da 1ª edição de R.U.R. (Aventinum, Praga) | Josef Čapek (1887–1945) | 1920 | https://archive.org/details/rurrossumsuniver00apekuoft (Robarts, University of Toronto), página n2 | Domínio público (autor morto há mais de 70 anos; publicada em 1920). Página inteira, sem alteração. |
+| `rur/folha-de-rosto-1920.jpg` | folha de rosto da mesma edição, com o emblema RUR | Josef Čapek (projeto gráfico) | 1920 | idem, página n6 | Domínio público. |
+| `rur/ny1922-ato1.jpg`, `rur/ny1922-ato2.jpg`, `rur/ny1922-ato3.jpg` | fotografias da montagem do Theatre Guild (Garrick Theatre, Nova York, 1922), cenário de Lee Simonson | Francis Bruguière (1879–1945) | 1922 (publicadas em 1923) | *R.U.R.*, Doubleday, Page & Co., 1923: https://archive.org/details/capekselverrur (Public Domain Mark 1.0), páginas n19, n82 e n9 | Domínio público (publicadas nos EUA em 1923; fotógrafo morto há mais de 70 anos). Recortadas para tirar a margem e a legenda. |

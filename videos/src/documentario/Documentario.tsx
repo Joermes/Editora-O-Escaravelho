@@ -8,12 +8,13 @@ import { VINHETA_CURTA_S, VinhetaCurta } from "../doc/pecas";
 import { COR, FPS, TITULO, clamp, livroPorNumero, type Livro } from "../doc/tema";
 import { NARRACOES } from "../narracao";
 import { CENAS_DICKENS } from "./dickens";
+import { CENAS_ROBO } from "./cenasRobo";
 import { SemSom, Som } from "./som";
 import { DURACAO_TRANSICAO, Entrada, type TipoTransicao } from "./transicao";
 import { SFX } from "../doc/som";
 import { CENAS_PELOTAO } from "./pelotao";
 
-const CENAS_POR_DOC: Record<string, Record<string, React.FC<PropsCena>>> = { "doc-pelotao": CENAS_PELOTAO, "doc-dickens": CENAS_DICKENS };
+const CENAS_POR_DOC: Record<string, Record<string, React.FC<PropsCena>>> = { "doc-pelotao": CENAS_PELOTAO, "doc-dickens": CENAS_DICKENS, "doc-robo": CENAS_ROBO };
 
 // Documentários do selo (src/documentarios.json). Mesma gramática dos Reels:
 // narração numa tomada só, corte seco no começo da fala de cada batida, legenda

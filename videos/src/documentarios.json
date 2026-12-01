@@ -274,6 +274,124 @@
      "palavra": "CRISTAL"
     }
    ]
+  },
+  {
+   "id": "doc-robo",
+   "livro": "10",
+   "titulo": "Quem inventou a palavra robô",
+   "voz": {
+    "id": "09A6pRiVqoyvb0aGCjup",
+    "modelo": "eleven_v4"
+   },
+   "trilha": [
+    {
+     "arquivo": "audio/musica/dvorak-americano-lento.mp3",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "roteiro": [
+    {
+     "id": "abre",
+     "tipo": "atelie",
+     "fala": "Praga, mil novecentos e vinte. Um escritor entra no ateliê do irmão, que é pintor, com um problema."
+    },
+    {
+     "id": "ideia",
+     "tipo": "ideia",
+     "fala": "Tem uma peça inteira na cabeça: operários artificiais, fabricados numa ilha para trabalhar no lugar das pessoas."
+    },
+    {
+     "id": "laco",
+     "tipo": "laco",
+     "fala": "Só falta o nome deles. E dessa conversa vai sair uma palavra que o mundo inteiro usa… sem saber quem inventou."
+    },
+    {
+     "id": "labori",
+     "tipo": "labori",
+     "fala": "O escritor, Karel Čapek, tinha pensado em labóri, do latim. Mas achou que soava a papel."
+    },
+    {
+     "id": "josef",
+     "tipo": "pincel",
+     "fala": "O irmão, Josef, nem tira o pincel da boca. Continua pintando, e resmunga:"
+    },
+    {
+     "id": "palavra",
+     "tipo": "palavra",
+     "fala": "Então chama de robôs.",
+     "pausa": 0.6
+    },
+    {
+     "id": "robota",
+     "tipo": "robota",
+     "fala": "Em tcheco, robota era o trabalho forçado que os camponeses deviam ao senhor, abolido em mil oitocentos e quarenta e oito.",
+     "transicao": "pagina"
+    },
+    {
+     "id": "capa",
+     "tipo": "capa",
+     "fala": "A peça saiu naquele inverno, com capa do próprio Josef: R. U. R., Robôs Universais de Rossum.",
+     "transicao": "tinta"
+    },
+    {
+     "id": "estreia",
+     "tipo": "estreia",
+     "fala": "Em janeiro de mil novecentos e vinte e um, subiu ao palco do Teatro Nacional de Praga. Os figurinos também eram dele."
+    },
+    {
+     "id": "metal",
+     "tipo": "metal",
+     "fala": "E os primeiros robôs não eram de metal. Eram feitos de uma matéria que imita a vida, e pareciam gente.",
+     "transicao": "fenda"
+    },
+    {
+     "id": "revolta",
+     "tipo": "revolta",
+     "fala": "Fabricados para trabalhar… eles se revoltam."
+    },
+    {
+     "id": "ny",
+     "tipo": "ny",
+     "fala": "No ano seguinte, a peça chegou a Nova York, e a palavra entrou no inglês."
+    },
+    {
+     "id": "asimov",
+     "tipo": "asimov",
+     "fala": "Robótica veio depois: é de Isaac Asimov, em mil novecentos e quarenta e um."
+    },
+    {
+     "id": "credito",
+     "tipo": "credito",
+     "fala": "E quem inventou? Treze anos depois da peça, Karel escreveu no jornal para devolver o crédito: a palavra era do irmão.",
+     "pausa": 0.4,
+     "transicao": "pagina"
+    },
+    {
+     "id": "fim",
+     "tipo": "fim",
+     "fala": "Josef Čapek morreu em abril de mil novecentos e quarenta e cinco, num campo de concentração.",
+     "tag": "softly"
+    },
+    {
+     "id": "selo",
+     "tipo": "livro",
+     "fala": "Aqui no Escaravelho, estamos traduzindo do tcheco outro livro de Karel Čapek: Krakatit.",
+     "tag": "warmly",
+     "pausa": 0.4,
+     "transicao": "clarao"
+    },
+    {
+     "id": "premissa",
+     "tipo": "premissa",
+     "fala": "Um engenheiro inventa um explosivo de força nunca vista."
+    },
+    {
+     "id": "chamada",
+     "tipo": "chamada",
+     "fala": "Siga o perfil para saber quando ele chegar."
+    }
+   ]
   }
  ]
 }

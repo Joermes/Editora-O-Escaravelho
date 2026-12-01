@@ -158,3 +158,25 @@ Fontes: FORSTER = John Forster, *The Life of Charles Dickens* (amigo de Dickens;
 | dois anos depois, Stifter publicou sua história de véspera de Natal; depois a chamou de Bergkristall | seção Stifter acima ("Der heilige Abend", 1845; Bergkristall em Bunte Steine, 1853); NDB: «mit der Weihnachtsgeschichte 'Bergkristall' (ursprünglich 'Der hl. Abend')» (https://www.deutsche-biographie.de/sfz81434.html) |
 | duas crianças perdidas na neve de uma montanha, na véspera de Natal | https://de.wikipedia.org/wiki/Bergkristall_(Stifter): «zwei Kindern, die sich am Heiligabend… auf dem Rückweg im Schneetreiben verirren» |
 | Não usar: "todo mundo trabalhava no Natal" (a Lei das Fábricas de 1833 já dava folga no dia 25 às crianças das fábricas) | https://education-uk.org/documents/acts/1833-factories-act.html |
+
+## Documentário 3: Čapek e a palavra "robô" (verificado em 01/12/2026)
+
+Fonte primária: Karel Čapek, "O slově robot" (Lidové noviny, 1933), reproduzido em https://www.novinky.cz/historie/clanek/pred-130-lety-se-narodil-literarni-velikan-ktery-dal-svetu-robota-toto-slovo-vsak-nevymyslel-40309280 (a data 24/12/1933 só aparece em fontes secundárias: o vídeo diz "treze anos depois"/1933, sem o dia). 1ª edição tcheca: https://archive.org/details/rurrossumsuniver00apekuoft · edição americana de 1923: https://archive.org/details/capekselverrur
+
+| Frase no vídeo | Fonte e trecho |
+| --- | --- |
+| o escritor conta ao irmão pintor a ideia de uma peça; o pintor nem tira o pincel da boca | "O slově robot": «„Jakou," bručel malíř (opravdu bručel, neboť držel přitom v ústech štětec). […] „Tak to napiš," děl malíř, aniž vyndal štětec z úst a přestal natírat plátno.» |
+| não sabe como chamar os operários artificiais; pensou em "labóri"; achou que soava a papel | idem: «„Ale já nevím," řekl autor, „jak mám ty umělé dělníky nazvat. Řekl bych jim laboři, ale připadá mně to nějak papírové."» |
+| "Então chama de robôs" | idem: «„Tak jim řekni roboti," mumlal malíř se štětcem v ústech a maloval dál.» (a forma é "řekni", não "říkej") |
+| Karel devolveu o crédito ao irmão, em 1933 | idem: «Tím způsobem se tedy zrodilo slovo robot; budiž tímto přiřčeno svému skutečnému původci.»; ano: en.wikipedia "Robot": «In an article in the Czech journal Lidové noviny in 1933, he explained…» |
+| robota = trabalho forçado dos camponeses; abolida em 1848 | Merriam-Webster (https://www.merriam-webster.com/dictionary/robot): «Czech, from robota compulsory labor»; https://cs.wikipedia.org/wiki/Robota : «neplacená služba poddaných» e «Robota v českých zemích byla zrušena císařským patentem ze dne 7. září 1848» (o vídeo diz só o ano) |
+| a peça saiu no inverno de 1920, com projeto e capa de Josef | colofão da 1ª edição (n102): «v úpravě Josefa Čapka […] Vydáno ve 2000 výtiscích […] v zimě roku 1920»; https://mzv.gov.cz/copenhagen/en/news/x2021/the_czech_word_robot_celebrates_its_1.html : «with a woodcut cover by Josef Čapek» |
+| estreia no Teatro Nacional de Praga em 25/1/1921; figurinos de Josef | arquivo do Národní divadlo, https://archiv.narodni-divadlo.cz/inscenace/911 : «od 25.01.1921 […] Kostýmy: Josef Čapek» (houve antes uma montagem amadora em Hradec Králové, em 2/1/1921; o vídeo fala só do Teatro Nacional, sem dizer "primeira") |
+| operários artificiais fabricados numa ilha | ed. 1923, n17: «Place: An Island»; texto tcheco n13: «odebral na tento daleký ostrov» |
+| os primeiros robôs não eram de metal: matéria que imita a vida; pareciam gente | texto tcheco n13: «objevil látku která se chovala naprosto jako živá hmota ač byla jiného chemického složení»; SF Encyclopedia (https://sf-encyclopedia.com/entry/capek_karel): «not to robots made of metal»; rubrica n9: «ROBOTI v předehře oblečeni jako lidé» |
+| fabricados para trabalhar, eles se revoltam | en.wikipedia R.U.R.: «eventually a rebellion causes the extinction of the human race» (o vídeo não conta o fim) |
+| Nova York, outubro de 1922; a palavra entra no inglês | ed. 1923, n14: «first performed in New York at the Garrick Theatre on October 9, 1922»; Merriam-Webster: «First Known Use 1922» |
+| "robótica" é de Isaac Asimov, 1941 | https://sfdictionary.com/view/101/robotics : «1941 I. Asimov Liar! in Astounding Science-Fiction May» |
+| Josef Čapek, pintor, morreu em abril de 1945 no campo de Bergen-Belsen | Memorial de Buchenwald, https://www.buchenwald.de/en/geschichte/biografien/ltg-ausstellung/josef-capek : «4/1945 (Bergen-Belsen concentration camp)» (dia incerto: só "abril") |
+| Krakatit (1924): um engenheiro inventa um explosivo de força nunca vista | https://cs.wikipedia.org/wiki/Krakatit : «v roce 1924 byl vydán knižně» e «chemik inženýr Prokop, jemuž se podaří vyrobit nevídaně silnou výbušninu» |
+| Não usar: "traduzida para trinta línguas até 1923" (só fontes secundárias que se repetem) | — |
