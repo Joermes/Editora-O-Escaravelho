@@ -110,7 +110,8 @@ export const planoDoc = (d: Doc, aberturaId?: string) => {
 const Empurrao: React.FC<{ dur: number; i: number; children: React.ReactNode }> = ({ dur, i, children }) => {
   const f = useCurrentFrame();
   const u = interpolate(f, [0, dur], [0, 1], clamp);
-  const z = i % 2 ? 1.09 - 0.09 * u : 1 + 0.09 * u;
+  // base 1,03: o deslocamento lateral (±11 px) nunca descobre a borda do quadro
+  const z = 1.03 + (i % 2 ? 0.09 - 0.09 * u : 0.09 * u);
   const x = (i % 3 === 0 ? -1 : 1) * 22 * (u - 0.5);
   return <AbsoluteFill style={{ transform: `scale(${z}) translateX(${x}px)`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };

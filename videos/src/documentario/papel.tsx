@@ -84,7 +84,8 @@ export const CeuNoite: React.FC<{ claro?: number }> = ({ claro = 0 }) => (
 
 /** Céu de inverno, cinza-esverdeado claro, de manhã de geada. */
 export const CeuGeada: React.FC = () => (
-  <AbsoluteFill style={{ background: "linear-gradient(180deg, #5E6E66 0%, #93A097 45%, #C9C7B4 78%, #DCD3BC 100%)" }} />
+  // maior que o quadro: a câmera dos planos pode deslocar o céu sem descobrir a borda
+  <div style={{ position: "absolute", left: -320, right: -320, top: -160, bottom: -160, background: "linear-gradient(180deg, #5E6E66 0%, #93A097 45%, #C9C7B4 78%, #DCD3BC 100%)" }} />
 );
 
 /** Chão de neve em recorte, com borda irregular. */
