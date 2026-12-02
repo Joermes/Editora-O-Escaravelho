@@ -180,3 +180,11 @@ Fonte primária: Karel Čapek, "O slově robot" (Lidové noviny, 1933), reproduz
 | Josef Čapek, pintor, morreu em abril de 1945 no campo de Bergen-Belsen | Memorial de Buchenwald, https://www.buchenwald.de/en/geschichte/biografien/ltg-ausstellung/josef-capek : «4/1945 (Bergen-Belsen concentration camp)» (dia incerto: só "abril") |
 | Krakatit (1924): um engenheiro inventa um explosivo de força nunca vista | https://cs.wikipedia.org/wiki/Krakatit : «v roce 1924 byl vydán knižně» e «chemik inženýr Prokop, jemuž se podaří vyrobit nevídaně silnou výbušninu» |
 | Não usar: "traduzida para trinta línguas até 1923" (só fontes secundárias que se repetem) | — |
+
+## Conversa com o leitor (posts de interação, 02/12/2026)
+
+- **Patronímico**: o nome do meio russo vem do nome do pai e vem sempre depois do nome ("Iákov Petróvitch" = Iákov, filho de Piotr). https://en.wikipedia.org/wiki/East_Slavic_name — "The patronymic name is based on the given name of the father… If used with the given name, the patronymic always follows it".
+- **Apelidos (diminutivos)**: Nikolai → Kólia (Kólka é a forma familiar usada por Iván em O Peregrino, segundo a nota do tradutor), Natália → Natacha: mesma página (tabela de formas curtas: «Николай… Коля», «Наталья… Наташа»). Petruchka = diminutivo de Piotr: https://en.wikipedia.org/wiki/Petrushka — "the word is actually a hypocoristic (diminutive) for 'Pyotr'".
+- **Nomes dos personagens**: Iákov Petróvitch Goliádkin, Krestián Ivánovitch (o médico), Antón Antónovitch Sietótchkin e o criado Petruchka, em O Duplo; "Iván Severiánitch, senhor Fliáguin", em O Peregrino Encantado (texto das nossas edições, EPUBs enviados pelo Mestre em 30/11/2026).
+- **Der Nachsommer** (O Verão Tardio), romance de Stifter em três volumes, 1857, Heckenast: https://de.wikipedia.org/wiki/Der_Nachsommer — "Der Nachsommer. Eine Erzählung (1857) ist ein Roman in drei Bänden von Adalbert Stifter".
+- **Nietzsche sobre o Nachsommer** (Humano, demasiado humano, 1878, citado na mesma página): entre os poucos livros da prosa alemã que "mereceriam ser lidos e relidos" estão "o Nachsommer de Adalbert Stifter" e "a gente de Seldwyla, de Gottfried Keller" (tradução nossa).
