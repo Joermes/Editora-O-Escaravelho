@@ -559,7 +559,7 @@
      "id": "heroi",
      "tipo": "heroi",
      "fala": "As contas são a vida de Iván Severiánitch. Nasceu servo, e ouviu de um morto, em sonho:",
-     "transicao": "fenda"
+     "transicao": "dissolve"
     },
     {
      "id": "profecia",
