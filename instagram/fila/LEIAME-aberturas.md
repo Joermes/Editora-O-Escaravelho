@@ -8,3 +8,12 @@ Regras novas do começo (skill documentario-literario, seção 2a): quadro 0 é 
 | 44 Čapek | "A palavra robô saiu de um resmungo: um pintor, com o pincel na boca." | "Os primeiros robôs da história não eram de metal. Pareciam gente." |
 
 Folha de revisão (quadro 0 e 1,5 s de cada): `folha-aberturas-42-44.jpg`. O 43 (Dickens) já foi postado e não mudou.
+
+## Documentários 49 e 50 (aguardando aprovação do Mestre)
+
+| Post | `reels.mp4` (recomendada, A) | `reels_abertura_b.mp4` (B) |
+| --- | --- | --- |
+| 49 Peregrino | "Uma revista recusou este livro como material cru. Para um historiador, é o ponto mais alto de Leskov." | "A revista recusou o livro, e Leskov não tinha um tostão. Ele saiu em pedaços, num jornal." |
+| 50 Cristal de Rocha | "Um cientista rastejou cinquenta e sete metros por baixo de uma geleira, em pleno dezembro. O que ele viu lá dentro virou um conto de Natal." | "Stifter imaginou duas crianças dentro de uma caverna de gelo azul. Quando escreveu a cena, fez as duas fugirem dela." |
+
+Folha de revisão: `folha-aberturas-49-50.jpg`.
