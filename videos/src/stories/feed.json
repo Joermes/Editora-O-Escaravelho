@@ -36,10 +36,12 @@
     "41": "O morto voltou para deixar um aviso.",
     "42": "Dostoiévski diante do pelotão de fuzilamento.",
     "44": "Quem inventou a palavra “robô”?",
-    "45": "Curso de fonética russa para leitores.",
-    "46": "5 coisas que você só entende depois de ler Dostoiévski.",
+    "45": "O herói nem acordou e você já travou no nome dele.",
+    "46": "5 sintomas de quem já leu Dostoiévski.",
     "47": "Por onde começar Stifter: um guia em quatro níveis.",
     "48": "Qual clássico você abandonou?"
   },
-  "quadro": { "_sobre": "segundo do vídeo usado como imagem do Reels (padrão: 0 nos refeitos pelas regras do gancho, 40% da duração nos outros)" }
+  "quadro": {
+    "_sobre": "segundo do vídeo usado como imagem do Reels (padrão: 0 nos refeitos pelas regras do gancho, 40% da duração nos outros)"
+  }
 }

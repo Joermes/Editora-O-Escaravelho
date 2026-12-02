@@ -1,4 +1,4 @@
 Story "post novo" do post 45 da fila (conversa-curso-de-fonetica, carrossel).
-Chamada no story: Curso de fonética russa para leitores.
+Chamada no story: O herói nem acordou e você já travou no nome dele.
 Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
 (depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.
