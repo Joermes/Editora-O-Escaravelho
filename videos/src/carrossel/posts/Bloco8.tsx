@@ -9,7 +9,7 @@ import { A, CARMIM, COR, Foto, Gravura, Grao, L, M, Marca, Papel, Rotulo, SEPIA,
 
 const OURO_ESCURO = "#7A4E1C";
 
-// ---------------------------------------------------------------- 1 · curso de fonética (nomes russos)
+// ---------------------------------------------------------------- 1 · pequena gramática dos nomes russos
 const N1 = 4;
 
 /** Um nome dividido em sílabas, com a tônica em destaque e a etiqueta de cada parte embaixo. */
@@ -34,11 +34,11 @@ const NomeSilabado: React.FC<{ partes: { silabas: string[]; tonica: number; rotu
   </div>
 );
 
-/** Cabeçalho de apostila: "Curso de fonética russa · lição X". */
+/** Cabeçalho de apostila: "Pequena gramática dos nomes russos · lição X". */
 const Apostila: React.FC<{ licao: string; titulo: string }> = ({ licao, titulo }) => (
   <div style={{ position: "absolute", left: M, right: M, top: 84 }}>
     <div style={{ display: "flex", justifyContent: "space-between", borderBottom: `3px double ${TINTA}`, paddingBottom: 14 }}>
-      <Rotulo cor={SEPIA} estilo={{ fontSize: 22 }}>Curso de fonética russa para leitores</Rotulo>
+      <Rotulo cor={SEPIA} estilo={{ fontSize: 22 }}>Pequena gramática dos nomes russos</Rotulo>
       <Rotulo cor={CARMIM} estilo={{ fontSize: 22 }}>{licao}</Rotulo>
     </div>
     <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 66, lineHeight: 1.05, color: TINTA, marginTop: 30 }}>{titulo}</div>
@@ -51,7 +51,7 @@ export const CursoDeFonetica: React.FC = () => (
     <Slide i={0}>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 55% at 50% 58%, ${COR.verdeMedio}, ${COR.verdeFundo} 75%)` }} />
       <div style={{ position: "absolute", left: M, right: M, top: 96, fontFamily: TITULO, fontWeight: 600, fontSize: 74, lineHeight: 1.04, color: COR.papel }}>
-        Quando você só queria ler um clássico russo, <i style={{ color: COR.dourado }}>mas precisa de um curso de fonética antes.</i>
+        O herói ainda nem acordou, <i style={{ color: COR.dourado }}>e você já travou no nome dele.</i>
       </div>
       {/* o próprio Dostoiévski, olhando para você do retrato */}
       <div style={{ position: "absolute", left: 270, top: 450, width: 540, height: 700, padding: 18, background: "linear-gradient(135deg, #E3C27E, #8A6426 45%, #F0D595 55%, #7A5620)", boxShadow: "0 30px 60px rgba(0,0,0,0.6)", transform: "rotate(-1.5deg)" }}>
@@ -139,13 +139,13 @@ export const CursoDeFonetica: React.FC = () => (
   </AbsoluteFill>
 );
 
-// ---------------------------------------------------------------- 2 · 5 coisas que você só entende depois de ler Dostoiévski
+// ---------------------------------------------------------------- 2 · 5 sintomas de quem leu Dostoiévski
 const COISAS = [
-  ["Que uma pessoa pode ter nome, patronímico, sobrenome e três apelidos.", "E todos são a mesma pessoa."],
-  ["Que dá para passar dez páginas dentro da cabeça de alguém decidindo uma coisa.", "E no fim ele não decide."],
-  ["Que vergonha alheia também é literatura.", "Você fecha o livro com o rosto quente por um homem de 1846."],
-  ["Que febre, dívida e Petersburgo são personagens.", "Às vezes os mais importantes."],
-  ["Que você vai se reconhecer em alguém que não queria ser.", "E vai continuar lendo mesmo assim."],
+  ["Você aceita que uma pessoa tenha nome, patronímico, sobrenome e três apelidos.", "E sabe que todos são a mesma pessoa."],
+  ["Você aguenta dez páginas dentro da cabeça de alguém decidindo uma coisa.", "E no fim ele não decide."],
+  ["Você sente vergonha alheia de um homem de 1846.", "E fecha o livro com o rosto quente."],
+  ["Febre, dívida e Petersburgo viram personagens para você.", "Às vezes, os mais importantes."],
+  ["Você se reconhece em alguém que não queria ser.", "E continua lendo mesmo assim."],
 ];
 const N2 = COISAS.length + 2;
 
@@ -160,7 +160,7 @@ export const CincoCoisasDostoievski: React.FC = () => (
       <div style={{ position: "absolute", left: M, right: M, top: 720 }}>
         <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 230, lineHeight: 0.8, color: COR.dourado }}>5</div>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 82, lineHeight: 1.02, color: COR.papel, marginTop: 10 }}>
-          coisas que você só entende <i style={{ color: COR.dourado }}>depois de ler Dostoiévski</i>
+          sintomas de quem <i style={{ color: COR.dourado }}>já leu Dostoiévski</i>
         </div>
       </div>
       <Marca n={1} total={N2} />
@@ -180,9 +180,9 @@ export const CincoCoisasDostoievski: React.FC = () => (
       <div style={{ position: "absolute", left: M, right: M, top: 330, textAlign: "center" }}>
         <Rotulo>Agora é com você</Rotulo>
         <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 104, lineHeight: 1.02, color: COR.papel, marginTop: 40 }}>
-          Qual livro dele <i style={{ color: COR.dourado }}>mais mexeu com você?</i>
+          Qual desses sintomas <i style={{ color: COR.dourado }}>você tem?</i>
         </div>
-        <div style={{ fontFamily: TEXTO, fontSize: 40, lineHeight: 1.4, color: "rgba(239,230,210,0.85)", marginTop: 50 }}>E qual dessas cinco você sentiu primeiro?</div>
+        <div style={{ fontFamily: TEXTO, fontSize: 40, lineHeight: 1.4, color: "rgba(239,230,210,0.85)", marginTop: 50 }}>E qual livro dele foi o culpado?</div>
       </div>
       <Marca n={N2} total={N2} />
     </Slide>
