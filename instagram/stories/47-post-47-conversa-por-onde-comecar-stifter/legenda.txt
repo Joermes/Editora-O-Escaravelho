@@ -1,0 +1,4 @@
+Story "post novo" do post 47 da fila (conversa-por-onde-comecar-stifter, carrossel).
+Chamada no story: Por onde começar Stifter: um guia em quatro níveis.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

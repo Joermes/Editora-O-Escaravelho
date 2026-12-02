@@ -1,0 +1,4 @@
+Story "post novo" do post 19 da fila (seis-pedras, imagem).
+Chamada no story: Seis contos, seis pedras.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.
