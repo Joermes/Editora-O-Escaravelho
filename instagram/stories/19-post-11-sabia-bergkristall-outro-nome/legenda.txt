@@ -1,0 +1,4 @@
+Story "post novo" do post 11 da fila (sabia-bergkristall-outro-nome, imagem).
+Chamada no story: Bergkristall nasceu com outro nome.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

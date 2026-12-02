@@ -1,0 +1,4 @@
+Story "post novo" do post 02 da fila (sabia-dostoievski-24, imagem).
+Chamada no story: Dostoiévski tinha 24 anos quando publicou O Duplo.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

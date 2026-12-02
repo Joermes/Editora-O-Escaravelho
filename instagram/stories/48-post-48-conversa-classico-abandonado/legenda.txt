@@ -1,0 +1,4 @@
+Story "post novo" do post 48 da fila (conversa-classico-abandonado, imagem).
+Chamada no story: Qual clássico você abandonou?
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

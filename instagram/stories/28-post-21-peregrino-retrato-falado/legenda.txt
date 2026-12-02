@@ -1,0 +1,4 @@
+Story "post novo" do post 21 da fila (peregrino-retrato-falado, imagem).
+Chamada no story: Hábito de monge + bigode de hussardo = ?
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

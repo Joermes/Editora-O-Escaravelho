@@ -1,0 +1,4 @@
+Story "post novo" do post 05 da fila (reels-se-gostou-noites-brancas, reels).
+Chamada no story: Se você amou Noites Brancas, conheça o outro Dostoiévski.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

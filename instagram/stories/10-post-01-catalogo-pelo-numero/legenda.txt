@@ -1,0 +1,4 @@
+Story "post novo" do post 01 da fila (catalogo-pelo-numero, imagem).
+Chamada no story: Seis livros, seis números. Ache o seu.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

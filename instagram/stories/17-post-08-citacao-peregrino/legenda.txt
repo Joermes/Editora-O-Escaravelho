@@ -1,0 +1,4 @@
+Story "post novo" do post 08 da fila (citacao-peregrino, imagem).
+Chamada no story: “Você vai perecer muitas vezes e nunca vai perecer.”
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

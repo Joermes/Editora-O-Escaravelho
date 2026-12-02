@@ -1,0 +1,4 @@
+Story "post novo" do post 41 da fila (reels-trecho-peregrino, reels).
+Chamada no story: O morto voltou para deixar um aviso.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

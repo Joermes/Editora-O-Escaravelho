@@ -1,0 +1,4 @@
+Story "post novo" do post 07 da fila (linha-do-tempo-1845-1873, carrossel).
+Chamada no story: De 1845 a 1873: os nossos livros na ordem em que nasceram.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.
