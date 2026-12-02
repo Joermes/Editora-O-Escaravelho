@@ -131,3 +131,4 @@ Transições (`documentario/transicao.tsx`: tinta, fenda, clarão, página) só 
 - [ ] Alguém mandaria este vídeo a um amigo? Se não, o gancho ainda está fraco.
 - [ ] Arquivo limpo, sem marca d'água ou material de terceiros?
 - [ ] Folha de quadros do MP4 final conferida?
+- [ ] Roteiro com `pausa`? Rodou `python3 scripts/cortes_pausa.py <id>` depois de gerar a voz (corta a voz no silêncio real; nenhum aviso de "sem silêncio claro")?
