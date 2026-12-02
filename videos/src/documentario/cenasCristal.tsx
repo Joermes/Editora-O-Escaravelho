@@ -246,7 +246,7 @@ const CenaInverno: React.FC<PropsCena> = ({ dur, q }) => {
     <AbsoluteFill>
       <Foto foto="ponta" dur={dur} largura={1150} cy={830} dy={-260} de={1.04} ate={1.14} />
       <Rotulo texto="KARLS-EISFELD · DACHSTEIN" em={2} />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 345 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 860 }}>
         <Entra em={tDez - 2}>
           <div style={{ fontFamily: TITULO, fontWeight: 600, fontSize: 40, letterSpacing: "0.2em", color: A.gelo, textShadow: sombra }}>8 DE DEZEMBRO DE 1842</div>
         </Entra>
