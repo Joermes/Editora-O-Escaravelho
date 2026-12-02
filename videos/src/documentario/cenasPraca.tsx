@@ -117,7 +117,8 @@ export const CenaConta: React.FC<PropsCena> = ({ dur, q }) => {
     <AbsoluteFill>
       <Palco camera={cam} fundo="#0A1511">
         <Plano z={2}>
-          <AbsoluteFill style={{ background: "linear-gradient(180deg, #2B3A34 0%, #4E5D55 60%, #8E9A90 100%)" }} />
+          {/* maior que o quadro: com o zoom abaixo de 1, o céu do tamanho do quadro descobria a borda */}
+          <div style={{ position: "absolute", left: -400, right: -400, top: -300, bottom: -300, background: "linear-gradient(180deg, #2B3A34 0%, #4E5D55 60%, #8E9A90 100%)" }} />
         </Plano>
         <Plano z={1} sombra={10}>
           <Svg>
