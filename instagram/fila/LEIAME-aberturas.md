@@ -9,7 +9,7 @@ Regras novas do começo (skill documentario-literario, seção 2a): quadro 0 é 
 
 Folha de revisão (quadro 0 e 1,5 s de cada): `folha-aberturas-42-44.jpg`. O 43 (Dickens) já foi postado e não mudou.
 
-## Documentários 49 e 50 (aguardando aprovação do Mestre)
+## Documentários 49 e 50 (o Mestre escolheu a abertura A nos dois; a B saiu da fila)
 
 | Post | `reels.mp4` (recomendada, A) | `reels_abertura_b.mp4` (B) |
 | --- | --- | --- |
