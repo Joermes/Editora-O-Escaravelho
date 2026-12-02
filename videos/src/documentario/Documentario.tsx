@@ -69,7 +69,10 @@ export const planoDoc = (d: Doc, aberturaId?: string) => {
   let de = 0;
   d.roteiro.forEach((b, i) => {
     if (i > 0 && b.pausa) {
-      const corte = (bruta.batidas[i - 1].fim + bruta.batidas[i].inicio) / 2;
+      // corte no silêncio real da forma de onda (scripts/cortes_pausa.py grava `cortes` na narração);
+      // o meio do intervalo informado pelo ElevenLabs às vezes cai em cima da fala
+      const cortes = (bruta as Narracao & { cortes?: Record<string, number> }).cortes;
+      const corte = cortes?.[b.id] ?? (bruta.batidas[i - 1].fim + bruta.batidas[i].inicio) / 2;
       trechos.push({ arquivo: bruta.arquivo, de, ate: corte, em: de + desloc[i - 1], volume: 1 });
       de = corte;
     }
