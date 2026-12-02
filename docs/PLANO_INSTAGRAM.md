@@ -54,6 +54,30 @@ Estudo completo (com fontes): https://claude.ai/artifact/Ry2iDL3AtcFSFc3GNJAA1C
 
 Revisão: `videos/scripts/folha_gancho.py` monta a folha com o quadro 0 e o quadro de 1,5 s de cada Reels. Os Reels 28, 35 e 41 foram refeitos por estas regras; os já postados (09, 18, 22, 23, 26, 29, 32, 40, 43) ficam como estão. Os documentários seguem as mesmas regras no chat de documentários.
 
+## Conversa com o leitor (tipo de post, 02/12/2026)
+
+Tipo a mais no calendário, sem substituir os outros: posts de interação, que não vendem nada, para fidelizar e movimentar o perfil.
+
+**De onde vem.** Quatro posts que o Mestre salvou e que bombaram: @thayseadriana, carrossel "5 coisas que você só entende depois de ler Dostoiévski" com retrato do autor (5,9 mil curtidas, 245 comentários, 698 compartilhamentos; termina com "qual livro dele mais mexeu com você?"); @eu.poetizo, meme de um gato lendo, "quando você só queria ler um clássico russo, mas parece que precisa de um curso de fonética antes", com a legenda listando nomes completos (1,7 mil curtidas, 198 compartilhamentos); @pocketdiarybookclub, carrossel de pôsteres de autores clássicos (5,3 mil curtidas, 267 compartilhamentos); @livroscomcamilla, guia "por onde começar Dostoiévski" em quatro níveis, preso ao aniversário do autor.
+
+**O que eles têm em comum.**
+1. O assunto é o leitor, não o livro: identificação, dor comum, orientação.
+2. Dá vontade de salvar (lista, guia) ou de mandar para um amigo (meme, humor).
+3. Pergunta fácil no fim, que dá vontade de responder.
+4. O autor é o herói.
+
+**Regras.**
+- Nenhum link, nenhuma chamada de amostra, nenhum "Comente PALAVRA", nenhum número de livro na bio.
+- Nenhum livro nosso em destaque (sem capa); no máximo citado de passagem, se fizer sentido no conteúdo.
+- Legenda termina com uma pergunta fácil.
+- Fatos só com fonte em `docs/fontes.md`.
+- Visual de sempre (verde e dourado, papel, Cormorant e EB Garamond, gravuras da edição). Nada de imagem de terceiros nem meme baixado; quando precisar de ilustração, prompt para o Mestre gerar no ChatGPT.
+- Vale prender a datas (aniversário do autor, Natal, data de publicação).
+
+**Primeiro lote (posts 45 a 48):** curso de fonética russa (meme dos nomes), 5 coisas que você só entende depois de ler Dostoiévski, por onde começar Stifter (guia em quatro níveis), qual clássico você abandonou e quer tentar de novo.
+
+**Vale também para os posts de venda.** A pessoa salva o que é útil para ela: carrosséis com cara de lista ou guia ("5 coisas que você só entende depois de ler O Duplo") podem deixar o livro e a chamada só para o último slide.
+
 ## Próximos passos
 1. Templates dos 5 formatos + versão curta da vinheta para fechamento.
 2. Calendário de 30 dias distribuindo livros e formatos (planilha ou `docs/calendario.md`).

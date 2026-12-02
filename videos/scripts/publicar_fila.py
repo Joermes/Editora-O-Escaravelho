@@ -33,13 +33,14 @@ if "--so" in sys.argv:
     so = {int(x) for x in sys.argv[sys.argv.index("--so") + 1].split(",")}
 for n, item in enumerate(fila, start=1):
     pasta = destino / f"{n:02d}-{item['slug']}"
-    if so is not None and n not in so:
+    # "externo": a pasta é feita e mantida por outro chat (os documentários); aqui só entra no índice
+    if item.get("externo") or (so is not None and n not in so):
         if (pasta / "reels.mp4").exists():
             dur = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(pasta / "reels.mp4")]).decode().strip()
             qtd = f"MP4, {float(dur):.0f} s"
         else:
             k = len(list(pasta.glob("[0-9][0-9].jpg")))
-            qtd = f"{k} imagem" + ("ns" if k > 1 else "")
+            qtd = f"{k} imagens" if k > 1 else "1 imagem"
         linhas.append(f"| {n:02d} | `{pasta.name}` | {item['tipo']} | {qtd} | {item.get('nota', '')} |")
         continue
     if pasta.exists():
@@ -52,7 +53,7 @@ for n, item in enumerate(fila, start=1):
         arquivos = sorted(origem.glob("[0-9][0-9].jpg"))
         for a in arquivos:
             shutil.copy2(a, pasta / a.name)
-        qtd = f"{len(arquivos)} imagem" + ("ns" if len(arquivos) > 1 else "")
+        qtd = f"{len(arquivos)} imagens" if len(arquivos) > 1 else "1 imagem"
     else:
         # vídeo recomprimido uma vez (H.264, CRF 19, faststart); áudio copiado sem recomprimir
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(videos / item["video"]), "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(pasta / "reels.mp4")], check=True)
