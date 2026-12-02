@@ -1,0 +1,4 @@
+Story "post novo" do post 34 da fila (bergkristall-seis-cenas, carrossel).
+Chamada no story: Um conto de Natal em seis cenas.
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

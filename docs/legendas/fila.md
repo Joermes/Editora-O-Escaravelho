@@ -54,6 +54,8 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 46 | `46-conversa-cinco-coisas-dostoievski` | carrossel | 7 imagens | conversa com o leitor (sem venda) |
 | 47 | `47-conversa-por-onde-comecar-stifter` | carrossel | 6 imagens | conversa com o leitor (sem venda) |
 | 48 | `48-conversa-classico-abandonado` | imagem | 1 imagem | conversa com o leitor (sem venda) |
+| 49 | `49-doc-peregrino-ladoga` | reels | 1 imagem | documentário (feito no chat de documentários; a pasta é mantida por lá); aguardando aprovação do Mestre |
+| 50 | `50-doc-cristal-caverna-azul` | reels | 1 imagem | documentário (feito no chat de documentários; a pasta é mantida por lá); aguardando aprovação do Mestre |
 
 ## Legendas
 
@@ -385,17 +387,16 @@ Siga o perfil para saber quando ele chegar · nº 10 no link da bio
 
 ### 45 · conversa-curso-de-fonetica
 
-Literatura russa sem sofrimento: curso rápido de fonética para leitores de Dostoiévski e Leskov.
-Lição 1: Iákov Petróvitch Goliádkin. O nome, o patronímico (filho de Piotr) e o sobrenome.
-Lição 2: Krestián Ivánovitch, Antón Antónovitch Sietótchkin, Iván Severiánitch Fliáguin, Rodión Románovitch Raskólnikov.
-Lição 3: e quando você decorou, o Piotr vira Petruchka.
+Nomes russos em três lições: o nome, o patronímico e o sobrenome, para leitores de Dostoiévski e Leskov.
+O herói de O Duplo ainda nem acordou na primeira página e você já travou em Iákov Petróvitch Goliádkin. Petróvitch quer dizer "filho de Piotr".
+Depois vêm Krestián Ivánovitch, Antón Antónovitch Sietótchkin, Iván Severiánitch Fliáguin, Rodión Románovitch Raskólnikov. E quando você decorou, o Piotr vira Petruchka.
 Qual nome russo você nunca conseguiu pronunciar?
-#literaturarussa #dostoiévski #clássicos #leitores #memesliterarios
+#literaturarussa #dostoiévski #clássicos #leitores #humorliterario
 
 ### 46 · conversa-cinco-coisas-dostoievski
 
-Dostoiévski: 5 coisas que você só entende depois de ler os livros dele. Do nome com três apelidos à vergonha alheia que vira literatura.
-Qual livro dele mais mexeu com você?
+Dostoiévski: 5 sintomas de quem já leu os livros dele. Do nome com três apelidos à vergonha alheia por um homem de 1846.
+Qual desses sintomas você tem? E qual livro dele foi o culpado?
 #dostoiévski #literaturarussa #clássicos #leitores #booktokbrasil
 
 ### 47 · conversa-por-onde-comecar-stifter
@@ -409,4 +410,20 @@ Salve para quando quiser começar. Você já tinha ouvido falar de Stifter?
 Clássicos da literatura: todo leitor tem um livro que parou no meio. Sem julgamento.
 Qual clássico você abandonou e quer tentar de novo? Conta a página em que parou.
 #clássicos #leitores #literatura #livros #clubedoleitura
+
+### 49 · doc-peregrino-ladoga
+
+Como nasceu O Peregrino Encantado, de Nikolai Leskov: a viagem ao lago Ládoga em 1872, a recusa da revista e o livro que saiu em pedaços num jornal. Literatura russa, história e clássicos.
+Leskov viu uma manada de cavalos numa ilha de monges e imaginou um gigante de capuz negro montado num deles. Escreveu a vida desse homem, mandou para uma grande revista e ouviu que era "material cru". Em casa não havia um tostão. O livro saiu num jornal, em 1873, e disseram que não tinha enredo: eram contas enfiadas num fio.
+Aqui no Escaravelho, traduzimos O Peregrino Encantado direto do russo, do texto de 1873.
+Comente PEREGRINO e eu te mando o link da amostra grátis · nº 02 no link da bio
+#leskov #literaturarussa #clássicos #livros #operegrinoencantado
+
+### 50 · doc-cristal-caverna-azul
+
+Como nasceu Cristal de Rocha (Bergkristall), de Adalbert Stifter: um passeio perto de Hallstatt, duas crianças pegas por uma tempestade e uma caverna de gelo azul debaixo do Dachstein. Conto de Natal, literatura alemã e clássicos.
+Em dezembro de 1842, o geólogo Friedrich Simony rastejou 57 metros por baixo de uma geleira e viu o gelo deixar passar uma luz azul. Anos depois, Stifter ouviu essa história num passeio e imaginou duas crianças lá dentro. Mas, quando escreveu a cena, fez as crianças fugirem da caverna.
+Aqui no Escaravelho, traduzimos Cristal de Rocha direto do alemão, com as ilustrações da nossa edição.
+Comente CRISTAL e eu te mando o link da amostra grátis · nº 06 no link da bio
+#stifter #contodenatal #literaturaalema #clássicos #livros
 

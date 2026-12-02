@@ -1,0 +1,4 @@
+Story "post novo" do post 04 da fila (citacao-turmalin, imagem).
+Chamada no story: “A turmalina é escura, e o que aqui se conta é muito escuro.”
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.

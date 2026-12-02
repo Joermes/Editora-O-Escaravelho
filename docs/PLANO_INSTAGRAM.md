@@ -73,10 +73,11 @@ Tipo a mais no calendário, sem substituir os outros: posts de interação, que 
 - Fatos só com fonte em `docs/fontes.md`.
 - Visual de sempre (verde e dourado, papel, Cormorant e EB Garamond, gravuras da edição). Nada de imagem de terceiros nem meme baixado; quando precisar de ilustração, prompt para o Mestre gerar no ChatGPT.
 - Vale prender a datas (aniversário do autor, Natal, data de publicação).
+- **Referência é o formato, não o texto** (Mestre, 02/12): nunca repetir título, gancho, pergunta final ou estrutura de frase dos posts de referência. Escrever a nossa piada, partindo dos nossos livros e autores.
 
-**Primeiro lote (posts 45 a 48):** curso de fonética russa (meme dos nomes), 5 coisas que você só entende depois de ler Dostoiévski, por onde começar Stifter (guia em quatro níveis), qual clássico você abandonou e quer tentar de novo.
+**Primeiro lote (posts 45 a 48):** pequena gramática dos nomes russos (meme dos nomes), 5 sintomas de quem já leu Dostoiévski, por onde começar Stifter (guia em quatro níveis), qual clássico você abandonou e quer tentar de novo.
 
-**Vale também para os posts de venda.** A pessoa salva o que é útil para ela: carrosséis com cara de lista ou guia ("5 coisas que você só entende depois de ler O Duplo") podem deixar o livro e a chamada só para o último slide.
+**Vale também para os posts de venda.** A pessoa salva o que é útil para ela: carrosséis com cara de lista ou guia (ex.: "o que O Duplo faz com quem lê") podem deixar o livro e a chamada só para o último slide.
 
 ## Próximos passos
 1. Templates dos 5 formatos + versão curta da vinheta para fechamento.

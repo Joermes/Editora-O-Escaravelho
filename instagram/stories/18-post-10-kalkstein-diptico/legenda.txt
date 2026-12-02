@@ -1,0 +1,4 @@
+Story "post novo" do post 10 da fila (kalkstein-diptico, imagem).
+Chamada no story: Batina remendada. Linho fino. Quem é esse pároco?
+Figurinha de LINK (colar na faixa livre do terço de baixo): link: post do feed
+(depois de postar, copie o link do post: ··· › Copiar link). Publicar no mesmo dia do post.
