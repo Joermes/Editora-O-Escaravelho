@@ -222,3 +222,11 @@ Fontes: [S1] Stifterhaus (Linz), verbete Hallstatt: https://www.stifterhaus.at/s
 | ele dá a ela o café da avó | [G]: «Nimm nur etwas«, sagte der Knabe»; «Statt zu schlafen, wurde Sanna nun lebhafter» |
 | o gelo estala três vezes; no céu, entre as estrelas, acende uma luz pálida | [G]: «hörten die Kinder dreimal das Krachen des Eises»; «erblühte am Himmel vor ihnen ein bleiches Licht mitten unter den Sternen» |
 | lá embaixo, as duas aldeias, que se tratavam como estranhas, saem juntas para procurar | [W]: «die Einwohner betrachten sich gegenseitig als Fremde»; [G]: a mãe «immer von allen Gschaidern als Fremde angesehen wurde»; na busca, «mehrere Millsdorfer» e os homens de Gschaid |
+
+## Conversa com o leitor (posts de interação, 02/12/2026)
+
+- **Patronímico**: o nome do meio russo vem do nome do pai e vem sempre depois do nome ("Iákov Petróvitch" = Iákov, filho de Piotr). https://en.wikipedia.org/wiki/East_Slavic_name — "The patronymic name is based on the given name of the father… If used with the given name, the patronymic always follows it".
+- **Apelidos (diminutivos)**: Nikolai → Kólia (Kólka é a forma familiar usada por Iván em O Peregrino, segundo a nota do tradutor), Natália → Natacha: mesma página (tabela de formas curtas: «Николай… Коля», «Наталья… Наташа»). Petruchka = diminutivo de Piotr: https://en.wikipedia.org/wiki/Petrushka — "the word is actually a hypocoristic (diminutive) for 'Pyotr'".
+- **Nomes dos personagens**: Iákov Petróvitch Goliádkin, Krestián Ivánovitch (o médico), Antón Antónovitch Sietótchkin e o criado Petruchka, em O Duplo; "Iván Severiánitch, senhor Fliáguin", em O Peregrino Encantado (texto das nossas edições, EPUBs enviados pelo Mestre em 30/11/2026).
+- **Der Nachsommer** (O Verão Tardio), romance de Stifter em três volumes, 1857, Heckenast: https://de.wikipedia.org/wiki/Der_Nachsommer — "Der Nachsommer. Eine Erzählung (1857) ist ein Roman in drei Bänden von Adalbert Stifter".
+- **Nietzsche sobre o Nachsommer** (Humano, demasiado humano, 1878, citado na mesma página): entre os poucos livros da prosa alemã que "mereceriam ser lidos e relidos" estão "o Nachsommer de Adalbert Stifter" e "a gente de Seldwyla, de Gottfried Keller" (tradução nossa).

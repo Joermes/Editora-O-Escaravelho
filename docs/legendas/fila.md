@@ -8,21 +8,21 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | --- | --- | --- | --- | --- |
 | 01 | `01-catalogo-pelo-numero` | imagem | 1 imagem | Bom para fixar no topo do perfil. |
 | 02 | `02-sabia-dostoievski-24` | imagem | 1 imagem |  |
-| 03 | `03-livros-do-curto-ao-longo` | carrossel | 8 imagemns |  |
+| 03 | `03-livros-do-curto-ao-longo` | carrossel | 8 imagens |  |
 | 04 | `04-citacao-turmalin` | imagem | 1 imagem |  |
 | 05 | `05-reels-se-gostou-noites-brancas` | reels | MP4, 41 s |  |
 | 06 | `06-sabia-stifter-pintor` | imagem | 1 imagem |  |
-| 07 | `07-linha-do-tempo-1845-1873` | carrossel | 8 imagemns |  |
+| 07 | `07-linha-do-tempo-1845-1873` | carrossel | 8 imagens |  |
 | 08 | `08-citacao-peregrino` | imagem | 1 imagem |  |
 | 09 | `09-reels-leskov-ladoga` | reels | MP4, 32 s |  |
 | 10 | `10-kalkstein-diptico` | imagem | 1 imagem |  |
 | 11 | `11-sabia-bergkristall-outro-nome` | imagem | 1 imagem |  |
-| 12 | `12-antes-de-virar-pedra` | carrossel | 8 imagemns |  |
+| 12 | `12-antes-de-virar-pedra` | carrossel | 8 imagens |  |
 | 13 | `13-selo-tradutores` | imagem | 1 imagem |  |
 | 14 | `14-reels-bergkristall-natal` | reels | MP4, 30 s |  |
 | 15 | `15-granit-caminhada` | imagem | 1 imagem |  |
 | 16 | `16-dezembro-1849` | imagem | 1 imagem |  |
-| 17 | `17-leia-este-se-voce` | carrossel | 8 imagemns |  |
+| 17 | `17-leia-este-se-voce` | carrossel | 8 imagens |  |
 | 18 | `18-reels-dostoievski-24` | reels | MP4, 25 s |  |
 | 19 | `19-seis-pedras` | imagem | 1 imagem |  |
 | 20 | `20-turmalin-dossie` | imagem | 1 imagem |  |
@@ -35,11 +35,11 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 27 | `27-bastidor-zeitlose` | imagem | 1 imagem |  |
 | 28 | `28-reels-comeco-granit` | reels | MP4, 21 s | abertura A recomendada (reels.mp4); B em reels_b.mp4 |
 | 29 | `29-reels-comeco-kalkstein` | reels | MP4, 25 s |  |
-| 30 | `30-palavras-que-ficaram` | carrossel | 6 imagemns |  |
+| 30 | `30-palavras-que-ficaram` | carrossel | 6 imagens |  |
 | 31 | `31-bastidor-fadensommer` | imagem | 1 imagem |  |
 | 32 | `32-reels-medico-duplo` | reels | MP4, 23 s |  |
 | 33 | `33-quiz-comecos` | imagem | 1 imagem |  |
-| 34 | `34-bergkristall-seis-cenas` | carrossel | 8 imagemns |  |
+| 34 | `34-bergkristall-seis-cenas` | carrossel | 8 imagens |  |
 | 35 | `35-reels-bergkristall-73` | reels | MP4, 18 s | abertura A recomendada (reels.mp4); B em reels_b.mp4 |
 | 36 | `36-menino-das-pedras` | imagem | 1 imagem |  |
 | 37 | `37-reels-odisseia-peregrino` | reels | MP4, 27 s |  |
@@ -47,6 +47,13 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 39 | `39-mande-para-quem-le` | imagem | 1 imagem |  |
 | 40 | `40-reels-trecho-duplo` | reels | MP4, 46 s |  |
 | 41 | `41-reels-trecho-peregrino` | reels | MP4, 29 s | abertura A recomendada (reels.mp4); B em reels_b.mp4 |
+| 42 | `42-doc-pelotao` | reels | MP4, 122 s | documentário (feito no chat de documentários; a pasta é mantida por lá) |
+| 43 | `43-doc-dickens-natal` | reels | MP4, 112 s | documentário (feito no chat de documentários; a pasta é mantida por lá) |
+| 44 | `44-doc-capek-robo` | reels | MP4, 109 s | documentário (feito no chat de documentários; a pasta é mantida por lá) |
+| 45 | `45-conversa-curso-de-fonetica` | carrossel | 4 imagens | conversa com o leitor (sem venda) |
+| 46 | `46-conversa-cinco-coisas-dostoievski` | carrossel | 7 imagens | conversa com o leitor (sem venda) |
+| 47 | `47-conversa-por-onde-comecar-stifter` | carrossel | 6 imagens | conversa com o leitor (sem venda) |
+| 48 | `48-conversa-classico-abandonado` | imagem | 1 imagem | conversa com o leitor (sem venda) |
 
 ## Legendas
 
@@ -351,4 +358,55 @@ O Peregrino Encantado, de Nikolai Leskov: literatura russa, clássico. Um morto 
 Mande para quem gosta de literatura russa.
 Amostra grátis: nº 02 no link da bio.
 #leskov #literaturarussa #operegrinoencantado #clássicos #dicadeleitura
+
+### 42 · doc-pelotao
+
+Dostoiévski diante do pelotão de fuzilamento: 22 de dezembro de 1849, praça Semiónovski, Petersburgo. Literatura russa e história.
+Três homens amarrados aos postes. Atrás, esperando a vez, mais três. Ele era o sexto, a vinte e um graus negativos, e fez a conta: restava um minuto. Mas alguém naquela praça já sabia como a história ia terminar.
+Antes de tudo isso, ele tinha escrito O Duplo: um homem que encontra outro igual a ele, até no nome. Nova tradução direta do russo.
+Comente DUPLO e eu te mando o link da amostra grátis no direct · nº 01 no link da bio
+#dostoiévski #literaturarussa #história #oduplo #clássicos
+
+### 43 · doc-dickens-natal
+
+Charles Dickens e Um Conto de Natal (1843): o livro que ajudou a mudar o Natal. Literatura inglesa, história e clássicos de Natal.
+Em outubro de 1843, Dickens estava afundado em dívidas. Escreveu Um Conto de Natal em seis semanas, pagou a edição do próprio bolso e viu seis mil exemplares esgotarem antes do Natal. Esperava ganhar mil libras. Ganhou duzentas e trinta.
+Dois anos depois, Adalbert Stifter publicou a sua história de véspera de Natal, passada nos Alpes e sem fantasmas: Bergkristall, O Cristal de Rocha, em tradução direta do alemão.
+Comente CRISTAL e eu te mando o link da amostra grátis no direct · nº 06 no link da bio
+#natal #dickens #contodenatal #literatura #clássicos
+
+### 44 · doc-capek-robo
+
+Quem inventou a palavra robô: Karel Čapek, a peça R.U.R. (1920) e o irmão pintor, Josef Čapek. Literatura tcheca, história e ficção científica.
+Karel tinha a peça inteira na cabeça e não sabia como chamar os operários artificiais. O irmão, sem tirar o pincel da boca, resmungou: "então chama de robôs". Em tcheco, robota era o trabalho forçado dos camponeses. Treze anos depois, Karel escreveu no jornal para devolver o crédito.
+Em breve no Escaravelho: Krakatit, de Karel Čapek, em tradução direta do tcheco. Um engenheiro inventa um explosivo de força nunca vista.
+Siga o perfil para saber quando ele chegar · nº 10 no link da bio
+#robô #karelčapek #literatura #ficçãocientífica #clássicos
+
+### 45 · conversa-curso-de-fonetica
+
+Literatura russa sem sofrimento: curso rápido de fonética para leitores de Dostoiévski e Leskov.
+Lição 1: Iákov Petróvitch Goliádkin. O nome, o patronímico (filho de Piotr) e o sobrenome.
+Lição 2: Krestián Ivánovitch, Antón Antónovitch Sietótchkin, Iván Severiánitch Fliáguin, Rodión Románovitch Raskólnikov.
+Lição 3: e quando você decorou, o Piotr vira Petruchka.
+Qual nome russo você nunca conseguiu pronunciar?
+#literaturarussa #dostoiévski #clássicos #leitores #memesliterarios
+
+### 46 · conversa-cinco-coisas-dostoievski
+
+Dostoiévski: 5 coisas que você só entende depois de ler os livros dele. Do nome com três apelidos à vergonha alheia que vira literatura.
+Qual livro dele mais mexeu com você?
+#dostoiévski #literaturarussa #clássicos #leitores #booktokbrasil
+
+### 47 · conversa-por-onde-comecar-stifter
+
+Por onde começar Adalbert Stifter, o escritor austríaco que quase ninguém lê no Brasil: um guia em quatro níveis, do conto de Natal de uma tarde ao romance que Nietzsche dizia merecer ser lido e relido.
+Salve para quando quiser começar. Você já tinha ouvido falar de Stifter?
+#stifter #literaturaalemã #clássicos #guiadeleitura #leitores
+
+### 48 · conversa-classico-abandonado
+
+Clássicos da literatura: todo leitor tem um livro que parou no meio. Sem julgamento.
+Qual clássico você abandonou e quer tentar de novo? Conta a página em que parou.
+#clássicos #leitores #literatura #livros #clubedoleitura
 
