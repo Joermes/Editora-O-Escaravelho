@@ -30,4 +30,4 @@ Buscar e usar imagens da web (retratos, gravuras, fotos de época, mapas, pintur
 5. Stifter, o escritor que pintava.
 
 ## Entrega
-`instagram/fila/<nn>-doc-<slug>/` com `reels.mp4` (1080x1920) e `legenda.txt` (primeira linha com palavras de busca, gancho, CTA "Comente X e eu te mando o link da amostra grátis no direct · nº XX no link da bio", até 5 hashtags). Commit e push no main sem segredos. Não postar: a postagem é feita no chat principal.
+`instagram/fila/<nn>-doc-<slug>/` com `reels.mp4` (1080x1920) e `legenda.txt` (primeira linha com palavras de busca, gancho, CTA "Comente X e eu te mando o link da amostra grátis no direct · nº XX no link da bio", até 5 hashtags). Numeração: pegar o próximo número livre no `instagram/fila.json` do main (outros chats também usam a fila) e registrar o documentário lá como `externo`, como os 42 a 44. O que já foi postado não ganha versão nova para postar de novo; o que ainda não foi postado pode ser refeito e vai para o Mestre aprovar. Commit e push no main sem segredos, só depois da aprovação. Não postar: a postagem é feita no chat principal.
