@@ -1,249 +1,70 @@
 {
-  "_sobre": "Reels 'lista e segredo' (docs/PLANO_INSTAGRAM.md): texto na tela e música, sem narração. Fatos em docs/fontes.md, seção 'Lista e segredo'.",
+  "_leia": "Reels 'lista e segredo' (docs/PLANO_INSTAGRAM.md). Cada item ou batida tem imagem em tela cheia (retrato em public/autores/hd, gravura em public/ilustracoes/bunte-steine). ranking: do último ao primeiro, cada item com UMA frase de por que dói/vale, sem contar o desfecho; pausa antes do 1º. segredo: batidas curtas até a revelação. trilha.inicio = segundo da música no quadro 0. Fatos só com fonte em docs/fontes.md.",
   "listas": [
     {
       "id": "finais-tristes-russos",
-      "tipo": "contagem",
-      "trilha": {
-        "arquivo": "audio/musica/chopin-noturno-op62-2.mp3",
-        "inicio": 0.8
-      },
-      "titulo": [
-        "Os 10 finais",
-        "mais tristes",
-        "da literatura russa"
-      ],
-      "sub": "sem spoiler, prometo",
+      "tipo": "ranking",
+      "trilha": { "arquivo": "audio/musica/chopin-sonata-violoncelo-largo.mp3", "inicio": 13.0 },
+      "titulo": ["Os 5 finais", "mais tristes", "da literatura russa"],
+      "titulo_b": ["Cinco finais russos", "que ainda doem", "150 anos depois"],
+      "pausa": "E o final mais triste…",
       "itens": [
-        {
-          "titulo": "A Gaivota",
-          "autor": "Anton Tchékhov",
-          "genero": "peça"
-        },
-        {
-          "titulo": "O Capote",
-          "autor": "Nikolai Gógol",
-          "genero": "conto"
-        },
-        {
-          "titulo": "Lady Macbeth do Distrito de Mtsensk",
-          "autor": "Nikolai Leskov",
-          "genero": "novela"
-        },
-        {
-          "titulo": "Oblómov",
-          "autor": "Ivan Gontcharóv",
-          "genero": "romance"
-        },
-        {
-          "titulo": "O Duplo",
-          "autor": "Fiódor Dostoiévski",
-          "genero": "novela"
-        },
-        {
-          "titulo": "Pais e Filhos",
-          "autor": "Ivan Turguêniev",
-          "genero": "romance"
-        },
-        {
-          "titulo": "Noites Brancas",
-          "autor": "Fiódor Dostoiévski",
-          "genero": "novela"
-        },
-        {
-          "titulo": "A Morte de Ivan Ilitch",
-          "autor": "Liev Tolstói",
-          "genero": "novela"
-        },
-        {
-          "titulo": "O Idiota",
-          "autor": "Fiódor Dostoiévski",
-          "genero": "romance"
-        },
-        {
-          "titulo": "Anna Kariênina",
-          "autor": "Liev Tolstói",
-          "genero": "romance"
-        }
+        { "titulo": "O Capote", "autor": "Nikolai Gógol", "retrato": "gogol", "foco": "50% 30%", "porque": "Um homem pobre junta moeda por moeda para ter um casaco novo. Dói porque o sonho dele cabe num casaco." },
+        { "titulo": "Lady Macbeth do Distrito de Mtsensk", "curto": "Lady Macbeth de Mtsensk", "autor": "Nikolai Leskov", "retrato": "leskov", "foco": "50% 28%", "porque": "Uma mulher presa num casamento sem amor decide que nada vai detê-la. Dói porque você entende cada passo dela." },
+        { "titulo": "Pais e Filhos", "autor": "Ivan Turguêniev", "retrato": "turgueniev", "foco": "50% 30%", "porque": "As últimas páginas são dos pais. Dói porque é um amor que nunca soube se dizer em voz alta." },
+        { "titulo": "Gente Pobre", "autor": "Fiódor Dostoiévski", "retrato": "dostoievski", "foco": "50% 32%", "porque": "Um romance feito de cartas entre dois pobres que se seguram um no outro. Dói porque a última carta é a mais bonita do livro." },
+        { "titulo": "Anna Kariênina", "autor": "Liev Tolstói", "retrato": "tolstoi", "foco": "50% 30%", "porque": "Dói porque Tolstói faz você entender, até a última página, uma mulher que todo mundo julgou." }
       ],
-      "fecho": [
-        "Você concorda",
-        "com o primeiro lugar?"
-      ],
-      "titulo_b": [
-        "Do 10 ao 1:",
-        "os finais russos",
-        "que mais doem"
-      ]
+      "fecho": ["Qual final russo", "faltou aqui?"]
     },
     {
       "id": "classicos-numa-tarde",
-      "tipo": "lista",
-      "trilha": {
-        "arquivo": "audio/musica/chopin-mazurca-op17-3.mp3",
-        "inicio": 0
-      },
-      "titulo": [
-        "6 clássicos",
-        "que cabem",
-        "numa tarde"
-      ],
-      "sub": "e ficam com você muito mais tempo",
+      "tipo": "ranking",
+      "trilha": { "arquivo": "audio/musica/chopin-mazurca-op17-3.mp3", "inicio": 0 },
+      "titulo": ["6 clássicos", "que cabem", "numa tarde"],
+      "titulo_b": ["Curtos no tamanho,", "enormes", "no que deixam"],
+      "pausa": "E o que fica mais tempo com você…",
       "itens": [
-        {
-          "titulo": "O Alienista",
-          "autor": "Machado de Assis",
-          "genero": "conto"
-        },
-        {
-          "titulo": "A Metamorfose",
-          "autor": "Franz Kafka",
-          "genero": "novela"
-        },
-        {
-          "titulo": "Noites Brancas",
-          "autor": "Fiódor Dostoiévski",
-          "genero": "novela"
-        },
-        {
-          "titulo": "A Morte de Ivan Ilitch",
-          "autor": "Liev Tolstói",
-          "genero": "novela"
-        },
-        {
-          "titulo": "Bartleby, o Escrivão",
-          "autor": "Herman Melville",
-          "genero": "conto"
-        },
-        {
-          "titulo": "Bergkristall",
-          "autor": "Adalbert Stifter",
-          "genero": "conto de Natal",
-          "gravura": "Bergkristall_B03_irmaos_caminho",
-          "nota": "o que quase ninguém conhece"
-        }
+        { "titulo": "Noites Brancas", "autor": "Fiódor Dostoiévski", "retrato": "dostoievski", "foco": "50% 32%", "porque": "Quatro noites em Petersburgo e um sonhador que fala demais. Vale porque todo mundo já foi ele." },
+        { "titulo": "O Capote", "autor": "Nikolai Gógol", "retrato": "gogol", "foco": "50% 30%", "porque": "Um funcionário, um casaco e uma cidade que não olha para ele. Vale porque é engraçado até deixar de ser." },
+        { "titulo": "Bartleby, o Escrivão", "curto": "Bartleby", "autor": "Herman Melville", "retrato": "melville", "foco": "50% 30%", "porque": "Um escrivão que um dia passa a responder “preferiria não”. Vale porque você vai pensar nessa frase no trabalho." },
+        { "titulo": "A Metamorfose", "autor": "Franz Kafka", "retrato": "kafka", "foco": "50% 35%", "porque": "Um homem acorda transformado num inseto e se preocupa com o emprego. Vale porque é absurdo e é a sua família." },
+        { "titulo": "O Alienista", "autor": "Machado de Assis", "retrato": "machado", "foco": "50% 30%", "porque": "Um médico decide descobrir quem é louco numa cidade inteira. Vale porque Machado ri de todo mundo, e de você também." },
+        { "titulo": "A Morte de Ivan Ilitch", "curto": "A Morte de Ivan Ilitch", "autor": "Liev Tolstói", "retrato": "tolstoi", "foco": "50% 30%", "porque": "Um juiz bem-sucedido descobre, tarde, o que não viveu. Vale porque ninguém sai dele igual." }
       ],
-      "fecho": [
-        "Qual você tiraria",
-        "da lista?"
-      ],
-      "titulo_b": [
-        "Curtos no tamanho,",
-        "enormes",
-        "no que deixam"
-      ]
+      "fecho": ["Qual você tiraria", "da lista?"]
     },
     {
       "id": "caverna-azul",
       "tipo": "segredo",
-      "trilha": {
-        "arquivo": "audio/musica/chopin-preludio-op28-13.mp3",
-        "inicio": 0.5
-      },
-      "titulo": [
-        "Neste conto de Natal",
-        "existe uma caverna",
-        "de gelo que existiu",
-        "de verdade."
-      ],
+      "trilha": { "arquivo": "audio/musica/chopin-preludio-op28-13.mp3", "inicio": 0.5 },
+      "titulo": ["Neste conto de Natal", "existe uma caverna", "de gelo que existiu", "de verdade."],
+      "titulo_b": ["Em 1842, um homem", "rastejou 57 metros", "debaixo de uma geleira."],
+      "abertura": { "modo": "ilustracao", "arquivo": "ilustracoes/bunte-steine/Bergkristall_B07_gelo.jpg", "de": "50% 30%", "para": "50% 55%", "zoom": [1.0, 1.08], "azul": 0.7 },
       "batidas": [
-        {
-          "texto": "8 de dezembro de 1842.",
-          "sub": "Friedrich Simony estudava as geleiras do Dachstein, na Áustria.",
-          "gravura": "Bergkristall_B01_montanha",
-          "luz": 0
-        },
-        {
-          "texto": "Ele entrou por baixo do gelo.",
-          "sub": "57 metros, quase sempre deitado.",
-          "gravura": "Bergkristall_B07_gelo",
-          "luz": 0.5
-        },
-        {
-          "texto": "Lá dentro, a luz era azul.",
-          "sub": "",
-          "gravura": "Bergkristall_B07_gelo",
-          "luz": 1
-        },
-        {
-          "texto": "Ele contou a um amigo escritor.",
-          "sub": "Adalbert Stifter.",
-          "gravura": "Bergkristall_B03_irmaos_caminho",
-          "luz": 0.4
-        },
-        {
-          "texto": "“Agora imaginei o casal de crianças de ontem dentro dessa cúpula azul de gelo.”",
-          "sub": "Stifter, segundo uma carta de Simony",
-          "gravura": "Bergkristall_B06_irmaos_neve",
-          "luz": 0.8
-        }
+        { "texto": "8 de dezembro de 1842.", "sub": "O geólogo Friedrich Simony estudava as geleiras do Dachstein, na Áustria.", "imagem": { "modo": "ilustracao", "arquivo": "ilustracoes/bunte-steine/Bergkristall_B01_montanha.jpg", "de": "0% 50%", "para": "100% 50%", "zoom": [1.0, 1.0] } },
+        { "texto": "Ele entrou por baixo do gelo.", "sub": "57 metros, quase sempre deitado.", "imagem": { "modo": "ilustracao", "arquivo": "ilustracoes/bunte-steine/Bergkristall_B07_gelo.jpg", "de": "50% 20%", "para": "50% 60%", "zoom": [1.0, 1.25] } },
+        { "texto": "Lá dentro, a luz era azul.", "sub": "", "imagem": { "modo": "ilustracao", "arquivo": "ilustracoes/bunte-steine/Bergkristall_B07_gelo.jpg", "de": "50% 60%", "para": "50% 75%", "zoom": [1.25, 1.6], "azul": 1 } },
+        { "texto": "Ele contou tudo a um amigo, Adalbert Stifter, que escreveu:", "sub": "“Agora imaginei o casal de crianças de ontem dentro dessa cúpula azul de gelo.”", "citacao": true, "imagem": { "modo": "ilustracao", "arquivo": "ilustracoes/bunte-steine/Bergkristall_B06_irmaos_neve.jpg", "de": "20% 50%", "para": "75% 50%", "zoom": [1.0, 1.06] } }
       ],
-      "revelacao": {
-        "texto": "A caverna virou Bergkristall.",
-        "sub": "O conto de Natal em que duas crianças se perdem na montanha.",
-        "gravura": "Bergkristall_B08_abrigo_rocha"
-      },
-      "fecho": [
-        "Você sabia que",
-        "essa caverna existiu?"
-      ],
-      "titulo_b": [
-        "Em 1842, um homem",
-        "rastejou 57 metros",
-        "debaixo de uma geleira."
-      ]
+      "revelacao": { "texto": "A caverna virou Bergkristall.", "sub": "O conto de Natal em que duas crianças se perdem na montanha.", "imagem": { "modo": "ilustracao", "arquivo": "ilustracoes/bunte-steine/Bergkristall_B08_abrigo_rocha.jpg", "de": "35% 50%", "para": "60% 45%", "zoom": [1.0, 1.1], "azul": 0.22 } },
+      "fecho": ["Você sabia que", "essa caverna existiu?"]
     },
     {
       "id": "dostoievski-nao-deu-certo",
       "tipo": "segredo",
-      "trilha": {
-        "arquivo": "audio/musica/chopin-preludio-op28-6.mp3",
-        "inicio": 1.3
-      },
-      "titulo": [
-        "O livro que o próprio",
-        "Dostoiévski disse",
-        "que não deu certo."
-      ],
+      "trilha": { "arquivo": "audio/musica/chopin-preludio-op28-6.mp3", "inicio": 1.3 },
+      "titulo": ["O livro que o próprio", "Dostoiévski disse", "que não deu certo."],
+      "titulo_b": ["Aos 24 anos,", "Dostoiévski escreveu", "um livro que ele mesmo", "disse que falhou."],
+      "abertura": { "modo": "retrato", "arquivo": "autores/hd/dostoievski.jpg", "de": "50% 30%", "para": "50% 30%", "zoom": [1.0, 1.06] },
       "batidas": [
-        {
-          "texto": "Ele tinha 24 anos.",
-          "sub": "O Duplo saiu em fevereiro de 1846.",
-          "retrato": true,
-          "luz": 0
-        },
-        {
-          "texto": "O crítico Vissarion Bielínski escreveu:",
-          "sub": "“ainda não adquiriu o tato da medida e da harmonia.”",
-          "luz": 0
-        },
-        {
-          "texto": "Anos depois, o próprio autor:",
-          "sub": "“Decididamente, não tive êxito com essa novela.”",
-          "luz": 0
-        },
-        {
-          "texto": "Era a história de um homem que encontra outro igual a ele.",
-          "sub": "Até no nome.",
-          "simbolo": "Capa_01_assinaturas",
-          "luz": 0
-        }
+        { "texto": "Ele tinha 24 anos.", "sub": "O Duplo saiu em fevereiro de 1846.", "imagem": { "modo": "retrato", "arquivo": "autores/hd/dostoievski.jpg", "de": "50% 30%", "para": "50% 26%", "zoom": [1.06, 1.18] } },
+        { "texto": "A história de um homem que encontra outro igual a ele.", "sub": "Até no nome.", "imagem": { "modo": "duplo", "arquivo": "autores/hd/dostoievski.jpg", "de": "50% 28%", "para": "50% 28%", "zoom": [1.0, 1.04] } },
+        { "texto": "O crítico Vissarion Bielínski escreveu:", "sub": "“ainda não adquiriu o tato da medida e da harmonia.”", "citacao": true, "imagem": { "modo": "escrita" } },
+        { "texto": "Anos depois, o próprio autor:", "sub": "“Decididamente, não tive êxito com essa novela.”", "citacao": true, "imagem": { "modo": "assinaturas" } }
       ],
-      "revelacao": {
-        "texto": "“Nunca expressei nada mais sério.”",
-        "sub": "Dostoiévski, sobre a ideia de O Duplo, no Diário de um Escritor",
-        "simbolo": "Capa_01_assinaturas"
-      },
-      "fecho": [
-        "Você daria uma chance",
-        "a um livro que o autor criticou?"
-      ],
-      "titulo_b": [
-        "Aos 24 anos,",
-        "Dostoiévski escreveu",
-        "um livro que ele mesmo",
-        "disse que falhou."
-      ]
+      "revelacao": { "texto": "Mas também escreveu:", "sub": "“Nunca expressei nada mais sério.”", "citacao": true, "imagem": { "modo": "retrato", "arquivo": "autores/hd/dostoievski.jpg", "de": "50% 24%", "para": "50% 22%", "zoom": [1.5, 1.7], "ouro": true } },
+      "fecho": ["Você daria uma chance", "a um livro que o autor criticou?"]
     }
   ]
 }

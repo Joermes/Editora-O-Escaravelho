@@ -11,3 +11,5 @@ O nome do arquivo é o `slug` do autor usado pelos templates (`dostoievski.jpg`,
 
 Legenda usada no vídeo de O Duplo: "Dostoiévski em 1847, desenho de K. Trutóvski" (data e autor conforme a página do Commons).
 Karel Čapek (Krakatit, em breve): ainda sem retrato; conferir a situação de direitos antes de usar fotos dele.
+
+`hd/`: os mesmos retratos ampliados (Lanczos + leve nitidez, 1500 px de largura) para tela cheia nos Reels "lista e segredo" (03/12/2026). Faltam, para o ranking dos finais russos e a lista dos clássicos curtos: Gógol, Turguêniev, Tolstói, Melville, Kafka e Machado de Assis (pedir ao Mestre, o Wikimedia barra downloads desta sessão).
