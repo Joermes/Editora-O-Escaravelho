@@ -34,7 +34,8 @@ if "--so" in sys.argv:
 for n, item in enumerate(fila, start=1):
     pasta = destino / f"{n:02d}-{item['slug']}"
     # "externo": a pasta é feita e mantida por outro chat (os documentários); aqui só entra no índice
-    if item.get("externo") or (so is not None and n not in so):
+    # "cancelado": vetado, fica só no histórico (a pasta não é refeita)
+    if item.get("externo") or item.get("cancelado") or (so is not None and n not in so):
         if (pasta / "reels.mp4").exists():
             dur = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(pasta / "reels.mp4")]).decode().strip()
             qtd = f"MP4, {float(dur):.0f} s"
