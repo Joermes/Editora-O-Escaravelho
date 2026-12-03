@@ -79,6 +79,36 @@ Tipo a mais no calendário, sem substituir os outros: posts de interação, que 
 
 **Vale também para os posts de venda.** A pessoa salva o que é útil para ela: carrosséis com cara de lista ou guia (ex.: "o que O Duplo faz com quem lê") podem deixar o livro e a chamada só para o último slide.
 
+## Lista e segredo (formato de Reels, 03/12/2026)
+
+Formato a mais, que soma aos outros (não substitui os documentários, os trechos nem os começos): Reels curtos de texto na tela e música, sem narração, montados por `videos/src/listas/` a partir de `src/listas/listas.json` (composições `Lista-<id>` e `Lista-<id>-b`).
+
+**Estudo dos posts de sucesso do nicho (03/12).**
+- @abibliotecadedante (20 mil seguidores): "Os casais mais icônicos da literatura" teve 52,8 mil views, 104 comentários e 293 compartilhamentos, em contagem do 20º ao 1º, com legenda que provoca a discordância sobre o primeiro lugar; "Neste quadro existe uma frase escondida" (O Grito) teve 25,9 mil. Os dois estão em séries fixas do Instagram ("Top20 - listas literárias", "Obras de arte analisadas"). A maioria dos posts do perfil fica entre 500 e 3 mil.
+- @thayseadriana (35,7 mil): "O Brasil não cabe no quintal de ninguém!" (52 mil, 520 reposts), uma frase de livro ligada a um assunto do momento; a lista "livros para a estante de todo brasileiro" teve 20,1 mil. Música popular conhecida, sem narração.
+- @eu.poetizo (62 mil): uma frase de verdade emocional sobre "o último instante" teve 33 mil; colagens animadas de Noites Brancas e Clarice, 17 e 13 mil. Os fracos (1 mil) são só imagem com hashtag.
+
+**A fórmula.**
+1. Quadro 0 com UMA frase grande que promete: uma lista, um segredo ou uma verdade emocional.
+2. Contagem regressiva ou revelação guardada para o fim (a pessoa fica para ver o primeiro lugar ou o segredo).
+3. 10 a 30 s, texto na tela, música marcante desde o segundo 0, sem narração.
+4. Uma referência que todo mundo conhece como porta de entrada (Dostoiévski, Anna Kariênina, um conto de Natal).
+5. Legenda com pergunta de debate e uma isca para discordar (o primeiro lugar, quem ficou de fora).
+6. Identificação e orgulho geram compartilhamento ("isso sou eu", "todo mundo devia ler").
+7. Volume: muitos tiros, poucos estouros. É formato barato de produzir, então dá para postar mais.
+8. Séries fixas: cada mecânica vira série com nome (ex.: "Listas do Escaravelho", "O segredo do livro"), que o Instagram agrupa.
+
+**Regras nossas.**
+- Visual da casa: papel e ficha de biblioteca nas listas; fundo verde com as gravuras da edição nos segredos. Nada de forma geométrica no lugar de arte.
+- Trilha CC0 diferente em cada vídeo (`public/audio/LICENCAS.md`). Música do acervo do Instagram só entra pelo app, na hora de postar; aqui vai trilha própria com licença.
+- O nosso livro entra só se fizer parte natural da lista, nunca como anúncio: sem capa, sem "Comente PALAVRA", sem número na bio no vídeo.
+- Contagem sem spoiler pesado; as posições são opinião do selo e a legenda assume isso.
+- Segredos só com fato com fonte em `docs/fontes.md`. Se a fonte não sustenta o gancho, o gancho muda (ex.: "a crítica odiou" virou "o próprio autor disse que não deu certo", porque a recepção de O Duplo foi dividida).
+- Referência é o formato, não o texto: nada de repetir título, gancho ou pergunta dos posts estudados.
+- Fecho com a pergunta na tela, que manda de volta para o começo. Duas aberturas (A e B), como nos outros Reels.
+
+**Primeiro lote (posts 51 a 54):** os 10 finais mais tristes da literatura russa (contagem), 6 clássicos que cabem numa tarde (lista), a caverna de gelo de Bergkristall (segredo), o livro que o próprio Dostoiévski disse que não deu certo (segredo).
+
 ## Próximos passos
 1. Templates dos 5 formatos + versão curta da vinheta para fechamento.
 2. Calendário de 30 dias distribuindo livros e formatos (planilha ou `docs/calendario.md`).
