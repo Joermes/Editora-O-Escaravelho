@@ -81,6 +81,8 @@ Tipo a mais no calendário, sem substituir os outros: posts de interação, que 
 
 ## Lista e segredo (formato de Reels, 03/12/2026)
 
+> **VETADO pelo Mestre em 03/12/2026** ("vídeos ruins sem voz"): o formato "lista e segredo" sem narração não é mais produzido. Os posts 51 a 54 estão cancelados na fila (histórico mantido, MP4 retirados). Os vídeos do selo têm narração com a voz do perfil (`videos/scripts/gerar_voz.py`). Formato novo só entra como proposta escrita, aprovada pelo Mestre antes de produzir.
+
 Formato a mais, que soma aos outros (não substitui os documentários, os trechos nem os começos): Reels curtos de texto na tela e música, sem narração, montados por `videos/src/listas/` a partir de `src/listas/listas.json` (composições `Lista-<id>` e `Lista-<id>-b`).
 
 **Estudo dos posts de sucesso do nicho (03/12).**
@@ -117,6 +119,9 @@ Formato a mais, que soma aos outros (não substitui os documentários, os trecho
 7. Antes de entregar: assistir inteiro como espectador, folha a cada 1 s (`folha-1s.jpg` na pasta da fila) e dizer com honestidade se pararia o dedo.
 
 **Primeiro lote (posts 51 a 54):** os 10 finais mais tristes da literatura russa (contagem), 6 clássicos que cabem numa tarde (lista), a caverna de gelo de Bergkristall (segredo), o livro que o próprio Dostoiévski disse que não deu certo (segredo).
+
+## Formatos novos: só com aprovação (Mestre, 03/12/2026)
+Nenhum formato novo começa por conta própria. Ideia de formato vem como proposta escrita (o que é, referência, exemplo de roteiro, custo) para o Mestre aprovar antes de produzir qualquer peça. Os formatos em uso seguem: documentários, começos e trechos narrados, carrosséis, conversa com o leitor (45 a 48) e Stories.
 
 ## Próximos passos
 1. Templates dos 5 formatos + versão curta da vinheta para fechamento.
