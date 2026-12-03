@@ -98,6 +98,22 @@ Verificado em 29/11/2026 (salvo indicação).
 - Telêmaco é o filho de Odisseu (Ulisses) na Odisseia de Homero.
 - "Nasceu servo" e a frase do morto ("você vai perecer muitas vezes e nunca vai perecer"): sinopse do catálogo (livros.json).
 
+## Lista e segredo (Reels sem narração, 03/12/2026)
+
+**"O livro que o próprio Dostoiévski disse que não deu certo" (O Duplo)**
+- 24 anos e fevereiro de 1846: seções "O Duplo" e "Fiódor Dostoiévski" acima.
+- Bielínski sobre o autor (resenha de 1846, citada por Alex Christofi, *Dostoevsky in Love*, 2021): "It is obvious that the author . . . has not yet acquired the tact of measure and harmony", crítica que, segundo ele, vale ainda mais para O Duplo do que para Gente Pobre ("less applicable there than to The Double"). https://lithub.com/when-dostoevsky-hit-the-st-petersburg-literary-scene/ ; na tela: "ainda não adquiriu o tato da medida e da harmonia" (tradução nossa).
+- Dostoiévski, *Diário de um Escritor*, "A história do verbo stuchevátsia" (trad. inglesa de Brasol, citada em https://en.wikipedia.org/wiki/The_Double_(Dostoevsky_novel)): "Most decidedly, I did not succeed with that novel" / "its idea was rather lucid, and I have never expressed in my writings anything more serious" / "Still, as far as form was concerned, I failed utterly." Na tela, tradução nossa: "Decididamente, não tive êxito com essa novela" e "nunca expressei nada mais sério".
+- Defensor na época: Valerian Máikov ("he penetrates so deeply into the human soul"), mesma página do Lit Hub (não usado na tela).
+
+**"Neste conto de Natal existe uma caverna de gelo que existiu de verdade" (Bergkristall)**
+- As mesmas fontes da seção "Documentário 5: como nasceu Cristal de Rocha" (chat de documentários): Stifterhaus, verbetes Hallstatt e Dachstein (https://www.stifterhaus.at/stichwoerter/hallstatt , https://www.stifterhaus.at/stichwoerter/dachstein); F. Simony, *Das Dachsteingebiet* (1889–1895), https://archive.org/details/11454282bsb : «am 8. Dezember 1842 […] meist liegend, 57 m weit unter dem Eise vorzudringen» e «ein herrlich blaues Dämmerlicht»; carta de Simony a Emil Kuh (1871), em https://de.wikipedia.org/wiki/Bergkristall_(Stifter) , nota 4: «Ich habe mir jetzt das Kinderpaar von gestern in diesen blauen Eisdom versetzt gedacht».
+- Na tela: Simony, que estudava as geleiras do Dachstein, entrou por baixo do gelo em 8 de dezembro de 1842 e avançou 57 metros, quase sempre deitado; lá dentro, uma luz azul; ele contou a Stifter, que imaginou "o casal de crianças de ontem" dentro daquela cúpula azul de gelo. No conto, as crianças entram numa caverna toda azul debaixo do gelo (mesma seção do documentário 5).
+
+**Listas (títulos e autores; as posições são opinião do selo, não fato)**
+- "Os 10 finais mais tristes da literatura russa": A Gaivota (Anton Tchékhov, peça), O Capote (Nikolai Gógol, conto), Lady Macbeth do Distrito de Mtsensk (Nikolai Leskov, novela), Oblómov (Ivan Gontcharóv, romance), O Duplo (Fiódor Dostoiévski, novela), Pais e Filhos (Ivan Turguêniev, romance), Noites Brancas (Dostoiévski, novela), A Morte de Ivan Ilitch (Liev Tolstói, novela), O Idiota (Dostoiévski, romance), Anna Kariênina (Tolstói, romance). Autoria e gênero são dados de catálogo (a classificação peça, conto, novela ou romance segue o uso corrente das edições). Na tela não há nada sobre o final de nenhuma delas.
+- "6 clássicos que cabem numa tarde": O Alienista (Machado de Assis), A Metamorfose (Franz Kafka), Noites Brancas (Dostoiévski), A Morte de Ivan Ilitch (Tolstói), Bartleby, o Escrivão (Herman Melville), Bergkristall (Adalbert Stifter). São obras curtas (contos ou novelas); nenhum número de páginas na tela, porque muda de edição para edição.
+
 ## Documentário piloto: 22 de dezembro de 1849, a falsa execução (verificado em 30/11/2026)
 
 Fonte primária: **carta de Dostoiévski ao irmão Mikhail, 22 dez. 1849, Fortaleza de Pedro e Paulo** — Ф. М. Достоевский, Собр. соч. в 15 тт., Наука, 1996, т. 15, с. 81–85: https://rvb.ru/dostoevski/01text/vol15/01text/381.htm

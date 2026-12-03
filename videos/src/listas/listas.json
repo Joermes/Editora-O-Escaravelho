@@ -1,0 +1,249 @@
+{
+  "_sobre": "Reels 'lista e segredo' (docs/PLANO_INSTAGRAM.md): texto na tela e música, sem narração. Fatos em docs/fontes.md, seção 'Lista e segredo'.",
+  "listas": [
+    {
+      "id": "finais-tristes-russos",
+      "tipo": "contagem",
+      "trilha": {
+        "arquivo": "audio/musica/chopin-noturno-op62-2.mp3",
+        "inicio": 0.8
+      },
+      "titulo": [
+        "Os 10 finais",
+        "mais tristes",
+        "da literatura russa"
+      ],
+      "sub": "sem spoiler, prometo",
+      "itens": [
+        {
+          "titulo": "A Gaivota",
+          "autor": "Anton Tchékhov",
+          "genero": "peça"
+        },
+        {
+          "titulo": "O Capote",
+          "autor": "Nikolai Gógol",
+          "genero": "conto"
+        },
+        {
+          "titulo": "Lady Macbeth do Distrito de Mtsensk",
+          "autor": "Nikolai Leskov",
+          "genero": "novela"
+        },
+        {
+          "titulo": "Oblómov",
+          "autor": "Ivan Gontcharóv",
+          "genero": "romance"
+        },
+        {
+          "titulo": "O Duplo",
+          "autor": "Fiódor Dostoiévski",
+          "genero": "novela"
+        },
+        {
+          "titulo": "Pais e Filhos",
+          "autor": "Ivan Turguêniev",
+          "genero": "romance"
+        },
+        {
+          "titulo": "Noites Brancas",
+          "autor": "Fiódor Dostoiévski",
+          "genero": "novela"
+        },
+        {
+          "titulo": "A Morte de Ivan Ilitch",
+          "autor": "Liev Tolstói",
+          "genero": "novela"
+        },
+        {
+          "titulo": "O Idiota",
+          "autor": "Fiódor Dostoiévski",
+          "genero": "romance"
+        },
+        {
+          "titulo": "Anna Kariênina",
+          "autor": "Liev Tolstói",
+          "genero": "romance"
+        }
+      ],
+      "fecho": [
+        "Você concorda",
+        "com o primeiro lugar?"
+      ],
+      "titulo_b": [
+        "Do 10 ao 1:",
+        "os finais russos",
+        "que mais doem"
+      ]
+    },
+    {
+      "id": "classicos-numa-tarde",
+      "tipo": "lista",
+      "trilha": {
+        "arquivo": "audio/musica/chopin-mazurca-op17-3.mp3",
+        "inicio": 0
+      },
+      "titulo": [
+        "6 clássicos",
+        "que cabem",
+        "numa tarde"
+      ],
+      "sub": "e ficam com você muito mais tempo",
+      "itens": [
+        {
+          "titulo": "O Alienista",
+          "autor": "Machado de Assis",
+          "genero": "conto"
+        },
+        {
+          "titulo": "A Metamorfose",
+          "autor": "Franz Kafka",
+          "genero": "novela"
+        },
+        {
+          "titulo": "Noites Brancas",
+          "autor": "Fiódor Dostoiévski",
+          "genero": "novela"
+        },
+        {
+          "titulo": "A Morte de Ivan Ilitch",
+          "autor": "Liev Tolstói",
+          "genero": "novela"
+        },
+        {
+          "titulo": "Bartleby, o Escrivão",
+          "autor": "Herman Melville",
+          "genero": "conto"
+        },
+        {
+          "titulo": "Bergkristall",
+          "autor": "Adalbert Stifter",
+          "genero": "conto de Natal",
+          "gravura": "Bergkristall_B03_irmaos_caminho",
+          "nota": "o que quase ninguém conhece"
+        }
+      ],
+      "fecho": [
+        "Qual você tiraria",
+        "da lista?"
+      ],
+      "titulo_b": [
+        "Curtos no tamanho,",
+        "enormes",
+        "no que deixam"
+      ]
+    },
+    {
+      "id": "caverna-azul",
+      "tipo": "segredo",
+      "trilha": {
+        "arquivo": "audio/musica/chopin-preludio-op28-13.mp3",
+        "inicio": 0.5
+      },
+      "titulo": [
+        "Neste conto de Natal",
+        "existe uma caverna",
+        "de gelo que existiu",
+        "de verdade."
+      ],
+      "batidas": [
+        {
+          "texto": "8 de dezembro de 1842.",
+          "sub": "Friedrich Simony estudava as geleiras do Dachstein, na Áustria.",
+          "gravura": "Bergkristall_B01_montanha",
+          "luz": 0
+        },
+        {
+          "texto": "Ele entrou por baixo do gelo.",
+          "sub": "57 metros, quase sempre deitado.",
+          "gravura": "Bergkristall_B07_gelo",
+          "luz": 0.5
+        },
+        {
+          "texto": "Lá dentro, a luz era azul.",
+          "sub": "",
+          "gravura": "Bergkristall_B07_gelo",
+          "luz": 1
+        },
+        {
+          "texto": "Ele contou a um amigo escritor.",
+          "sub": "Adalbert Stifter.",
+          "gravura": "Bergkristall_B03_irmaos_caminho",
+          "luz": 0.4
+        },
+        {
+          "texto": "“Agora imaginei o casal de crianças de ontem dentro dessa cúpula azul de gelo.”",
+          "sub": "Stifter, segundo uma carta de Simony",
+          "gravura": "Bergkristall_B06_irmaos_neve",
+          "luz": 0.8
+        }
+      ],
+      "revelacao": {
+        "texto": "A caverna virou Bergkristall.",
+        "sub": "O conto de Natal em que duas crianças se perdem na montanha.",
+        "gravura": "Bergkristall_B08_abrigo_rocha"
+      },
+      "fecho": [
+        "Você sabia que",
+        "essa caverna existiu?"
+      ],
+      "titulo_b": [
+        "Em 1842, um homem",
+        "rastejou 57 metros",
+        "debaixo de uma geleira."
+      ]
+    },
+    {
+      "id": "dostoievski-nao-deu-certo",
+      "tipo": "segredo",
+      "trilha": {
+        "arquivo": "audio/musica/chopin-preludio-op28-6.mp3",
+        "inicio": 1.3
+      },
+      "titulo": [
+        "O livro que o próprio",
+        "Dostoiévski disse",
+        "que não deu certo."
+      ],
+      "batidas": [
+        {
+          "texto": "Ele tinha 24 anos.",
+          "sub": "O Duplo saiu em fevereiro de 1846.",
+          "retrato": true,
+          "luz": 0
+        },
+        {
+          "texto": "O crítico Vissarion Bielínski escreveu:",
+          "sub": "“ainda não adquiriu o tato da medida e da harmonia.”",
+          "luz": 0
+        },
+        {
+          "texto": "Anos depois, o próprio autor:",
+          "sub": "“Decididamente, não tive êxito com essa novela.”",
+          "luz": 0
+        },
+        {
+          "texto": "Era a história de um homem que encontra outro igual a ele.",
+          "sub": "Até no nome.",
+          "simbolo": "Capa_01_assinaturas",
+          "luz": 0
+        }
+      ],
+      "revelacao": {
+        "texto": "“Nunca expressei nada mais sério.”",
+        "sub": "Dostoiévski, sobre a ideia de O Duplo, no Diário de um Escritor",
+        "simbolo": "Capa_01_assinaturas"
+      },
+      "fecho": [
+        "Você daria uma chance",
+        "a um livro que o autor criticou?"
+      ],
+      "titulo_b": [
+        "Aos 24 anos,",
+        "Dostoiévski escreveu",
+        "um livro que ele mesmo",
+        "disse que falhou."
+      ]
+    }
+  ]
+}

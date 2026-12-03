@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition, Still } from "remotion";
+import { ListasComposicoes } from "./listas/Lista";
 import { StoriesStills } from "./stories/Stories";
 import { Vinheta } from "./Vinheta";
 import { VINHETA_ANIMADA_DURACAO_S, VinhetaAnimada } from "./VinhetaAnimada";
@@ -84,6 +85,8 @@ export const RemotionRoot: React.FC = () => {
       {POSTS.map((p) => (
         <Still key={p.id} id={`Post-${p.id}`} component={p.componente} width={p.largura * p.slides} height={p.altura} />
       ))}
+      {/* Reels "lista e segredo": texto e música, sem narração (src/listas) */}
+      <ListasComposicoes />
       {/* Stories e capas de destaque (PNG 1080×1920): scripts/gerar_stories.py */}
       <StoriesStills />
       {/* Filmes em 3D (src/filmes): o livro pop-up. Renderizar com --gl=swangle */}

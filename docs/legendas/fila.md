@@ -56,6 +56,10 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 48 | `48-conversa-classico-abandonado` | imagem | 1 imagem | conversa com o leitor (sem venda) |
 | 49 | `49-doc-peregrino-ladoga` | reels | 1 imagem | documentário (feito no chat de documentários; a pasta é mantida por lá); aguardando aprovação do Mestre |
 | 50 | `50-doc-cristal-caverna-azul` | reels | 1 imagem | documentário (feito no chat de documentários; a pasta é mantida por lá); aguardando aprovação do Mestre |
+| 51 | `51-lista-finais-tristes-russos` | reels | MP4, 25 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4 |
+| 52 | `52-lista-classicos-numa-tarde` | reels | MP4, 20 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4 |
+| 53 | `53-segredo-caverna-azul` | reels | MP4, 23 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4; o documentário 50 (externo, outro chat) conta a mesma história em versão longa: se os dois forem aprovados, espaçar na agenda |
+| 54 | `54-segredo-dostoievski-duplo` | reels | MP4, 20 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4 |
 
 ## Legendas
 
@@ -426,4 +430,55 @@ Em dezembro de 1842, o geólogo Friedrich Simony rastejou 57 metros por baixo de
 Aqui no Escaravelho, traduzimos Cristal de Rocha direto do alemão, com as ilustrações da nossa edição.
 Comente CRISTAL e eu te mando o link da amostra grátis · nº 06 no link da bio
 #stifter #contodenatal #literaturaalema #clássicos #livros
+
+### 51 · lista-finais-tristes-russos
+
+Os 10 finais mais tristes da literatura russa, do décimo ao primeiro, sem contar o que acontece em nenhum deles.
+A ordem é nossa e é discutível de propósito: tem Tchékhov, Gógol, Leskov, Gontcharóv, Turguêniev, três de Dostoiévski e dois de Tolstói.
+Trocaria o primeiro lugar? E qual final russo te deixou um dia inteiro calado e não entrou na lista?
+#literaturarussa #dostoiévski #tolstói #clássicos #leitores
+
+Legenda alternativa (abertura B):
+
+Do 10 ao 1, os finais russos que mais doem (sem spoiler).
+Faltou algum que você leu e nunca esqueceu?
+#literaturarussa #clássicos #tchékhov #dostoiévski #tolstói
+
+### 52 · lista-classicos-numa-tarde
+
+Seis clássicos curtos, de ler numa tarde só: Machado, Kafka, Dostoiévski, Tolstói, Melville e um conto de Natal alemão que quase ninguém conhece por aqui.
+Se tivesse que tirar um da lista para pôr outro no lugar, qual sairia e qual entraria?
+#livroscurtos #clássicos #machadodeassis #kafka #dicadeleitura
+
+Legenda alternativa (abertura B):
+
+Curtos no tamanho, enormes no que deixam: seis clássicos que cabem numa tarde.
+Qual curto você indicaria para quem diz que não tem tempo de ler?
+#livroscurtos #clássicos #dicadeleitura #leitores #literatura
+
+### 53 · segredo-caverna-azul
+
+Em 8 de dezembro de 1842, o geólogo Friedrich Simony entrou por baixo de uma geleira do Dachstein, na Áustria, e avançou 57 metros quase sempre deitado. Lá dentro, a luz era azul.
+Ele contou isso a Adalbert Stifter. E a caverna foi parar em Bergkristall, o conto de Natal em que duas crianças se perdem na montanha.
+Você já leu um livro e depois descobriu que o lugar existia de verdade? Qual?
+#contodenatal #stifter #literaturaalemã #clássicos #curiosidadesliterarias
+
+Legenda alternativa (abertura B):
+
+Um homem rastejou 57 metros debaixo de uma geleira em 1842, e o que ele viu virou um conto de Natal.
+Qual cenário de livro você queria visitar de verdade?
+#contodenatal #stifter #clássicos #curiosidadesliterarias #literatura
+
+### 54 · segredo-dostoievski-duplo
+
+O Duplo saiu em fevereiro de 1846, quando Dostoiévski tinha 24 anos. Bielínski, o crítico mais influente da época, achou que o autor ainda não tinha "o tato da medida e da harmonia". Anos depois, o próprio Dostoiévski escreveu que não teve êxito com a novela, mas que nunca tinha expressado nada mais sério do que aquela ideia.
+Um homem que encontra outro igual a ele, até no nome.
+Você confia mais no que o autor diz da própria obra ou no que o leitor sente?
+#dostoiévski #literaturarussa #oduplo #clássicos #curiosidadesliterarias
+
+Legenda alternativa (abertura B):
+
+Aos 24 anos, Dostoiévski escreveu um livro que ele mesmo disse que falhou, e que ainda assim chamou de a ideia mais séria que já teve.
+Tem livro que o autor criticou e você ama?
+#dostoiévski #literaturarussa #clássicos #oduplo #leitores
 
