@@ -56,10 +56,10 @@ Gerado por `videos/scripts/publicar_fila.py` a partir de `instagram/fila.json`.
 | 48 | `48-conversa-classico-abandonado` | imagem | 1 imagem | conversa com o leitor (sem venda) |
 | 49 | `49-doc-peregrino-ladoga` | reels | 1 imagem | documentário (feito no chat de documentários; a pasta é mantida por lá); aguardando aprovação do Mestre |
 | 50 | `50-doc-cristal-caverna-azul` | reels | 1 imagem | documentário (feito no chat de documentários; a pasta é mantida por lá); aguardando aprovação do Mestre |
-| 51 | `51-lista-finais-tristes-russos` | reels | MP4, 25 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4 |
-| 52 | `52-lista-classicos-numa-tarde` | reels | MP4, 20 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4 |
-| 53 | `53-segredo-caverna-azul` | reels | MP4, 23 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4; o documentário 50 (externo, outro chat) conta a mesma história em versão longa: se os dois forem aprovados, espaçar na agenda |
-| 54 | `54-segredo-dostoievski-duplo` | reels | MP4, 20 s | lista e segredo (formato de 03/12, sem venda); abertura A recomendada (reels.mp4); B em reels_b.mp4 |
+| 51 | `51-lista-finais-tristes-russos` | reels | MP4, 25 s | POSTADO em 03/12 (versão 1, reprovada pelo Mestre). A versão 2 (5 finais, retrato em tela cheia, frase de por que dói) entra como post novo quando chegarem os retratos de Gógol, Turguêniev e Tolstói. |
+| 52 | `52-lista-classicos-numa-tarde` | reels | MP4, 20 s | NÃO POSTAR: versão 1 reprovada na revisão de 03/12 (mesmos defeitos do 51). A versão 2 (retratos em tela cheia, sem Bergkristall) aguarda os retratos de Gógol, Melville, Kafka, Machado e Tolstói; o MP4 desta pasta ainda é o antigo. |
+| 53 | `53-segredo-caverna-azul` | reels | MP4, 29 s | lista e segredo, versão 2 (03/12: imagem em tela cheia em toda cena); abertura A recomendada (reels.mp4); B em reels_b.mp4; folha a cada 1 s em folha-1s.jpg; o documentário 50 (externo, outro chat) conta a mesma história em versão longa: se os dois forem aprovados, espaçar na agenda |
+| 54 | `54-segredo-dostoievski-duplo` | reels | MP4, 28 s | lista e segredo, versão 2 (03/12: imagem em tela cheia em toda cena); abertura A recomendada (reels.mp4); B em reels_b.mp4; folha a cada 1 s em folha-1s.jpg |
 
 ## Legendas
 
@@ -446,7 +446,7 @@ Faltou algum que você leu e nunca esqueceu?
 
 ### 52 · lista-classicos-numa-tarde
 
-Seis clássicos curtos, de ler numa tarde só: Machado, Kafka, Dostoiévski, Tolstói, Melville e um conto de Natal alemão que quase ninguém conhece por aqui.
+Seis clássicos curtos, de ler numa tarde: Dostoiévski, Gógol, Melville, Kafka, Machado e Tolstói. Curtos no tamanho, nenhum leve.
 Se tivesse que tirar um da lista para pôr outro no lugar, qual sairia e qual entraria?
 #livroscurtos #clássicos #machadodeassis #kafka #dicadeleitura
 

@@ -107,6 +107,15 @@ Formato a mais, que soma aos outros (não substitui os documentários, os trecho
 - Referência é o formato, não o texto: nada de repetir título, gancho ou pergunta dos posts estudados.
 - Fecho com a pergunta na tela, que manda de volta para o começo. Duas aberturas (A e B), como nos outros Reels.
 
+**Revisão de 03/12 (recado do Mestre sobre o 51 já postado: "baita potencial desperdiçado, formato horroroso").** O que estava errado e virou regra:
+1. Toda cena tem algo para ver em tela cheia: retrato do autor (`public/autores/hd/`), gravura da edição (`public/ilustracoes/bunte-steine/`), a assinatura da capa. Nada de ficha pequena sobre papel vazio; nada de tela só com fundo.
+2. Ranking com 5 itens (no máximo 6), 4 a 5 s cada, ritmo que cresce até o 1º; pausa antes do 1º, com a trilha baixando e voltando inteira com ele; o 1º fica mais tempo e entra diferente.
+3. O valor do item é UMA frase de por que aquele final dói (ou por que o livro vale), sem contar o que acontece. "Sem spoiler" não pode virar "sem conteúdo".
+4. Curadoria honesta: livro nosso só se ele estiver mesmo entre os melhores daquela lista; o que é discutível do jeito errado sai.
+5. Texto grande, legível no celular; nada de listinha acumulada nem cabeçalho miúdo fixo.
+6. Quadro 0 com imagem forte e o título grande (no ranking, faixas com o olhar de cada autor).
+7. Antes de entregar: assistir inteiro como espectador, folha a cada 1 s (`folha-1s.jpg` na pasta da fila) e dizer com honestidade se pararia o dedo.
+
 **Primeiro lote (posts 51 a 54):** os 10 finais mais tristes da literatura russa (contagem), 6 clássicos que cabem numa tarde (lista), a caverna de gelo de Bergkristall (segredo), o livro que o próprio Dostoiévski disse que não deu certo (segredo).
 
 ## Próximos passos
